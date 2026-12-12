@@ -1,9 +1,339 @@
-cyber-grid
-glass-card
-float-animation
-hcd-glow
-cyber-button
-metric-glow
-radar-ring
-radar-sweep
-particle
+export default function Home() {
+  const services = [
+    "Audit Cybersécurité",
+    "Gestion des Vulnérabilités",
+    "SOC / SIEM",
+    "Microsoft 365",
+    "Azure & Azure Arc",
+    "Hyper‑V",
+    "VMware",
+    "Sécurité Réseau",
+    "Sensibilisation Cyber",
+  ];
+
+  const projets = [
+    "Azure Arc",
+    "Hyper‑V",
+    "VMware",
+    "Wireshark",
+    "SOC Lab",
+    "Microsoft Sentinel",
+  ];
+
+  return (
+    <main className="bg-[#070c1b] text-white">
+
+      {/* HERO */}
+
+      <section className="cyber-grid min-h-screen flex items-center">
+
+        <div className="max-w-7xl mx-auto px-6 py-24 grid lg:grid-cols-2 gap-12">
+
+          <div>
+
+            <div className="text-cyan-400 uppercase tracking-[4px] text-sm">
+              Votre partenaire en cybersécurité
+            </div>
+
+            <h1
+              id="hero-title"
+              className="text-6xl md:text-8xl font-bold mt-6"
+            >
+              Horizon
+              <br />
+              Cyber Defense
+            </h1>
+
+            <p className="text-xl mt-6 text-slate-300">
+              Sécurisez votre activité.
+              <br />
+              Anticipez les cybermenaces.
+            </p>
+
+            <p className="text-slate-400 mt-6 max-w-xl">
+              De l’audit à la surveillance continue,
+              nous protégeons vos infrastructures
+              et accompagnons votre transformation numérique.
+            </p>
+
+            <div className="flex gap-4 mt-10 flex-wrap">
+
+              <a
+                href="#contact"
+                className="cyber-button bg-cyan-500 text-black px-6 py-3 rounded-lg font-bold"
+              >
+                Audit Gratuit
+              </a>
+
+              <a
+                href="#expertises"
+                className="cyber-button border border-cyan-500 px-6 py-3 rounded-lg"
+              >
+                Nos Services
+              </a>
+
+            </div>
+
+          </div>
+
+          <div className="flex items-center justify-center">
+
+            <div className="relative float-animation">
+
+              <div className="w-[380px] h-[380px] relative">
+
+                <div className="radar-ring"></div>
+                <div className="radar-sweep"></div>
+
+                <div className="absolute inset-0 flex items-center justify-center">
+
+                  <div className="glass-card hcd-glow w-56 h-56 rounded-3xl flex items-center justify-center">
+
+                    <div className="text-center">
+                      <div className="text-6xl font-bold text-cyan-300">
+                        HCD
+                      </div>
+
+                      <div className="text-xs tracking-[6px] text-cyan-400 mt-2">
+                        CYBER DEFENSE
+                      </div>
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      {/* SERVICES */}
+
+      <section
+        id="expertises"
+        className="max-w-7xl mx-auto py-24 px-6"
+      >
+
+        <h2 className="text-5xl font-bold mb-4">
+          Une défense à 360°
+        </h2>
+
+        <p className="text-slate-400 mb-14">
+          Des compétences complémentaires pour identifier
+          les risques et renforcer votre sécurité.
+        </p>
+
+        <div className="grid md:grid-cols-3 gap-6">
+
+          {services.map((service) => (
+            <div
+              key={service}
+              className="glass-card p-6 rounded-2xl"
+            >
+              <h3 className="text-cyan-300 font-semibold">
+                {service}
+              </h3>
+            </div>
+          ))}
+
+        </div>
+
+      </section>
+
+      {/* SECURITY */}
+
+      <section className="bg-[#0b1429] py-24">
+
+        <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16">
+
+          <div className="glass-card p-8 rounded-3xl">
+
+            <h3 className="text-cyan-400 text-2xl mb-8">
+              HCD Security Overview
+            </h3>
+
+            <div className="grid grid-cols-3 text-center">
+
+              <div>
+                <div className="metric-glow text-4xl font-bold">
+                  360°
+                </div>
+                <p>Visibilité</p>
+              </div>
+
+              <div>
+                <div className="metric-glow text-4xl font-bold">
+                  24/7
+                </div>
+                <p>Surveillance</p>
+              </div>
+
+              <div>
+                <div className="metric-glow text-4xl font-bold">
+                  PRO
+                </div>
+                <p>Approche</p>
+              </div>
+
+            </div>
+
+          </div>
+
+          <div>
+
+            <h2 className="text-5xl font-bold">
+              Votre sécurité,
+              <span className="text-cyan-400">
+                {" "}notre priorité
+              </span>
+            </h2>
+
+            <div className="space-y-5 mt-10 text-slate-300">
+
+              <p>✔ Expertise Cloud</p>
+              <p>✔ Surveillance Continue</p>
+              <p>✔ Protection des Données</p>
+              <p>✔ Accompagnement PME & Collectivités</p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      {/* PORTFOLIO */}
+
+      <section
+        id="portfolio"
+        className="max-w-7xl mx-auto py-24 px-6"
+      >
+
+        <h2 className="text-5xl font-bold mb-12">
+          Nos domaines d’intervention
+        </h2>
+
+        <div className="grid md:grid-cols-3 gap-6">
+
+          {projets.map((projet) => (
+            <div
+              key={projet}
+              className="glass-card p-8 rounded-2xl"
+            >
+              <h3>{projet}</h3>
+            </div>
+          ))}
+
+        </div>
+
+      </section>
+
+      {/* HCD AI */}
+
+      <section
+        id="nexa-ai"
+        className="bg-[#0b1429] py-24"
+      >
+
+        <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+
+          <div>
+            <div className="text-cyan-400 uppercase tracking-[4px]">
+              HCD AI
+            </div>
+
+            <h2 className="text-6xl font-bold mt-6">
+              Rencontrez
+              <span className="text-cyan-400">
+                {" "}HCD AI
+              </span>
+            </h2>
+
+            <p className="mt-8 text-slate-300">
+              Votre assistant intelligent dédié à la cybersécurité.
+            </p>
+
+          </div>
+
+          <div className="flex justify-center">
+
+            <div className="float-animation hcd-glow rounded-full border border-cyan-500 p-10">
+
+              <div className="text-8xl">
+                🤖
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      {/* CONTACT */}
+
+      <section
+        id="contact"
+        className="max-w-7xl mx-auto py-24 px-6"
+      >
+
+        <h2 className="text-5xl font-bold mb-12">
+          Parlons de votre sécurité
+        </h2>
+
+        <div className="grid lg:grid-cols-2 gap-12">
+
+          <div>
+            <p className="text-slate-300">
+              Décrivez-nous vos besoins
+              et nous reviendrons vers vous.
+            </p>
+          </div>
+
+          <form className="glass-card rounded-3xl p-8">
+
+            <input
+              type="text"
+              placeholder="Nom"
+              className="w-full p-4 rounded-xl bg-slate-900 mb-4"
+            />
+
+            <input
+              type="email"
+              placeholder="Email"
+              className="w-full p-4 rounded-xl bg-slate-900 mb-4"
+            />
+
+            <textarea
+              rows={5}
+              placeholder="Message"
+              className="w-full p-4 rounded-xl bg-slate-900 mb-4"
+            />
+
+            <button
+              className="cyber-button w-full bg-cyan-500 text-black py-4 rounded-xl font-bold"
+            >
+              Demander un audit
+            </button>
+
+          </form>
+
+        </div>
+
+      </section>
+
+      <footer className="py-10 border-t border-slate-800 text-center text-slate-400">
+        © 2026 Horizon Cyber Defense
+      </footer>
+
+    </main>
+  );
+}
