@@ -13,8 +13,8 @@ export default function Home() {
       const containerRect = containerRef.current.getBoundingClientRect();
       const centerX = containerRect.left + containerRect.width / 2;
       const centerY = containerRect.top + containerRect.height / 2;
-      const deltaX = (e.clientX - centerX) * 0.08; 
-      const deltaY = (e.clientY - centerY) * 0.08;
+      const deltaX = (e.clientX - centerX) * 0.05; 
+      const deltaY = (e.clientY - centerY) * 0.05;
       mascotRef.current.style.transform = `translate(${deltaX}px, ${deltaY}px)`;
     };
     window.addEventListener("mousemove", handleMouseMove);
@@ -338,7 +338,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* HCD AI - MASCOTTE : BOULE DE FEU BLEUE AVEC INTERACTION */}
+      {/* HCD AI - MASCOTTE ROBOT EN SVG (SANS IMAGE) */}
       <section id="nexa-ai" className="bg-[#0b1429] py-24 border-t border-slate-800/50 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
           
@@ -401,14 +401,14 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Colonne de droite : Boule de feu bleue animée */}
+          {/* Colonne de droite : Mascotte Robot en SVG animé */}
           <div 
             ref={containerRef}
             className="flex justify-center items-center relative h-[500px] w-full"
           >
             
             {/* Halo lumineux de fond */}
-            <div className="absolute w-[450px] h-[450px] bg-[#5ce7f4]/10 blur-[100px] rounded-full pointer-events-none"></div>
+            <div className="absolute w-[400px] h-[400px] bg-[#5ce7f4]/10 blur-[80px] rounded-full pointer-events-none"></div>
 
             {/* Cercles concentriques animés */}
             <div className="absolute w-[350px] h-[350px] rounded-full border border-cyan-500/20 animate-spin-slow"></div>
@@ -418,14 +418,57 @@ export default function Home() {
             <div className="absolute w-3 h-3 bg-[#5ce7f4] rounded-full shadow-[0_0_15px_#5ce7f4] animate-[orbit-1_10s_linear_infinite]"></div>
             <div className="absolute w-3 h-3 bg-[#10b981] rounded-full shadow-[0_0_15px_#10b981] animate-[orbit-2_12s_linear_infinite_reverse]"></div>
 
-            {/* La Boule de Feu Bleue */}
+            {/* Le Robot SVG avec effet de regard */}
             <div 
               ref={mascotRef}
               className="relative z-10 transition-transform duration-200 ease-out"
             >
-              <div className="fire-ball">
-                <div className="fire-core"></div>
-                <div className="fire-glow"></div>
+              <div className="animate-look">
+                
+                {/* SVG du Robot */}
+                <svg 
+                  viewBox="0 0 200 250" 
+                  className="w-[220px] md:w-[280px] drop-shadow-[0_0_30px_rgba(92,231,244,0.4)]"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  {/* Cou */}
+                  <rect x="80" y="180" width="40" height="30" fill="#14233c" stroke="#5ce7f4" strokeWidth="2" />
+                  
+                  {/* Base des épaules */}
+                  <path d="M40 220 Q100 190 160 220 L160 250 L40 250 Z" fill="#0a1120" stroke="#5ce7f4" strokeWidth="2" />
+                  <path d="M60 220 Q100 200 140 220" fill="none" stroke="#5ce7f4" strokeWidth="1" opacity="0.5" />
+
+                  {/* Tête principale */}
+                  <rect x="50" y="50" width="100" height="130" rx="20" fill="#0c1a2e" stroke="#5ce7f4" strokeWidth="3" />
+                  
+                  {/* Casque / contours */}
+                  <path d="M50 80 L30 100 L30 130 L50 150" fill="none" stroke="#5ce7f4" strokeWidth="2" />
+                  <path d="M150 80 L170 100 L170 130 L150 150" fill="none" stroke="#5ce7f4" strokeWidth="2" />
+                  
+                  {/* Oreilles / capteurs */}
+                  <circle cx="35" cy="115" r="8" fill="#14233c" stroke="#5ce7f4" strokeWidth="2" />
+                  <circle cx="165" cy="115" r="8" fill="#14233c" stroke="#5ce7f4" strokeWidth="2" />
+
+                  {/* Visage (écran) */}
+                  <rect x="60" y="65" width="80" height="100" rx="10" fill="#070c1b" stroke="#1e3a8a" strokeWidth="1" />
+
+                  {/* Yeux (avec animation de clignotement via CSS Tailwind) */}
+                  <g className="animate-pulse">
+                    <rect x="70" y="90" width="20" height="8" rx="4" fill="#5ce7f4" />
+                    <rect x="110" y="90" width="20" height="8" rx="4" fill="#5ce7f4" />
+                  </g>
+
+                  {/* Bouche / grille */}
+                  <rect x="80" y="130" width="40" height="15" rx="4" fill="#14233c" stroke="#5ce7f4" strokeWidth="1" />
+                  <line x1="85" y1="135" x2="115" y2="135" stroke="#5ce7f4" strokeWidth="1" opacity="0.5" />
+                  <line x1="85" y1="140" x2="115" y2="140" stroke="#5ce7f4" strokeWidth="1" opacity="0.5" />
+
+                  {/* Détails techniques sur le front */}
+                  <circle cx="100" cy="75" r="3" fill="#5ce7f4" />
+                  <path d="M90 75 L70 75" stroke="#5ce7f4" strokeWidth="1" opacity="0.5" />
+                  <path d="M110 75 L130 75" stroke="#5ce7f4" strokeWidth="1" opacity="0.5" />
+                </svg>
+
               </div>
             </div>
 
