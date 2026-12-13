@@ -248,3 +248,90 @@ body::before{
     opacity:.88;
   }
 }
+/* LOGO HCD */
+
+.hcd-logo-container{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+
+.hcd-logo-svg{
+  width:260px;
+  height:260px;
+
+  filter:
+    drop-shadow(0 0 10px #5ce7f4)
+    drop-shadow(0 0 30px rgba(92,231,244,.8));
+
+  animation:
+    hcdFloat 5s ease-in-out infinite,
+    hcdPulse 3s ease-in-out infinite;
+}
+
+.logo-caption{
+  margin-top:-10px;
+
+  font-size:10px;
+
+  letter-spacing:0.35em;
+
+  text-align:center;
+
+  color:#8df6ff;
+
+  text-shadow:
+    0 0 10px #5ce7f4,
+    0 0 20px #5ce7f4;
+}
+
+.hcd-logo-svg path,
+.hcd-logo-svg circle{
+  animation:hcdStroke 4s ease-in-out infinite;
+}
+
+@keyframes hcdFloat{
+
+  0%,100%{
+    transform:translateY(0px);
+  }
+
+  50%{
+    transform:translateY(-12px);
+  }
+
+}
+
+@keyframes hcdPulse{
+
+  0%,100%{
+
+    filter:
+      drop-shadow(0 0 12px #5ce7f4)
+      drop-shadow(0 0 30px rgba(92,231,244,.6));
+
+  }
+
+  50%{
+
+    filter:
+      drop-shadow(0 0 30px #5ce7f4)
+      drop-shadow(0 0 90px rgba(92,231,244,.9));
+
+  }
+
+}
+
+@keyframes hcdStroke{
+
+  0%,100%{
+    stroke:#73e8f2;
+  }
+
+  50%{
+    stroke:#ffffff;
+  }
+
+}
