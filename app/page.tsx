@@ -73,38 +73,23 @@ export default function Home() {
               Votre partenaire en cybersécurité
             </div>
 
-            <h1
-              id="hero-title"
-              className="text-6xl md:text-8xl font-bold mt-6"
-            >
-              Horizon
-              <br />
-              Cyber Defense
+            <h1 id="hero-title" className="text-6xl md:text-8xl font-bold mt-6">
+              Horizon<br />Cyber Defense
             </h1>
 
             <p className="text-xl mt-6 text-slate-300">
-              Sécurisez votre activité.
-              <br />
-              Anticipez les cybermenaces.
+              Sécurisez votre activité.<br />Anticipez les cybermenaces.
             </p>
 
             <p className="text-slate-400 mt-6 max-w-xl">
-              De l’audit à la surveillance continue,
-              nous protégeons vos infrastructures
-              et accompagnons votre transformation numérique.
+              De l’audit à la surveillance continue, nous protégeons vos infrastructures et accompagnons votre transformation numérique.
             </p>
 
             <div className="flex gap-4 mt-10 flex-wrap">
-              <a
-                href="#contact"
-                className="cyber-button bg-cyan-500 text-black px-6 py-3 rounded-lg font-bold"
-              >
+              <a href="#contact" className="cyber-button bg-cyan-500 text-black px-6 py-3 rounded-lg font-bold">
                 Audit Gratuit
               </a>
-              <a
-                href="#expertises"
-                className="cyber-button border border-cyan-500 px-6 py-3 rounded-lg"
-              >
+              <a href="#expertises" className="cyber-button border border-cyan-500 px-6 py-3 rounded-lg">
                 Nos Services
               </a>
             </div>
@@ -174,9 +159,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* SECURITY */}
+      {/* SECURITY - AVEC EFFET DE BALAYAGE BINAIRE */}
       <section className="bg-[#0b1429] py-24 border-t border-slate-800/50">
         <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+          
+          {/* Carte de gauche avec le faux radar / dashboard */}
           <div className="glass-card rounded-2xl overflow-hidden border border-slate-700/50 bg-[#0a1120]">
             <div className="flex justify-between items-center px-8 py-5 border-b border-slate-800/80">
               <h3 className="text-white text-sm font-bold tracking-wider">
@@ -189,14 +176,31 @@ export default function Home() {
             </div>
 
             <div className="relative h-[320px] flex items-center justify-center overflow-hidden">
+              {/* Grille de fond */}
               <div className="absolute inset-0 bg-grid-pattern opacity-20"></div>
+              
+              {/* Cercles concentriques */}
               <div className="absolute w-[280px] h-[280px] rounded-full border border-cyan-500/10"></div>
               <div className="absolute w-[200px] h-[200px] rounded-full border border-cyan-500/20"></div>
               <div className="absolute w-[120px] h-[120px] rounded-full border border-cyan-500/30"></div>
-              <div className="absolute top-[30%] left-[10%] text-[#5ce7f4]/40 font-mono text-xs tracking-widest">0101 · 01010101 · 01</div>
-              <div className="absolute bottom-[30%] right-[10%] text-[#5ce7f4]/40 font-mono text-xs tracking-widest">01010101 · 01010101 · 0101</div>
-              <div className="absolute top-1/2 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-[#5ce7f4] to-transparent opacity-50 blur-[1px]"></div>
-              <div className="absolute top-1/2 left-[10%] w-[80%] h-[4px] bg-cyan-400/20 blur-md transform -translate-y-1/2"></div>
+
+              {/* --- ANIMATION : Lignes de code binaire en balayage --- */}
+              <div className="absolute inset-0 flex justify-between px-10 pointer-events-none z-0">
+                {/* Colonne de gauche */}
+                <div className="text-[#5ce7f4]/30 font-mono text-xs tracking-widest leading-loose flex flex-col justify-around animate-scan-binary">
+                  <span>0101</span><span>1010</span><span>0110</span><span>1001</span><span>1100</span>
+                </div>
+                {/* Colonne de droite (décalée) */}
+                <div className="text-[#5ce7f4]/30 font-mono text-xs tracking-widest leading-loose flex flex-col justify-around animate-scan-binary-delay">
+                  <span>1010</span><span>0101</span><span>1100</span><span>0011</span><span>1010</span>
+                </div>
+              </div>
+
+              {/* Ligne de scan horizontale */}
+              <div className="absolute top-1/2 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-[#5ce7f4] to-transparent opacity-50 blur-[1px] z-0"></div>
+              <div className="absolute top-1/2 left-[10%] w-[80%] h-[4px] bg-cyan-400/20 blur-md transform -translate-y-1/2 z-0"></div>
+
+              {/* Logo central avec effet néon */}
               <div className="relative z-10 text-6xl font-black text-white drop-shadow-[0_0_15px_rgba(92,231,244,0.8)] tracking-tighter">
                 HCD
               </div>
@@ -218,6 +222,7 @@ export default function Home() {
             </div>
           </div>
 
+          {/* Colonne de droite */}
           <div>
             <div className="text-[#5ce7f4] uppercase tracking-[4px] text-sm font-bold mb-6">
               02 / POURQUOI NOUS CHOISIR
@@ -300,26 +305,19 @@ export default function Home() {
         </div>
       </section>
 
-      {/* HCD AI (NOUVELLE SECTION) */}
-      <section
-        id="nexa-ai"
-        className="bg-[#0b1429] py-24 border-t border-slate-800/50 relative overflow-hidden"
-      >
+      {/* HCD AI */}
+      <section id="nexa-ai" className="bg-[#0b1429] py-24 border-t border-slate-800/50 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
-          
-          {/* Colonne de gauche */}
           <div className="relative z-10">
             <div className="text-[#5ce7f4] uppercase tracking-[4px] text-sm font-bold mb-6 flex items-center gap-2">
               <span>✦</span> VOTRE ALLIÉE CYBER INTELLIGENTE
             </div>
-
             <h2 className="text-6xl md:text-7xl font-bold leading-[1.1] mb-8">
               Rencontrez<br />
               <span className="bg-gradient-to-r from-[#5ce7f4] to-[#588aff] bg-clip-text text-transparent">
                 HCD AI
               </span>
             </h2>
-
             <p className="text-slate-300 text-lg mb-10 max-w-lg leading-relaxed">
               La nouvelle mascotte de Horizon Cyber Defense. Une présence futuriste 
               à vos côtés pour comprendre les menaces, éclairer vos décisions et 
@@ -359,46 +357,27 @@ export default function Home() {
             </div>
 
             <div className="flex gap-4 flex-wrap">
-              <a
-                href="#contact"
-                className="cyber-button bg-gradient-to-r from-[#5ce7f4] to-[#588aff] text-[#070c1b] px-6 py-3 rounded-lg font-bold flex items-center gap-2 hover:scale-105 transition-transform"
-              >
+              <a href="#contact" className="cyber-button bg-gradient-to-r from-[#5ce7f4] to-[#588aff] text-[#070c1b] px-6 py-3 rounded-lg font-bold flex items-center gap-2 hover:scale-105 transition-transform">
                 HCD <span className="text-xl">💬</span>
               </a>
-              <a
-                href="#contact"
-                className="cyber-button border border-slate-600 hover:border-[#5ce7f4] text-white px-6 py-3 rounded-lg font-medium flex items-center gap-2 transition-colors"
-              >
+              <a href="#contact" className="cyber-button border border-slate-600 hover:border-[#5ce7f4] text-white px-6 py-3 rounded-lg font-medium flex items-center gap-2 transition-colors">
                 Découvrir HCD <span>→</span>
               </a>
             </div>
           </div>
 
-          {/* Colonne de droite : Mascotte animée */}
           <div className="flex justify-center items-center relative h-[500px]">
-            {/* Cercles concentriques de fond */}
             <div className="absolute w-[400px] h-[400px] rounded-full border border-cyan-500/20"></div>
             <div className="absolute w-[500px] h-[500px] rounded-full border border-cyan-500/10"></div>
-            
-            {/* Points lumineux */}
             <div className="absolute w-3 h-3 bg-[#5ce7f4] rounded-full shadow-[0_0_15px_#5ce7f4] top-[15%] right-[20%]"></div>
             <div className="absolute w-2 h-2 bg-[#5ce7f4] rounded-full shadow-[0_0_10px_#5ce7f4] top-[30%] right-[10%]"></div>
             <div className="absolute w-2 h-2 bg-[#5ce7f4] rounded-full shadow-[0_0_10px_#5ce7f4] bottom-[20%] left-[20%]"></div>
             <div className="absolute w-3 h-3 bg-[#5ce7f4] rounded-full shadow-[0_0_15px_#5ce7f4] bottom-[15%] left-[30%]"></div>
-
-            {/* Halo lumineux */}
             <div className="absolute w-[300px] h-[300px] bg-cyan-500/20 blur-[80px] rounded-full"></div>
-
-            {/* Mascotte */}
             <div className="relative z-10 animate-float">
-              <img 
-                src="/mascotte-hcd.png" 
-                alt="Mascotte HCD AI" 
-                className="w-[350px] md:w-[450px] object-contain drop-shadow-[0_0_30px_rgba(92,231,244,0.4)]"
-              />
+              <img src="/mascotte-hcd.png" alt="Mascotte HCD AI" className="w-[350px] md:w-[450px] object-contain drop-shadow-[0_0_30px_rgba(92,231,244,0.4)]" />
             </div>
           </div>
-
         </div>
       </section>
 
