@@ -1,32 +1,61 @@
-/* --- ANIMATIONS POUR LA MASCOTTE ROBOT SVG --- */
+/* --- ANIMATIONS POUR LA BOULE DE FEU (HCD AI) --- */
 
-/* Rotation des cercles */
-@keyframes spin-slow {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-@keyframes spin-reverse {
-  from { transform: rotate(360deg); }
-  to { transform: rotate(0deg); }
-}
-
-/* Mouvement de "regard" (balancement de la tête) */
-@keyframes look-around {
-  0%, 100% { transform: rotate(0deg) translateY(0); }
-  25% { transform: rotate(2deg) translateY(-5px); }
-  75% { transform: rotate(-2deg) translateY(-5px); }
+/* La boule principale */
+.fire-ball {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  /* Animation de pulsation globale */
+  animation: fire-pulse 2s ease-in-out infinite;
 }
 
-/* Orbites pour les points lumineux */
-@keyframes orbit-1 {
-  0% { transform: rotate(0deg) translateX(175px) rotate(0deg); }
-  100% { transform: rotate(360deg) translateX(175px) rotate(-360deg); }
-}
-@keyframes orbit-2 {
-  0% { transform: rotate(180deg) translateX(140px) rotate(-180deg); }
-  100% { transform: rotate(540deg) translateX(140px) rotate(-540deg); }
+/* Le coeur de la boule (le centre lumineux) */
+.fire-core {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  background: #ffffff;
+  border-radius: 50%;
+  filter: blur(15px);
+  box-shadow: 0 0 40px #ffffff, 0 0 80px #5ce7f4;
+  z-index: 2;
+  animation: core-flicker 0.15s infinite alternate;
 }
 
-.animate-spin-slow { animation: spin-slow 20s linear infinite; }
-.animate-spin-reverse { animation: spin-reverse 25s linear infinite; }
-.animate-look { animation: look-around 8s ease-in-out infinite; }
+/* La lueur / volutes autour de la boule */
+.fire-glow {
+  position: absolute;
+  inset: -20px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent,
+    rgba(92, 231, 244, 0.8),
+    transparent,
+    rgba(88, 138, 255, 0.8),
+    transparent
+  );
+  filter: blur(20px);
+  animation: fire-spin 4s linear infinite;
+  z-index: 1;
+}
+
+/* Animations */
+@keyframes fire-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes fire-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes core-flicker {
+  0% { opacity: 0.9; transform: scale(0.95); }
+  100% { opacity: 1; transform: scale(1.05); }
+}
