@@ -435,4 +435,66 @@ export default function Home() {
                   <rect x="80" y="180" width="40" height="30" fill="#14233c" stroke="#5ce7f4" strokeWidth="2" />
                   
                   {/* Base des épaules */}
-                  <path d="M40 220 Q100 190 160 220 L160 250 L40 250 Z" fill="#0a1120" stroke="#5ce7f4"
+                  <path d="M40 220 Q100 190 160 220 L160 250 L40 250 Z" fill="#0a1120" stroke="#5ce7f4" strokeWidth="2" />
+                  <path d="M60 220 Q100 200 140 220" fill="none" stroke="#5ce7f4" strokeWidth="1" opacity="0.5" />
+
+                  {/* Tête principale */}
+                  <rect x="50" y="50" width="100" height="130" rx="20" fill="#0c1a2e" stroke="#5ce7f4" strokeWidth="3" />
+                  
+                  {/* Casque / contours */}
+                  <path d="M50 80 L30 100 L30 130 L50 150" fill="none" stroke="#5ce7f4" strokeWidth="2" />
+                  <path d="M150 80 L170 100 L170 130 L150 150" fill="none" stroke="#5ce7f4" strokeWidth="2" />
+                  
+                  {/* Oreilles / capteurs */}
+                  <circle cx="35" cy="115" r="8" fill="#14233c" stroke="#5ce7f4" strokeWidth="2" />
+                  <circle cx="165" cy="115" r="8" fill="#14233c" stroke="#5ce7f4" strokeWidth="2" />
+
+                  {/* Visage (écran) */}
+                  <rect x="60" y="65" width="80" height="100" rx="10" fill="#070c1b" stroke="#1e3a8a" strokeWidth="1" />
+
+                  {/* Yeux (avec animation de clignotement via CSS Tailwind) */}
+                  <g className="animate-pulse">
+                    <rect x="70" y="90" width="20" height="8" rx="4" fill="#5ce7f4" />
+                    <rect x="110" y="90" width="20" height="8" rx="4" fill="#5ce7f4" />
+                  </g>
+
+                  {/* Bouche / grille */}
+                  <rect x="80" y="130" width="40" height="15" rx="4" fill="#14233c" stroke="#5ce7f4" strokeWidth="1" />
+                  <line x1="85" y1="135" x2="115" y2="135" stroke="#5ce7f4" strokeWidth="1" opacity="0.5" />
+                  <line x1="85" y1="140" x2="115" y2="140" stroke="#5ce7f4" strokeWidth="1" opacity="0.5" />
+
+                  {/* Détails techniques sur le front */}
+                  <circle cx="100" cy="75" r="3" fill="#5ce7f4" />
+                  <path d="M90 75 L70 75" stroke="#5ce7f4" strokeWidth="1" opacity="0.5" />
+                  <path d="M110 75 L130 75" stroke="#5ce7f4" strokeWidth="1" opacity="0.5" />
+                </svg>
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* CONTACT */}
+      <section id="contact" className="max-w-7xl mx-auto py-24 px-6 border-t border-slate-800/50">
+        <h2 className="text-5xl font-bold mb-12">Parlons de votre sécurité</h2>
+        <div className="grid lg:grid-cols-2 gap-12">
+          <div>
+            <p className="text-slate-300">Décrivez-nous vos besoins et nous reviendrons vers vous.</p>
+          </div>
+          <form className="glass-card rounded-3xl p-8">
+            <input type="text" placeholder="Nom" className="w-full p-4 rounded-xl bg-slate-900 mb-4 outline-none border border-slate-800 focus:border-cyan-500 transition" />
+            <input type="email" placeholder="Email" className="w-full p-4 rounded-xl bg-slate-900 mb-4 outline-none border border-slate-800 focus:border-cyan-500 transition" />
+            <textarea rows={5} placeholder="Message" className="w-full p-4 rounded-xl bg-slate-900 mb-4 outline-none border border-slate-800 focus:border-cyan-500 transition" />
+            <button className="cyber-button w-full bg-cyan-500 text-black py-4 rounded-xl font-bold">Demander un audit</button>
+          </form>
+        </div>
+      </section>
+
+      <footer className="py-10 border-t border-slate-800 text-center text-slate-400">
+        © 2026 Horizon Cyber Defense
+      </footer>
+    </main>
+  );
+}
