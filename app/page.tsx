@@ -215,38 +215,118 @@ export default function Home() {
 
       </section>
 
-      {/* SERVICES */}
+     {/* SERVICES */}
 
-      <section
-        id="expertises"
-        className="max-w-7xl mx-auto py-24 px-6"
+<section
+  id="expertises"
+  className="max-w-7xl mx-auto py-24 px-6"
+>
+  <div className="mb-14">
+
+    <div className="text-cyan-400 uppercase tracking-[4px] text-sm mb-4">
+      01 / NOS EXPERTISES
+    </div>
+
+    <h2 className="text-[64px] leading-none font-bold mb-8">
+      Une défense à{" "}
+      <span className="bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-400 bg-clip-text text-transparent">
+        360°
+      </span>.
+    </h2>
+
+    <p className="text-slate-400 text-lg max-w-3xl">
+      Des compétences complémentaires pour identifier
+      les risques, renforcer votre environnement et
+      garder une longueur d'avance.
+    </p>
+
+  </div>
+
+  <div className="grid lg:grid-cols-3 gap-5">
+
+    {[
+      {
+        num: "01",
+        title: "Audit Cybersécurité",
+        desc: "Évaluez votre posture de sécurité et identifiez les priorités d'action.",
+        icon: "🎯",
+      },
+      {
+        num: "02",
+        title: "Gestion des Vulnérabilités",
+        desc: "Détectez, hiérarchisez et corrigez les failles avant leur exploitation.",
+        icon: "🪲",
+      },
+      {
+        num: "03",
+        title: "SOC / SIEM",
+        desc: "Centralisez les signaux et améliorez la détection des incidents.",
+        icon: "🛰️",
+      },
+      {
+        num: "04",
+        title: "Microsoft 365",
+        desc: "Protégez la collaboration, les identités et les données de vos équipes.",
+        icon: "📦",
+      },
+      {
+        num: "05",
+        title: "Azure & Azure Arc",
+        desc: "Unifiez la gouvernance et la sécurité de vos environnements hybrides.",
+        icon: "☁️",
+      },
+      {
+        num: "06",
+        title: "Hyper‑V",
+        desc: "Consolidez et sécurisez vos infrastructures virtualisées.",
+        icon: "🖥️",
+      },
+      {
+        num: "07",
+        title: "VMware",
+        desc: "Optimisez la résilience de vos plateformes et charges de travail.",
+        icon: "📚",
+      },
+      {
+        num: "08",
+        title: "Sécurité Réseau",
+        desc: "Maîtrisez les flux et renforcez chaque point d'accès à vos systèmes.",
+        icon: "🔗",
+      },
+      {
+        num: "09",
+        title: "Sensibilisation Cyber",
+        desc: "Faites de vos collaborateurs votre première ligne de défense.",
+        icon: "🎓",
+      },
+    ].map((item) => (
+      <article
+        key={item.num}
+        className="expertise-card glass-card"
       >
 
-        <h2 className="text-5xl font-bold mb-4">
-          Une défense à 360°
-        </h2>
+        <span className="card-number">
+          {item.num}
+        </span>
 
-        <p className="text-slate-400 mb-14">
-          Des compétences complémentaires pour identifier
-          les risques et renforcer votre sécurité.
-        </p>
-
-        <div className="grid md:grid-cols-3 gap-6">
-
-          {services.map((service) => (
-            <div
-              key={service}
-              className="glass-card p-6 rounded-2xl"
-            >
-              <h3 className="text-cyan-300 font-semibold">
-                {service}
-              </h3>
-            </div>
-          ))}
-
+        <div className="expertise-icon">
+          {item.icon}
         </div>
 
-      </section>
+        <h3>
+          {item.title}
+        </h3>
+
+        <p>
+          {item.desc}
+        </p>
+
+      </article>
+    ))}
+
+  </div>
+
+</section>
 
       {/* SECURITY */}
 
