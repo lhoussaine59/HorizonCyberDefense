@@ -316,7 +316,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* HCD AI - AVEC L'IMAGE DE LA BOULE FUTURISTE */}
+      {/* HCD AI - VERSION BOULE D'ÉNERGIE 100% CSS */}
       <section id="nexa-ai" className="bg-[#0b1429] py-24 border-t border-slate-800/50 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
           <div className="relative z-10">
@@ -377,21 +377,30 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Mascotte : Image Boule d'énergie futuriste */}
+          {/* Mascotte : Boule d'énergie 100% CSS */}
           <div className="flex justify-center items-center relative h-[500px] w-full">
             
-            {/* Halo lumineux en arrière-plan */}
-            <div className="absolute w-[350px] h-[350px] bg-[#5ce7f4]/20 blur-[100px] rounded-full animate-pulse"></div>
+            {/* Halo lumineux de fond */}
+            <div className="absolute w-[400px] h-[400px] bg-[#5ce7f4]/10 blur-[100px] rounded-full"></div>
 
-            {/* Conteneur de l'image avec animations */}
-            <div className="relative z-10 animate-float">
-              <img 
-                src="/boule-futuriste.png" 
-                alt="Mascotte HCD AI - Boule d'énergie" 
-                className="w-[300px] md:w-[400px] object-contain drop-shadow-[0_0_40px_rgba(92,231,244,0.6)] animate-pulse-glow"
-              />
+            {/* Conteneur des orbites */}
+            <div className="relative w-[300px] h-[300px] flex items-center justify-center">
+              
+              {/* Petite boule orbitale 1 */}
+              <div className="absolute w-6 h-6 bg-[#5ce7f4] rounded-full shadow-[0_0_20px_#5ce7f4] orbit-1"></div>
+              
+              {/* Petite boule orbitale 2 */}
+              <div className="absolute w-4 h-4 bg-[#8b5cf6] rounded-full shadow-[0_0_15px_#8b5cf6] orbit-2"></div>
+
+              {/* La boule principale (Mascotte) */}
+              <div className="relative z-10 w-56 h-56 rounded-full bg-gradient-to-br from-[#5ce7f4] via-[#1e3a8a] to-[#0c2038] animate-orb flex items-center justify-center border border-[#5ce7f4]/50 shadow-[0_0_50px_rgba(92,231,244,0.4)]">
+                {/* Effet de reflet interne pour le côté "glossy" */}
+                <div className="absolute top-6 left-8 w-16 h-10 bg-white/30 rounded-full blur-[8px] transform rotate-[-30deg]"></div>
+                {/* Effet de noyau central */}
+                <div className="w-20 h-20 bg-[#5ce7f4]/40 rounded-full blur-[15px]"></div>
+              </div>
+
             </div>
-            
           </div>
         </div>
       </section>
@@ -414,7 +423,4 @@ export default function Home() {
 
       <footer className="py-10 border-t border-slate-800 text-center text-slate-400">
         © 2026 Horizon Cyber Defense
-      </footer>
-    </main>
-  );
-}
+      </footer
