@@ -1,5 +1,5 @@
 export default function Home() {
-  // Données pour la section PORTFOLIO (Mise à jour selon l'image)
+  // Données pour la section PORTFOLIO
   const portfolioData = [
     {
       id: "01",
@@ -174,10 +174,9 @@ export default function Home() {
         </div>
       </section>
 
-      {/* SECURITY (Version détaillée conservée) */}
+      {/* SECURITY */}
       <section className="bg-[#0b1429] py-24 border-t border-slate-800/50">
         <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
-          {/* Carte de gauche avec le faux radar / dashboard */}
           <div className="glass-card rounded-2xl overflow-hidden border border-slate-700/50 bg-[#0a1120]">
             <div className="flex justify-between items-center px-8 py-5 border-b border-slate-800/80">
               <h3 className="text-white text-sm font-bold tracking-wider">
@@ -219,7 +218,6 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Colonne de droite */}
           <div>
             <div className="text-[#5ce7f4] uppercase tracking-[4px] text-sm font-bold mb-6">
               02 / POURQUOI NOUS CHOISIR
@@ -258,9 +256,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* PORTFOLIO - MISE À JOUR (Nouvelle image) */}
+      {/* PORTFOLIO */}
       <section id="portfolio" className="max-w-7xl mx-auto py-24 px-6 border-t border-slate-800/50">
-        {/* En-tête de section */}
         <div className="mb-14">
           <div className="text-[#5ce7f4] uppercase tracking-[4px] text-sm font-bold mb-4">
             03 / PORTFOLIO
@@ -276,33 +273,23 @@ export default function Home() {
           </p>
         </div>
 
-        {/* Grille de projets */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {portfolioData.map((projet) => (
             <div
               key={projet.id}
               className="group glass-card p-8 rounded-2xl flex flex-col justify-between cursor-pointer border border-slate-800/80 hover:border-cyan-500/50 transition-all duration-300 relative overflow-hidden"
             >
-              {/* Effet de lueur en arrière-plan (au survol) */}
               <div className="absolute -top-10 -right-10 w-32 h-32 bg-cyan-500/10 blur-[50px] group-hover:bg-cyan-400/20 transition-all rounded-full pointer-events-none"></div>
-
-              {/* Numéro du projet */}
               <div className="text-slate-500 font-mono text-sm tracking-wider mb-10">
                 PROJET / {projet.id}
               </div>
-
-              {/* Icône */}
               <div className="w-12 h-12 rounded-lg bg-[#14233c] border border-slate-700/50 flex items-center justify-center mb-6">
                 {projet.icon}
               </div>
-
-              {/* Titre et description */}
               <div className="mb-4 relative z-10">
                 <h3 className="text-2xl font-bold mb-2 text-white">{projet.title}</h3>
                 <p className="text-slate-400 text-sm leading-relaxed">{projet.desc}</p>
               </div>
-
-              {/* Flèche en bas à droite */}
               <div className="absolute bottom-8 right-8 text-[#5ce7f4] opacity-50 group-hover:opacity-100 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300">
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
@@ -313,26 +300,110 @@ export default function Home() {
         </div>
       </section>
 
-      {/* HCD AI */}
-      <section id="nexa-ai" className="bg-[#0b1429] py-24">
+      {/* HCD AI (NOUVELLE SECTION) */}
+      <section
+        id="nexa-ai"
+        className="bg-[#0b1429] py-24 border-t border-slate-800/50 relative overflow-hidden"
+      >
         <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
-          <div>
-            <div className="text-cyan-400 uppercase tracking-[4px]">HCD AI</div>
-            <h2 className="text-6xl font-bold mt-6">
-              Rencontrez<span className="text-cyan-400"> HCD AI</span>
+          
+          {/* Colonne de gauche */}
+          <div className="relative z-10">
+            <div className="text-[#5ce7f4] uppercase tracking-[4px] text-sm font-bold mb-6 flex items-center gap-2">
+              <span>✦</span> VOTRE ALLIÉE CYBER INTELLIGENTE
+            </div>
+
+            <h2 className="text-6xl md:text-7xl font-bold leading-[1.1] mb-8">
+              Rencontrez<br />
+              <span className="bg-gradient-to-r from-[#5ce7f4] to-[#588aff] bg-clip-text text-transparent">
+                HCD AI
+              </span>
             </h2>
-            <p className="mt-8 text-slate-300">Votre assistant intelligent dédié à la cybersécurité.</p>
-          </div>
-          <div className="flex justify-center">
-            <div className="float-animation hcd-glow rounded-full border border-cyan-500 p-10">
-              <div className="text-8xl">🤖</div>
+
+            <p className="text-slate-300 text-lg mb-10 max-w-lg leading-relaxed">
+              La nouvelle mascotte de Horizon Cyber Defense. Une présence futuriste 
+              à vos côtés pour comprendre les menaces, éclairer vos décisions et 
+              garder une longueur d'avance.
+            </p>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">
+              <div className="glass-card p-5 rounded-xl border border-slate-700/50">
+                <div className="w-8 h-8 rounded-lg bg-[#14233c] flex items-center justify-center mb-4">
+                  <svg className="w-5 h-5 text-[#5ce7f4]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                  </svg>
+                </div>
+                <h4 className="text-white font-bold mb-2">Protection</h4>
+                <p className="text-slate-400 text-xs leading-relaxed">Une défense pensée pour vos enjeux.</p>
+              </div>
+
+              <div className="glass-card p-5 rounded-xl border border-slate-700/50">
+                <div className="w-8 h-8 rounded-lg bg-[#14233c] flex items-center justify-center mb-4">
+                  <svg className="w-5 h-5 text-[#5ce7f4]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                  </svg>
+                </div>
+                <h4 className="text-white font-bold mb-2">Analyse IA</h4>
+                <p className="text-slate-400 text-xs leading-relaxed">Des signaux transformés en clarté.</p>
+              </div>
+
+              <div className="glass-card p-5 rounded-xl border border-slate-700/50">
+                <div className="w-8 h-8 rounded-lg bg-[#14233c] flex items-center justify-center mb-4">
+                  <svg className="w-5 h-5 text-[#5ce7f4]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                  </svg>
+                </div>
+                <h4 className="text-white font-bold mb-2">Réactivité</h4>
+                <p className="text-slate-400 text-xs leading-relaxed">La bonne action au bon moment.</p>
+              </div>
+            </div>
+
+            <div className="flex gap-4 flex-wrap">
+              <a
+                href="#contact"
+                className="cyber-button bg-gradient-to-r from-[#5ce7f4] to-[#588aff] text-[#070c1b] px-6 py-3 rounded-lg font-bold flex items-center gap-2 hover:scale-105 transition-transform"
+              >
+                HCD <span className="text-xl">💬</span>
+              </a>
+              <a
+                href="#contact"
+                className="cyber-button border border-slate-600 hover:border-[#5ce7f4] text-white px-6 py-3 rounded-lg font-medium flex items-center gap-2 transition-colors"
+              >
+                Découvrir HCD <span>→</span>
+              </a>
             </div>
           </div>
+
+          {/* Colonne de droite : Mascotte animée */}
+          <div className="flex justify-center items-center relative h-[500px]">
+            {/* Cercles concentriques de fond */}
+            <div className="absolute w-[400px] h-[400px] rounded-full border border-cyan-500/20"></div>
+            <div className="absolute w-[500px] h-[500px] rounded-full border border-cyan-500/10"></div>
+            
+            {/* Points lumineux */}
+            <div className="absolute w-3 h-3 bg-[#5ce7f4] rounded-full shadow-[0_0_15px_#5ce7f4] top-[15%] right-[20%]"></div>
+            <div className="absolute w-2 h-2 bg-[#5ce7f4] rounded-full shadow-[0_0_10px_#5ce7f4] top-[30%] right-[10%]"></div>
+            <div className="absolute w-2 h-2 bg-[#5ce7f4] rounded-full shadow-[0_0_10px_#5ce7f4] bottom-[20%] left-[20%]"></div>
+            <div className="absolute w-3 h-3 bg-[#5ce7f4] rounded-full shadow-[0_0_15px_#5ce7f4] bottom-[15%] left-[30%]"></div>
+
+            {/* Halo lumineux */}
+            <div className="absolute w-[300px] h-[300px] bg-cyan-500/20 blur-[80px] rounded-full"></div>
+
+            {/* Mascotte */}
+            <div className="relative z-10 animate-float">
+              <img 
+                src="/mascotte-hcd.png" 
+                alt="Mascotte HCD AI" 
+                className="w-[350px] md:w-[450px] object-contain drop-shadow-[0_0_30px_rgba(92,231,244,0.4)]"
+              />
+            </div>
+          </div>
+
         </div>
       </section>
 
       {/* CONTACT */}
-      <section id="contact" className="max-w-7xl mx-auto py-24 px-6">
+      <section id="contact" className="max-w-7xl mx-auto py-24 px-6 border-t border-slate-800/50">
         <h2 className="text-5xl font-bold mb-12">Parlons de votre sécurité</h2>
         <div className="grid lg:grid-cols-2 gap-12">
           <div>
