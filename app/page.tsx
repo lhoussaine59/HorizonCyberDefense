@@ -6,7 +6,6 @@ export default function Home() {
   const mascotRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // Effet pour faire suivre la mascotte avec la souris
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
       if (!mascotRef.current || !containerRef.current) return;
@@ -21,7 +20,6 @@ export default function Home() {
     return () => window.removeEventListener("mousemove", handleMouseMove);
   }, []);
 
-  // Données pour la section PORTFOLIO
   const portfolioData = [
     {
       id: "01",
@@ -202,7 +200,6 @@ export default function Home() {
               <div className="absolute w-[200px] h-[200px] rounded-full border border-cyan-500/20"></div>
               <div className="absolute w-[120px] h-[120px] rounded-full border border-cyan-500/30"></div>
 
-              {/* Balayage binaire horizontal */}
               <div className="absolute inset-0 flex flex-col justify-around pointer-events-none opacity-40 overflow-hidden">
                 <div className="w-[200%] flex animate-binary-scroll whitespace-nowrap text-[#5ce7f4] font-mono text-xs tracking-[0.3em]">
                   <span>01010101 10101010 01100110 10011001 11001100 00110011 01010101 10101010 01100110 10011001</span>
@@ -218,12 +215,10 @@ export default function Home() {
                 </div>
               </div>
 
-              {/* Balayage lumineux vertical */}
               <div className="absolute w-full h-[30%] animate-scan-vertical pointer-events-none z-10 bg-gradient-to-b from-transparent via-[#5ce7f4]/20 to-transparent border-b border-[#5ce7f4]/50">
                  <div className="absolute bottom-0 left-0 w-full h-[2px] bg-[#5ce7f4] shadow-[0_0_15px_#5ce7f4] blur-[1px]"></div>
               </div>
 
-              {/* Logo SVG animé */}
               <div className="relative z-20 flex flex-col items-center justify-center animate-logo-pulse">
                 <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" className="w-32 h-32 md:w-40 md:h-40">
                   <path d="M32 3 55 12v18c0 15-9 25-23 31C18 55 9 45 9 30V12Z" fill="#0c2038" stroke="#5ce7f4" strokeWidth="2" />
@@ -342,7 +337,6 @@ export default function Home() {
       <section id="nexa-ai" className="bg-[#0b1429] py-24 border-t border-slate-800/50 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
           
-          {/* Colonne de gauche (Texte) */}
           <div className="relative z-10">
             <div className="text-[#5ce7f4] uppercase tracking-[4px] text-sm font-bold mb-6 flex items-center gap-2">
               <span>✦</span> VOTRE ALLIÉE CYBER INTELLIGENTE
@@ -401,24 +395,18 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Colonne de droite : Boule de feu bleue animée */}
           <div 
             ref={containerRef}
             className="flex justify-center items-center relative h-[500px] w-full"
           >
-            
-            {/* Halo lumineux de fond */}
             <div className="absolute w-[450px] h-[450px] bg-[#5ce7f4]/10 blur-[100px] rounded-full pointer-events-none"></div>
 
-            {/* Cercles concentriques animés */}
             <div className="absolute w-[350px] h-[350px] rounded-full border border-cyan-500/20 animate-spin-slow"></div>
             <div className="absolute w-[280px] h-[280px] rounded-full border border-dashed border-cyan-500/30 animate-spin-reverse"></div>
 
-            {/* Points lumineux en orbite (Bleu et Vert) */}
             <div className="absolute w-3 h-3 bg-[#5ce7f4] rounded-full shadow-[0_0_15px_#5ce7f4] animate-[orbit-1_10s_linear_infinite]"></div>
             <div className="absolute w-3 h-3 bg-[#10b981] rounded-full shadow-[0_0_15px_#10b981] animate-[orbit-2_12s_linear_infinite_reverse]"></div>
 
-            {/* La Boule de Feu Bleue */}
             <div 
               ref={mascotRef}
               className="relative z-10 transition-transform duration-200 ease-out"
@@ -428,7 +416,6 @@ export default function Home() {
                 <div className="fire-glow"></div>
               </div>
             </div>
-
           </div>
         </div>
       </section>
