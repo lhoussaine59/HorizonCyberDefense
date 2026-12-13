@@ -159,7 +159,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* SECURITY - AVEC EFFET DE BALAYAGE BINAIRE */}
+      {/* SECURITY - AVEC BALAYAGE BINAIRE HORIZONTAL ET FAISCEAU VERTICAL */}
       <section className="bg-[#0b1429] py-24 border-t border-slate-800/50">
         <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
           
@@ -184,24 +184,33 @@ export default function Home() {
               <div className="absolute w-[200px] h-[200px] rounded-full border border-cyan-500/20"></div>
               <div className="absolute w-[120px] h-[120px] rounded-full border border-cyan-500/30"></div>
 
-              {/* --- ANIMATION : Lignes de code binaire en balayage --- */}
-              <div className="absolute inset-0 flex justify-between px-10 pointer-events-none z-0">
-                {/* Colonne de gauche */}
-                <div className="text-[#5ce7f4]/30 font-mono text-xs tracking-widest leading-loose flex flex-col justify-around animate-scan-binary">
-                  <span>0101</span><span>1010</span><span>0110</span><span>1001</span><span>1100</span>
+              {/* --- EFFET DE BALAYAGE BINAIRE HORIZONTAL --- */}
+              <div className="absolute inset-0 flex flex-col justify-around pointer-events-none opacity-40 overflow-hidden">
+                {/* Ligne 1 */}
+                <div className="w-[200%] flex animate-binary-scroll whitespace-nowrap text-[#5ce7f4] font-mono text-xs tracking-[0.3em]">
+                  <span>01010101 10101010 01100110 10011001 11001100 00110011 01010101 10101010 01100110 10011001</span>
+                  <span>01010101 10101010 01100110 10011001 11001100 00110011 01010101 10101010 01100110 10011001</span>
                 </div>
-                {/* Colonne de droite (décalée) */}
-                <div className="text-[#5ce7f4]/30 font-mono text-xs tracking-widest leading-loose flex flex-col justify-around animate-scan-binary-delay">
-                  <span>1010</span><span>0101</span><span>1100</span><span>0011</span><span>1010</span>
+                {/* Ligne 2 (au centre) */}
+                <div className="w-[200%] flex animate-binary-scroll-reverse whitespace-nowrap text-[#5ce7f4] font-mono text-xs tracking-[0.3em]">
+                  <span>11001100 00110011 01010101 10101010 01100110 10011001 11001100 00110011 01010101 10101010</span>
+                  <span>11001100 00110011 01010101 10101010 01100110 10011001 11001100 00110011 01010101 10101010</span>
+                </div>
+                {/* Ligne 3 */}
+                <div className="w-[200%] flex animate-binary-scroll whitespace-nowrap text-[#5ce7f4] font-mono text-xs tracking-[0.3em]">
+                  <span>10011001 11001100 00110011 01010101 10101010 01100110 10011001 11001100 00110011 01010101</span>
+                  <span>10011001 11001100 00110011 01010101 10101010 01100110 10011001 11001100 00110011 01010101</span>
                 </div>
               </div>
 
-              {/* Ligne de scan horizontale */}
-              <div className="absolute top-1/2 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-[#5ce7f4] to-transparent opacity-50 blur-[1px] z-0"></div>
-              <div className="absolute top-1/2 left-[10%] w-[80%] h-[4px] bg-cyan-400/20 blur-md transform -translate-y-1/2 z-0"></div>
+              {/* --- BALAYAGE LUMINEUX VERTICAL (Effet écran) --- */}
+              <div className="absolute w-full h-[30%] animate-scan-vertical pointer-events-none z-10 bg-gradient-to-b from-transparent via-[#5ce7f4]/20 to-transparent border-b border-[#5ce7f4]/50">
+                 {/* Ligne lumineuse intense en bas du scan */}
+                 <div className="absolute bottom-0 left-0 w-full h-[2px] bg-[#5ce7f4] shadow-[0_0_15px_#5ce7f4] blur-[1px]"></div>
+              </div>
 
-              {/* Logo central avec effet néon */}
-              <div className="relative z-10 text-6xl font-black text-white drop-shadow-[0_0_15px_rgba(92,231,244,0.8)] tracking-tighter">
+              {/* Logo central avec effet néon (au-dessus du scan) */}
+              <div className="relative z-20 text-6xl font-black text-white drop-shadow-[0_0_15px_rgba(92,231,244,0.8)] tracking-tighter">
                 HCD
               </div>
             </div>
