@@ -487,3 +487,18 @@ body::before{
 .animate-float {
   animation: float 6s ease-in-out infinite;
 }
+/* Animation de pulsation néon pour le logo */
+@keyframes logo-pulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 10px rgba(92, 231, 244, 0.4)) drop-shadow(0 0 20px rgba(92, 231, 244, 0.2));
+    transform: scale(1);
+  }
+  50% {
+    filter: drop-shadow(0 0 25px rgba(92, 231, 244, 0.8)) drop-shadow(0 0 50px rgba(92, 231, 244, 0.4));
+    transform: scale(1.03); /* Léger agrandissement */
+  }
+}
+
+.animate-logo-pulse {
+  animation: logo-pulse 3s ease-in-out infinite;
+}
