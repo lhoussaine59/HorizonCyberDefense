@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root{
-  --bg:#050b14;
-  --panel:#0c1a2e;
+  --bg:#070c1b;
+  --panel:#101b32;
   --line:rgba(137,184,255,.17);
   --text:#eff7ff;
   --muted:#9caec7;
@@ -16,10 +16,9 @@ html{
 
 body{
   margin:0;
-  background:var(--bg);
+  background:#070c1b;
   color:white;
   overflow-x:hidden;
-  font-family: system-ui, -apple-system, sans-serif;
 }
 
 body::before{
@@ -29,63 +28,228 @@ body::before{
   pointer-events:none;
   z-index:-1;
   background:
-    radial-gradient(circle at 80% 8%,rgba(66,89,200,.10),transparent 30%),
-    radial-gradient(circle at 8% 40%,rgba(33,173,206,.05),transparent 30%);
+    radial-gradient(circle at 80% 8%,rgba(66,89,200,.17),transparent 30%),
+    radial-gradient(circle at 8% 40%,rgba(33,173,206,.08),transparent 30%);
 }
 
 /* HERO GRID */
+
 .cyber-grid{
   background-image:
-    linear-gradient(rgba(113,170,237,.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(113,170,237,.03) 1px, transparent 1px);
+    linear-gradient(rgba(113,170,237,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(113,170,237,.05) 1px, transparent 1px);
   background-size:54px 54px;
+  animation:gridMove 12s linear infinite;
 }
 
 /* GLASS EFFECT */
+
 .glass-card{
-  background:linear-gradient(145deg, rgba(25,40,70,.5), rgba(12,22,42,.6));
-  border:1px solid rgba(137,184,255,.1);
-  backdrop-filter:blur(12px);
-  transition: transform .3s, box-shadow .3s, border-color .3s;
+  background:linear-gradient(
+      145deg,
+      rgba(25,40,70,.72),
+      rgba(12,22,42,.75)
+  );
+
+  border:1px solid rgba(137,184,255,.17);
+
+  backdrop-filter:blur(16px);
+
+  transition:
+    transform .3s,
+    box-shadow .3s,
+    border-color .3s;
 }
 
 .glass-card:hover{
-  transform:translateY(-4px);
-  border-color:rgba(92,231,244,0.4);
-  box-shadow: 0 10px 30px rgba(0,0,0,.3), 0 0 20px rgba(92,231,244,.1);
+  transform:translateY(-6px);
+
+  border-color:#6bdaf1;
+
+  box-shadow:
+    0 16px 45px rgba(0,0,0,.4),
+    0 0 25px rgba(88,207,255,.3);
+}
+
+/* HOLOGRAM */
+
+.hcd-glow{
+  animation:hcdGlow 3s ease-in-out infinite;
+}
+
+.float-animation{
+  animation:float 5s ease-in-out infinite;
+}
+
+/* RADAR */
+
+.radar-ring{
+  position:absolute;
+  inset:5%;
+  border-radius:50%;
+  border:1px dashed rgba(129,234,255,.4);
+  animation:spin 30s linear infinite;
+}
+
+.radar-sweep{
+  position:absolute;
+  inset:12%;
+  border-radius:50%;
+
+  background:
+    conic-gradient(
+      from 0deg,
+      transparent 0deg,
+      transparent 290deg,
+      rgba(92,231,244,.3) 340deg,
+      rgba(92,231,244,.5) 359deg,
+      transparent 360deg
+    );
+
+  animation:spin 7s linear infinite;
+}
+
+/* PARTICULES */
+
+.particle{
+  position:absolute;
+  width:4px;
+  height:4px;
+  border-radius:50%;
+  background:#8de8ff;
+
+  box-shadow:0 0 10px #8de8ff;
+
+  animation:float 5s ease-in-out infinite;
 }
 
 /* BOUTONS */
+
 .cyber-button{
   transition:all .25s ease;
 }
 
 .cyber-button:hover{
-  transform:translateY(-2px);
-  box-shadow: 0 0 15px rgba(34,211,238,.4);
+  transform:translateY(-3px);
+
+  box-shadow:
+    0 0 15px rgba(92,231,244,.6),
+    0 0 35px rgba(92,231,244,.3);
 }
 
-/* TITRE HCD (Effet hachuré) */
+/* TITRE HCD */
+
 #hero-title{
   background-image:
   repeating-linear-gradient(
     125deg,
-    #eafcff 0px, #eafcff 3px,
-    #8eddea 3px, #8eddea 5px,
-    #477ca9 5px, #477ca9 7px,
-    #d5f6ff 7px, #d5f6ff 10px
+    #eafcff 0px,
+    #eafcff 3px,
+    #8eddea 3px,
+    #8eddea 5px,
+    #477ca9 5px,
+    #477ca9 7px,
+    #d5f6ff 7px,
+    #d5f6ff 10px
   );
+
   background-size:28px 28px;
+
   background-clip:text;
   -webkit-background-clip:text;
+
   color:transparent;
   -webkit-text-fill-color:transparent;
+
   animation:
-    heroTitleReveal 1.5s cubic-bezier(.2,.7,.2,1) forwards,
-    heroTitleHatch 3s linear infinite;
+    heroTitleReveal 1.6s cubic-bezier(.2,.7,.2,1),
+    heroTitleHatch 2.8s linear infinite,
+    heroTitleFlicker 5.3s steps(1,end) infinite;
 }
 
-/* LOGO HCD (Image 2) */
+/* COMPTEURS */
+
+.metric-glow{
+  color:#5ce7f4;
+  text-shadow:
+    0 0 10px #5ce7f4,
+    0 0 30px #5ce7f4;
+}
+
+/* ANIMATIONS */
+
+@keyframes spin{
+  to{
+    transform:rotate(360deg);
+  }
+}
+
+@keyframes scan{
+  to{
+    top:100%;
+  }
+}
+
+@keyframes float{
+  0%,100%{
+    transform:translateY(0);
+  }
+
+  50%{
+    transform:translateY(-15px);
+  }
+}
+
+@keyframes gridMove{
+  from{
+    background-position:0 0;
+  }
+
+  to{
+    background-position:0 100px;
+  }
+}
+
+@keyframes hcdGlow{
+  0%,100%{
+    box-shadow:
+      0 0 20px rgba(92,231,244,.2);
+  }
+
+  50%{
+    box-shadow:
+      0 0 50px rgba(92,231,244,.6),
+      0 0 90px rgba(92,231,244,.3);
+  }
+}
+
+@keyframes heroTitleReveal{
+  from{
+    clip-path:inset(0 100% 0 0);
+  }
+
+  to{
+    clip-path:inset(0 0 0 0);
+  }
+}
+
+@keyframes heroTitleHatch{
+  to{
+    background-position:28px 0;
+  }
+}
+
+@keyframes heroTitleFlicker{
+  0%,92%,96%,100%{
+    opacity:1;
+  }
+
+  93%,95%{
+    opacity:.88;
+  }
+}
+/* LOGO HCD */
+
 .hcd-logo-container{
   position:relative;
   display:flex;
@@ -95,78 +259,115 @@ body::before{
 }
 
 .hcd-logo-svg{
-  width:280px;
-  height:280px;
-  filter: drop-shadow(0 0 20px rgba(92,231,244,.6));
-  animation: hcdPulse 4s ease-in-out infinite;
+  width:260px;
+  height:260px;
+
+  filter:
+    drop-shadow(0 0 10px #5ce7f4)
+    drop-shadow(0 0 30px rgba(92,231,244,.8));
+
+  animation:
+    hcdFloat 5s ease-in-out infinite,
+    hcdPulse 3s ease-in-out infinite;
 }
 
 .logo-caption{
-  margin-top:-20px;
-  font-size:11px;
-  letter-spacing:0.4em;
+  margin-top:-10px;
+
+  font-size:10px;
+
+  letter-spacing:0.35em;
+
   text-align:center;
+
   color:#8df6ff;
-  text-shadow: 0 0 10px rgba(92,231,244,.8);
+
+  text-shadow:
+    0 0 10px #5ce7f4,
+    0 0 20px #5ce7f4;
 }
 
-/* ANIMATIONS FLOTTANTES & LUEURS */
-.float-animation{
-  animation:float 6s ease-in-out infinite;
+.hcd-logo-svg path,
+.hcd-logo-svg circle{
+  animation:hcdStroke 4s ease-in-out infinite;
 }
 
-@keyframes float{
-  0%,100%{ transform:translateY(0); }
-  50%{ transform:translateY(-10px); }
+@keyframes hcdFloat{
+
+  0%,100%{
+    transform:translateY(0px);
+  }
+
+  50%{
+    transform:translateY(-12px);
+  }
+
 }
 
 @keyframes hcdPulse{
-  0%,100%{ filter: drop-shadow(0 0 15px rgba(92,231,244,.4)); }
-  50%{ filter: drop-shadow(0 0 40px rgba(92,231,244,.8)); }
+
+  0%,100%{
+
+    filter:
+      drop-shadow(0 0 12px #5ce7f4)
+      drop-shadow(0 0 30px rgba(92,231,244,.6));
+
+  }
+
+  50%{
+
+    filter:
+      drop-shadow(0 0 30px #5ce7f4)
+      drop-shadow(0 0 90px rgba(92,231,244,.9));
+
+  }
+
 }
 
-@keyframes heroTitleReveal{
-  from{ clip-path:inset(0 100% 0 0); }
-  to{ clip-path:inset(0 0 0 0); }
+@keyframes hcdStroke{
+
+  0%,100%{
+    stroke:#73e8f2;
+  }
+
+  50%{
+    stroke:#ffffff;
+  }
+
 }
 
-@keyframes heroTitleHatch{
-  to{ background-position:28px 0; }
-}
+/* --- NOUVELLES CLASSES POUR LA SECTION EXPERTISES (VERSION IMAGE 2) --- */
 
-/* --- NOUVELLES CLASSES EXPERTISES (Image 2) --- */
+/* Conteneur de la carte simplifiée */
 .expertise-card-simple {
-  background-color: #0f172a;
-  border: 1px solid rgba(71, 85, 105, 0.4);
-  border-radius: 0.375rem;
-  padding: 1.5rem;
+  background-color: #0f172a; /* Fond bleu très sombre uni, comme sur l'image 2 */
+  border: 1px solid rgba(71, 85, 105, 0.6); /* Bordure grise/bleutée subtile */
+  border-radius: 0.5rem; /* Arrondi léger */
+  padding: 1.5rem; /* Espacement interne */
   display: flex;
   align-items: center;
   transition: all 0.3s ease;
+  cursor: default;
 }
 
 .expertise-card-simple:hover {
-  border-color: rgba(92, 231, 244, 0.4);
-  box-shadow: 0 0 15px rgba(92, 231, 244, 0.05);
+  border-color: rgba(92, 231, 244, 0.5); /* La bordure devient cyan au survol */
+  box-shadow: 0 0 15px rgba(92, 231, 244, 0.1); /* Léger halo lumineux */
 }
 
+/* Style du titre dans la carte simplifiée */
 .expertise-card-simple h3 {
-  font-size: 1.125rem;
+  font-size: 1.125rem; /* Taille de texte légèrement plus petite */
   font-weight: 600;
   color: #ffffff;
   margin: 0;
 }
 
+/* Style pour le surlignage bleu (mots spécifiques) */
 .highlight-blue {
-  background-color: #1d4ed8;
+  background-color: #1d4ed8; /* Bleu foncé (Tailwind blue-700) */
   color: white;
-  padding: 0 0.25rem;
+  padding: 0 0.25rem; /* Un peu d'espace horizontal */
   display: inline-block;
-  margin-right: 0.25rem;
-}
-
-/* COMPTEURS */
-.metric-glow{
-  color:#5ce7f4;
-  text-shadow: 0 0 10px rgba(92,231,244,.5);
+  margin-right: 0.25rem; /* Espace après le mot surligné */
 }
