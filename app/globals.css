@@ -229,7 +229,7 @@ body::before{
   }
 }
 
-/* --- ANIMATIONS (TOUTES REGROUPÉES) --- */
+/* --- ANIMATIONS --- */
 
 /* Animations de base */
 @keyframes spin { to { transform:rotate(360deg); } }
@@ -293,21 +293,3 @@ body::before{
   0%, 100% { filter: drop-shadow(0 0 10px rgba(92, 231, 244, 0.4)) drop-shadow(0 0 20px rgba(92, 231, 244, 0.2)); transform: scale(1); }
   50% { filter: drop-shadow(0 0 25px rgba(92, 231, 244, 0.8)) drop-shadow(0 0 50px rgba(92, 231, 244, 0.4)); transform: scale(1.03); }
 }
-
-/* Animations Mascotte HCD AI (Boule d'énergie) */
-@keyframes orb-pulse {
-  0%, 100% { transform: scale(1); box-shadow: 0 0 40px #5ce7f4, inset 0 0 20px #5ce7f4; }
-  50% { transform: scale(1.05); box-shadow: 0 0 80px #5ce7f4, inset 0 0 40px #5ce7f4; }
-}
-@keyframes orbit-1 {
-  0% { transform: rotate(0deg) translateX(110px) rotate(0deg); }
-  100% { transform: rotate(360deg) translateX(110px) rotate(-360deg); }
-}
-@keyframes orbit-2 {
-  0% { transform: rotate(180deg) translateX(130px) rotate(-180deg); }
-  100% { transform: rotate(540deg) translateX(130px) rotate(-540deg); }
-}
-
-.animate-orb { animation: orb-pulse 3s ease-in-out infinite; }
-.orbit-1 { animation: orbit-1 6s linear infinite; }
-.orbit-2 { animation: orbit-2 8s linear infinite reverse; }
