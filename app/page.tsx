@@ -316,9 +316,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* HCD AI - VERSION BOULE D'ÉNERGIE 100% CSS */}
+      {/* HCD AI - VERSION BOULE D'ÉNERGIE 100% TAILWIND */}
       <section id="nexa-ai" className="bg-[#0b1429] py-24 border-t border-slate-800/50 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+          
+          {/* Colonne de gauche (Texte) */}
           <div className="relative z-10">
             <div className="text-[#5ce7f4] uppercase tracking-[4px] text-sm font-bold mb-6 flex items-center gap-2">
               <span>✦</span> VOTRE ALLIÉE CYBER INTELLIGENTE
@@ -377,26 +379,26 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Mascotte : Boule d'énergie 100% CSS */}
+          {/* Colonne de droite : Boule d'énergie (Mascotte) */}
           <div className="flex justify-center items-center relative h-[500px] w-full">
             
             {/* Halo lumineux de fond */}
             <div className="absolute w-[400px] h-[400px] bg-[#5ce7f4]/10 blur-[100px] rounded-full"></div>
 
-            {/* Conteneur des orbites */}
-            <div className="relative w-[300px] h-[300px] flex items-center justify-center">
+            {/* Conteneur de la boule */}
+            <div className="relative flex items-center justify-center w-full h-full">
               
-              {/* Petite boule orbitale 1 */}
-              <div className="absolute w-6 h-6 bg-[#5ce7f4] rounded-full shadow-[0_0_20px_#5ce7f4] orbit-1"></div>
+              {/* Petite boule orbitale 1 (haut/gauche) */}
+              <div className="absolute w-6 h-6 bg-[#5ce7f4] rounded-full shadow-[0_0_20px_#5ce7f4] animate-[spin_6s_linear_infinite] origin-[150px_0]"></div>
               
-              {/* Petite boule orbitale 2 */}
-              <div className="absolute w-4 h-4 bg-[#8b5cf6] rounded-full shadow-[0_0_15px_#8b5cf6] orbit-2"></div>
+              {/* Petite boule orbitale 2 (bas/droite) */}
+              <div className="absolute w-4 h-4 bg-[#8b5cf6] rounded-full shadow-[0_0_15px_#8b5cf6] animate-[spin_8s_linear_infinite_reverse] origin-[120px_0]"></div>
 
-              {/* La boule principale (Mascotte) */}
-              <div className="relative z-10 w-56 h-56 rounded-full bg-gradient-to-br from-[#5ce7f4] via-[#1e3a8a] to-[#0c2038] animate-orb flex items-center justify-center border border-[#5ce7f4]/50 shadow-[0_0_50px_rgba(92,231,244,0.4)]">
-                {/* Effet de reflet interne pour le côté "glossy" */}
+              {/* La boule principale */}
+              <div className="relative z-10 w-56 h-56 rounded-full bg-gradient-to-br from-[#5ce7f4] via-[#1e3a8a] to-[#0c2038] border border-[#5ce7f4]/50 shadow-[0_0_50px_rgba(92,231,244,0.5)] flex items-center justify-center animate-[pulse_3s_ease-in-out_infinite]">
+                {/* Reflet brillant */}
                 <div className="absolute top-6 left-8 w-16 h-10 bg-white/30 rounded-full blur-[8px] transform rotate-[-30deg]"></div>
-                {/* Effet de noyau central */}
+                {/* Noyau lumineux */}
                 <div className="w-20 h-20 bg-[#5ce7f4]/40 rounded-full blur-[15px]"></div>
               </div>
 
@@ -417,10 +419,4 @@ export default function Home() {
             <input type="email" placeholder="Email" className="w-full p-4 rounded-xl bg-slate-900 mb-4 outline-none border border-slate-800 focus:border-cyan-500 transition" />
             <textarea rows={5} placeholder="Message" className="w-full p-4 rounded-xl bg-slate-900 mb-4 outline-none border border-slate-800 focus:border-cyan-500 transition" />
             <button className="cyber-button w-full bg-cyan-500 text-black py-4 rounded-xl font-bold">Demander un audit</button>
-          </form>
-        </div>
-      </section>
-
-      <footer className="py-10 border-t border-slate-800 text-center text-slate-400">
-        © 2026 Horizon Cyber Defense
-      </footer
+         
