@@ -159,11 +159,9 @@ export default function Home() {
         </div>
       </section>
 
-      {/* SECURITY - AVEC LOGO ANIMÉ ET BALAYAGE */}
+      {/* SECURITY */}
       <section className="bg-[#0b1429] py-24 border-t border-slate-800/50">
         <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
-          
-          {/* Carte de gauche avec le faux radar / dashboard */}
           <div className="glass-card rounded-2xl overflow-hidden border border-slate-700/50 bg-[#0a1120]">
             <div className="flex justify-between items-center px-8 py-5 border-b border-slate-800/80">
               <h3 className="text-white text-sm font-bold tracking-wider">
@@ -176,15 +174,13 @@ export default function Home() {
             </div>
 
             <div className="relative h-[320px] flex items-center justify-center overflow-hidden">
-              {/* Grille de fond */}
               <div className="absolute inset-0 bg-grid-pattern opacity-20"></div>
               
-              {/* Cercles concentriques */}
               <div className="absolute w-[280px] h-[280px] rounded-full border border-cyan-500/10"></div>
               <div className="absolute w-[200px] h-[200px] rounded-full border border-cyan-500/20"></div>
               <div className="absolute w-[120px] h-[120px] rounded-full border border-cyan-500/30"></div>
 
-              {/* --- EFFET DE BALAYAGE BINAIRE HORIZONTAL --- */}
+              {/* Balayage binaire horizontal */}
               <div className="absolute inset-0 flex flex-col justify-around pointer-events-none opacity-40 overflow-hidden">
                 <div className="w-[200%] flex animate-binary-scroll whitespace-nowrap text-[#5ce7f4] font-mono text-xs tracking-[0.3em]">
                   <span>01010101 10101010 01100110 10011001 11001100 00110011 01010101 10101010 01100110 10011001</span>
@@ -200,60 +196,21 @@ export default function Home() {
                 </div>
               </div>
 
-              {/* --- BALAYAGE LUMINEUX VERTICAL (Effet écran) --- */}
+              {/* Balayage lumineux vertical */}
               <div className="absolute w-full h-[30%] animate-scan-vertical pointer-events-none z-10 bg-gradient-to-b from-transparent via-[#5ce7f4]/20 to-transparent border-b border-[#5ce7f4]/50">
                  <div className="absolute bottom-0 left-0 w-full h-[2px] bg-[#5ce7f4] shadow-[0_0_15px_#5ce7f4] blur-[1px]"></div>
               </div>
 
-              {/* --- LOGO SVG ANIMÉ (Centré) --- */}
+              {/* Logo SVG animé */}
               <div className="relative z-20 flex flex-col items-center justify-center animate-logo-pulse">
-                <svg
-                  viewBox="0 0 64 64"
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="w-32 h-32 md:w-40 md:h-40"
-                >
-                  <path
-                    d="M32 3 55 12v18c0 15-9 25-23 31C18 55 9 45 9 30V12Z"
-                    fill="#0c2038"
-                    stroke="#5ce7f4"
-                    strokeWidth="2"
-                  />
-                  <path
-                    d="M32 8 50 15v15c0 11-7 20-18 25-11-5-18-14-18-25V15Z"
-                    fill="none"
-                    stroke="#588aff"
-                    strokeWidth="1"
-                    opacity="0.75"
-                  />
-                  <path
-                    d="M15 23h-4m4 18h-3m36-18h4m-4 18h3"
-                    stroke="#5ce7f4"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                  />
+                <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" className="w-32 h-32 md:w-40 md:h-40">
+                  <path d="M32 3 55 12v18c0 15-9 25-23 31C18 55 9 45 9 30V12Z" fill="#0c2038" stroke="#5ce7f4" strokeWidth="2" />
+                  <path d="M32 8 50 15v15c0 11-7 20-18 25-11-5-18-14-18-25V15Z" fill="none" stroke="#588aff" strokeWidth="1" opacity="0.75" />
+                  <path d="M15 23h-4m4 18h-3m36-18h4m-4 18h3" stroke="#5ce7f4" strokeWidth="2" strokeLinecap="round" />
                   <circle cx="10" cy="23" r="2.5" fill="#5ce7f4" />
                   <circle cx="54" cy="41" r="2.5" fill="#5ce7f4" />
-                  
-                  {/* Texte HCD remonté pour être centré */}
-                  <text
-                    x="32"
-                    y="34"
-                    textAnchor="middle"
-                    fill="#ffffff"
-                    fontSize="17"
-                    fontWeight="800"
-                    letterSpacing="0.5"
-                  >
-                    HCD
-                  </text>
-                  
-                  {/* Ligne décorative repositionnée */}
-                  <path
-                    d="M24 41h16"
-                    stroke="#5ce7f4"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                  />
+                  <text x="32" y="34" textAnchor="middle" fill="#ffffff" fontSize="17" fontWeight="800" letterSpacing="0.5">HCD</text>
+                  <path d="M24 41h16" stroke="#5ce7f4" strokeWidth="2" strokeLinecap="round" />
                 </svg>
                 <span className="text-[#5ce7f4] font-bold text-[9px] tracking-[0.3em] mt-2 opacity-80 text-center uppercase">
                   Horizon Cyber Defense
@@ -277,7 +234,6 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Colonne de droite */}
           <div>
             <div className="text-[#5ce7f4] uppercase tracking-[4px] text-sm font-bold mb-6">
               02 / POURQUOI NOUS CHOISIR
@@ -360,7 +316,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* HCD AI */}
+      {/* HCD AI - VERSION BOULE D'ÉNERGIE ANIMÉE */}
       <section id="nexa-ai" className="bg-[#0b1429] py-24 border-t border-slate-800/50 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
           <div className="relative z-10">
@@ -421,16 +377,20 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="flex justify-center items-center relative h-[500px]">
-            <div className="absolute w-[400px] h-[400px] rounded-full border border-cyan-500/20"></div>
-            <div className="absolute w-[500px] h-[500px] rounded-full border border-cyan-500/10"></div>
-            <div className="absolute w-3 h-3 bg-[#5ce7f4] rounded-full shadow-[0_0_15px_#5ce7f4] top-[15%] right-[20%]"></div>
-            <div className="absolute w-2 h-2 bg-[#5ce7f4] rounded-full shadow-[0_0_10px_#5ce7f4] top-[30%] right-[10%]"></div>
-            <div className="absolute w-2 h-2 bg-[#5ce7f4] rounded-full shadow-[0_0_10px_#5ce7f4] bottom-[20%] left-[20%]"></div>
-            <div className="absolute w-3 h-3 bg-[#5ce7f4] rounded-full shadow-[0_0_15px_#5ce7f4] bottom-[15%] left-[30%]"></div>
-            <div className="absolute w-[300px] h-[300px] bg-cyan-500/20 blur-[80px] rounded-full"></div>
-            <div className="relative z-10 animate-float">
-              <img src="/mascotte-hcd.png" alt="Mascotte HCD AI" className="w-[350px] md:w-[450px] object-contain drop-shadow-[0_0_30px_rgba(92,231,244,0.4)]" />
+          {/* Mascotte : Boule d'énergie animée */}
+          <div className="flex justify-center items-center relative h-[500px] w-full">
+            <div className="absolute w-[400px] h-[400px] bg-[#5ce7f4]/10 blur-[100px] rounded-full"></div>
+
+            <div className="relative w-[300px] h-[300px] flex items-center justify-center">
+              {/* Satellites en orbite */}
+              <div className="absolute w-6 h-6 bg-[#5ce7f4] rounded-full shadow-[0_0_20px_#5ce7f4] orbit-1"></div>
+              <div className="absolute w-4 h-4 bg-[#8b5cf6] rounded-full shadow-[0_0_15px_#8b5cf6] orbit-2"></div>
+
+              {/* Boule centrale */}
+              <div className="relative z-10 w-48 h-48 rounded-full bg-gradient-to-br from-[#5ce7f4] via-[#1e3a8a] to-[#0c2038] animate-orb flex items-center justify-center border border-[#5ce7f4]/50">
+                <div className="absolute top-4 left-6 w-12 h-8 bg-white/30 rounded-full blur-[6px] transform rotate-[-30deg]"></div>
+                <div className="w-16 h-16 bg-[#5ce7f4]/40 rounded-full blur-[10px]"></div>
+              </div>
             </div>
           </div>
         </div>
@@ -453,3 +413,8 @@ export default function Home() {
       </section>
 
       <footer className="py-10 border-t border-slate-800 text-center text-slate-400">
+        © 2026 Horizon Cyber Defense
+      </footer>
+    </main>
+  );
+}
