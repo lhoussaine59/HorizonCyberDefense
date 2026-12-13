@@ -1,73 +1,7 @@
 export default function Home() {
-<section
-  id="expertises"
-  className="max-w-7xl mx-auto py-24 px-6"
->
-  <div className="mb-14">
 
-    <div className="text-cyan-400 uppercase tracking-[4px] text-sm mb-4">
-      01 / NOS EXPERTISES
-    </div>
+ 
 
-    <h2 className="text-[64px] leading-none font-bold mb-8">
-      Une défense à{" "}
-      <span className="bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-400 bg-clip-text text-transparent">
-        360°
-      </span>
-      .
-    </h2>
-
-    <p className="text-slate-400 text-lg max-w-3xl">
-      Des compétences complémentaires pour identifier
-      les risques, renforcer votre environnement et
-      garder une longueur d'avance.
-    </p>
-
-  </div>
-
-  <div className="grid lg:grid-cols-3 gap-5">
-
-    {[
-      ["01","Audit Cybersécurité","Évaluez votre posture de sécurité et identifiez les priorités d'action.","🎯"],
-      ["02","Gestion des Vulnérabilités","Détectez, hiérarchisez et corrigez les failles avant leur exploitation.","🪲"],
-      ["03","SOC / SIEM","Centralisez les signaux et améliorez la détection des incidents.","🎯"],
-      ["04","Microsoft 365","Protégez la collaboration, les identités et les données de vos équipes.","📦"],
-      ["05","Azure & Azure Arc","Unifiez la gouvernance et la sécurité de vos environnements hybrides.","☁️"],
-      ["06","Hyper‑V","Consolidez et sécurisez vos infrastructures virtualisées.","🖥️"],
-      ["07","VMware","Optimisez la résilience de vos plateformes et charges de travail.","📚"],
-      ["08","Sécurité Réseau","Maîtrisez les flux et renforcez chaque point d'accès à vos systèmes.","🔗"],
-      ["09","Sensibilisation Cyber","Faites de vos collaborateurs votre première ligne de défense.","🎓"]
-    ].map(([num,title,text,icon]) => (
-
-      <article
-        key={num}
-        className="expertise-card glass-card"
-      >
-
-        <span className="card-number">
-          {num}
-        </span>
-
-        <div className="expertise-icon">
-          {icon}
-        </div>
-
-        <h3>
-          {title}
-        </h3>
-
-        <p>
-          {text}
-        </p>
-
-      </article>
-
-    ))}
-
-  </div>
-
-</section>
-  ];
 
   const projets = [
     "Azure Arc",
