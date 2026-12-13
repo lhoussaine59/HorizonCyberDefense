@@ -230,7 +230,6 @@ body::before{
 }
 
 /* --- ANIMATIONS DE BASE --- */
-
 @keyframes spin { to { transform:rotate(360deg); } }
 @keyframes float {
   0%,100% { transform:translateY(0); }
@@ -242,7 +241,6 @@ body::before{
 }
 
 /* --- ANIMATIONS HERO & LOGO --- */
-
 @keyframes hcdGlow {
   0%,100% { box-shadow: 0 0 20px rgba(92,231,244,.2); }
   50% { box-shadow: 0 0 50px rgba(92,231,244,.6), 0 0 90px rgba(92,231,244,.3); }
@@ -272,7 +270,6 @@ body::before{
 }
 
 /* --- ANIMATIONS SECTION SECURITY --- */
-
 @keyframes binary-scroll {
   0% { transform: translateX(-50%); }
   100% { transform: translateX(50%); }
@@ -286,29 +283,42 @@ body::before{
 .animate-binary-scroll { animation: binary-scroll 10s linear infinite; }
 .animate-binary-scroll-reverse { animation: binary-scroll 12s linear infinite reverse; }
 .animate-scan-vertical { animation: scan-vertical 4s linear infinite; }
-.animate-logo-pulse { animation: logo-pulse 3s ease-in-out infinite; }
 
 @keyframes logo-pulse {
   0%, 100% { filter: drop-shadow(0 0 10px rgba(92, 231, 244, 0.4)) drop-shadow(0 0 20px rgba(92, 231, 244, 0.2)); transform: scale(1); }
   50% { filter: drop-shadow(0 0 25px rgba(92, 231, 244, 0.8)) drop-shadow(0 0 50px rgba(92, 231, 244, 0.4)); transform: scale(1.03); }
 }
+.animate-logo-pulse { animation: logo-pulse 3s ease-in-out infinite; }
 
-/* --- ANIMATIONS POUR LA BOULE DE FEU / PLASMA (HCD AI) --- */
+/* --- ANIMATIONS POUR LA MASCOTTE ROBOT SVG (HCD AI) --- */
 
-/* Rotation du plasma (tourbillon) */
-@keyframes plasma-spin {
+/* Rotation des cercles */
+@keyframes spin-slow {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
 }
+@keyframes spin-reverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
 
-/* Orbite pour le satellite Bleu */
+/* Mouvement de "regard" (balancement de la tête) */
+@keyframes look-around {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  25% { transform: rotate(2deg) translateY(-5px); }
+  75% { transform: rotate(-2deg) translateY(-5px); }
+}
+
+/* Orbites pour les points lumineux */
 @keyframes orbit-1 {
-  0% { transform: rotate(0deg) translateX(170px) rotate(0deg); }
-  100% { transform: rotate(360deg) translateX(170px) rotate(-360deg); }
+  0% { transform: rotate(0deg) translateX(175px) rotate(0deg); }
+  100% { transform: rotate(360deg) translateX(175px) rotate(-360deg); }
+}
+@keyframes orbit-2 {
+  0% { transform: rotate(180deg) translateX(140px) rotate(-180deg); }
+  100% { transform: rotate(540deg) translateX(140px) rotate(-540deg); }
 }
 
-/* Orbite pour le satellite Vert */
-@keyframes orbit-2 {
-  0% { transform: rotate(180deg) translateX(190px) rotate(-180deg); }
-  100% { transform: rotate(540deg) translateX(190px) rotate(-540deg); }
-}
+.animate-spin-slow { animation: spin-slow 20s linear infinite; }
+.animate-spin-reverse { animation: spin-reverse 25s linear infinite; }
+.animate-look { animation: look-around 8s ease-in-out infinite; }
