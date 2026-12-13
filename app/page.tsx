@@ -442,3 +442,113 @@ export default function Home() {
     </main>
   );
 }
+export default function ShieldRadar() {
+  return (
+    <div className="relative w-full max-w-[700px] aspect-square flex items-center justify-center overflow-hidden bg-[#070c1b]">
+      
+      {/* --- 1. GRILLE DE FOND --- */}
+      <div className="absolute inset-0 bg-[linear-gradient(rgba(92,231,244,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(92,231,244,0.03)_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none"></div>
+
+      {/* --- 2. CERCLES TOURNANTS (Fond) --- */}
+      {/* Grand cercle pointillé extérieur */}
+      <div className="absolute w-[90%] h-[90%] rounded-full border border-dashed border-cyan-500/20 animate-[spin_60s_linear_infinite]"></div>
+      
+      {/* Cercle intermédiaire */}
+      <div className="absolute w-[70%] h-[70%] rounded-full border border-cyan-500/10 animate-[spin_40s_linear_infinite_reverse]"></div>
+
+      {/* --- 3. LE RADAR (Cône de balayage) --- */}
+      <div className="absolute w-[85%] h-[85%] rounded-full overflow-hidden animate-[spin_8s_linear_infinite] pointer-events-none">
+        <div className="absolute top-0 left-1/2 w-1/2 h-1/2 origin-bottom-left bg-gradient-to-tr from-transparent via-cyan-500/10 to-cyan-400/30 clip-path-radar"></div>
+      </div>
+
+      {/* --- 4. LE CŒUR (Carré en verre) --- */}
+      <div className="relative z-20 w-[320px] h-[320px] rounded-[40px] bg-[#0a1120]/80 border border-cyan-500/30 backdrop-blur-md shadow-[0_0_50px_rgba(92,231,244,0.15)] flex items-center justify-center animate-pulse-slow">
+        
+        {/* Bordures internes décoratives */}
+        <div className="absolute inset-2 rounded-[35px] border border-cyan-500/20 pointer-events-none"></div>
+        <div className="absolute inset-4 rounded-[30px] border border-cyan-500/10 pointer-events-none"></div>
+
+        {/* --- 5. LE LOGO BOUCLIER --- */}
+        <div className="relative w-48 h-48 flex items-center justify-center">
+          {/* Halo derrière le logo */}
+          <div className="absolute inset-0 bg-cyan-500/20 blur-2xl rounded-full"></div>
+          
+          <svg 
+            viewBox="0 0 100 100" 
+            className="w-full h-full drop-shadow-[0_0_15px_rgba(92,231,244,0.8)] z-10"
+            fill="none" 
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            {/* Forme extérieure du bouclier */}
+            <path 
+              d="M50 5 L85 20 V50 C85 75 70 90 50 95 C30 90 15 75 15 50 V20 Z" 
+              stroke="#5ce7f4" 
+              strokeWidth="3" 
+              fill="#0c2038"
+            />
+            {/* Forme intérieure */}
+            <path 
+              d="M50 15 L75 25 V50 C75 68 65 80 50 85 C35 80 25 68 25 50 V25 Z" 
+              stroke="#5ce7f4" 
+              strokeWidth="1.5" 
+              opacity="0.6"
+            />
+            
+            {/* Puces latérales (gauche) */}
+            <circle cx="15" cy="40" r="3" fill="#5ce7f4" />
+            <path d="M15 40 L25 40" stroke="#5ce7f4" strokeWidth="1" />
+            
+            {/* Puces latérales (droite) */}
+            <circle cx="85" cy="40" r="3" fill="#5ce7f4" />
+            <path d="M75 40 L85 40" stroke="#5ce7f4" strokeWidth="1" />
+            
+            {/* Puces latérales (bas) */}
+            <circle cx="85" cy="65" r="3" fill="#5ce7f4" />
+            <path d="M85 65 L75 65" stroke="#5ce7f4" strokeWidth="1" />
+
+            {/* Texte HCD */}
+            <text 
+              x="50" 
+              y="55" 
+              textAnchor="middle" 
+              fill="white" 
+              fontSize="24" 
+              fontWeight="900" 
+              letterSpacing="1"
+            >
+              HCD
+            </text>
+            
+            {/* Ligne décorative sous HCD */}
+            <path d="M35 65 H65" stroke="#5ce7f4" strokeWidth="2" strokeLinecap="round" />
+          </svg>
+        </div>
+
+        {/* Texte sous le logo */}
+        <div className="absolute bottom-6 text-[#5ce7f4] text-[10px] font-bold tracking-[0.4em] uppercase opacity-80">
+          Horizon Cyber Defense
+        </div>
+      </div>
+
+      {/* --- 6. BADGES FLOTTANTS --- */}
+      
+      {/* Badge 1 : Threat Detection */}
+      <div className="absolute top-[15%] right-[10%] z-30 animate-float-delayed bg-[#0a1120]/80 border border-slate-700/80 rounded-lg px-4 py-2 flex items-center gap-3 backdrop-blur-sm shadow-lg">
+        <div className="w-2 h-2 rounded-full bg-[#5ce7f4] animate-pulse"></div>
+        <span className="text-[#5ce7f4] text-xs font-bold tracking-wider">THREAT DETECTION ACTIVE</span>
+      </div>
+
+      {/* Badge 2 : Systems Protected */}
+      <div className="absolute bottom-[20%] left-[8%] z-30 animate-float bg-[#0a1120]/80 border border-slate-700/80 rounded-lg px-4 py-2 flex items-center gap-3 backdrop-blur-sm shadow-lg">
+        <span className="text-[#5ce7f4] text-sm font-bold">✓</span>
+        <span className="text-slate-300 text-xs font-bold tracking-wider">SYSTEMS PROTECTED</span>
+      </div>
+
+      {/* --- 7. POINTS LUMINEUX EN ORBITE --- */}
+      <div className="absolute w-2.5 h-2.5 bg-[#5ce7f4] rounded-full shadow-[0_0_10px_#5ce7f4] animate-[orbit-1_12s_linear_infinite]"></div>
+      <div className="absolute w-2 h-2 bg-[#5ce7f4] rounded-full shadow-[0_0_8px_#5ce7f4] animate-[orbit-2_18s_linear_infinite_reverse]"></div>
+      <div className="absolute w-1.5 h-1.5 bg-[#5ce7f4] rounded-full shadow-[0_0_6px_#5ce7f4] animate-[orbit-3_25s_linear_infinite]"></div>
+
+    </div>
+  );
+}
