@@ -404,3 +404,22 @@ body::before{
 
   font-size:15px;
 }
+/* --- AJOUTS POUR LA SECTION SECURITY DÉTAILLÉE --- */
+
+/* Grille de fond pour le faux radar */
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(rgba(92, 231, 244, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(92, 231, 244, 0.05) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+
+/* Animation de pulsation pour le point LIVE STATUS (géré via Tailwind animate-pulse) */
+/* Pas besoin de CSS custom ici, Tailwind le fait très bien */
+
+/* On s'assure que le texte binaire ne déborde pas sur mobile */
+@media (max-width: 768px) {
+  .absolute.top-\[30\%\], .absolute.bottom-\[30\%\] {
+    display: none;
+  }
+}
