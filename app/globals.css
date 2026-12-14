@@ -14,13 +14,23 @@ html{
   scroll-behavior:smooth;
 }
 
+/* APPLICATION DE L'ARRIÈRE-PLAN SUR TOUT LE SITE */
 body{
   margin:0;
-  background:#070c1b;
+  background-color: #070c1b; /* Couleur de fond bleu nuit très sombre */
   color:white;
   overflow-x:hidden;
+  min-height: 100vh;
+  
+  /* Grille subtile en arrière-plan */
+  background-image: 
+    linear-gradient(rgba(113, 170, 237, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(113, 170, 237, 0.04) 1px, transparent 1px);
+  background-size: 54px 54px;
+  background-attachment: fixed;
 }
 
+/* Effet de lueur radiale en arrière-plan */
 body::before{
   content:"";
   position:fixed;
@@ -28,11 +38,17 @@ body::before{
   pointer-events:none;
   z-index:-1;
   background:
-    radial-gradient(circle at 80% 8%,rgba(66,89,200,.17),transparent 30%),
+    radial-gradient(circle at 80% 8%,rgba(66,89,200,.15),transparent 30%),
     radial-gradient(circle at 8% 40%,rgba(33,173,206,.08),transparent 30%);
 }
 
-/* HERO GRID */
+/* On s'assure que le composant principal ne cache pas le fond */
+main {
+  background-color: transparent !important;
+  min-height: 100vh;
+}
+
+/* HERO GRID (optionnel : si vous voulez garder l'animation de grille dans le hero) */
 .cyber-grid{
   background-image:
     linear-gradient(rgba(113,170,237,.05) 1px, transparent 1px),
@@ -273,13 +289,12 @@ body::before{
 .animate-binary-scroll { animation: binary-scroll 10s linear infinite; }
 .animate-binary-scroll-reverse { animation: binary-scroll 12s linear infinite reverse; }
 .animate-scan-vertical { animation: scan-vertical 4s linear infinite; }
+.animate-logo-pulse { animation: logo-pulse 3s ease-in-out infinite; }
 
 @keyframes logo-pulse {
   0%, 100% { filter: drop-shadow(0 0 10px rgba(92, 231, 244, 0.4)) drop-shadow(0 0 20px rgba(92, 231, 244, 0.2)); transform: scale(1); }
   50% { filter: drop-shadow(0 0 25px rgba(92, 231, 244, 0.8)) drop-shadow(0 0 50px rgba(92, 231, 244, 0.4)); transform: scale(1.03); }
 }
-.animate-logo-pulse { animation: logo-pulse 3s ease-in-out infinite; }
-
 @keyframes spin-slow {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
@@ -288,7 +303,6 @@ body::before{
   from { transform: rotate(360deg); }
   to { transform: rotate(0deg); }
 }
-
 @keyframes orbit-1 {
   0% { transform: rotate(0deg) translateX(175px) rotate(0deg); }
   100% { transform: rotate(360deg) translateX(175px) rotate(-360deg); }
@@ -349,47 +363,4 @@ body::before{
 @keyframes core-flicker {
   0% { opacity: 0.9; transform: scale(0.95); }
   100% { opacity: 1; transform: scale(1.05); }
-}
-/* --- ANIMATIONS SPÉCIFIQUES AU SHIELD RADAR --- */
-
-/* Effet de cône pour le radar */
-.clip-path-radar {
-  clip-path: polygon(100% 100%, 100% 0, 0 0);
-  /* Le dégradé est géré par Tailwind, on crée juste la forme */
-}
-
-/* Pulsation lente du carré central */
-@keyframes pulse-slow {
-  0%, 100% { box-shadow: 0 0 50px rgba(92,231,244,0.15); transform: scale(1); }
-  50% { box-shadow: 0 0 80px rgba(92,231,244,0.3); transform: scale(1.02); }
-}
-.animate-pulse-slow {
-  animation: pulse-slow 4s ease-in-out infinite;
-}
-
-/* Flottement pour les badges */
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-}
-@keyframes float-delayed {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(10px); }
-}
-
-.animate-float { animation: float 6s ease-in-out infinite; }
-.animate-float-delayed { animation: float-delayed 7s ease-in-out infinite; }
-
-/* Orbites pour les points lumineux */
-@keyframes orbit-1 {
-  0% { transform: rotate(0deg) translateX(300px) rotate(0deg); }
-  100% { transform: rotate(360deg) translateX(300px) rotate(-360deg); }
-}
-@keyframes orbit-2 {
-  0% { transform: rotate(120deg) translateX(250px) rotate(-120deg); }
-  100% { transform: rotate(480deg) translateX(250px) rotate(-480deg); }
-}
-@keyframes orbit-3 {
-  0% { transform: rotate(240deg) translateX(200px) rotate(-240deg); }
-  100% { transform: rotate(600deg) translateX(200px) rotate(-600deg); }
 }
