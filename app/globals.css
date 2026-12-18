@@ -12,33 +12,17 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: #070c1b;
+  background-color: #020611;
   min-height: 100%;
 }
 
 body {
   margin: 0;
   padding: 0;
-  background-color: #070c1b;
+  background-color: #020611;
   color: white;
   overflow-x: hidden;
   min-height: 100vh;
-  background-image:
-    linear-gradient(rgba(113, 170, 237, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(113, 170, 237, 0.04) 1px, transparent 1px);
-  background-size: 54px 54px;
-  background-attachment: fixed;
-}
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background:
-    radial-gradient(circle at 80% 8%, rgba(66, 89, 200, 0.12), transparent 35%),
-    radial-gradient(circle at 8% 40%, rgba(33, 173, 206, 0.06), transparent 35%);
 }
 
 main {
@@ -47,14 +31,7 @@ main {
   min-height: 100vh;
 }
 
-.cyber-grid {
-  background-image:
-    linear-gradient(rgba(113, 170, 237, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(113, 170, 237, 0.05) 1px, transparent 1px);
-  background-size: 54px 54px;
-  animation: gridMove 12s linear infinite;
-}
-
+/* GLASS EFFECT */
 .glass-card {
   background: linear-gradient(145deg, rgba(25, 40, 70, 0.72), rgba(12, 22, 42, 0.75));
   border: 1px solid rgba(137, 184, 255, 0.17);
@@ -68,12 +45,13 @@ main {
   box-shadow: 0 16px 45px rgba(0, 0, 0, 0.4), 0 0 25px rgba(88, 207, 255, 0.3);
 }
 
-.hcd-glow { animation: hcdGlow 3s ease-in-out infinite; }
+.hcd-glow-anim { animation: hcdGlow 3s ease-in-out infinite; }
 .float-animation { animation: float 5s ease-in-out infinite; }
 .animate-float { animation: float 6s ease-in-out infinite; }
 .animate-spin-slow { animation: spin-slow 20s linear infinite; }
 .animate-spin-reverse { animation: spin-reverse 25s linear infinite; }
 
+/* RADAR (HERO) */
 .radar-ring {
   position: absolute;
   inset: 5%;
@@ -97,12 +75,14 @@ main {
   animation: spin 7s linear infinite;
 }
 
+/* BOUTONS */
 .cyber-button { transition: all 0.25s ease; }
 .cyber-button:hover {
   transform: translateY(-3px);
   box-shadow: 0 0 15px rgba(92, 231, 244, 0.6), 0 0 35px rgba(92, 231, 244, 0.3);
 }
 
+/* TITRE HCD (HERO) */
 #hero-title {
   background-image: repeating-linear-gradient(
     125deg,
@@ -122,11 +102,13 @@ main {
     heroTitleFlicker 5.3s steps(1, end) infinite;
 }
 
+/* COMPTEURS */
 .metric-glow {
   color: #5ce7f4;
   text-shadow: 0 0 10px #5ce7f4, 0 0 30px #5ce7f4;
 }
 
+/* LOGO HCD (HERO) */
 .hcd-logo-container {
   position: relative;
   display: flex;
@@ -233,6 +215,7 @@ main {
   font-size: 14px;
 }
 
+/* SECTION SECURITY */
 .bg-grid-pattern {
   background-image:
     linear-gradient(rgba(92, 231, 244, 0.05) 1px, transparent 1px),
@@ -240,15 +223,145 @@ main {
   background-size: 30px 30px;
 }
 
-/* ANIMATIONS */
+/* ==========================================
+   HCD AI ORB MASCOT
+   ========================================== */
+
+.hcd-ai-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+}
+
+.ai-orb {
+  position: relative;
+  width: 320px;
+  height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: float-ai 6s ease-in-out infinite;
+}
+
+.orb-core {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 30%,
+    rgba(255, 255, 255, 0.9),
+    rgba(92, 231, 244, 0.8) 20%,
+    rgba(31, 93, 255, 0.95) 70%,
+    rgba(5, 18, 45, 1) 100%
+  );
+  overflow: hidden;
+  box-shadow:
+    0 0 30px #5ce7f4,
+    0 0 80px rgba(92, 231, 244, 0.7),
+    0 0 150px rgba(92, 231, 244, 0.4);
+}
+
+.orb-halo {
+  position: absolute;
+  inset: -30px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(92, 231, 244, 0.5), transparent 70%);
+  filter: blur(30px);
+  animation: pulse-halo 3s ease-in-out infinite;
+}
+
+.orb-face {
+  position: absolute;
+  top: 45px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+}
+
+.orb-eyes {
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+}
+
+.orb-eyes span {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 10px white, 0 0 20px #5ce7f4;
+  position: relative;
+}
+
+.orb-eyes span::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #00e5ff;
+  top: 10px;
+  left: 10px;
+  box-shadow: 0 0 15px #00ffff;
+}
+
+.orb-smile {
+  width: 60px;
+  height: 30px;
+  border-bottom: 5px solid white;
+  border-radius: 0 0 60px 60px;
+  margin: 25px auto 0;
+  filter: drop-shadow(0 0 8px #5ce7f4);
+}
+
+.hcd-shield {
+  position: absolute;
+  left: 50%;
+  bottom: 35px;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 110px;
+  clip-path: polygon(50% 0%, 100% 15%, 100% 70%, 50% 100%, 0% 70%, 0% 15%);
+  background: linear-gradient(180deg, #5ce7f4, #1b66ff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-weight: 900;
+  font-size: 26px;
+  box-shadow: 0 0 20px #5ce7f4, 0 0 40px #5ce7f4;
+}
+
+.orb-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid rgba(92, 231, 244, 0.6);
+}
+
+.ring-1 { width: 300px; height: 110px; animation: spin-ring 12s linear infinite; }
+.ring-2 { width: 250px; height: 250px; transform: rotateX(75deg); border-color: rgba(88, 138, 255, 0.4); animation: spin-reverse 15s linear infinite; }
+.ring-3 { width: 340px; height: 160px; transform: rotate(50deg); border-color: rgba(92, 231, 244, 0.25); animation: spin-ring 20s linear infinite; }
+
+@keyframes float-ai {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+}
+@keyframes pulse-halo {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+@keyframes spin-ring {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ANIMATIONS GÉNÉRALES */
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes float {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-15px); }
-}
-@keyframes gridMove {
-  from { background-position: 0 0; }
-  to { background-position: 0 100px; }
 }
 @keyframes hcdGlow {
   0%, 100% { box-shadow: 0 0 20px rgba(92, 231, 244, 0.2); }
@@ -314,4 +427,179 @@ main {
 @keyframes spin-reverse {
   from { transform: rotate(360deg); }
   to { transform: rotate(0deg); }
+}
+
+/* ==========================================
+   HORIZON CYBER DEFENSE
+   FUTURISTIC CYBER BACKGROUND
+   ========================================== */
+
+.hcd-futuristic-bg {
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    #102e55 0%,
+    #09162d 35%,
+    #050b19 70%,
+    #020611 100%
+  );
+  position: relative;
+  isolation: isolate;
+}
+
+.hcd-cyber-background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hcd-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 220, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 220, 255, 0.055) 1px, transparent 1px);
+  background-size: 65px 65px;
+  mask-image: linear-gradient(to bottom, transparent, black 12%, black 85%, transparent);
+  animation: hcdGridMove 30s linear infinite;
+}
+
+@keyframes hcdGridMove {
+  0% { background-position: 0 0; }
+  100% { background-position: 65px 65px; }
+}
+
+.hcd-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: 0.28;
+  will-change: transform;
+}
+
+.hcd-glow-1 {
+  width: 650px;
+  height: 650px;
+  background: #00e5ff;
+  top: 5%;
+  left: -250px;
+  animation: hcdFloatGlow1 18s ease-in-out infinite alternate;
+}
+
+.hcd-glow-2 {
+  width: 750px;
+  height: 750px;
+  background: #165dff;
+  top: 20%;
+  right: -350px;
+  animation: hcdFloatGlow2 22s ease-in-out infinite alternate;
+}
+
+.hcd-glow-3 {
+  width: 650px;
+  height: 650px;
+  background: #682cff;
+  top: 60%;
+  left: 20%;
+  opacity: 0.18;
+  animation: hcdFloatGlow3 25s ease-in-out infinite alternate;
+}
+
+@keyframes hcdFloatGlow1 {
+  from { transform: translate(0, 0); }
+  to { transform: translate(220px, 180px); }
+}
+@keyframes hcdFloatGlow2 {
+  from { transform: translate(0, 0); }
+  to { transform: translate(-200px, 220px); }
+}
+@keyframes hcdFloatGlow3 {
+  from { transform: translate(0, 0); }
+  to { transform: translate(150px, -180px); }
+}
+
+.hcd-beam {
+  position: absolute;
+  width: 2px;
+  height: 700px;
+  background: linear-gradient(transparent, rgba(0, 255, 255, 0.65), transparent);
+  filter: blur(2px);
+  transform: rotate(25deg);
+  opacity: 0.45;
+}
+
+.hcd-beam-1 {
+  left: 25%;
+  top: -300px;
+  animation: hcdBeamMove 14s linear infinite;
+}
+
+.hcd-beam-2 {
+  right: 20%;
+  top: -500px;
+  animation: hcdBeamMove 19s linear infinite;
+  animation-delay: -7s;
+}
+
+@keyframes hcdBeamMove {
+  0% { translate: 0 -400px; opacity: 0; }
+  25% { opacity: 0.5; }
+  75% { opacity: 0.5; }
+  100% { translate: 0 1600px; opacity: 0; }
+}
+
+.hcd-particles {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle, rgba(0, 255, 255, 0.8) 1px, transparent 2px),
+    radial-gradient(circle, rgba(95, 120, 255, 0.6) 1px, transparent 2px);
+  background-size: 130px 130px, 210px 210px;
+  background-position: 0 0, 70px 90px;
+  opacity: 0.5;
+  animation: hcdParticlesMove 35s linear infinite;
+}
+
+@keyframes hcdParticlesMove {
+  from { background-position: 0 0, 70px 90px; }
+  to { background-position: 300px -500px, -200px -400px; }
+}
+
+.hcd-scanline {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 300px;
+  background: linear-gradient(to bottom, transparent, rgba(0, 255, 255, 0.035), transparent);
+  animation: hcdScanMove 15s ease-in-out infinite alternate;
+}
+
+@keyframes hcdScanMove {
+  from { transform: translateY(-300px); }
+  to { transform: translateY(100vh); }
+}
+
+@media (max-width: 768px) {
+  .hcd-glow {
+    width: 350px;
+    height: 350px;
+    filter: blur(75px);
+    opacity: 0.2;
+  }
+  .hcd-grid { background-size: 45px 45px; }
+  .hcd-beam { opacity: 0.2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hcd-grid,
+  .hcd-glow,
+  .hcd-beam,
+  .hcd-particles,
+  .hcd-scanline {
+    animation: none !important;
+  }
 }
