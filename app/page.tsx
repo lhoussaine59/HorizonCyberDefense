@@ -1,5 +1,4 @@
 export default function Home() {
-  // EXPERTISES : 100% SVG VECTORIELS BLEU NEON
   const expertises = [
     {
       num: "01",
@@ -179,22 +178,32 @@ export default function Home() {
   ];
 
   return (
-    <main
-      className="text-white relative"
-      style={{
-        backgroundColor: "#070c1b",
-        backgroundImage: `
-          linear-gradient(rgba(113, 170, 237, 0.04) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(113, 170, 237, 0.04) 1px, transparent 1px)
-        `,
-        backgroundSize: "54px 54px",
-        backgroundAttachment: "fixed",
-        minHeight: "100vh",
-      }}
-    >
+    <main className="hcd-futuristic-bg text-white relative min-h-screen overflow-hidden">
+
+      {/* FOND FUTURISTE HCD */}
+      <div className="hcd-cyber-background" aria-hidden="true">
+        {/* Grille technologique */}
+        <div className="hcd-grid"></div>
+
+        {/* Halos lumineux */}
+        <div className="hcd-glow hcd-glow-1"></div>
+        <div className="hcd-glow hcd-glow-2"></div>
+        <div className="hcd-glow hcd-glow-3"></div>
+
+        {/* Faisceaux lumineux */}
+        <div className="hcd-beam hcd-beam-1"></div>
+        <div className="hcd-beam hcd-beam-2"></div>
+
+        {/* Particules numériques */}
+        <div className="hcd-particles"></div>
+
+        {/* Balayage lumineux */}
+        <div className="hcd-scanline"></div>
+      </div>
+
       {/* HERO */}
-      <section className="min-h-screen flex items-center relative">
-        <div className="max-w-7xl mx-auto px-6 py-24 grid lg:grid-cols-2 gap-12 relative z-10">
+      <section className="min-h-screen flex items-center relative z-10">
+        <div className="max-w-7xl mx-auto px-6 py-24 grid lg:grid-cols-2 gap-12">
           <div>
             <div className="text-cyan-400 uppercase tracking-[4px] text-sm">
               Votre partenaire en cybersécurité
@@ -251,7 +260,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* SERVICES - ICONES SVG BLEU NEON ANIMEES */}
+      {/* SERVICES */}
       <section id="expertises" className="max-w-7xl mx-auto py-24 px-6 relative z-10">
         <div className="mb-14">
           <div className="text-cyan-400 uppercase tracking-[4px] text-sm mb-4">
@@ -435,7 +444,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* HCD AI - IMAGE MASCOTTE */}
+      {/* HCD AI - BOULE MASCOTTE */}
       <section id="nexa-ai" className="py-24 border-t border-slate-800/50 relative overflow-hidden z-10">
         <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
           <div className="relative z-10">
@@ -495,18 +504,28 @@ export default function Home() {
             </div>
           </div>
 
-          {/* IMAGE MASCOTTE */}
-          <div className="flex justify-center items-center relative h-[500px] w-full">
-            <div className="absolute w-[420px] h-[420px] bg-[#5ce7f4]/10 blur-[100px] rounded-full pointer-events-none"></div>
-            <div className="absolute w-[360px] h-[360px] rounded-full border border-cyan-500/15 animate-spin-slow"></div>
-            <div className="absolute w-[290px] h-[290px] rounded-full border border-dashed border-cyan-500/25 animate-spin-reverse"></div>
-            
-            <div className="relative z-10 animate-float">
-              <img
-                src="/mascotte-hcd.png"
-                alt="Mascotte HCD AI"
-                className="w-[280px] h-[280px] md:w-[380px] md:h-[380px] object-contain rounded-full drop-shadow-[0_0_50px_rgba(92,231,244,0.6)]"
-              />
+          {/* LA NOUVELLE BOULE MASCOTTE */}
+          <div className="hcd-ai-container">
+            <div className="ai-orb">
+              <div className="orb-halo"></div>
+
+              <div className="orb-core">
+                <div className="orb-face">
+                  <div className="orb-eyes">
+                    <span></span>
+                    <span></span>
+                  </div>
+                  <div className="orb-smile"></div>
+                </div>
+
+                <div className="hcd-shield">
+                  <span>HCD</span>
+                </div>
+              </div>
+
+              <div className="orb-ring ring-1"></div>
+              <div className="orb-ring ring-2"></div>
+              <div className="orb-ring ring-3"></div>
             </div>
           </div>
         </div>
