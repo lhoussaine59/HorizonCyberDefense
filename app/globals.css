@@ -2,7 +2,7 @@
 
 :root {
   --bg: #070c1b;
-  --panel: #101b32;
+  --panel: #0f172a;
   --line: rgba(137, 184, 255, 0.17);
   --text: #eff7ff;
   --muted: #9caec7;
@@ -13,9 +13,10 @@
 html {
   scroll-behavior: smooth;
   background-color: #070c1b;
+  min-height: 100%;
 }
 
-/* --- ARRIÈRE-PLAN GLOBAL DU SITE --- */
+/* ARRIÈRE-PLAN GLOBAL SUR TOUT LE SITE */
 body {
   margin: 0;
   padding: 0;
@@ -23,17 +24,16 @@ body {
   color: white;
   overflow-x: hidden;
   min-height: 100vh;
-  font-family: system-ui, -apple-system, sans-serif;
-  
-  /* Grille subtile sur tout le site */
-  background-image: 
+
+  /* Grille technique subtile */
+  background-image:
     linear-gradient(rgba(113, 170, 237, 0.04) 1px, transparent 1px),
     linear-gradient(90deg, rgba(113, 170, 237, 0.04) 1px, transparent 1px);
   background-size: 54px 54px;
   background-attachment: fixed;
 }
 
-/* Lueurs radiales subtiles en arrière-plan */
+/* Lueurs radiales en arrière-plan */
 body::before {
   content: "";
   position: fixed;
@@ -45,15 +45,22 @@ body::before {
     radial-gradient(circle at 8% 40%, rgba(33, 173, 206, 0.06), transparent 35%);
 }
 
-/* S'assurer que le contenu passe au-dessus du pseudo-élément */
 main {
   position: relative;
   z-index: 1;
-  background-color: transparent !important;
   min-height: 100vh;
 }
 
-/* --- CLASSES DE BASE (Pour garantir l'affichage même si Tailwind échoue) --- */
+/* HERO GRID */
+.cyber-grid {
+  background-image:
+    linear-gradient(rgba(113, 170, 237, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(113, 170, 237, 0.05) 1px, transparent 1px);
+  background-size: 54px 54px;
+  animation: gridMove 12s linear infinite;
+}
+
+/* GLASS EFFECT */
 .glass-card {
   background: linear-gradient(145deg, rgba(25, 40, 70, 0.72), rgba(12, 22, 42, 0.75));
   border: 1px solid rgba(137, 184, 255, 0.17);
@@ -67,6 +74,40 @@ main {
   box-shadow: 0 16px 45px rgba(0, 0, 0, 0.4), 0 0 25px rgba(88, 207, 255, 0.3);
 }
 
+/* HOLOGRAM / HERO */
+.hcd-glow {
+  animation: hcdGlow 3s ease-in-out infinite;
+}
+
+.float-animation {
+  animation: float 5s ease-in-out infinite;
+}
+
+/* RADAR (HERO) */
+.radar-ring {
+  position: absolute;
+  inset: 5%;
+  border-radius: 50%;
+  border: 1px dashed rgba(129, 234, 255, 0.4);
+  animation: spin 30s linear infinite;
+}
+
+.radar-sweep {
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 290deg,
+    rgba(92, 231, 244, 0.3) 340deg,
+    rgba(92, 231, 244, 0.5) 359deg,
+    transparent 360deg
+  );
+  animation: spin 7s linear infinite;
+}
+
+/* BOUTONS */
 .cyber-button {
   transition: all 0.25s ease;
 }
@@ -76,17 +117,80 @@ main {
   box-shadow: 0 0 15px rgba(92, 231, 244, 0.6), 0 0 35px rgba(92, 231, 244, 0.3);
 }
 
+/* TITRE HCD (HERO) */
+#hero-title {
+  background-image: repeating-linear-gradient(
+    125deg,
+    #eafcff 0px, #eafcff 3px,
+    #8eddea 3px, #8eddea 5px,
+    #477ca9 5px, #477ca9 7px,
+    #d5f6ff 7px, #d5f6ff 10px
+  );
+  background-size: 28px 28px;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation:
+    heroTitleReveal 1.6s cubic-bezier(0.2, 0.7, 0.2, 1),
+    heroTitleHatch 2.8s linear infinite,
+    heroTitleFlicker 5.3s steps(1, end) infinite;
+}
+
+/* COMPTEURS */
+.metric-glow {
+  color: #5ce7f4;
+  text-shadow: 0 0 10px #5ce7f4, 0 0 30px #5ce7f4;
+}
+
+/* LOGO HCD */
+.hcd-logo-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.hcd-logo-svg {
+  width: 260px;
+  height: 260px;
+  filter: drop-shadow(0 0 10px #5ce7f4) drop-shadow(0 0 30px rgba(92, 231, 244, 0.8));
+  animation: hcdFloat 5s ease-in-out infinite, hcdPulse 3s ease-in-out infinite;
+}
+
+.logo-caption {
+  margin-top: -10px;
+  font-size: 10px;
+  letter-spacing: 0.35em;
+  text-align: center;
+  color: #8df6ff;
+  text-shadow: 0 0 10px #5ce7f4, 0 0 20px #5ce7f4;
+}
+
+.hcd-logo-svg path,
+.hcd-logo-svg circle {
+  animation: hcdStroke 4s ease-in-out infinite;
+}
+
+/* --- EXPERTISES CARDS & ICONES NEON --- */
 .expertise-card {
   position: relative;
   min-height: 220px;
-  border-radius: 18px;
+  border-radius: 16px;
   padding: 28px;
   overflow: hidden;
+  background: linear-gradient(145deg, #0e182d, #0a1222);
+  border: 1px solid rgba(92, 231, 244, 0.12);
+  transition: all 0.35s ease;
 }
 
 .expertise-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 0 20px rgba(92, 231, 244, 0.15), 0 0 45px rgba(92, 231, 244, 0.12);
+  transform: translateY(-6px);
+  border-color: rgba(92, 231, 244, 0.5);
+  box-shadow:
+    0 0 20px rgba(92, 231, 244, 0.18),
+    inset 0 0 20px rgba(92, 231, 244, 0.05);
 }
 
 .card-number {
@@ -94,36 +198,60 @@ main {
   top: 24px;
   right: 24px;
   font-size: 12px;
+  font-family: monospace;
   color: rgba(120, 170, 220, 0.35);
   font-weight: 700;
 }
 
 .expertise-icon {
-  width: 52px;
-  height: 52px;
-  border-radius: 12px;
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
   border: 1px solid rgba(92, 231, 244, 0.25);
-  background: rgba(20, 60, 100, 0.25);
+  background: rgba(20, 45, 80, 0.35);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 24px;
-  margin-bottom: 32px;
+  margin-bottom: 28px;
   color: #5ce7f4;
+  transition: all 0.3s ease;
+}
+
+/* Animation des icônes au survol de la carte */
+.expertise-card:hover .expertise-icon {
+  border-color: #5ce7f4;
+  background: rgba(92, 231, 244, 0.12);
+  box-shadow: 0 0 15px rgba(92, 231, 244, 0.4);
+  transform: scale(1.1);
+}
+
+.expertise-icon svg {
+  width: 24px;
+  height: 24px;
+  stroke: #5ce7f4;
+  filter: drop-shadow(0 0 6px rgba(92, 231, 244, 0.6));
+  animation: icon-neon 3s ease-in-out infinite;
+  transition: transform 0.3s ease;
+}
+
+.expertise-card:hover .expertise-icon svg {
+  animation: icon-pulse 1s ease-in-out infinite;
 }
 
 .expertise-card h3 {
-  font-size: 30px;
-  margin-bottom: 14px;
-  color: white;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #ffffff;
 }
 
 .expertise-card p {
   color: #94a3b8;
-  line-height: 1.7;
-  font-size: 15px;
+  line-height: 1.6;
+  font-size: 14px;
 }
 
+/* SECTION SECURITY */
 .bg-grid-pattern {
   background-image:
     linear-gradient(rgba(92, 231, 244, 0.05) 1px, transparent 1px),
@@ -131,7 +259,7 @@ main {
   background-size: 30px 30px;
 }
 
-/* --- ANIMATIONS --- */
+/* ANIMATIONS */
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes float {
   0%, 100% { transform: translateY(0); }
@@ -145,6 +273,17 @@ main {
   0%, 100% { box-shadow: 0 0 20px rgba(92, 231, 244, 0.2); }
   50% { box-shadow: 0 0 50px rgba(92, 231, 244, 0.6), 0 0 90px rgba(92, 231, 244, 0.3); }
 }
+@keyframes heroTitleReveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes heroTitleHatch {
+  to { background-position: 28px 0; }
+}
+@keyframes heroTitleFlicker {
+  0%, 92%, 96%, 100% { opacity: 1; }
+  93%, 95% { opacity: 0.88; }
+}
 @keyframes hcdFloat {
   0%, 100% { transform: translateY(0px); }
   50% { transform: translateY(-12px); }
@@ -157,6 +296,24 @@ main {
   0%, 100% { stroke: #73e8f2; }
   50% { stroke: #ffffff; }
 }
+
+/* --- ANIMATIONS ICONES NEON --- */
+@keyframes icon-neon {
+  0%, 100% {
+    filter: drop-shadow(0 0 4px rgba(92, 231, 244, 0.4));
+    opacity: 0.85;
+  }
+  50% {
+    filter: drop-shadow(0 0 12px rgba(92, 231, 244, 0.9));
+    opacity: 1;
+  }
+}
+
+@keyframes icon-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
 @keyframes binary-scroll {
   0% { transform: translateX(-50%); }
   100% { transform: translateX(50%); }
@@ -167,10 +324,22 @@ main {
   90% { opacity: 0.8; }
   100% { top: 110%; opacity: 0; }
 }
+.animate-binary-scroll { animation: binary-scroll 10s linear infinite; }
+.animate-binary-scroll-reverse { animation: binary-scroll 12s linear infinite reverse; }
+.animate-scan-vertical { animation: scan-vertical 4s linear infinite; }
+.animate-logo-pulse { animation: logo-pulse 3s ease-in-out infinite; }
+
 @keyframes logo-pulse {
-  0%, 100% { filter: drop-shadow(0 0 10px rgba(92, 231, 244, 0.4)) drop-shadow(0 0 20px rgba(92, 231, 244, 0.2)); transform: scale(1); }
-  50% { filter: drop-shadow(0 0 25px rgba(92, 231, 244, 0.8)) drop-shadow(0 0 50px rgba(92, 231, 244, 0.4)); transform: scale(1.03); }
+  0%, 100% {
+    filter: drop-shadow(0 0 10px rgba(92, 231, 244, 0.4)) drop-shadow(0 0 20px rgba(92, 231, 244, 0.2));
+    transform: scale(1);
+  }
+  50% {
+    filter: drop-shadow(0 0 25px rgba(92, 231, 244, 0.8)) drop-shadow(0 0 50px rgba(92, 231, 244, 0.4));
+    transform: scale(1.03);
+  }
 }
+
 @keyframes spin-slow {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
@@ -187,26 +356,8 @@ main {
   0% { transform: rotate(180deg) translateX(140px) rotate(-180deg); }
   100% { transform: rotate(540deg) translateX(140px) rotate(-540deg); }
 }
-@keyframes fire-pulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.05); }
-}
-@keyframes fire-spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
-}
-@keyframes core-flicker {
-  0% { opacity: 0.9; transform: scale(0.95); }
-  100% { opacity: 1; transform: scale(1.05); }
-}
-
-.animate-binary-scroll { animation: binary-scroll 10s linear infinite; }
-.animate-binary-scroll-reverse { animation: binary-scroll 12s linear infinite reverse; }
-.animate-scan-vertical { animation: scan-vertical 4s linear infinite; }
-.animate-logo-pulse { animation: logo-pulse 3s ease-in-out infinite; }
 .animate-spin-slow { animation: spin-slow 20s linear infinite; }
 .animate-spin-reverse { animation: spin-reverse 25s linear infinite; }
-.animate-float { animation: float 6s ease-in-out infinite; }
 
 /* BOULE DE FEU (HCD AI) */
 .fire-ball {
@@ -245,4 +396,16 @@ main {
   filter: blur(20px);
   animation: fire-spin 4s linear infinite;
   z-index: 1;
+}
+@keyframes fire-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+@keyframes fire-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes core-flicker {
+  0% { opacity: 0.9; transform: scale(0.95); }
+  100% { opacity: 1; transform: scale(1.05); }
 }
