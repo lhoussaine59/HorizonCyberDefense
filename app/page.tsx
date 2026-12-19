@@ -20,7 +20,7 @@ export default function Home() {
     return () => window.removeEventListener("mousemove", handleMouseMove);
   }, []);
 
-  // EXPERTISES AVEC ICONES SVG NEON
+  // EXPERTISES AVEC ICONES SVG BLEU NEON (Identiques à la page 2)
   const expertises = [
     {
       num: "01",
@@ -250,7 +250,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* SERVICES - ICONES NEON ANIMEES */}
+      {/* SERVICES - ICONES SVG BLEU NEON ANIMEES */}
       <section id="expertises" className="max-w-7xl mx-auto py-24 px-6 relative z-10">
         <div className="mb-14">
           <div className="text-cyan-400 uppercase tracking-[4px] text-sm mb-4">
