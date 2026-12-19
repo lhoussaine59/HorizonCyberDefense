@@ -21,73 +21,30 @@ export default function Home() {
   }, []);
 
   const portfolioData = [
-    {
-      id: "01",
-      title: "Azure Arc",
-      desc: "Gouvernance et visibilité des ressources hybrides.",
-      icon: (
-        <svg className="w-6 h-6 text-[#5ce7f4]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
-        </svg>
-      )
-    },
-    {
-      id: "02",
-      title: "Hyper-V",
-      desc: "Architecture et sécurisation de la virtualisation.",
-      icon: (
-        <svg className="w-6 h-6 text-[#5ce7f4]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01" />
-        </svg>
-      )
-    },
-    {
-      id: "03",
-      title: "VMware",
-      desc: "Résilience des infrastructures virtualisées.",
-      icon: (
-        <svg className="w-6 h-6 text-[#5ce7f4]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
-        </svg>
-      )
-    },
-    {
-      id: "04",
-      title: "Wireshark",
-      desc: "Analyse des flux réseau et investigation technique.",
-      icon: (
-        <svg className="w-6 h-6 text-[#5ce7f4]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-        </svg>
-      )
-    },
-    {
-      id: "05",
-      title: "SOC Lab",
-      desc: "Expérimentation et amélioration de la détection.",
-      icon: (
-        <svg className="w-6 h-6 text-[#5ce7f4]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M3 12h4l3-9 5 18 3-9h4" />
-        </svg>
-      )
-    },
-    {
-      id: "06",
-      title: "Microsoft Sentinel",
-      desc: "Corrélation des événements et réponse aux menaces.",
-      icon: (
-        <svg className="w-6 h-6 text-[#5ce7f4]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-        </svg>
-      )
-    },
+    { id: "01", title: "Azure Arc", desc: "Gouvernance et visibilité des ressources hybrides.", icon: (<svg className="w-6 h-6 text-[#5ce7f4]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" /></svg>) },
+    { id: "02", title: "Hyper-V", desc: "Architecture et sécurisation de la virtualisation.", icon: (<svg className="w-6 h-6 text-[#5ce7f4]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01" /></svg>) },
+    { id: "03", title: "VMware", desc: "Résilience des infrastructures virtualisées.", icon: (<svg className="w-6 h-6 text-[#5ce7f4]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>) },
+    { id: "04", title: "Wireshark", desc: "Analyse des flux réseau et investigation technique.", icon: (<svg className="w-6 h-6 text-[#5ce7f4]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>) },
+    { id: "05", title: "SOC Lab", desc: "Expérimentation et amélioration de la détection.", icon: (<svg className="w-6 h-6 text-[#5ce7f4]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M3 12h4l3-9 5 18 3-9h4" /></svg>) },
+    { id: "06", title: "Microsoft Sentinel", desc: "Corrélation des événements et réponse aux menaces.", icon: (<svg className="w-6 h-6 text-[#5ce7f4]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>) },
   ];
 
   return (
-    <main className="bg-[#070c1b] text-white">
+    <main 
+      className="text-white relative"
+      style={{
+        backgroundColor: '#070c1b',
+        backgroundImage: `
+          linear-gradient(rgba(113, 170, 237, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(113, 170, 237, 0.04) 1px, transparent 1px)
+        `,
+        backgroundSize: '54px 54px',
+        backgroundAttachment: 'fixed'
+      }}
+    >
       {/* HERO */}
-      <section className="cyber-grid min-h-screen flex items-center">
-        <div className="max-w-7xl mx-auto px-6 py-24 grid lg:grid-cols-2 gap-12">
+      <section className="min-h-screen flex items-center relative">
+        <div className="max-w-7xl mx-auto px-6 py-24 grid lg:grid-cols-2 gap-12 relative z-10">
           <div>
             <div className="text-cyan-400 uppercase tracking-[4px] text-sm">
               Votre partenaire en cybersécurité
@@ -141,7 +98,7 @@ export default function Home() {
       </section>
 
       {/* SERVICES */}
-      <section id="expertises" className="max-w-7xl mx-auto py-24 px-6">
+      <section id="expertises" className="max-w-7xl mx-auto py-24 px-6 relative z-10">
         <div className="mb-14">
           <div className="text-cyan-400 uppercase tracking-[4px] text-sm mb-4">
             01 / NOS EXPERTISES
@@ -180,7 +137,7 @@ export default function Home() {
       </section>
 
       {/* SECURITY */}
-      <section className="bg-[#0b1429] py-24 border-t border-slate-800/50">
+      <section className="py-24 border-t border-slate-800/50 relative z-10">
         <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
           <div className="glass-card rounded-2xl overflow-hidden border border-slate-700/50 bg-[#0a1120]">
             <div className="flex justify-between items-center px-8 py-5 border-b border-slate-800/80">
@@ -290,7 +247,7 @@ export default function Home() {
       </section>
 
       {/* PORTFOLIO */}
-      <section id="portfolio" className="max-w-7xl mx-auto py-24 px-6 border-t border-slate-800/50">
+      <section id="portfolio" className="max-w-7xl mx-auto py-24 px-6 border-t border-slate-800/50 relative z-10">
         <div className="mb-14">
           <div className="text-[#5ce7f4] uppercase tracking-[4px] text-sm font-bold mb-4">
             03 / PORTFOLIO
@@ -333,8 +290,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* HCD AI - MASCOTTE : BOULE DE FEU BLEUE AVEC INTERACTION */}
-      <section id="nexa-ai" className="bg-[#0b1429] py-24 border-t border-slate-800/50 relative overflow-hidden">
+      {/* HCD AI */}
+      <section id="nexa-ai" className="py-24 border-t border-slate-800/50 relative overflow-hidden z-10">
         <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
           
           <div className="relative z-10">
@@ -395,22 +352,14 @@ export default function Home() {
             </div>
           </div>
 
-          <div 
-            ref={containerRef}
-            className="flex justify-center items-center relative h-[500px] w-full"
-          >
+          <div ref={containerRef} className="flex justify-center items-center relative h-[500px] w-full">
             <div className="absolute w-[450px] h-[450px] bg-[#5ce7f4]/10 blur-[100px] rounded-full pointer-events-none"></div>
-
             <div className="absolute w-[350px] h-[350px] rounded-full border border-cyan-500/20 animate-spin-slow"></div>
             <div className="absolute w-[280px] h-[280px] rounded-full border border-dashed border-cyan-500/30 animate-spin-reverse"></div>
-
             <div className="absolute w-3 h-3 bg-[#5ce7f4] rounded-full shadow-[0_0_15px_#5ce7f4] animate-[orbit-1_10s_linear_infinite]"></div>
             <div className="absolute w-3 h-3 bg-[#10b981] rounded-full shadow-[0_0_15px_#10b981] animate-[orbit-2_12s_linear_infinite_reverse]"></div>
 
-            <div 
-              ref={mascotRef}
-              className="relative z-10 transition-transform duration-200 ease-out"
-            >
+            <div ref={mascotRef} className="relative z-10 transition-transform duration-200 ease-out">
               <div className="fire-ball">
                 <div className="fire-core"></div>
                 <div className="fire-glow"></div>
@@ -421,7 +370,7 @@ export default function Home() {
       </section>
 
       {/* CONTACT */}
-      <section id="contact" className="max-w-7xl mx-auto py-24 px-6 border-t border-slate-800/50">
+      <section id="contact" className="max-w-7xl mx-auto py-24 px-6 border-t border-slate-800/50 relative z-10">
         <h2 className="text-5xl font-bold mb-12">Parlons de votre sécurité</h2>
         <div className="grid lg:grid-cols-2 gap-12">
           <div>
@@ -436,119 +385,9 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="py-10 border-t border-slate-800 text-center text-slate-400">
+      <footer className="py-10 border-t border-slate-800 text-center text-slate-400 relative z-10">
         © 2026 Horizon Cyber Defense
       </footer>
     </main>
-  );
-}
-export default function ShieldRadar() {
-  return (
-    <div className="relative w-full max-w-[700px] aspect-square flex items-center justify-center overflow-hidden bg-[#070c1b]">
-      
-      {/* --- 1. GRILLE DE FOND --- */}
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(92,231,244,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(92,231,244,0.03)_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none"></div>
-
-      {/* --- 2. CERCLES TOURNANTS (Fond) --- */}
-      {/* Grand cercle pointillé extérieur */}
-      <div className="absolute w-[90%] h-[90%] rounded-full border border-dashed border-cyan-500/20 animate-[spin_60s_linear_infinite]"></div>
-      
-      {/* Cercle intermédiaire */}
-      <div className="absolute w-[70%] h-[70%] rounded-full border border-cyan-500/10 animate-[spin_40s_linear_infinite_reverse]"></div>
-
-      {/* --- 3. LE RADAR (Cône de balayage) --- */}
-      <div className="absolute w-[85%] h-[85%] rounded-full overflow-hidden animate-[spin_8s_linear_infinite] pointer-events-none">
-        <div className="absolute top-0 left-1/2 w-1/2 h-1/2 origin-bottom-left bg-gradient-to-tr from-transparent via-cyan-500/10 to-cyan-400/30 clip-path-radar"></div>
-      </div>
-
-      {/* --- 4. LE CŒUR (Carré en verre) --- */}
-      <div className="relative z-20 w-[320px] h-[320px] rounded-[40px] bg-[#0a1120]/80 border border-cyan-500/30 backdrop-blur-md shadow-[0_0_50px_rgba(92,231,244,0.15)] flex items-center justify-center animate-pulse-slow">
-        
-        {/* Bordures internes décoratives */}
-        <div className="absolute inset-2 rounded-[35px] border border-cyan-500/20 pointer-events-none"></div>
-        <div className="absolute inset-4 rounded-[30px] border border-cyan-500/10 pointer-events-none"></div>
-
-        {/* --- 5. LE LOGO BOUCLIER --- */}
-        <div className="relative w-48 h-48 flex items-center justify-center">
-          {/* Halo derrière le logo */}
-          <div className="absolute inset-0 bg-cyan-500/20 blur-2xl rounded-full"></div>
-          
-          <svg 
-            viewBox="0 0 100 100" 
-            className="w-full h-full drop-shadow-[0_0_15px_rgba(92,231,244,0.8)] z-10"
-            fill="none" 
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            {/* Forme extérieure du bouclier */}
-            <path 
-              d="M50 5 L85 20 V50 C85 75 70 90 50 95 C30 90 15 75 15 50 V20 Z" 
-              stroke="#5ce7f4" 
-              strokeWidth="3" 
-              fill="#0c2038"
-            />
-            {/* Forme intérieure */}
-            <path 
-              d="M50 15 L75 25 V50 C75 68 65 80 50 85 C35 80 25 68 25 50 V25 Z" 
-              stroke="#5ce7f4" 
-              strokeWidth="1.5" 
-              opacity="0.6"
-            />
-            
-            {/* Puces latérales (gauche) */}
-            <circle cx="15" cy="40" r="3" fill="#5ce7f4" />
-            <path d="M15 40 L25 40" stroke="#5ce7f4" strokeWidth="1" />
-            
-            {/* Puces latérales (droite) */}
-            <circle cx="85" cy="40" r="3" fill="#5ce7f4" />
-            <path d="M75 40 L85 40" stroke="#5ce7f4" strokeWidth="1" />
-            
-            {/* Puces latérales (bas) */}
-            <circle cx="85" cy="65" r="3" fill="#5ce7f4" />
-            <path d="M85 65 L75 65" stroke="#5ce7f4" strokeWidth="1" />
-
-            {/* Texte HCD */}
-            <text 
-              x="50" 
-              y="55" 
-              textAnchor="middle" 
-              fill="white" 
-              fontSize="24" 
-              fontWeight="900" 
-              letterSpacing="1"
-            >
-              HCD
-            </text>
-            
-            {/* Ligne décorative sous HCD */}
-            <path d="M35 65 H65" stroke="#5ce7f4" strokeWidth="2" strokeLinecap="round" />
-          </svg>
-        </div>
-
-        {/* Texte sous le logo */}
-        <div className="absolute bottom-6 text-[#5ce7f4] text-[10px] font-bold tracking-[0.4em] uppercase opacity-80">
-          Horizon Cyber Defense
-        </div>
-      </div>
-
-      {/* --- 6. BADGES FLOTTANTS --- */}
-      
-      {/* Badge 1 : Threat Detection */}
-      <div className="absolute top-[15%] right-[10%] z-30 animate-float-delayed bg-[#0a1120]/80 border border-slate-700/80 rounded-lg px-4 py-2 flex items-center gap-3 backdrop-blur-sm shadow-lg">
-        <div className="w-2 h-2 rounded-full bg-[#5ce7f4] animate-pulse"></div>
-        <span className="text-[#5ce7f4] text-xs font-bold tracking-wider">THREAT DETECTION ACTIVE</span>
-      </div>
-
-      {/* Badge 2 : Systems Protected */}
-      <div className="absolute bottom-[20%] left-[8%] z-30 animate-float bg-[#0a1120]/80 border border-slate-700/80 rounded-lg px-4 py-2 flex items-center gap-3 backdrop-blur-sm shadow-lg">
-        <span className="text-[#5ce7f4] text-sm font-bold">✓</span>
-        <span className="text-slate-300 text-xs font-bold tracking-wider">SYSTEMS PROTECTED</span>
-      </div>
-
-      {/* --- 7. POINTS LUMINEUX EN ORBITE --- */}
-      <div className="absolute w-2.5 h-2.5 bg-[#5ce7f4] rounded-full shadow-[0_0_10px_#5ce7f4] animate-[orbit-1_12s_linear_infinite]"></div>
-      <div className="absolute w-2 h-2 bg-[#5ce7f4] rounded-full shadow-[0_0_8px_#5ce7f4] animate-[orbit-2_18s_linear_infinite_reverse]"></div>
-      <div className="absolute w-1.5 h-1.5 bg-[#5ce7f4] rounded-full shadow-[0_0_6px_#5ce7f4] animate-[orbit-3_25s_linear_infinite]"></div>
-
-    </div>
   );
 }
