@@ -87,19 +87,63 @@ export default function Home() {
 
                 <div className="absolute inset-0 flex items-center justify-center">
 
-                  <div className="glass-card hcd-glow w-56 h-56 rounded-3xl flex items-center justify-center">
+                 <div className="logo-core hcd-logo-container">
 
-                    <div className="text-center">
-                      <div className="text-6xl font-bold text-cyan-300">
-                        HCD
-                      </div>
+  <svg
+    className="hcd-logo-svg"
+    viewBox="0 0 64 64"
+    xmlns="http://www.w3.org/2000/svg"
+  >
 
-                      <div className="text-xs tracking-[6px] text-cyan-400 mt-2">
-                        CYBER DEFENSE
-                      </div>
-                    </div>
+    <path
+      d="M32 3 55 12v18c0 15-9 25-23 31C18 55 9 45 9 30V12Z"
+      fill="#0c2038"
+      stroke="#73e8f2"
+      strokeWidth="2"
+    />
 
-                  </div>
+    <path
+      d="M32 8 50 15v15c0 11-7 20-18 25-11-5-18-14-18-25V15Z"
+      fill="none"
+      stroke="#618fff"
+      strokeWidth="1"
+      opacity="0.75"
+    />
+
+    <path
+      d="M15 23h-7m7 18h-6m40-18h7m-7 18h6"
+      stroke="#5ce7f4"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+    />
+
+    <circle cx="8" cy="23" r="2" fill="#5ce7f4" />
+    <circle cx="56" cy="41" r="2" fill="#5ce7f4" />
+
+    <text
+      x="32"
+      y="37"
+      textAnchor="middle"
+      fill="#e5fbff"
+      fontSize="17"
+      fontWeight="700"
+    >
+      HCD
+    </text>
+
+    <path
+      d="M23 42h18"
+      stroke="#5ce7f4"
+      strokeWidth="1.6"
+    />
+
+  </svg>
+
+  <span className="logo-caption">
+    HORIZON CYBER DEFENSE
+  </span>
+
+</div>
 
                 </div>
 
