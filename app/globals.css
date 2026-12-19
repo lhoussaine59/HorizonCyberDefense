@@ -1,8 +1,713 @@
-.hero
-.orbit-outer
-.radar-ring
-.radar-sweep
-.logo-core
-.visual-pill
-.glass-card
-.nexa-ai
+:root{--bg:#070c1b;--panel:#101b32;--line:rgba(137,184,255,.17);--text:#eff7ff;--muted:#9caec7;--cyan:#5ce7f4;--blue:#588aff;--violet:#a879ff}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:"Inter",sans-serif;overflow-x:hidden}button,input,textarea{font-family:"Inter",sans-serif}a{color:inherit;text-decoration:none}button{cursor:pointer}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}::selection{background:#2b7caa;color:white}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 80% 8%,rgba(66,89,200,.17),transparent 30%),radial-gradient(circle at 8% 40%,rgba(33,173,206,.08),transparent 30%);z-index:-1}
+    .container{width:min(1180px,calc(100% - 48px));margin:auto}.site-header{position:sticky;top:0;z-index:30;background:rgba(7,12,27,.78);backdrop-filter:blur(20px);border-bottom:1px solid rgba(122,174,240,.11)}.header-inner{height:78px;display:flex;align-items:center;justify-content:space-between;gap:25px}.brand{display:flex;align-items:center;gap:12px;min-width:max-content}.brand-mark{width:39px;height:39px;display:grid;place-items:center;border:1px solid rgba(92,231,244,.6);border-radius:11px;color:var(--cyan);font-family:"Space Grotesk",sans-serif;font-size:16px;font-weight:700;letter-spacing:-2px;box-shadow:inset 0 0 15px #42dff422,0 0 18px #42dff422}.brand-name{font-family:"Space Grotesk",sans-serif;font-size:16px;font-weight:700;letter-spacing:-.04em}.brand-name span{color:var(--cyan)}.nav-links{display:flex;align-items:center;gap:30px}.nav-links a{font-size:13px;color:#b5c5dc;transition:color .2s}.nav-links a:hover,.footer-links a:hover{color:var(--cyan)}.nav-cta,.btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid #73e8f2;background:linear-gradient(110deg,#67eaf1,#6a9eff);color:#07132b;font-weight:700;border-radius:9px;box-shadow:0 8px 35px #42dce52c;transition:transform .2s,box-shadow .2s}.nav-cta{padding:11px 17px;font-size:12px}.btn-primary{padding:16px 23px;font-size:14px}.nav-cta:hover,.btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 35px #42dce55c}.menu-toggle{display:none;background:none;border:1px solid var(--line);color:white;padding:9px;border-radius:8px}
+    .hero{position:relative;min-height:690px;display:flex;align-items:center;overflow:hidden;border-bottom:1px solid var(--line)}.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(113,170,237,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(113,170,237,.045) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,#000,transparent 90%);pointer-events:none}.hero:after{content:"";position:absolute;width:600px;height:600px;right:-100px;top:2%;border-radius:50%;background:radial-gradient(circle,#3c79e228 0%,#7556dd17 38%,transparent 68%);filter:blur(20px);pointer-events:none}.hero-inner{display:grid;grid-template-columns:1.04fr .96fr;align-items:center;gap:34px;position:relative;z-index:1;padding:95px 0 92px}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--cyan);text-transform:uppercase;letter-spacing:.18em;font-size:11px;font-weight:700}.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}h1,h2,h3,p{margin-top:0}h1,h2,h3{font-family:"Space Grotesk",sans-serif}h1{font-size:clamp(50px,6.3vw,88px);line-height:1.02;letter-spacing:-.065em;margin:24px 0 23px}h1 span,.gradient-text{background:linear-gradient(100deg,#83f4f3 5%,#6aa8ff 58%,#bb8dff);background-clip:text;color:transparent}.hero-sub{font-size:clamp(18px,2vw,22px);font-weight:500;line-height:1.5;max-width:500px;margin-bottom:17px}.hero-desc{color:var(--muted);font-size:14px;line-height:1.8;max-width:490px;margin-bottom:31px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap}.btn-outline{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 22px;border:1px solid #6785b358;border-radius:9px;background:#ffffff08;color:#e8f3ff;font-size:14px;font-weight:600;transition:background .2s,transform .2s}.btn-outline:hover{background:#ffffff16;transform:translateY(-3px)}.hero-stats{display:flex;flex-wrap:wrap;gap:30px;margin-top:56px}.stat{display:flex;align-items:center;gap:10px;color:#c8d6eb;font-size:12px;font-weight:600}.stat i{width:17px;height:17px;color:var(--cyan)}
+    .visual{height:520px;display:grid;place-items:center;position:relative}.orbit-outer{width:min(480px,100%);aspect-ratio:1;position:relative;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,#152a4f99 0%,#0f1c36aa 35%,transparent 67%)}.orbit-outer:before,.orbit-outer:after{content:"";position:absolute;border-radius:50%;border:1px solid #64c9f133}.orbit-outer:before{inset:10%}.orbit-outer:after{inset:23%;border-color:#7c9afa55;box-shadow:0 0 28px #416eff25}.radar-ring{position:absolute;inset:2%;border-radius:50%;border:1px dashed #81eaff55;animation:spin 30s linear infinite}.radar-ring:before{content:"";position:absolute;top:9%;left:19%;width:8px;height:8px;border-radius:50%;background:#7ef4ff;box-shadow:0 0 18px #7ef4ff}.radar-sweep{position:absolute;inset:12%;border-radius:50%;background:conic-gradient(from 0deg,transparent 0deg,transparent 290deg,#5ce7f421 340deg,#5ce7f455 359deg,transparent 360deg);animation:spin 7s linear infinite}.radar-sweep:after{content:"";position:absolute;top:50%;left:50%;width:49%;height:1px;background:linear-gradient(90deg,#5ce7f4,transparent);transform-origin:left;transform:rotate(-1deg)}.logo-core{position:relative;width:196px;height:196px;border:1px solid #8fe9ff66;border-radius:28px;display:grid;place-items:center;background:linear-gradient(145deg,#183659e8,#11182fe8);box-shadow:0 0 0 10px #54d7f00b,0 0 75px #4ba8ed42,inset 0 0 35px #54d7f01c;transform:rotate(-6deg)}.logo-core:before,.logo-core:after{content:"";position:absolute;inset:-15px;border:1px solid #70baff29;border-radius:36px}.logo-core:after{inset:14px;border-color:#80dded22;border-radius:19px}.logo-symbol{position:relative;z-index:2;font-family:"Space Grotesk",sans-serif;font-size:58px;font-weight:700;letter-spacing:-.17em;padding-right:12px;background:linear-gradient(120deg,#81f8f5,#72aeff 55%,#c091ff);background-clip:text;color:transparent;text-shadow:0 0 35px #62dffc55;transform:rotate(6deg)}.logo-caption{position:absolute;bottom:36px;font-size:8px;letter-spacing:.32em;color:#83dce9;transform:rotate(6deg)}.circuit{position:absolute;width:145px;height:1px;background:linear-gradient(90deg,transparent,#6debf4,transparent);box-shadow:0 0 10px #5ce7f4}.c1{top:27%;left:0;transform:rotate(25deg)}.c2{bottom:25%;right:0;transform:rotate(-25deg)}.c3{width:95px;top:50%;left:-25px;transform:rotate(-45deg)}.node{position:absolute;width:7px;height:7px;border-radius:50%;background:#81f5ff;box-shadow:0 0 15px #5ce7f4}.n1{top:22%;right:18%}.n2{bottom:21%;left:14%}.n3{top:48%;right:0}.visual-pill{position:absolute;padding:10px 13px;border:1px solid #8edbff3d;background:#101e37c9;backdrop-filter:blur(12px);border-radius:8px;font-size:10px;color:#b9d4eb;letter-spacing:.1em;box-shadow:0 10px 30px #0004}.pill-one{top:16%;right:-3%}.pill-two{bottom:16%;left:-4%}.visual-pill strong{color:var(--cyan);margin-right:6px}.particle{position:absolute;width:3px;height:3px;border-radius:50%;background:#8de8ff;box-shadow:0 0 10px #8de8ff;animation:float 5s ease-in-out infinite}.p1{top:13%;left:18%}.p2{top:28%;right:8%;animation-delay:1s}.p3{bottom:13%;right:20%;animation-delay:2s}.p4{bottom:31%;left:7%;animation-delay:3s}
+    section.content-section{padding:100px 0}.section-top{max-width:690px;margin-bottom:42px}.section-kicker{color:var(--cyan);font-size:11px;letter-spacing:.19em;font-weight:700;text-transform:uppercase;margin-bottom:15px}.section-title{font-size:clamp(34px,4vw,52px);line-height:1.1;letter-spacing:-.05em;margin-bottom:18px}.section-copy{font-size:15px;color:var(--muted);line-height:1.8;margin:0}.expertise-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.glass-card{position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(25,40,70,.72),rgba(12,22,42,.75));border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(15px);transition:transform .3s,border-color .3s,box-shadow .3s}.glass-card:hover{transform:translateY(-6px);border-color:#6bdaf179;box-shadow:0 16px 45px #0005,0 0 25px #58cfff12}.expertise-card{padding:27px;min-height:200px}.icon-box{width:43px;height:43px;display:grid;place-items:center;border:1px solid #72ccf64f;background:#4ca5e617;border-radius:10px;color:var(--cyan);margin-bottom:24px}.icon-box i{width:21px;height:21px}.expertise-card h3{font-size:17px;letter-spacing:-.025em;margin-bottom:9px}.expertise-card p{font-size:12px;line-height:1.65;color:var(--muted);margin:0}.card-corner{position:absolute;right:21px;top:23px;color:#6d9cba65;font-size:10px;font-weight:700;letter-spacing:.1em}
+    .why{background:linear-gradient(180deg,#0b1429,#090f20);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.why-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:center}.why-panel{padding:18px;border:1px solid var(--line);border-radius:20px;background:#0d1b34a8;box-shadow:0 25px 60px #0003}.dashboard-head{display:flex;justify-content:space-between;align-items:center;padding:10px 10px 22px;color:#cde2f6;font-size:12px;font-weight:700}.live-dot{color:#6ff0b3;font-size:10px;letter-spacing:.1em}.live-dot:before{content:"";display:inline-block;width:6px;height:6px;background:#6ff0b3;border-radius:50%;margin-right:7px;box-shadow:0 0 9px #6ff0b3}.dash-body{min-height:250px;border-radius:11px;background:radial-gradient(circle at 50% 45%,#2365aa25,transparent 65%),repeating-linear-gradient(0deg,transparent 0 38px,#8dbcf20c 39px 40px),repeating-linear-gradient(90deg,transparent 0 38px,#8dbcf20c 39px 40px);border:1px solid #6f9ecd26;display:grid;place-items:center;position:relative;overflow:hidden}.dash-body:after{content:"";position:absolute;left:0;right:0;height:2px;top:0;background:linear-gradient(90deg,transparent,#6deaf68c,transparent);box-shadow:0 0 20px #6deaf6;animation:scan 5s linear infinite}.dash-shield{width:118px;height:118px;border:1px solid #60dcf655;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 0 30px #5fe7fa09,0 0 0 65px #5fe7fa06,0 0 40px #5fe7fa22;color:var(--cyan)}.dash-shield i{width:57px;height:57px}.dash-bottom{display:flex;justify-content:space-between;gap:10px;padding:20px 9px 7px}.dash-metric{font-size:10px;color:#91aac7}.dash-metric strong{display:block;color:#e8f7ff;font-size:17px;margin-top:5px}.why-list{display:grid;gap:23px;margin-top:32px}.why-item{display:flex;gap:17px}.why-item .icon-box{flex:none;margin:0}.why-item h3{font-size:17px;margin:1px 0 7px}.why-item p{color:var(--muted);font-size:13px;line-height:1.7;margin:0}
+    .portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.portfolio-card{min-height:225px;padding:25px;display:flex;flex-direction:column;justify-content:space-between}.portfolio-card:before{content:"";position:absolute;width:180px;height:180px;right:-55px;top:-70px;background:radial-gradient(circle,#4b8bfb29,transparent 70%);border-radius:50%}.portfolio-card:nth-child(2n):before{background:radial-gradient(circle,#a476ff29,transparent 70%)}.project-number{font-family:"Space Grotesk",sans-serif;font-size:11px;color:#7290b5;letter-spacing:.16em}.portfolio-card .icon-box{margin:20px 0}.portfolio-card h3{font-size:20px;margin-bottom:8px}.portfolio-card p{font-size:12px;color:var(--muted);line-height:1.6;margin:0}.project-arrow{position:absolute;right:23px;bottom:24px;color:var(--cyan)}.project-arrow i{width:17px;height:17px}
+    .contact{background:linear-gradient(160deg,#0c1932,#090e1e 75%);border-top:1px solid var(--line)}.contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;align-items:start}.contact-aside{padding-top:15px}.contact-aside .section-title{margin-top:14px}.contact-note{display:flex;gap:12px;align-items:center;margin-top:36px;color:#b5c9e1;font-size:13px}.contact-note i{width:19px;color:var(--cyan)}.contact-form{padding:32px;border:1px solid #80b9f13a;border-radius:18px;background:linear-gradient(140deg,#172541c7,#0e1931ce);box-shadow:0 25px 70px #0004}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field{margin-bottom:18px}.field label{display:block;font-size:12px;font-weight:600;color:#d4e4f7;margin-bottom:9px}.field input,.field textarea{width:100%;border:1px solid #8ca8d238;border-radius:8px;background:#091326aa;color:white;padding:14px 15px;font-size:13px;outline:none;transition:border-color .2s,box-shadow .2s}.field input:focus,.field textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #59dfed20}.field input::placeholder,.field textarea::placeholder{color:#70849e}.field textarea{min-height:120px;resize:vertical}.contact-form .btn-primary{width:100%;border:0}.contact-form .btn-primary:disabled{opacity:.65;cursor:wait}.form-status{min-height:22px;margin:12px 0 0;font-size:12px;line-height:1.5}.form-status.success{color:#86f0b9}.form-status.error{color:#ffaaa9}
+    .site-footer{border-top:1px solid var(--line);background:#070c1b;padding:36px 0 22px}.footer-main{display:flex;align-items:center;justify-content:space-between;gap:25px}.footer-links{display:flex;gap:22px;flex-wrap:wrap}.footer-links a{font-size:12px;color:#9fafc7;transition:color .2s}.footer-bottom{border-top:1px solid #ffffff12;margin-top:32px;padding-top:20px;color:#70839d;font-size:11px;display:flex;justify-content:space-between;gap:15px}
+    @keyframes spin{to{transform:rotate(360deg)}}@keyframes scan{to{top:100%}}@keyframes float{50%{transform:translateY(-14px);opacity:.4}}@media(max-width:900px){.nav-links{gap:16px}.nav-links a{font-size:11px}.hero-inner{grid-template-columns:1fr 1fr}.visual{height:420px}.why-grid,.contact-grid{gap:38px}.expertise-grid,.portfolio-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:700px){.container{width:min(100% - 36px,1180px)}.header-inner{height:68px}.brand-name{font-size:14px}.menu-toggle{display:grid;place-items:center}.nav-cta{display:none}.nav-links{display:none;position:absolute;top:68px;left:0;right:0;padding:15px 24px 23px;background:#0a1326;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0}.nav-links.open{display:flex}.nav-links a{padding:12px 0;font-size:14px}.hero{min-height:0}.hero-inner{grid-template-columns:1fr;padding:75px 0 48px;gap:6px}.hero-stats{margin-top:35px;gap:16px 24px}.visual{height:360px}.orbit-outer{width:340px}.logo-core{width:145px;height:145px}.logo-symbol{font-size:43px}.logo-caption{bottom:24px;font-size:6px}.visual-pill{font-size:8px}.pill-one{right:0}.pill-two{left:0}section.content-section{padding:75px 0}.why-grid,.contact-grid{grid-template-columns:1fr}.why-panel{order:2}.footer-main{align-items:flex-start;flex-direction:column}.footer-bottom{flex-direction:column}}@media(max-width:480px){h1{font-size:54px}.expertise-grid,.portfolio-grid{grid-template-columns:1fr}.expertise-card{min-height:170px}.portfolio-card{min-height:205px}.form-grid{grid-template-columns:1fr;gap:0}.contact-form{padding:22px}.visual{height:320px}.orbit-outer{width:300px}.stat{font-size:11px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+    /* Projection hachurée limitée au titre principal. */
+    #hero-title{animation:heroTitleReveal 1.6s cubic-bezier(.2,.7,.2,1) both}
+    #hero-title,#hero-title span{background-image:repeating-linear-gradient(125deg,#eafcff 0px,#eafcff 3px,#8eddea 3px,#8eddea 5px,#477ca9 5px,#477ca9 7px,#d5f6ff 7px,#d5f6ff 10px);background-size:28px 28px;background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:heroTitleHatch 2.8s linear infinite,heroTitleFlicker 5.3s steps(1,end) infinite}
+    #hero-title{animation:heroTitleReveal 1.6s cubic-bezier(.2,.7,.2,1) both,heroTitleHatch 2.8s linear infinite,heroTitleFlicker 5.3s steps(1,end) infinite}
+    @keyframes heroTitleReveal{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+    @keyframes heroTitleHatch{to{background-position:28px 0}}
+    @keyframes heroTitleFlicker{0%,92%,96%,100%{opacity:1}93%,95%{opacity:.88}}
+    @media(prefers-reduced-motion:reduce){#hero-title,#hero-title span{animation:none;clip-path:none}}
+    .brand-mark{border:0;border-radius:0;box-shadow:none;background:none;overflow:visible}.brand-mark svg{display:block;width:39px;height:39px;filter:drop-shadow(0 0 7px rgba(92,231,244,.28))}.hcd-emblem{display:block;width:100%;height:100%;overflow:visible}.logo-core .hcd-emblem{width:148px;height:148px;position:relative;z-index:2;transform:rotate(6deg);filter:drop-shadow(0 0 14px rgba(92,231,244,.4))}.logo-core .logo-caption{bottom:17px}.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:102px;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:rgba(92,231,244,.08);color:var(--text);font-size:12px;font-weight:600;white-space:nowrap}.theme-toggle:hover{border-color:var(--cyan)}.theme-toggle svg{width:16px;height:16px;flex:none}.language-toggle{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:rgba(92,231,244,.08);color:var(--text);font-size:12px;font-weight:700;white-space:nowrap}.language-toggle:hover{border-color:var(--cyan)}.language-toggle .active{color:var(--cyan)}.language-toggle .divider{opacity:.5}
+    body.light-theme{--bg:#f3f8ff;--panel:#fff;--line:rgba(32,76,130,.2);--text:#14243e;--muted:#475b75;--cyan:#087b91;--blue:#3568d4;background:var(--bg)}body.light-theme:before{background:radial-gradient(circle at 80% 8%,rgba(77,141,242,.09),transparent 30%)}body.light-theme .site-header{background:rgba(246,250,255,.9)}body.light-theme .nav-links a,body.light-theme .footer-links a{color:#344b69}body.light-theme .menu-toggle{color:var(--text)}body.light-theme .glass-card{background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(236,245,255,.92))}body.light-theme .why{background:linear-gradient(180deg,#eaf3ff,#f6faff)}body.light-theme .why-panel{background:#fff;box-shadow:0 20px 50px #24466b18}body.light-theme .dashboard-head,body.light-theme .dash-metric strong{color:#203956}body.light-theme .dash-metric{color:#526b87}body.light-theme .dash-body{background:radial-gradient(circle at 50% 45%,#c5e6f6,transparent 65%),repeating-linear-gradient(0deg,transparent 0 38px,#376aa313 39px 40px),repeating-linear-gradient(90deg,transparent 0 38px,#376aa313 39px 40px)}body.light-theme .contact{background:linear-gradient(160deg,#e9f2ff,#f7faff 75%)}body.light-theme .contact-form{background:linear-gradient(140deg,#fff,#edf5ff);box-shadow:0 20px 55px #24466b1a}body.light-theme .field label,body.light-theme .contact-note,body.light-theme .stat{color:#344b69}body.light-theme .field input,body.light-theme .field textarea{background:#fff;color:#14243e;border-color:#a7bbd1}body.light-theme .field input::placeholder,body.light-theme .field textarea::placeholder{color:#63758b}body.light-theme .site-footer{background:#e9f2ff}body.light-theme .footer-bottom{color:#526b87;border-color:var(--line)}body.light-theme .btn-outline{background:#fff;color:#203956;border-color:#91aecb}body.light-theme #pourquoi .section-title canva-richtext>span:first-child{color:#14243e!important}body.light-theme .form-status.success{color:#08724d}body.light-theme .form-status.error{color:#a32633}body.light-theme .visual-pill{background:#e7f2ff;color:#27435f}body.light-theme .project-number{color:#526b87}body.light-theme .card-corner{color:#637e9d}@media(max-width:700px){.header-inner{gap:8px}.brand-name{font-size:12px}.theme-toggle{min-width:38px;padding:9px}.theme-toggle .theme-label{display:none}.language-toggle{padding:9px 7px;font-size:11px}body.light-theme .nav-links{background:#f4f9ff}}
+    /* Animation discrète du logo HCD, sans modifier le radar ni les autres éléments. */
+    .brand-mark .hcd-emblem{transform-origin:center;animation:hcdBrandBreathe 4s ease-in-out infinite}
+    .logo-core .hcd-emblem{animation:hcdHeroBreathe 4s ease-in-out infinite}
+    @keyframes hcdBrandBreathe{0%,100%{transform:scale(1);filter:drop-shadow(0 0 7px rgba(92,231,244,.28))}50%{transform:scale(1.075);filter:drop-shadow(0 0 13px rgba(92,231,244,.7))}}
+    @keyframes hcdHeroBreathe{0%,100%{transform:rotate(6deg) scale(1);filter:drop-shadow(0 0 14px rgba(92,231,244,.4))}50%{transform:rotate(6deg) scale(1.065);filter:drop-shadow(0 0 25px rgba(92,231,244,.8))}}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    /* Monogramme numérique du tableau SECURITY OVERVIEW. */
+    .overview-digital-logo{position:relative;isolation:isolate;width:min(100%,340px);height:210px;display:grid;place-items:center;overflow:hidden}
+    .overview-digital-logo .dash-shield{position:absolute;z-index:1;width:156px;height:156px;border-color:#60dcf644;box-shadow:0 0 0 25px #5fe7fa09,0 0 0 60px #5fe7fa06,0 0 40px #5fe7fa22;background:#0c223bb8}
+    .overview-digital-logo .dash-shield svg{position:absolute;top:19px;width:23px;height:23px;opacity:.78}
+    .overview-letters{position:relative;z-index:3;color:#e8fbff;font-family:"Space Grotesk",sans-serif;font-size:52px;font-weight:700;letter-spacing:.08em;padding-left:.08em;line-height:1;text-shadow:0 0 8px #5ce7f4,0 0 30px #298bef;animation:overviewGlow 3.2s ease-in-out infinite}
+    .overview-binary{position:absolute;z-index:2;left:-110%;width:320%;white-space:nowrap;font-family:monospace;font-size:11px;font-weight:700;letter-spacing:.18em;color:#72f0fa99;text-shadow:0 0 9px #5ce7f4;pointer-events:none;animation:overviewData 9s linear infinite}
+    .overview-binary-top{top:26%;animation-duration:11s}.overview-binary-middle{top:49%;opacity:.42;animation-duration:8s;animation-direction:reverse}.overview-binary-bottom{top:73%;animation-duration:13s}
+    .overview-scan{position:absolute;z-index:4;left:10%;right:10%;top:-12%;height:32px;background:linear-gradient(180deg,transparent,#70eff515 55%,#89f7ff9c 95%,transparent);filter:drop-shadow(0 0 9px #5ce7f4);pointer-events:none;animation:overviewScan 4.5s linear infinite}
+    @keyframes overviewData{to{transform:translateX(50%)}}@keyframes overviewScan{to{top:110%}}@keyframes overviewGlow{50%{text-shadow:0 0 14px #a3ffff,0 0 40px #3faeff}}
+    @media(prefers-reduced-motion:reduce){.overview-letters,.overview-binary,.overview-scan{animation:none}.overview-scan{display:none}}
+    /* NEXA AI — mascotte cyber */
+    #nexa-ai{position:relative;overflow:hidden;background:radial-gradient(circle at 72% 45%,#123763 0%,#0b1933 37%,#070c1b 75%);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:100px 0}
+    #nexa-ai:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#5ce7f40b 1px,transparent 1px),linear-gradient(90deg,#5ce7f40b 1px,transparent 1px);background-size:48px 48px;pointer-events:none}
+    .nexa-layout{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}.nexa-copy{max-width:570px}.nexa-kicker{color:#5ce7f4;letter-spacing:.25em;font-size:12px;font-weight:700;text-transform:uppercase}.nexa-copy h2{font-size:clamp(48px,6vw,78px);letter-spacing:-.06em;line-height:1.05;margin:18px 0}.nexa-copy h2 span{color:#5ce7f4}.nexa-copy>p{color:#b3c8dc;line-height:1.8;font-size:16px}.nexa-features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:32px 0}.nexa-feature{padding:18px 14px;border:1px solid #55dff33b;background:#1229449c;border-radius:14px;transition:transform .25s,border-color .25s}.nexa-feature:hover{transform:translateY(-6px);border-color:#5ce7f4}.nexa-feature svg{width:23px;height:23px;color:#5ce7f4}.nexa-feature h3{font-size:14px;margin:13px 0 7px}.nexa-feature p{color:#9eb7ce;font-size:11px;line-height:1.5;margin:0}.nexa-actions{display:flex;gap:12px;flex-wrap:wrap}.nexa-avatar-wrap{display:grid;place-items:center;min-height:510px;position:relative}.nexa-orbit{position:absolute;width:min(440px,90%);aspect-ratio:1;border-radius:50%;border:1px solid #56dff35c;box-shadow:0 0 35px #26cffa25,inset 0 0 36px #26cffa1a;animation:nexaSpin 18s linear infinite}.nexa-orbit:before,.nexa-orbit:after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:#72faff;box-shadow:0 0 23px #5ce7f4;top:50%;left:-6px}.nexa-orbit:after{left:auto;right:-6px}.nexa-orbit.inner{width:min(355px,72%);border-style:dashed;border-color:#518ffb88;animation-direction:reverse;animation-duration:13s}.nexa-avatar{position:relative;width:290px;height:340px;display:grid;place-items:center;animation:nexaFloat 5s ease-in-out infinite;filter:drop-shadow(0 0 28px #15c9fa88)}.nexa-avatar svg{width:100%;height:100%}.nexa-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.nexa-avatar img:not([hidden]) + svg{display:none}.nexa-chat{position:relative;margin:30px auto 0;width:min(1180px,calc(100% - 48px));max-width:700px;background:#0a1b30;border:1px solid #5ce7f477;border-radius:18px;box-shadow:0 18px 55px #0007;overflow:hidden}.nexa-chat[hidden]{display:none}.nexa-chat-head{display:flex;align-items:center;justify-content:space-between;padding:15px 20px;color:#5ce7f4;font-weight:700;border-bottom:1px solid #5ce7f433}.nexa-chat-head button{border:0;background:transparent;color:white}.nexa-messages{height:200px;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:10px}.nexa-message{align-self:flex-start;max-width:85%;background:#18334e;padding:10px 13px;border-radius:12px;color:#eaf8ff;font-size:13px;line-height:1.5}.nexa-message.user{align-self:flex-end;background:#165a81}.nexa-input{display:flex;border-top:1px solid #5ce7f433}.nexa-input input{flex:1;min-width:0;padding:15px;background:#091629;border:0;color:white}.nexa-input button{border:0;background:#5ce7f4;color:#07132b;padding:0 19px;font-weight:700}@keyframes nexaSpin{to{transform:rotate(360deg)}}@keyframes nexaFloat{50%{transform:translateY(-18px)}}@media(max-width:800px){.nexa-layout{grid-template-columns:1fr;gap:5px}.nexa-avatar-wrap{min-height:410px;grid-row:1}.nexa-avatar{width:230px;height:270px}#nexa-ai{padding:70px 0}}@media(max-width:480px){.nexa-features{grid-template-columns:1fr}.nexa-feature{display:grid;grid-template-columns:30px 1fr;column-gap:10px}.nexa-feature h3{margin:0}.nexa-feature p{grid-column:2}.nexa-avatar-wrap{min-height:320px}.nexa-orbit{width:300px}.nexa-orbit.inner{width:240px}}
+    .nexa-avatar{cursor:pointer}.nexa-avatar:focus-visible{outline:2px solid #5ce7f4;outline-offset:8px;border-radius:18px}.nexa-avatar-tooltip{position:absolute;z-index:4;left:50%;bottom:calc(100% + 10px);width:max-content;max-width:min(250px,80vw);padding:10px 14px;border:1px solid #5ce7f477;border-radius:12px;background:#0a1b30;color:#eaf8ff;box-shadow:0 10px 30px #0008;font-size:13px;line-height:1.45;text-align:center;transform:translateX(-50%);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .18s ease,visibility .18s ease}.nexa-avatar-tooltip:after{content:"";position:absolute;top:100%;left:50%;width:9px;height:9px;background:#0a1b30;border-right:1px solid #5ce7f477;border-bottom:1px solid #5ce7f477;transform:translate(-50%,-50%) rotate(45deg)}.nexa-avatar:hover .nexa-avatar-tooltip,.nexa-avatar:focus-visible .nexa-avatar-tooltip,.nexa-avatar.tooltip-selected .nexa-avatar-tooltip,.nexa-avatar:focus-within .nexa-avatar-tooltip{opacity:1;visibility:visible;pointer-events:auto}.nexa-avatar-tooltip{cursor:pointer}.nexa-avatar-tooltip:focus-visible{outline:2px solid #5ce7f4;outline-offset:3px}
+    /* Subtle motion is confined to the selected portrait. */
+    .nexa-face-motion{position:absolute;inset:0;transform-origin:50% 48%;will-change:transform;transition:transform .32s ease-out}
+    .nexa-face-motion .nexa-eye-plane{position:absolute;width:100%;aspect-ratio:1;top:50%;left:0;transform:translateY(-50%);pointer-events:none}
+    .nexa-eye{position:absolute;top:38.1%;width:8%;height:4.8%;overflow:hidden;border-radius:48%;pointer-events:none}
+    .nexa-eye.left{left:35%}.nexa-eye.right{left:58%}
+    .nexa-eye .nexa-pupil{position:absolute;left:50%;top:48%;width:39%;height:82%;border-radius:50%;background:radial-gradient(circle at 45% 45%,#ccffff 0 10%,#55eaff 22%,#1176f6 48%,#043365 75%,transparent 85%);box-shadow:0 0 5px 2px #26bfffaa;transform:translate(calc(-50% + var(--gaze-x,0px)),calc(-50% + var(--gaze-y,0px)));transition:transform .22s ease-out;opacity:.8}
+    .nexa-eye:after{content:"";position:absolute;inset:-2px;background:linear-gradient(180deg,#283246 5%,#667185 58%,#263449 100%);border-bottom:1px solid #8cc9ee;transform:translateY(-105%);border-radius:0 0 50% 50%}
+    .nexa-face-motion.blink .nexa-eye:after{animation:nexaBlink .24s ease-in-out}
+    @keyframes nexaBlink{0%,100%{transform:translateY(-105%)}48%,58%{transform:translateY(0)}}
+    @media(prefers-reduced-motion:reduce){.nexa-face-motion,.nexa-eye .nexa-pupil{transition:none}.nexa-face-motion.blink .nexa-eye:after{animation:none}}
+    /* HCD Assistant — styles isolés du reste du site */
+    #hcd-assistant{position:fixed;right:20px;bottom:20px;z-index:9999;color:#001122;font-family:"Inter",sans-serif;--hcd-blue:#00d4ff;--hcd-dark:#08111f}
+    #hcd-assistant *{box-sizing:border-box}
+    #hcd-assistant .mascot{width:180px;height:180px;position:relative;cursor:pointer;border:0;background:transparent;padding:0;display:block;animation:hcdFloat 4s ease-in-out infinite}
+    #hcd-assistant .mane{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#00ffff,#008cff,#002040);overflow:hidden;box-shadow:0 0 30px #00ffff,0 0 80px #00ccff,0 0 120px #008cff}
+    #hcd-assistant .mane::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(120deg,transparent 0,transparent 12px,rgba(0,255,255,.9) 14px,transparent 18px);animation:hcdFiberFlow 5s linear infinite}
+    #hcd-assistant .circuit{position:absolute;height:3px;background:#00ffff;box-shadow:0 0 15px #00ffff;transform:none}
+    #hcd-assistant .c1{top:40px;left:25px;width:130px;animation:hcdPulse 2s infinite}
+    #hcd-assistant .c2{top:80px;left:35px;width:110px;animation:hcdPulse 3s infinite}
+    #hcd-assistant .c3{top:120px;left:20px;width:140px;animation:hcdPulse 2.5s infinite}
+    #hcd-assistant .face{position:absolute;width:120px;height:120px;left:30px;top:30px;border-radius:50%;background:#082040}
+    #hcd-assistant .eye{width:12px;height:12px;background:#00ffff;border-radius:50%;position:absolute;top:40px;box-shadow:0 0 10px #00ffff}
+    #hcd-assistant .eye.left{left:35px}#hcd-assistant .eye.right{right:35px}
+    #hcd-assistant .nose{width:14px;height:8px;background:white;border-radius:10px;position:absolute;left:53px;top:62px}
+    #hcd-assistant .paw{width:22px;height:22px;background:#00bfff;border-radius:50%;position:absolute;bottom:-12px}
+    #hcd-assistant .paw.left{left:25px}#hcd-assistant .paw.right{right:25px}
+    #hcd-assistant .logo-hcd{position:absolute;left:40px;top:82px;width:40px;height:40px;border-radius:50%;background:#00ffff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:bold;color:#001122;box-shadow:0 0 15px #00ffff,0 0 35px #00ccff;animation:hcdLogoPulse 2s infinite}
+    #hcd-assistant .speech{position:absolute;bottom:200px;right:0;width:190px;background:white;padding:12px;border-radius:15px;font-size:14px;line-height:1.4;box-shadow:0 0 20px rgba(0,212,255,.5);animation:hcdPulseBubble 3s infinite}
+    #hcd-assistant .chat-btn{width:180px;margin-top:8px;border:none;padding:12px;background:#00d4ff;border-radius:10px;font-weight:bold;cursor:pointer;color:#001122}
+    #hcd-assistant #chatbox{position:absolute;bottom:260px;right:0;width:360px;height:500px;max-height:min(500px,calc(100vh - 90px));display:flex;flex-direction:column;overflow:hidden;border-radius:15px;background:#07111f;border:1px solid #00ffff;box-shadow:0 0 30px #00ccff}
+    #hcd-assistant #chatbox[hidden]{display:none}
+    #hcd-assistant .chat-header{background:#00d4ff;padding:15px;font-weight:bold;color:#001122}
+    #hcd-assistant .messages{flex:1;min-height:0;overflow-y:auto;padding:15px;color:white;font-size:14px;line-height:1.5}
+    #hcd-assistant .bot-message,#hcd-assistant .user-message{padding:12px;border-radius:12px;margin-bottom:10px;overflow-wrap:anywhere}
+    #hcd-assistant .bot-message{background:#13253d}#hcd-assistant .user-message{background:#0057ff;text-align:right}
+    #hcd-assistant .input-area{display:flex;min-height:50px}
+    #hcd-assistant .input-area input{flex:1;min-width:0;padding:12px;border:none;background:#08111f;color:white;font-size:14px}
+    #hcd-assistant .input-area input::placeholder{color:#a9bad0}
+    #hcd-assistant .input-area button{width:70px;border:none;background:#00d4ff;cursor:pointer;color:#001122;font-size:20px}
+    @keyframes hcdFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+    @keyframes hcdFiberFlow{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+    @keyframes hcdPulse{0%,100%{opacity:.4}50%{opacity:1}}
+    @keyframes hcdLogoPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+    @keyframes hcdPulseBubble{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+    @media(max-width:480px){#hcd-assistant{right:12px;bottom:12px}#hcd-assistant #chatbox{width:min(360px,calc(100vw - 24px));bottom:245px}}
+    @media(prefers-reduced-motion:reduce){#hcd-assistant *,#hcd-assistant *::before{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+    /* Cyber status labels: stepped analysis reveal, scan sweep and restrained live glow. */
+    .visual-pill.pill-one,.visual-pill.pill-two{isolation:isolate;overflow:hidden;animation:cyberPillPulse 4.8s ease-in-out infinite}
+    .visual-pill.pill-two{animation-delay:1.1s}
+    .visual-pill.pill-one::after,.visual-pill.pill-two::after{content:"";position:absolute;z-index:2;inset:0 auto 0 -35%;width:26%;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(114,244,255,.18),rgba(171,251,255,.42),transparent);transform:skewX(-18deg);animation:cyberPillScan 5.6s ease-in-out infinite}
+    .visual-pill.pill-two::after{animation-delay:1.1s}
+    .cyber-status-text{display:inline-block;white-space:nowrap;vertical-align:baseline;animation:cyberTextDecode 1.45s steps(23,end) both,cyberTextFlicker 6.2s steps(1,end) 1.45s infinite}
+    .pill-two .cyber-status-text{animation:cyberTextDecode 1.2s steps(17,end) .4s both,cyberTextFlicker 6.8s steps(1,end) 1.6s infinite}
+    @keyframes cyberTextDecode{from{clip-path:inset(0 100% 0 0);filter:brightness(1.7)}to{clip-path:inset(0 0 0 0);filter:brightness(1)}}
+    @keyframes cyberTextFlicker{0%,94%,96%,98%,100%{opacity:1}95%,97%{opacity:.82}}
+    @keyframes cyberPillScan{0%,12%{left:-35%;opacity:0}18%{opacity:1}52%,100%{left:115%;opacity:0}}
+    @keyframes cyberPillPulse{0%,100%{box-shadow:0 10px 30px #0004,0 0 0 rgba(92,231,244,0)}50%{box-shadow:0 10px 30px #0004,0 0 15px rgba(92,231,244,.22)}}
+    @media(prefers-reduced-motion:reduce){.visual-pill.pill-one,.visual-pill.pill-two,.cyber-status-text,.visual-pill.pill-one::after,.visual-pill.pill-two::after{animation:none!important}.cyber-status-text{clip-path:none;filter:none}.visual-pill.pill-one::after,.visual-pill.pill-two::after{display:none}}
+    .hcd-slogan{border-bottom:1px solid var(--line);background:linear-gradient(90deg,rgba(92,231,244,.09),rgba(88,138,255,.09));padding:18px 0;overflow:hidden}
+    .hcd-slogan-track{display:flex;width:max-content;animation:hcdSloganScroll 32s linear infinite}
+    .hcd-slogan p{flex:none;margin:0;padding-right:48px;white-space:nowrap;color:var(--cyan);font-family:"Space Grotesk",sans-serif;font-size:12px;font-weight:700;letter-spacing:.11em;line-height:1.9}
+    @keyframes hcdSloganScroll{to{transform:translateX(-50%)}}
+    @media(prefers-reduced-motion:reduce){.hcd-slogan-track{animation:none}.hcd-slogan{overflow-x:auto}}
+  </style>
+  <script src="/_sdk/86a2694477808850.data_sdk.js" type="text/javascript" integrity="sha512-jqTUOfZarcHGozuXlEKn6FFKWcllUA29mlhMpHgOXiOBDh14I0Izwk2TdrTk8ra+S/5+XeFTdnJk0elL4XrVOg=="></script>
+  <script src="/_sdk/199300a63196ee8e.editing_sdk.js" type="text/javascript" integrity="sha512-2RCpjOyDDe00Ws9FaZqGQz8ud+6nuI5+M8wZV9zsem2VaLQzlWbV1czaE8Hc2yIUfl3LyALTq6p6sCUvMQmmwQ=="></script>
+  <script src="/_sdk/f029cb49dcb201f1.resizing_sdk.js" type="text/javascript" integrity="sha512-tD4B1KpcKEqZPFPQ+lW+LqYPL6GwSdg6BArSb366yCuHcnkChoDswQNORBNYhvZq8BF+0HgF6DAHi6KUvTur4w=="></script>
+ <style>@font-face{font-family:'YAHO2sjPCSM,0';src:url('https://font-public.canva.com/YAHO2sjPCSM/0/3fb31350-6b29-498f-99fa-82faed1889b81364.c42bac39-1797-4373-ba9b-8fcf2d496ddc.woff2') format('woff2'),url('https://font-public.canva.com/YAHO2sjPCSM/0/d1d62c434f4e4060b2869f3df23e153e12026066.92d77f0aae2a568acb44163715c3baef.woff') format('woff'),url('https://font-public.canva.com/YAHO2sjPCSM/0/d1d62c434f4e4060b2869f3df23e153e12026066.ee04978cad53e23b53bcac0e75fd3fe7.otf') format('opentype');font-weight:600;font-style:normal;font-display:swap}@font-face{font-family:'YAHO2sjPCSM,0';src:url('https://font-public.canva.com/YAHO2sjPCSM/0/d75f541f-c8a0-4772-926e-de13e9baed5b2901.17d5cc3f-d09b-434c-8226-a3c084177660.woff2') format('woff2'),url('https://font-public.canva.com/YAHO2sjPCSM/0/aee1830476ca4ae9988038c1e039607f54016097.1886ac659ed1571a5deecd5f961c750a.woff') format('woff'),url('https://font-public.canva.com/YAHO2sjPCSM/0/aee1830476ca4ae9988038c1e039607f54016097.c54d62e1aa1f931bf03ef7a9dc81addf.otf') format('opentype');font-weight:500;font-style:normal;font-display:swap}@font-face{font-family:'YAHO2sjPCSM,0';src:url('https://font-public.canva.com/YAHO2sjPCSM/0/f12b53fb-d48f-4880-8ab1-2294eda1c6c82851.80375d99-97f8-44e1-a051-1a9b3c1d5c5c.woff2') format('woff2'),url('https://font-public.canva.com/YAHO2sjPCSM/0/2955b155c6864907be6b008ee78fc5bf17271990.d196e067938132772cf908dd3d81a646.woff') format('woff'),url('https://font-public.canva.com/YAHO2sjPCSM/0/2955b155c6864907be6b008ee78fc5bf17271990.659a9ffdf7646ffcd2a21be658c16aa4.otf') format('opentype');font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:'YAHO2sjPCSM,0';src:url('https://font-public.canva.com/YAHO2sjPCSM/0/9b798611-2664-45b4-b268-071dfac935155587.7654398b-2051-4ba5-aef5-9dfa1db53e09.woff2') format('woff2'),url('https://font-public.canva.com/YAHO2sjPCSM/0/2ebbfb3523f84e3cb7bb11d7732a7b0856516092.65fbdc4cb847ce5fefe15f21c9f9fbce.woff') format('woff'),url('https://font-public.canva.com/YAHO2sjPCSM/0/2ebbfb3523f84e3cb7bb11d7732a7b0856516092.f6a2ac0f650ab4a5bd113051fc59b6ec.otf') format('opentype');font-weight:700;font-style:normal;font-display:swap}@font-face{font-family:'YAHO2sjPCSM,0';src:url('https://font-public.canva.com/YAHO2sjPCSM/0/05f0b0c9-dc0e-4001-921c-bb2b4c9a66ba1140.973d9358-7820-48f2-b5c7-88ee302c196b.woff2') format('woff2'),url('https://font-public.canva.com/YAHO2sjPCSM/0/7716388430f74e9fbb3bfe7eeca83a0015667894.bec77e5f7f05981dea6e346bd0f60f83.woff') format('woff'),url('https://font-public.canva.com/YAHO2sjPCSM/0/7716388430f74e9fbb3bfe7eeca83a0015667894.21bba9af166985f8e835ec8a06a110c0.otf') format('opentype');font-weight:300;font-style:normal;font-display:swap}</style></head>
+ <body>
+  <header class="site-header canva-header">
+   <div class="container header-inner">
+    <a href="#accueil" class="brand canva-link" aria-label="Horizon Cyber Defense, retour à l’accueil"> <span class="brand-mark" aria-hidden="true"> 
+      <svg class="hcd-emblem" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+       <path d="M32 3 55 12v18c0 15-9 25-23 31C18 55 9 45 9 30V12Z" fill="#0c2038" stroke="#73e8f2" stroke-width="2" /><path d="M32 8 50 15v15c0 11-7 20-18 25-11-5-18-14-18-25V15Z" fill="none" stroke="#618fff" stroke-width=".8" opacity=".65" /><path d="M15 23h-7m7 18h-6m40-18h7m-7 18h6" stroke="#5ce7f4" stroke-width="1.5" stroke-linecap="round" /><circle cx="8" cy="23" r="2" fill="#5ce7f4" /><circle cx="56" cy="41" r="2" fill="#5ce7f4" /><text x="32" y="37" text-anchor="middle" fill="#e5fbff" font-family="Space Grotesk, sans-serif" font-size="17" font-weight="700" letter-spacing="-1.5">HCD</text><path d="M23 42h18" stroke="#5ce7f4" stroke-width="1.5" />
+      </svg> 
+     </span><span class="brand-name">HORIZON <span>CYBER DEFENSE</span></span> </a>
+    <nav id="main-nav" class="nav-links canva-menu" aria-label="Navigation principale">
+     <a href="#expertises" class="canva-link">Expertises</a><a href="#pourquoi" class="canva-link">Pourquoi nous</a><a href="#portfolio" class="canva-link">Portfolio</a><a href="#contact" class="canva-link">Contact</a>
+    </nav>
+    <a href="#contact" class="nav-cta canva-button">Audit Gratuit <i data-lucide="arrow-up-right" style="width:14px;height:14px"></i></a> <button id="theme-toggle" class="theme-toggle canva-button" type="button" aria-label="Activer le thème clair" aria-pressed="false"><i data-lucide="sun"></i><span class="theme-label">Mode clair</span></button> <button id="language-toggle" class="language-toggle canva-button" type="button" aria-label="Switch to English" aria-pressed="false"><span class="active">FR</span><span class="divider">/</span><span>EN</span></button> <button id="menu-toggle" class="menu-toggle canva-button" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav"><i data-lucide="menu"></i></button>
+   </div>
+  </header>
+  <main>
+   <section id="accueil" class="hero canva-section">
+    <div class="container hero-inner">
+     <div>
+      <div class="eyebrow canva-tag">Votre partenaire en cybersécurité</div>
+      <h1 id="hero-title" class="canva-text">Horizon
+       <br>
+       <span>Cyber Defense</span></h1>
+      <p class="hero-sub canva-text">Sécurisez votre activité.
+       <br>
+       Anticipez les cybermenaces.</p>
+      <p class="hero-desc canva-text">De l’audit à la surveillance continue, nous protégeons vos infrastructures et accompagnons votre transformation numérique avec exigence.</p>
+      <div class="hero-actions">
+       <a href="#contact" class="btn-primary canva-button">Audit Gratuit <i data-lucide="arrow-up-right" style="width:17px;height:17px"></i></a><a href="#expertises" class="btn-outline canva-button">Découvrir nos services <i data-lucide="arrow-right" style="width:16px;height:16px"></i></a>
+      </div>
+      <div class="hero-stats">
+       <div class="stat canva-tag">
+        <i data-lucide="activity"></i>24/7 Monitoring
+       </div>
+       <div class="stat canva-tag">
+        <i data-lucide="shield-check"></i>SOC / SIEM
+       </div>
+       <div class="stat canva-tag">
+        <i data-lucide="cloud"></i>Azure Cloud
+       </div>
+      </div>
+     </div>
+     <div class="visual" aria-label="Visualisation radar animée autour du monogramme HCD">
+      <div class="orbit-outer">
+       <div class="radar-ring"></div>
+       <div class="radar-sweep"></div>
+       <div class="circuit c1"></div>
+       <div class="circuit c2"></div>
+       <div class="circuit c3"></div>
+       <span class="node n1"></span><span class="node n2"></span><span class="node n3"></span><span class="particle p1"></span><span class="particle p2"></span><span class="particle p3"></span><span class="particle p4"></span>
+       <div class="logo-core">
+        <svg class="hcd-emblem" viewBox="0 0 64 64" role="img" aria-label="Logo HCD, bouclier technologique" xmlns="http://www.w3.org/2000/svg">
+         <path d="M32 3 55 12v18c0 15-9 25-23 31C18 55 9 45 9 30V12Z" fill="#0c2038" stroke="#73e8f2" stroke-width="2" /><path d="M32 8 50 15v15c0 11-7 20-18 25-11-5-18-14-18-25V15Z" fill="none" stroke="#618fff" stroke-width=".8" opacity=".65" /><path d="M15 23h-7m7 18h-6m40-18h7m-7 18h6" stroke="#5ce7f4" stroke-width="1.5" stroke-linecap="round" /><circle cx="8" cy="23" r="2" fill="#5ce7f4" /><circle cx="56" cy="41" r="2" fill="#5ce7f4" /><text x="32" y="37" text-anchor="middle" fill="#e5fbff" font-family="Space Grotesk, sans-serif" font-size="17" font-weight="700" letter-spacing="-1.5">HCD</text><path d="M23 42h18" stroke="#5ce7f4" stroke-width="1.5" />
+        </svg>
+        <span class="logo-caption">HORIZON CYBER DEFENSE</span>
+       </div>
+      </div>
+      <div class="visual-pill pill-one">
+       <strong>●</strong> <span class="cyber-status-text canva-text">THREAT DETECTION ACTIVE</span>
+      </div>
+      <div class="visual-pill pill-two">
+       <strong>✓</strong> <span class="cyber-status-text canva-text">SYSTEMS PROTECTED</span>
+      </div>
+     </div>
+    </div>
+   </section>
+   <section id="hcd-slogan" class="hcd-slogan canva-section" aria-label="Slogan Horizon Cyber Defense">
+    <div class="hcd-slogan-track">
+     <p class="canva-text">⚡ ANTICIPER LES MENACES • PROTÉGER LES DONNÉES • SÉCURISER LE CLOUD • SURVEILLER LES RÉSEAUX • ANALYSER LES RISQUES • RÉPONDRE AUX INCIDENTS • HORIZON CYBER DEFENSE ⚡</p>
+     <p class="canva-text" aria-hidden="true">⚡ ANTICIPER LES MENACES • PROTÉGER LES DONNÉES • SÉCURISER LE CLOUD • SURVEILLER LES RÉSEAUX • ANALYSER LES RISQUES • RÉPONDRE AUX INCIDENTS • HORIZON CYBER DEFENSE ⚡</p>
+    </div>
+   </section>
+   <section id="expertises" class="content-section canva-section">
+    <div class="container">
+     <div class="section-top">
+      <div class="section-kicker">01 / Nos expertises</div>
+      <h2 class="section-title">Une défense à <span class="gradient-text">360°.</span></h2>
+      <p class="section-copy">Des compétences complémentaires pour identifier les risques, renforcer votre environnement et garder une longueur d’avance.</p>
+     </div>
+     <div class="expertise-grid">
+      <article class="glass-card expertise-card canva-card">
+       <span class="card-corner">01</span>
+       <div class="icon-box">
+        <i data-lucide="scan-search"></i>
+       </div>
+       <h3>Audit Cybersécurité</h3>
+       <p>Évaluez votre posture de sécurité et identifiez les priorités d’action.</p>
+      </article>
+      <article class="glass-card expertise-card canva-card">
+       <span class="card-corner">02</span>
+       <div class="icon-box">
+        <i data-lucide="bug"></i>
+       </div>
+       <h3>Gestion des Vulnérabilités</h3>
+       <p>Détectez, hiérarchisez et corrigez les failles avant leur exploitation.</p>
+      </article>
+      <article class="glass-card expertise-card canva-card">
+       <span class="card-corner">03</span>
+       <div class="icon-box">
+        <i data-lucide="radar"></i>
+       </div>
+       <h3>SOC / SIEM</h3>
+       <p>Centralisez les signaux et améliorez la détection des incidents.</p>
+      </article>
+      <article class="glass-card expertise-card canva-card">
+       <span class="card-corner">04</span>
+       <div class="icon-box">
+        <i data-lucide="blocks"></i>
+       </div>
+       <h3>Microsoft 365</h3>
+       <p>Protégez la collaboration, les identités et les données de vos équipes.</p>
+      </article>
+      <article class="glass-card expertise-card canva-card">
+       <span class="card-corner">05</span>
+       <div class="icon-box">
+        <i data-lucide="cloud-cog"></i>
+       </div>
+       <h3>Azure &amp; Azure Arc</h3>
+       <p>Unifiez la gouvernance et la sécurité de vos environnements hybrides.</p>
+      </article>
+      <article class="glass-card expertise-card canva-card">
+       <span class="card-corner">06</span>
+       <div class="icon-box">
+        <i data-lucide="server"></i>
+       </div>
+       <h3>Hyper-V</h3>
+       <p>Consolidez et sécurisez vos infrastructures virtualisées.</p>
+      </article>
+      <article class="glass-card expertise-card canva-card">
+       <span class="card-corner">07</span>
+       <div class="icon-box">
+        <i data-lucide="layers-3"></i>
+       </div>
+       <h3>VMware</h3>
+       <p>Optimisez la résilience de vos plateformes et charges de travail.</p>
+      </article>
+      <article class="glass-card expertise-card canva-card">
+       <span class="card-corner">08</span>
+       <div class="icon-box">
+        <i data-lucide="network"></i>
+       </div>
+       <h3>Sécurité Réseau</h3>
+       <p>Maîtrisez les flux et renforcez chaque point d’accès à votre système.</p>
+      </article>
+      <article class="glass-card expertise-card canva-card">
+       <span class="card-corner">09</span>
+       <div class="icon-box">
+        <i data-lucide="graduation-cap"></i>
+       </div>
+       <h3>Sensibilisation Cyber</h3>
+       <p>Faites de vos collaborateurs votre première ligne de défense.</p>
+      </article>
+     </div>
+    </div>
+   </section>
+   <section id="pourquoi" class="content-section why canva-section">
+    <div class="container why-grid">
+     <div class="why-panel canva-panel" aria-label="Illustration d’un tableau de surveillance de sécurité">
+      <div class="dashboard-head">
+       <span>HCD / SECURITY OVERVIEW</span><span class="live-dot">LIVE STATUS</span>
+      </div>
+      <div class="dash-body">
+       <div id="overview-digital-logo" class="overview-digital-logo" role="img" aria-label="Logo HCD avec animation d’analyse numérique">
+        <div class="overview-binary overview-binary-top" aria-hidden="true">01010101 · 01010101 · 01010101 · 01010101</div>
+        <div class="overview-binary overview-binary-middle" aria-hidden="true">01010101 · 01010101 · 01010101 · 01010101</div>
+        <div class="overview-binary overview-binary-bottom" aria-hidden="true">01010101 · 01010101 · 01010101 · 01010101</div>
+        <div class="dash-shield" aria-hidden="true">
+         <i data-lucide="shield-check"></i>
+        </div>
+        <span class="overview-letters" aria-hidden="true">HCD</span> <span class="overview-scan" aria-hidden="true"></span>
+       </div>
+      </div>
+      <div class="dash-bottom">
+       <div class="dash-metric">
+        VISIBILITÉ<strong>360°</strong>
+       </div>
+       <div class="dash-metric">
+        SURVEILLANCE<strong>24/7</strong>
+       </div>
+       <div class="dash-metric">
+        APPROCHE<strong>PROACTIVE</strong>
+       </div>
+      </div>
+     </div>
+     <div>
+      <div class="section-kicker">02 / Pourquoi nous choisir</div>
+      <h2 class="section-title" style="text-align:start;direction:ltr;letter-spacing:-0.05em;font-size:52px;line-height:1.1;line-height:round(down, 1.1em, 1px);font-family:'YAHO2sjPCSM,0'"><canva-richtext style="display:contents"><span style="color:#eff7ff"><span style="font-weight:700;font-kerning:normal">Votr</span><span style="font-weight:700;font-kerning:normal">e sécurité,</span></span> 
+        <br> 
+        <span style="color:#83f4f3"><span style="color:transparent;background-image:linear-gradient(100deg, rgba(131,244,243,1), rgba(106,168,255,1), rgba(187,141,255,1));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;display:inline-block;font-weight:700;font-kerning:normal">notre priorité.</span></span></canva-richtext></h2>
+      <p class="section-copy">Une approche humaine et technique pour transformer la complexité cyber en décisions claires.</p>
+      <div class="why-list">
+       <div class="why-item">
+        <div class="icon-box">
+         <i data-lucide="cloud"></i>
+        </div>
+        <div>
+         <h3>Expertise Cloud</h3>
+         <p>Une maîtrise des environnements hybrides et des technologies Microsoft.</p>
+        </div>
+       </div>
+       <div class="why-item">
+        <div class="icon-box">
+         <i data-lucide="eye"></i>
+        </div>
+        <div>
+         <h3>Surveillance Continue</h3>
+         <p>Une vigilance permanente pour mieux détecter et réagir.</p>
+        </div>
+       </div>
+       <div class="why-item">
+        <div class="icon-box">
+         <i data-lucide="lock-keyhole"></i>
+        </div>
+        <div>
+         <h3>Protection des Données</h3>
+         <p>Des mesures adaptées pour préserver vos informations essentielles.</p>
+        </div>
+       </div>
+       <div class="why-item">
+        <div class="icon-box">
+         <i data-lucide="handshake"></i>
+        </div>
+        <div>
+         <h3>Accompagnement PME et Collectivités</h3>
+         <p>Des solutions pragmatiques ajustées à vos enjeux et à vos ressources.</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   <section id="portfolio" class="content-section canva-section">
+    <div class="container">
+     <div class="section-top">
+      <div class="section-kicker">03 / Portfolio</div>
+      <h2 class="section-title">Nos domaines <span class="gradient-text">d’intervention.</span></h2>
+      <p class="section-copy">Un aperçu des technologies et environnements au cœur de nos missions.</p>
+     </div>
+     <div class="portfolio-grid">
+      <article class="glass-card portfolio-card canva-card">
+       <span class="project-number">PROJET / 01</span>
+       <div>
+        <div class="icon-box">
+         <i data-lucide="cloud"></i>
+        </div>
+        <h3>Azure Arc</h3>
+        <p>Gouvernance et visibilité des ressources hybrides.</p>
+       </div>
+       <span class="project-arrow"><i data-lucide="arrow-up-right"></i></span>
+      </article>
+      <article class="glass-card portfolio-card canva-card">
+       <span class="project-number">PROJET / 02</span>
+       <div>
+        <div class="icon-box">
+         <i data-lucide="server"></i>
+        </div>
+        <h3>Hyper-V</h3>
+        <p>Architecture et sécurisation de la virtualisation.</p>
+       </div>
+       <span class="project-arrow"><i data-lucide="arrow-up-right"></i></span>
+      </article>
+      <article class="glass-card portfolio-card canva-card">
+       <span class="project-number">PROJET / 03</span>
+       <div>
+        <div class="icon-box">
+         <i data-lucide="layers"></i>
+        </div>
+        <h3>VMware</h3>
+        <p>Résilience des infrastructures virtualisées.</p>
+       </div>
+       <span class="project-arrow"><i data-lucide="arrow-up-right"></i></span>
+      </article>
+      <article class="glass-card portfolio-card canva-card">
+       <span class="project-number">PROJET / 04</span>
+       <div>
+        <div class="icon-box">
+         <i data-lucide="workflow"></i>
+        </div>
+        <h3>Wireshark</h3>
+        <p>Analyse des flux réseau et investigation technique.</p>
+       </div>
+       <span class="project-arrow"><i data-lucide="arrow-up-right"></i></span>
+      </article>
+      <article class="glass-card portfolio-card canva-card">
+       <span class="project-number">PROJET / 05</span>
+       <div>
+        <div class="icon-box">
+         <i data-lucide="activity"></i>
+        </div>
+        <h3>SOC Lab</h3>
+        <p>Expérimentation et amélioration de la détection.</p>
+       </div>
+       <span class="project-arrow"><i data-lucide="arrow-up-right"></i></span>
+      </article>
+      <article class="glass-card portfolio-card canva-card">
+       <span class="project-number">PROJET / 06</span>
+       <div>
+        <div class="icon-box">
+         <i data-lucide="shield-alert"></i>
+        </div>
+        <h3>Microsoft Sentinel</h3>
+        <p>Corrélation des événements et réponse aux menaces.</p>
+       </div>
+       <span class="project-arrow"><i data-lucide="arrow-up-right"></i></span>
+      </article>
+     </div>
+    </div>
+   </section>
+   <section id="nexa-ai" class="canva-section" aria-labelledby="nexa-title">
+    <div class="container nexa-layout">
+     <div class="nexa-copy">
+      <span class="nexa-kicker canva-tag">✦ Votre alliée cyber intelligente</span>
+      <h2 id="nexa-title" style="color:#5ce7f4;letter-spacing:-0.06em;font-size:78px;line-height:1.05;line-height:round(down, 1.05em, 1px);font-family:'YAHO2sjPCSM,0'"><canva-richtext style="display:contents"><span style="color:#eff7ff;font-weight:700;font-kerning:normal">Rencontrez</span><span style="white-space:pre-wrap;color:#eff7ff;font-weight:700;font-kerning:normal"> </span> 
+        <br> 
+        <span style="text-align:start;direction:ltr"><span style="font-weight:700;font-kerning:normal">HCD </span><span style="font-weight:700;font-kerning:normal">AI</span></span></canva-richtext></h2>
+      <p class="canva-text">La nouvelle mascotte de Horizon Cyber Defense. Une présence futuriste à vos côtés pour comprendre les menaces, éclairer vos décisions et garder une longueur d’avance.</p>
+      <div class="nexa-features">
+       <article class="nexa-feature canva-card">
+        <i data-lucide="shield" aria-hidden="true"></i>
+        <h3>Protection</h3>
+        <p>Une défense pensée pour vos enjeux.</p>
+       </article>
+       <article class="nexa-feature canva-card">
+        <i data-lucide="cpu" aria-hidden="true"></i>
+        <h3>Analyse IA</h3>
+        <p>Des signaux transformés en clarté.</p>
+       </article>
+       <article class="nexa-feature canva-card">
+        <i data-lucide="zap" aria-hidden="true"></i>
+        <h3>Réactivité</h3>
+        <p>La bonne action au bon moment.</p>
+       </article>
+      </div>
+      <div class="nexa-actions">
+       <button type="button" id="nexa-talk" class="btn-primary canva-button" aria-controls="nexa-chat" aria-expanded="false">HCD <i data-lucide="message-circle" aria-hidden="true"></i></button><a href="#expertises" class="btn-outline canva-button">Découvrir HCD <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+      </div>
+     </div>
+     <div class="nexa-avatar-wrap" aria-label="Portrait réaliste de HCD AI animé">
+      <div class="nexa-orbit" aria-hidden="true"></div>
+      <div class="nexa-orbit inner" aria-hidden="true"></div>
+      <div class="nexa-avatar" id="nexa-avatar" role="button" tabindex="0" aria-label="HCD AI : découvrir comment poser une question" aria-describedby="nexa-avatar-tooltip">
+       <span id="nexa-avatar-tooltip" class="nexa-avatar-tooltip canva-button" role="button" tabindex="0" aria-controls="nexa-chat" aria-expanded="false">Questions, notre AI est la pour vous!</span>
+       <div id="nexa-face-motion" class="nexa-face-motion">
+        <img id="nexa-avatar-image" class="canva-image" src="_assets/MAHdRGEAQAw/1" alt="HCD AI, robot humanoïde masculin au visage cybernétique, aux yeux bleus lumineux, aux cheveux bleus électriques, avec écouteurs et armure métallique" loading="lazy">
+        <div class="nexa-eye-plane" aria-hidden="true">
+         <span class="nexa-eye left"><span class="nexa-pupil"></span></span><span class="nexa-eye right"><span class="nexa-pupil"></span></span>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+    <div id="nexa-chat" class="nexa-chat canva-panel" hidden aria-label="Conversation avec HCD AI">
+     <div class="nexa-chat-head canva-header">
+      <span>HCD AI · À votre écoute</span><button id="nexa-close" type="button" class="canva-button" aria-label="Fermer la conversation"><i data-lucide="x"></i></button>
+     </div>
+     <div id="nexa-messages" class="nexa-messages canva-list" role="log" aria-live="polite">
+      <div class="nexa-message canva-text">Bonjour ! Je suis HCD. Posez-moi une question sur la cybersécurité, le cloud ou les services HCD.</div>
+     </div>
+     <form id="nexa-form" class="nexa-input">
+      <label for="nexa-question" class="sr-only">Votre question pour HCD</label><input id="nexa-question" class="canva-input" placeholder="Posez votre question..." autocomplete="off" required><button class="canva-button" type="submit" aria-label="Envoyer la question"><i data-lucide="send"></i></button>
+     </form>
+    </div>
+   </section>
+   <section id="contact" class="content-section contact canva-section">
+    <div class="container contact-grid">
+     <div class="contact-aside">
+      <div class="section-kicker">04 / Contact</div>
+      <h2 class="section-title">Parlons de votre <span class="gradient-text">sécurité.</span></h2>
+      <p class="section-copy">Vous souhaitez faire le point sur votre environnement ? Décrivez-nous vos besoins et nous reviendrons vers vous par email.</p>
+      <div class="contact-note">
+       <i data-lucide="shield-check"></i> Une première étape vers une défense plus forte.
+      </div>
+     </div>
+     <form id="contact-form" class="contact-form canva-panel">
+      <div class="form-grid">
+       <div class="field">
+        <label for="contact-name">Nom *</label><input id="contact-name" class="canva-input" name="nom" type="text" autocomplete="name" placeholder="Votre nom" required maxlength="120">
+       </div>
+       <div class="field">
+        <label for="contact-email">Email *</label><input id="contact-email" class="canva-input" name="email" type="email" autocomplete="email" placeholder="votre@email.com" required maxlength="200">
+       </div>
+      </div>
+      <div class="field">
+       <label for="contact-phone">Téléphone</label><input id="contact-phone" class="canva-input" name="telephone" type="tel" autocomplete="tel" placeholder="Votre numéro de téléphone" maxlength="40">
+      </div>
+      <div class="field">
+       <label for="contact-message">Message *</label><textarea id="contact-message" class="canva-input" name="message" placeholder="Parlez-nous de votre projet ou de vos enjeux..." required maxlength="3000"></textarea>
+      </div>
+      <button id="submit-button" class="btn-primary canva-button" type="submit">Demander un audit <i data-lucide="arrow-up-right" style="width:17px;height:17px"></i></button>
+      <p id="form-status" class="form-status canva-text" role="status" aria-live="polite"></p>
+     </form>
+    </div>
+   </section>
+  </main>
+  <footer class="site-footer canva-footer">
+   <div class="container">
+    <div class="footer-main">
+     <a href="#accueil" class="brand canva-link"><span class="brand-mark" aria-hidden="true"> 
+       <svg class="hcd-emblem" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+        <path d="M32 3 55 12v18c0 15-9 25-23 31C18 55 9 45 9 30V12Z" fill="#0c2038" stroke="#73e8f2" stroke-width="2" /><path d="M32 8 50 15v15c0 11-7 20-18 25-11-5-18-14-18-25V15Z" fill="none" stroke="#618fff" stroke-width=".8" opacity=".65" /><path d="M15 23h-7m7 18h-6m40-18h7m-7 18h6" stroke="#5ce7f4" stroke-width="1.5" stroke-linecap="round" /><circle cx="8" cy="23" r="2" fill="#5ce7f4" /><circle cx="56" cy="41" r="2" fill="#5ce7f4" /><text x="32" y="37" text-anchor="middle" fill="#e5fbff" font-family="Space Grotesk, sans-serif" font-size="17" font-weight="700" letter-spacing="-1.5">HCD</text><path d="M23 42h18" stroke="#5ce7f4" stroke-width="1.5" />
+       </svg> 
+      </span><span class="brand-name">HORIZON <span>CYBER DEFENSE</span></span></a>
+     <nav class="footer-links canva-menu" aria-label="Liens de pied de page">
+      <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="canva-link">LinkedIn</a><a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="canva-link">GitHub</a><a href="mailto:contact@horizoncyberdefense.com" class="canva-link">Email</a><a href="#mentions-legales" class="canva-link">Mentions légales</a>
+     </nav>
+    </div>
+    <div class="footer-bottom">
+     <span>© <span id="year"></span> Horizon Cyber Defense. Tous droits réservés.</span><span id="mentions-legales">Les informations légales de l’entreprise seront publiées ici.</span>
+    </div>
+   </div>
+  </footer>
+  <script>
+    (() => {
+      const face = document.getElementById('nexa-face-motion');
+      const portrait = document.getElementById('nexa-avatar-image');
+      const eyes = face.querySelectorAll('.nexa-eye');
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let lastPointer = null, blinkTimer;
+      const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
+      function aim() {
+        if (reduce.matches) {
+          face.style.transform = '';
+          eyes.forEach(eye => { eye.style.setProperty('--gaze-x','0px'); eye.style.setProperty('--gaze-y','0px'); });
+          return;
+        }
+        const rect = portrait.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const target = lastPointer || {x: innerWidth * .5, y: innerHeight * .45};
+        const dx = clamp((target.x - (rect.left + rect.width/2)) / (innerWidth * .5), -1, 1);
+        const dy = clamp((target.y - (rect.top + rect.height*.4)) / (innerHeight * .5), -1, 1);
+        face.style.transform = `translate(${(dx*2).toFixed(2)}px,${(dy*1.4).toFixed(2)}px) rotate(${(dx*1.2).toFixed(2)}deg)`;
+        eyes.forEach(eye => { eye.style.setProperty('--gaze-x', (dx*3).toFixed(2)+'px'); eye.style.setProperty('--gaze-y', (dy*1.1).toFixed(2)+'px'); });
+      }
+      window.addEventListener('pointermove', event => { lastPointer = {x:event.clientX,y:event.clientY}; aim(); }, {passive:true});
+      window.addEventListener('pointerleave', () => { lastPointer = null; aim(); });
+      window.addEventListener('resize', aim, {passive:true});
+      reduce.addEventListener('change', aim);
+      function blink() {
+        if (!reduce.matches && !document.hidden) {
+          face.classList.remove('blink');
+          void face.offsetWidth;
+          face.classList.add('blink');
+          window.setTimeout(() => face.classList.remove('blink'), 280);
+        }
+        blinkTimer = window.setTimeout(blink, 3200 + Math.random()*4600);
+      }
+      blinkTimer = window.setTimeout(blink, 2000 + Math.random()*3000);
+      aim();
+    })();
+    const avatarHelp = document.getElementById('nexa-avatar');
+    avatarHelp.addEventListener('click', () => avatarHelp.classList.toggle('tooltip-selected'));
+    avatarHelp.addEventListener('pointerleave', () => avatarHelp.classList.remove('tooltip-selected'));
+    avatarHelp.addEventListener('blur', () => avatarHelp.classList.remove('tooltip-selected'));
+    avatarHelp.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); avatarHelp.classList.toggle('tooltip-selected'); }
+      if (event.key === 'Escape') { avatarHelp.classList.remove('tooltip-selected'); avatarHelp.blur(); }
+    });
+    const avatarBubble = document.getElementById('nexa-avatar-tooltip');
+    function openAvatarQuestionnaire(event) {
+      event.stopPropagation();
+      const chat = document.getElementById('nexa-chat');
+      if (chat.hidden) document.getElementById('nexa-talk').click();
+      else { chat.scrollIntoView({behavior:'smooth',block:'nearest'}); document.getElementById('nexa-question').focus(); }
+      avatarBubble.setAttribute('aria-expanded','true');
+    }
+    avatarBubble.addEventListener('click', openAvatarQuestionnaire);
+    avatarBubble.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openAvatarQuestionnaire(event); }
+    });
+    document.getElementById('nexa-talk').addEventListener('click', () => {
+      const chat=document.getElementById('nexa-chat');
+      chat.hidden=!chat.hidden;
+      document.getElementById('nexa-talk').setAttribute('aria-expanded',String(!chat.hidden));
+      avatarBubble.setAttribute('aria-expanded',String(!chat.hidden));
+      if(!chat.hidden){chat.scrollIntoView({behavior:'smooth',block:'nearest'});document.getElementById('nexa-question').focus();}
+    });
+    document.getElementById('nexa-close').addEventListener('click', () => {
+      document.getElementById('nexa-chat').hidden=true;
+      document.getElementById('nexa-talk').setAttribute('aria-expanded','false');
+      avatarBubble.setAttribute('aria-expanded','false');
+      document.getElementById('nexa-talk').focus();
+    });
+    document.getElementById('nexa-form').addEventListener('submit', event => {
+      event.preventDefault();
+      const input=document.getElementById('nexa-question'), messages=document.getElementById('nexa-messages'), text=input.value.trim();
+      if(!text)return;
+      const add=(message,who='')=>{const el=document.createElement('div');el.className='nexa-message canva-text '+who;el.textContent=message;messages.appendChild(el);messages.scrollTop=messages.scrollHeight;};
+      add(text,'user');input.value='';
+      const q=text.toLocaleLowerCase('fr');
+      let reply='Je peux vous orienter sur les services HCD. Pour une réponse personnalisée, utilisez le formulaire de contact ci-dessous.';
+      if(q.includes('cloud')||q.includes('azure'))reply='HCD accompagne la sécurisation des environnements cloud et des infrastructures hybrides.';
+      else if(q.includes('audit')||q.includes('vulnérab'))reply='Un audit permet d’identifier les risques et de prioriser les actions. Vous pouvez demander un audit via notre formulaire de contact.';
+      else if(q.includes('soc')||q.includes('surveillance')||q.includes('incident'))reply='Notre approche SOC vise à détecter les signaux, analyser les incidents et accélérer la réponse.';
+      else if(q.includes('service')||q.includes('cyber')||q.includes('protection'))reply='HCD propose audit, gestion des vulnérabilités, surveillance SOC, sécurité cloud et accompagnement cyber.';
+      else if(q.includes('bonjour')||q.includes('salut'))reply='Bonjour ! Je suis HCD, votre guide dans l’univers de Horizon Cyber Defense.';
+      window.setTimeout(()=>add(reply),350);
+    });
+    document.addEventListener('DOMContentLoaded', async () => {
+      lucide.createIcons();
+      document.getElementById('year').textContent = new Date().getFullYear();
+      const translations = {
+        'Navigation principale':'Main navigation','Expertises':'Expertise','Pourquoi nous':'Why us','Audit Gratuit':'Free Audit','Votre partenaire en cybersécurité':'Your cybersecurity partner','Sécurisez votre activité.':'Secure your business.','Anticipez les cybermenaces.':'Stay ahead of cyber threats.','De l’audit à la surveillance continue, nous protégeons vos infrastructures et accompagnons votre transformation numérique avec exigence.':'From audits to continuous monitoring, we protect your infrastructure and support your digital transformation with care.','Découvrir nos services':'Explore our services','01 / Nos expertises':'01 / Our expertise','Une défense à':'360° protection at','Des compétences complémentaires pour identifier les risques, renforcer votre environnement et garder une longueur d’avance.':'Complementary skills to identify risks, strengthen your environment, and stay one step ahead.','Audit Cybersécurité':'Cybersecurity Audit','Évaluez votre posture de sécurité et identifiez les priorités d’action.':'Assess your security posture and identify your priorities.','Gestion des Vulnérabilités':'Vulnerability Management','Détectez, hiérarchisez et corrigez les failles avant leur exploitation.':'Detect, prioritize and fix vulnerabilities before they are exploited.','Centralisez les signaux et améliorez la détection des incidents.':'Centralize signals and improve incident detection.','Protégez la collaboration, les identités et les données de vos équipes.':'Protect your teams’ collaboration, identities and data.','Unifiez la gouvernance et la sécurité de vos environnements hybrides.':'Unify governance and security across hybrid environments.','Consolidez et sécurisez vos infrastructures virtualisées.':'Consolidate and secure your virtual infrastructure.','Optimisez la résilience de vos plateformes et charges de travail.':'Improve the resilience of your platforms and workloads.','Sécurité Réseau':'Network Security','Maîtrisez les flux et renforcez chaque point d’accès à votre système.':'Control traffic and strengthen every access point to your systems.','Sensibilisation Cyber':'Cyber Awareness','Faites de vos collaborateurs votre première ligne de défense.':'Make your people your first line of defense.','Illustration d’un tableau de surveillance de sécurité':'Illustration of a security monitoring dashboard','VISIBILITÉ':'VISIBILITY','SURVEILLANCE':'MONITORING','APPROCHE':'APPROACH','PROACTIVE':'PROACTIVE','02 / Pourquoi nous choisir':'02 / Why choose us','Votr':'Your','e sécurité,':' security,','notre priorité.':'our priority.','Une approche humaine et technique pour transformer la complexité cyber en décisions claires.':'A human and technical approach that turns cyber complexity into clear decisions.','Expertise Cloud':'Cloud Expertise','Une maîtrise des environnements hybrides et des technologies Microsoft.':'Mastery of hybrid environments and Microsoft technologies.','Surveillance Continue':'Continuous Monitoring','Une vigilance permanente pour mieux détecter et réagir.':'Constant vigilance for faster detection and response.','Protection des Données':'Data Protection','Des mesures adaptées pour préserver vos informations essentielles.':'Tailored measures to protect your essential information.','Accompagnement PME et Collectivités':'Support for SMEs and Public Organizations','Des solutions pragmatiques ajustées à vos enjeux et à vos ressources.':'Practical solutions tailored to your needs and resources.','Nos domaines':'Our areas','d’intervention.':'of expertise.','Un aperçu des technologies et environnements au cœur de nos missions.':'A look at the technologies and environments at the heart of our work.','PROJET / 01':'PROJECT / 01','PROJET / 02':'PROJECT / 02','PROJET / 03':'PROJECT / 03','PROJET / 04':'PROJECT / 04','PROJET / 05':'PROJECT / 05','PROJET / 06':'PROJECT / 06','Gouvernance et visibilité des ressources hybrides.':'Governance and visibility for hybrid resources.','Architecture et sécurisation de la virtualisation.':'Virtualization architecture and security.','Résilience des infrastructures virtualisées.':'Resilience for virtualized infrastructure.','Analyse des flux réseau et investigation technique.':'Network traffic analysis and technical investigation.','Expérimentation et amélioration de la détection.':'Testing and improving detection.','Corrélation des événements et réponse aux menaces.':'Event correlation and threat response.','Parlons de votre':'Let’s talk about your','sécurité.':'security.','Vous souhaitez faire le point sur votre environnement ? Décrivez-nous vos besoins et nous reviendrons vers vous par email.':'Want to review your environment? Tell us what you need and we’ll get back to you by email.','Une première étape vers une défense plus forte.':'A first step toward stronger defenses.','Nom *':'Name *','Téléphone':'Phone','Message *':'Message *','Demander un audit':'Request an audit','Liens de pied de page':'Footer links','Mentions légales':'Legal notice','Tous droits réservés.':'All rights reserved.','Les informations légales de l’entreprise seront publiées ici.':'Company legal information will be published here.','Mode clair':'Light mode','Mode sombre':'Dark mode','Ouvrir le menu':'Open menu','Fermer le menu':'Close menu','Activer le thème clair':'Enable light theme','Activer le thème sombre':'Enable dark theme','Horizon Cyber Defense, retour à l’accueil':'Horizon Cyber Defense, back to home','Votre nom':'Your name','Votre numéro de téléphone':'Your phone number','Parlez-nous de votre projet ou de vos enjeux...':'Tell us about your project or challenges...','Envoi en cours…':'Sending…','Enregistrement de votre demande…':'Saving your request…','Le formulaire est momentanément indisponible. Veuillez réessayer plus tard.':'The form is temporarily unavailable. Please try again later.','Votre demande a bien été enregistrée. Nous reviendrons vers vous par email.':'Your request has been saved. We’ll get back to you by email.','Impossible d’envoyer votre demande pour le moment. Veuillez réessayer.':'Unable to send your request right now. Please try again.'
+      };
+      let language = 'fr';
+      const originalNodes = [];
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) {
+        const node = walker.currentNode, value = node.nodeValue.trim();
+        if (Object.hasOwn(translations, value)) originalNodes.push([node, node.nodeValue, value]);
+      }
+      const translated = value => language === 'en' ? (translations[value] || value) : value;
+      const languageToggle = document.getElementById('language-toggle');
+      languageToggle.addEventListener('click', () => {
+        language = language === 'fr' ? 'en' : 'fr';
+        document.documentElement.lang = language;
+        languageToggle.setAttribute('aria-pressed', String(language === 'en'));
+        languageToggle.setAttribute('aria-label', language === 'en' ? 'Passer en français' : 'Switch to English');
+        languageToggle.querySelectorAll('span').forEach((span, index) => { if (index !== 1) span.classList.toggle('active', index === (language === 'fr' ? 0 : 2)); });
+        originalNodes.forEach(([node, original, key]) => { node.nodeValue = original.replace(key, translated(key)); });
+        document.querySelectorAll('[placeholder], [aria-label]').forEach(el => {
+          for (const attr of ['placeholder', 'aria-label']) {
+            if (!el.hasAttribute(attr) || el === languageToggle) continue;
+            if (!el.dataset['original' + attr]) el.dataset['original' + attr] = el.getAttribute(attr);
+            el.setAttribute(attr, translated(el.dataset['original' + attr]));
+          }
+        });
+        document.title = language === 'en' ? 'Horizon Cyber Defense — Secure your business' : 'Horizon Cyber Defense — Sécurisez votre activité';
+        document.querySelector('meta[name="description"]').content = language === 'en' ? 'Horizon Cyber Defense supports organizations with cybersecurity, SOC monitoring and cloud infrastructure.' : 'Horizon Cyber Defense accompagne les organisations dans leur cybersécurité, leur surveillance SOC et leur infrastructure cloud.';
+        const status = document.getElementById('form-status');
+        const originalStatus = Object.keys(translations).find(key => key === status.textContent || translations[key] === status.textContent);
+        if (originalStatus) status.textContent = translated(originalStatus);
+      });
+      const themeToggle = document.getElementById('theme-toggle');
+      themeToggle.addEventListener('click', () => {
+        const isLight = document.body.classList.toggle('light-theme');
+        themeToggle.setAttribute('aria-pressed', String(isLight));
+        themeToggle.setAttribute('aria-label', isLight ? 'Activer le thème sombre' : 'Activer le thème clair');
+        themeToggle.innerHTML = `<i data-lucide="${isLight ? 'moon' : 'sun'}"></i><span class="theme-label">${translated(isLight ? 'Mode sombre' : 'Mode clair')}</span>`;
+        document.querySelector('meta[name="theme-color"]').content = isLight ? '#f3f8ff' : '#070c1b';
+        lucide.createIcons();
+      });
+      const toggle = document.getElementById('menu-toggle');
+      const nav = document.getElementById('main-nav');
+      toggle.addEventListener('click', () => {
+        const open = nav.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+      });
+      nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Ouvrir le menu');
+      }));
+      const form = document.getElementById('contact-form');
+      const button = document.getElementById('submit-button');
+      const status = document.getElementById('form-status');
+      let ready = false;
+      try {
+        const result = await window.dataSdk.init({ onDataChanged() {} });
+        ready = result.isOk;
+      } catch (_) { ready = false; }
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (!form.reportValidity()) return;
+        status.className = 'form-status canva-text';
+        if (!ready) {
+          status.textContent = translated('Le formulaire est momentanément indisponible. Veuillez réessayer plus tard.');
+          status.classList.add('error');
+          return;
+        }
+        button.disabled = true;
+        button.textContent = translated('Envoi en cours…');
+        status.textContent = translated('Enregistrement de votre demande…');
+        const data = new FormData(form);
+        try {
+          const result = await window.dataSdk.create({
+            nom: String(data.get('nom') || '').trim(),
+            email: String(data.get('email') || '').trim(),
+            telephone: String(data.get('telephone') || '').trim(),
+            message: String(data.get('message') || '').trim(),
+            created_at: new Date().toISOString()
+          });
+          if (result.isOk) {
+            form.reset();
+            status.textContent = translated('Votre demande a bien été enregistrée. Nous reviendrons vers vous par email.');
+            status.classList.add('success');
+          } else {
+            status.textContent = translated('Impossible d’envoyer votre demande pour le moment. Veuillez réessayer.');
+            status.classList.add('error');
+          }
+        } catch (_) {
+          status.textContent = translated('Impossible d’envoyer votre demande pour le moment. Veuillez réessayer.');
+          status.classList.add('error');
+        } finally {
+          button.disabled = false;
+          button.innerHTML = `${translated('Demander un audit')} <i data-lucide="arrow-up-right" style="width:17px;height:17px"></i>`;
+          lucide.createIcons();
+        }
+      });
+    });
+  </script>
+ </body>
+</html>
