@@ -435,7 +435,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* HCD AI - NOUVELLE BOULE MASCOTTE (CSS FOURNI) */}
+      {/* HCD AI - IMAGE MASCOTTE */}
       <section id="nexa-ai" className="py-24 border-t border-slate-800/50 relative overflow-hidden z-10">
         <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
           <div className="relative z-10">
@@ -495,28 +495,18 @@ export default function Home() {
             </div>
           </div>
 
-          {/* LA NOUVELLE BOULE MASCOTTE (votre CSS) */}
-          <div className="hcd-ai-container">
-            <div className="ai-orb">
-              <div className="orb-halo"></div>
-
-              <div className="orb-core">
-                <div className="orb-face">
-                  <div className="orb-eyes">
-                    <span></span>
-                    <span></span>
-                  </div>
-                  <div className="orb-smile"></div>
-                </div>
-
-                <div className="hcd-shield">
-                  <span>HCD</span>
-                </div>
-              </div>
-
-              <div className="orb-ring ring-1"></div>
-              <div className="orb-ring ring-2"></div>
-              <div className="orb-ring ring-3"></div>
+          {/* IMAGE MASCOTTE */}
+          <div className="flex justify-center items-center relative h-[500px] w-full">
+            <div className="absolute w-[420px] h-[420px] bg-[#5ce7f4]/10 blur-[100px] rounded-full pointer-events-none"></div>
+            <div className="absolute w-[360px] h-[360px] rounded-full border border-cyan-500/15 animate-spin-slow"></div>
+            <div className="absolute w-[290px] h-[290px] rounded-full border border-dashed border-cyan-500/25 animate-spin-reverse"></div>
+            
+            <div className="relative z-10 animate-float">
+              <img
+                src="/mascotte-hcd.png"
+                alt="Mascotte HCD AI"
+                className="w-[280px] h-[280px] md:w-[380px] md:h-[380px] object-contain rounded-full drop-shadow-[0_0_50px_rgba(92,231,244,0.6)]"
+              />
             </div>
           </div>
         </div>
