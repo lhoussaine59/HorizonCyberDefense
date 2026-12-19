@@ -8,7 +8,6 @@ export default function Home() {
     "Microsoft Sentinel",
   ];
 
-  // Données spécifiques pour la section Expertises (Version Image 2)
   const expertisesData = [
     { num: "01", title: "Audit Cybersécurité", highlight: [] },
     { num: "02", title: "Gestion des Vulnérabilités", highlight: [] },
@@ -22,131 +21,130 @@ export default function Home() {
   ];
 
   return (
-    <main className="bg-[#070c1b] text-white">
-      {/* HERO */}
-      <section className="cyber-grid min-h-screen flex items-center">
-        <div className="max-w-7xl mx-auto px-6 py-24 grid lg:grid-cols-2 gap-12">
-          <div>
-            <div className="text-cyan-400 uppercase tracking-[4px] text-sm">
+    <main className="bg-[#050b14] text-white font-sans">
+      
+      {/* HERO - VERSION ÉPURÉE (Image 2) */}
+      <section className="cyber-grid min-h-screen flex items-center relative overflow-hidden">
+        
+        {/* Grille de fond subtile */}
+        <div className="absolute inset-0 bg-grid-pattern opacity-30 pointer-events-none"></div>
+
+        <div className="max-w-6xl mx-auto px-6 py-24 grid lg:grid-cols-2 gap-16 items-center relative z-10">
+          
+          {/* Colonne de gauche : Texte */}
+          <div className="flex flex-col items-start">
+            
+            <div className="text-[#5ce7f4] uppercase tracking-[0.2em] text-xs font-semibold mb-8">
               Votre partenaire en cybersécurité
             </div>
 
             <h1
               id="hero-title"
-              className="text-6xl md:text-8xl font-bold mt-6"
+              className="text-7xl md:text-[5.5rem] font-bold leading-[1.05] tracking-tight mb-8"
             >
               Horizon
               <br />
-              Cyber Defense
+              Cyber
+              <br />
+              Defense
             </h1>
 
-            <p className="text-xl mt-6 text-slate-300">
+            <p className="text-xl text-slate-300 mb-2">
               Sécurisez votre activité.
-              <br />
+            </p>
+            <p className="text-xl text-slate-300 mb-8">
               Anticipez les cybermenaces.
             </p>
 
-            <p className="text-slate-400 mt-6 max-w-xl">
-              De l’audit à la surveillance continue,
-              nous protégeons vos infrastructures
+            <p className="text-slate-400 max-w-lg mb-10 leading-relaxed">
+              De l’audit à la surveillance continue, nous protégeons vos infrastructures
               et accompagnons votre transformation numérique.
             </p>
 
-            <div className="flex gap-4 mt-10 flex-wrap">
+            <div className="flex gap-4 flex-wrap">
               <a
                 href="#contact"
-                className="cyber-button bg-cyan-500 text-black px-6 py-3 rounded-lg font-bold"
+                className="cyber-button bg-[#22d3ee] text-[#050b14] px-8 py-3.5 rounded font-bold text-sm tracking-wide"
               >
                 Audit Gratuit
               </a>
               <a
                 href="#expertises"
-                className="cyber-button border border-cyan-500 px-6 py-3 rounded-lg"
+                className="cyber-button border border-[#22d3ee] text-white px-8 py-3.5 rounded font-semibold text-sm tracking-wide hover:bg-[#22d3ee]/10 transition"
               >
                 Nos Services
               </a>
             </div>
           </div>
 
-          <div className="flex items-center justify-center">
-            <div className="relative float-animation">
-              <div className="w-[380px] h-[380px] relative">
-                <div className="radar-ring"></div>
-                <div className="radar-sweep"></div>
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="logo-core hcd-logo-container">
-                    <svg
-                      className="hcd-logo-svg"
-                      viewBox="0 0 64 64"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <path
-                        d="M32 3 55 12v18c0 15-9 25-23 31C18 55 9 45 9 30V12Z"
-                        fill="#0c2038"
-                        stroke="#73e8f2"
-                        strokeWidth="2"
-                      />
-                      <path
-                        d="M32 8 50 15v15c0 11-7 20-18 25-11-5-18-14-18-25V15Z"
-                        fill="none"
-                        stroke="#618fff"
-                        strokeWidth="1"
-                        opacity="0.75"
-                      />
-                      <path
-                        d="M15 23h-7m7 18h-6m40-18h7m-7 18h6"
-                        stroke="#5ce7f4"
-                        strokeWidth="1.8"
-                        strokeLinecap="round"
-                      />
-                      <circle cx="8" cy="23" r="2" fill="#5ce7f4" />
-                      <circle cx="56" cy="41" r="2" fill="#5ce7f4" />
-                      <text
-                        x="32"
-                        y="37"
-                        textAnchor="middle"
-                        fill="#e5fbff"
-                        fontSize="17"
-                        fontWeight="700"
-                      >
-                        HCD
-                      </text>
-                      <path
-                        d="M23 42h18"
-                        stroke="#5ce7f4"
-                        strokeWidth="1.6"
-                      />
-                    </svg>
-                    <span className="logo-caption">
-                      HORIZON CYBER DEFENSE
-                    </span>
-                  </div>
-                </div>
-              </div>
+          {/* Colonne de droite : Le Logo / Hologramme (Simplifié) */}
+          <div className="flex items-center justify-center relative">
+            
+            {/* Cercles concentriques de fond (Remplace le radar complexe) */}
+            <div className="absolute w-[500px] h-[500px] rounded-full border border-cyan-500/10"></div>
+            <div className="absolute w-[380px] h-[380px] rounded-full border border-cyan-500/20"></div>
+            
+            {/* Halo lumineux derrière le logo */}
+            <div className="absolute w-[300px] h-[300px] bg-cyan-500/10 blur-[100px] rounded-full"></div>
+
+            {/* Logo Central */}
+            <div className="relative z-10 hcd-logo-container float-animation">
+              <svg
+                className="hcd-logo-svg"
+                viewBox="0 0 64 64"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                {/* Forme du bouclier */}
+                <path
+                  d="M32 3 55 12v18c0 15-9 25-23 31C18 55 9 45 9 30V12Z"
+                  fill="#0c1a2e"
+                  stroke="#5ce7f4"
+                  strokeWidth="1.5"
+                />
+                <path
+                  d="M32 8 50 15v15c0 11-7 20-18 25-11-5-18-14-18-25V15Z"
+                  fill="none"
+                  stroke="#5ce7f4"
+                  strokeWidth="0.5"
+                  opacity="0.5"
+                />
+                
+                {/* Texte HCD */}
+                <text
+                  x="32"
+                  y="37"
+                  textAnchor="middle"
+                  fill="#ffffff"
+                  fontSize="18"
+                  fontWeight="800"
+                  letterSpacing="1"
+                >
+                  HCD
+                </text>
+              </svg>
+              <span className="logo-caption mt-2">
+                HORIZON CYBER DEFENSE
+              </span>
             </div>
           </div>
+
         </div>
       </section>
 
-      {/* SERVICES - VERSION IMAGE 2 */}
-      <section id="expertises" className="max-w-7xl mx-auto py-24 px-6">
+      {/* SERVICES - (Reste inchangé, Version Image 2 précédente) */}
+      <section id="expertises" className="max-w-7xl mx-auto py-24 px-6 border-t border-slate-800/50">
         <div className="mb-14">
           <div className="text-cyan-400 uppercase tracking-[4px] text-sm mb-4">
             01 / NOS EXPERTISES
           </div>
-
           <h2 className="text-[64px] leading-none font-bold mb-8">
             Une défense à{" "}
             <span className="bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-400 bg-clip-text text-transparent">
               360°
-            </span>
-            .
+            </span>.
           </h2>
-
           <p className="text-slate-400 text-lg max-w-3xl">
-            Des compétences complémentaires pour identifier
-            les risques, renforcer votre environnement et
-            garder une longueur d'avance.
+            Des compétences complémentaires pour identifier les risques, renforcer votre environnement et garder une longueur d'avance.
           </p>
         </div>
 
@@ -154,21 +152,15 @@ export default function Home() {
           {expertisesData.map((item) => (
             <div
               key={item.num}
-              // Design de la carte simplifiée (Image 2) : fond uni, bordure fine
-              className="bg-[#0f172a] border border-slate-700/60 rounded-lg p-6 flex items-center hover:border-cyan-500/50 transition-colors duration-300"
+              className="expertise-card-simple"
             >
-              <h3 className="text-lg font-semibold text-white">
-                {/* Logique pour appliquer le surlignage bleu sur certains mots */}
+              <h3>
                 {item.title.split(' ').map((word, index) => {
                   const isHighlighted = item.highlight.includes(word);
                   return (
                     <span
                       key={index}
-                      className={
-                        isHighlighted
-                          ? "bg-blue-700 text-white px-1.5 py-0.5 mr-1 inline-block"
-                          : "mr-1"
-                      }
+                      className={isHighlighted ? "highlight-blue" : "mr-1"}
                     >
                       {word}
                     </span>
@@ -181,43 +173,29 @@ export default function Home() {
       </section>
 
       {/* SECURITY */}
-      <section className="bg-[#0b1429] py-24">
+      <section className="bg-[#0b1429] py-24 border-t border-slate-800/50">
         <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16">
           <div className="glass-card p-8 rounded-3xl">
-            <h3 className="text-cyan-400 text-2xl mb-8">
-              HCD Security Overview
-            </h3>
-
+            <h3 className="text-cyan-400 text-2xl mb-8">HCD Security Overview</h3>
             <div className="grid grid-cols-3 text-center">
               <div>
-                <div className="metric-glow text-4xl font-bold">
-                  360°
-                </div>
+                <div className="metric-glow text-4xl font-bold">360°</div>
                 <p>Visibilité</p>
               </div>
               <div>
-                <div className="metric-glow text-4xl font-bold">
-                  24/7
-                </div>
+                <div className="metric-glow text-4xl font-bold">24/7</div>
                 <p>Surveillance</p>
               </div>
               <div>
-                <div className="metric-glow text-4xl font-bold">
-                  PRO
-                </div>
+                <div className="metric-glow text-4xl font-bold">PRO</div>
                 <p>Approche</p>
               </div>
             </div>
           </div>
-
           <div>
             <h2 className="text-5xl font-bold">
-              Votre sécurité,
-              <span className="text-cyan-400">
-                {" "}notre priorité
-              </span>
+              Votre sécurité,<span className="text-cyan-400"> notre priorité</span>
             </h2>
-
             <div className="space-y-5 mt-10 text-slate-300">
               <p>✔ Expertise Cloud</p>
               <p>✔ Surveillance Continue</p>
@@ -229,17 +207,11 @@ export default function Home() {
       </section>
 
       {/* PORTFOLIO */}
-      <section id="portfolio" className="max-w-7xl mx-auto py-24 px-6">
-        <h2 className="text-5xl font-bold mb-12">
-          Nos domaines d’intervention
-        </h2>
-
+      <section id="portfolio" className="max-w-7xl mx-auto py-24 px-6 border-t border-slate-800/50">
+        <h2 className="text-5xl font-bold mb-12">Nos domaines d’intervention</h2>
         <div className="grid md:grid-cols-3 gap-6">
           {projets.map((projet) => (
-            <div
-              key={projet}
-              className="glass-card p-8 rounded-2xl"
-            >
+            <div key={projet} className="glass-card p-8 rounded-2xl">
               <h3>{projet}</h3>
             </div>
           ))}
@@ -247,75 +219,40 @@ export default function Home() {
       </section>
 
       {/* HCD AI */}
-      <section id="nexa-ai" className="bg-[#0b1429] py-24">
+      <section id="nexa-ai" className="bg-[#0b1429] py-24 border-t border-slate-800/50">
         <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
           <div>
-            <div className="text-cyan-400 uppercase tracking-[4px]">
-              HCD AI
-            </div>
-
+            <div className="text-cyan-400 uppercase tracking-[4px]">HCD AI</div>
             <h2 className="text-6xl font-bold mt-6">
-              Rencontrez
-              <span className="text-cyan-400">
-                {" "}HCD AI
-              </span>
+              Rencontrez<span className="text-cyan-400"> HCD AI</span>
             </h2>
-
-            <p className="mt-8 text-slate-300">
-              Votre assistant intelligent dédié à la cybersécurité.
-            </p>
+            <p className="mt-8 text-slate-300">Votre assistant intelligent dédié à la cybersécurité.</p>
           </div>
-
           <div className="flex justify-center">
             <div className="float-animation hcd-glow rounded-full border border-cyan-500 p-10">
-              <div className="text-8xl">
-                🤖
-              </div>
+              <div className="text-8xl">🤖</div>
             </div>
           </div>
         </div>
       </section>
 
       {/* CONTACT */}
-      <section id="contact" className="max-w-7xl mx-auto py-24 px-6">
-        <h2 className="text-5xl font-bold mb-12">
-          Parlons de votre sécurité
-        </h2>
-
+      <section id="contact" className="max-w-7xl mx-auto py-24 px-6 border-t border-slate-800/50">
+        <h2 className="text-5xl font-bold mb-12">Parlons de votre sécurité</h2>
         <div className="grid lg:grid-cols-2 gap-12">
           <div>
-            <p className="text-slate-300">
-              Décrivez-nous vos besoins
-              et nous reviendrons vers vous.
-            </p>
+            <p className="text-slate-300">Décrivez-nous vos besoins et nous reviendrons vers vous.</p>
           </div>
-
           <form className="glass-card rounded-3xl p-8">
-            <input
-              type="text"
-              placeholder="Nom"
-              className="w-full p-4 rounded-xl bg-slate-900 mb-4"
-            />
-            <input
-              type="email"
-              placeholder="Email"
-              className="w-full p-4 rounded-xl bg-slate-900 mb-4"
-            />
-            <textarea
-              rows={5}
-              placeholder="Message"
-              className="w-full p-4 rounded-xl bg-slate-900 mb-4"
-            />
-            <button
-              className="cyber-button w-full bg-cyan-500 text-black py-4 rounded-xl font-bold"
-            >
-              Demander un audit
-            </button>
+            <input type="text" placeholder="Nom" className="w-full p-4 rounded-xl bg-slate-900 mb-4 border border-slate-800 focus:border-cyan-500 outline-none transition" />
+            <input type="email" placeholder="Email" className="w-full p-4 rounded-xl bg-slate-900 mb-4 border border-slate-800 focus:border-cyan-500 outline-none transition" />
+            <textarea rows={5} placeholder="Message" className="w-full p-4 rounded-xl bg-slate-900 mb-4 border border-slate-800 focus:border-cyan-500 outline-none transition" />
+            <button className="cyber-button w-full bg-cyan-500 text-black py-4 rounded-xl font-bold hover:bg-cyan-400 transition">Demander un audit</button>
           </form>
         </div>
       </section>
 
-      <footer className="py-10 border-t border-slate-800 text-center text-slate-400">
+      <footer className="py-10 border-t border-slate-800 text-center text-slate-500 text-sm">
         © 2026 Horizon Cyber Defense
       </footer>
     </main>
