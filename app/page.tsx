@@ -12,7 +12,7 @@ export default function Home() {
       const containerRect = containerRef.current.getBoundingClientRect();
       const centerX = containerRect.left + containerRect.width / 2;
       const centerY = containerRect.top + containerRect.height / 2;
-      const deltaX = (e.clientX - centerX) * 0.08; 
+      const deltaX = (e.clientX - centerX) * 0.08;
       const deltaY = (e.clientY - centerY) * 0.08;
       mascotRef.current.style.transform = `translate(${deltaX}px, ${deltaY}px)`;
     };
@@ -21,25 +21,80 @@ export default function Home() {
   }, []);
 
   const portfolioData = [
-    { id: "01", title: "Azure Arc", desc: "Gouvernance et visibilité des ressources hybrides.", icon: (<svg className="w-6 h-6 text-[#5ce7f4]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" /></svg>) },
-    { id: "02", title: "Hyper-V", desc: "Architecture et sécurisation de la virtualisation.", icon: (<svg className="w-6 h-6 text-[#5ce7f4]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01" /></svg>) },
-    { id: "03", title: "VMware", desc: "Résilience des infrastructures virtualisées.", icon: (<svg className="w-6 h-6 text-[#5ce7f4]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>) },
-    { id: "04", title: "Wireshark", desc: "Analyse des flux réseau et investigation technique.", icon: (<svg className="w-6 h-6 text-[#5ce7f4]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>) },
-    { id: "05", title: "SOC Lab", desc: "Expérimentation et amélioration de la détection.", icon: (<svg className="w-6 h-6 text-[#5ce7f4]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M3 12h4l3-9 5 18 3-9h4" /></svg>) },
-    { id: "06", title: "Microsoft Sentinel", desc: "Corrélation des événements et réponse aux menaces.", icon: (<svg className="w-6 h-6 text-[#5ce7f4]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>) },
+    {
+      id: "01",
+      title: "Azure Arc",
+      desc: "Gouvernance et visibilité des ressources hybrides.",
+      icon: (
+        <svg className="w-6 h-6 text-[#5ce7f4]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+        </svg>
+      ),
+    },
+    {
+      id: "02",
+      title: "Hyper-V",
+      desc: "Architecture et sécurisation de la virtualisation.",
+      icon: (
+        <svg className="w-6 h-6 text-[#5ce7f4]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01" />
+        </svg>
+      ),
+    },
+    {
+      id: "03",
+      title: "VMware",
+      desc: "Résilience des infrastructures virtualisées.",
+      icon: (
+        <svg className="w-6 h-6 text-[#5ce7f4]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+        </svg>
+      ),
+    },
+    {
+      id: "04",
+      title: "Wireshark",
+      desc: "Analyse des flux réseau et investigation technique.",
+      icon: (
+        <svg className="w-6 h-6 text-[#5ce7f4]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        </svg>
+      ),
+    },
+    {
+      id: "05",
+      title: "SOC Lab",
+      desc: "Expérimentation et amélioration de la détection.",
+      icon: (
+        <svg className="w-6 h-6 text-[#5ce7f4]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M3 12h4l3-9 5 18 3-9h4" />
+        </svg>
+      ),
+    },
+    {
+      id: "06",
+      title: "Microsoft Sentinel",
+      desc: "Corrélation des événements et réponse aux menaces.",
+      icon: (
+        <svg className="w-6 h-6 text-[#5ce7f4]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+        </svg>
+      ),
+    },
   ];
 
   return (
-    <main 
+    <main
       className="text-white relative"
       style={{
-        backgroundColor: '#070c1b',
+        backgroundColor: "#070c1b",
         backgroundImage: `
           linear-gradient(rgba(113, 170, 237, 0.04) 1px, transparent 1px),
           linear-gradient(90deg, rgba(113, 170, 237, 0.04) 1px, transparent 1px)
         `,
-        backgroundSize: '54px 54px',
-        backgroundAttachment: 'fixed'
+        backgroundSize: "54px 54px",
+        backgroundAttachment: "fixed",
+        minHeight: "100vh",
       }}
     >
       {/* HERO */}
@@ -51,11 +106,15 @@ export default function Home() {
             </div>
 
             <h1 id="hero-title" className="text-6xl md:text-8xl font-bold mt-6">
-              Horizon<br />Cyber Defense
+              Horizon
+              <br />
+              Cyber Defense
             </h1>
 
             <p className="text-xl mt-6 text-slate-300">
-              Sécurisez votre activité.<br />Anticipez les cybermenaces.
+              Sécurisez votre activité.
+              <br />
+              Anticipez les cybermenaces.
             </p>
 
             <p className="text-slate-400 mt-6 max-w-xl">
@@ -107,7 +166,8 @@ export default function Home() {
             Une défense à{" "}
             <span className="bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-400 bg-clip-text text-transparent">
               360°
-            </span>.
+            </span>
+            .
           </h2>
           <p className="text-slate-400 text-lg max-w-3xl">
             Des compétences complémentaires pour identifier les risques, renforcer votre environnement et garder une longueur d'avance.
@@ -152,7 +212,6 @@ export default function Home() {
 
             <div className="relative h-[320px] flex items-center justify-center overflow-hidden">
               <div className="absolute inset-0 bg-grid-pattern opacity-20"></div>
-              
               <div className="absolute w-[280px] h-[280px] rounded-full border border-cyan-500/10"></div>
               <div className="absolute w-[200px] h-[200px] rounded-full border border-cyan-500/20"></div>
               <div className="absolute w-[120px] h-[120px] rounded-full border border-cyan-500/30"></div>
@@ -173,7 +232,7 @@ export default function Home() {
               </div>
 
               <div className="absolute w-full h-[30%] animate-scan-vertical pointer-events-none z-10 bg-gradient-to-b from-transparent via-[#5ce7f4]/20 to-transparent border-b border-[#5ce7f4]/50">
-                 <div className="absolute bottom-0 left-0 w-full h-[2px] bg-[#5ce7f4] shadow-[0_0_15px_#5ce7f4] blur-[1px]"></div>
+                <div className="absolute bottom-0 left-0 w-full h-[2px] bg-[#5ce7f4] shadow-[0_0_15px_#5ce7f4] blur-[1px]"></div>
               </div>
 
               <div className="relative z-20 flex flex-col items-center justify-center animate-logo-pulse">
@@ -213,7 +272,8 @@ export default function Home() {
               02 / POURQUOI NOUS CHOISIR
             </div>
             <h2 className="text-5xl md:text-[56px] font-bold leading-[1.1] mb-8">
-              Votre sécurité,<br />
+              Votre sécurité,
+              <br />
               <span className="bg-gradient-to-r from-[#5ce7f4] via-[#588aff] to-[#8b5cf6] bg-clip-text text-transparent">
                 notre priorité.
               </span>
@@ -293,21 +353,19 @@ export default function Home() {
       {/* HCD AI */}
       <section id="nexa-ai" className="py-24 border-t border-slate-800/50 relative overflow-hidden z-10">
         <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
-          
           <div className="relative z-10">
             <div className="text-[#5ce7f4] uppercase tracking-[4px] text-sm font-bold mb-6 flex items-center gap-2">
               <span>✦</span> VOTRE ALLIÉE CYBER INTELLIGENTE
             </div>
             <h2 className="text-6xl md:text-7xl font-bold leading-[1.1] mb-8">
-              Rencontrez<br />
+              Rencontrez
+              <br />
               <span className="bg-gradient-to-r from-[#5ce7f4] to-[#588aff] bg-clip-text text-transparent">
                 HCD AI
               </span>
             </h2>
             <p className="text-slate-300 text-lg mb-10 max-w-lg leading-relaxed">
-              La nouvelle mascotte de Horizon Cyber Defense. Une présence futuriste 
-              à vos côtés pour comprendre les menaces, éclairer vos décisions et 
-              garder une longueur d'avance.
+              La nouvelle mascotte de Horizon Cyber Defense. Une présence futuriste à vos côtés pour comprendre les menaces, éclairer vos décisions et garder une longueur d'avance.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">
