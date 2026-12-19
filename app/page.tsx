@@ -20,6 +20,100 @@ export default function Home() {
     return () => window.removeEventListener("mousemove", handleMouseMove);
   }, []);
 
+  // EXPERTISES AVEC ICONES SVG NEON
+  const expertises = [
+    {
+      num: "01",
+      title: "Audit Cybersécurité",
+      desc: "Évaluez votre posture de sécurité et identifiez les priorités d'action.",
+      icon: (
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M4 8V6a2 2 0 012-2h2m8 0h2a2 2 0 012 2v2m0 8v2a2 2 0 01-2 2h-2m-8 0H6a2 2 0 01-2-2v-2m4-4h.01M14 12h.01M12 12h.01" />
+        </svg>
+      ),
+    },
+    {
+      num: "02",
+      title: "Gestion des Vulnérabilités",
+      desc: "Détectez, hiérarchisez et corrigez les failles avant leur exploitation.",
+      icon: (
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M12 8v4m0 4h.01M7 3h10a2 2 0 012 2v14a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2z" />
+        </svg>
+      ),
+    },
+    {
+      num: "03",
+      title: "SOC / SIEM",
+      desc: "Centralisez les signaux et améliorez la détection des incidents.",
+      icon: (
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+        </svg>
+      ),
+    },
+    {
+      num: "04",
+      title: "Microsoft 365",
+      desc: "Protégez la collaboration, les identités et les données de vos équipes.",
+      icon: (
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+        </svg>
+      ),
+    },
+    {
+      num: "05",
+      title: "Azure & Azure Arc",
+      desc: "Unifiez la gouvernance et la sécurité de vos environnements hybrides.",
+      icon: (
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+        </svg>
+      ),
+    },
+    {
+      num: "06",
+      title: "Hyper-V",
+      desc: "Consolidez et sécurisez vos infrastructures virtualisées.",
+      icon: (
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2" />
+        </svg>
+      ),
+    },
+    {
+      num: "07",
+      title: "VMware",
+      desc: "Optimisez la résilience de vos plateformes et charges de travail.",
+      icon: (
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+        </svg>
+      ),
+    },
+    {
+      num: "08",
+      title: "Sécurité Réseau",
+      desc: "Maîtrisez les flux et renforcez chaque point d'accès à vos systèmes.",
+      icon: (
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2z" />
+        </svg>
+      ),
+    },
+    {
+      num: "09",
+      title: "Sensibilisation Cyber",
+      desc: "Faites de vos collaborateurs votre première ligne de défense.",
+      icon: (
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222" />
+        </svg>
+      ),
+    },
+  ];
+
   const portfolioData = [
     {
       id: "01",
@@ -156,7 +250,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* SERVICES */}
+      {/* SERVICES - ICONES NEON ANIMEES */}
       <section id="expertises" className="max-w-7xl mx-auto py-24 px-6 relative z-10">
         <div className="mb-14">
           <div className="text-cyan-400 uppercase tracking-[4px] text-sm mb-4">
@@ -175,18 +269,8 @@ export default function Home() {
         </div>
 
         <div className="grid lg:grid-cols-3 gap-5">
-          {[
-            { num: "01", title: "Audit Cybersécurité", desc: "Évaluez votre posture de sécurité et identifiez les priorités d'action.", icon: "🎯" },
-            { num: "02", title: "Gestion des Vulnérabilités", desc: "Détectez, hiérarchisez et corrigez les failles avant leur exploitation.", icon: "🪲" },
-            { num: "03", title: "SOC / SIEM", desc: "Centralisez les signaux et améliorez la détection des incidents.", icon: "🛰️" },
-            { num: "04", title: "Microsoft 365", desc: "Protégez la collaboration, les identités et les données de vos équipes.", icon: "📦" },
-            { num: "05", title: "Azure & Azure Arc", desc: "Unifiez la gouvernance et la sécurité de vos environnements hybrides.", icon: "☁️" },
-            { num: "06", title: "Hyper‑V", desc: "Consolidez et sécurisez vos infrastructures virtualisées.", icon: "🖥️" },
-            { num: "07", title: "VMware", desc: "Optimisez la résilience de vos plateformes et charges de travail.", icon: "📚" },
-            { num: "08", title: "Sécurité Réseau", desc: "Maîtrisez les flux et renforcez chaque point d'accès à vos systèmes.", icon: "🔗" },
-            { num: "09", title: "Sensibilisation Cyber", desc: "Faites de vos collaborateurs votre première ligne de défense.", icon: "🎓" },
-          ].map((item) => (
-            <article key={item.num} className="expertise-card glass-card">
+          {expertises.map((item) => (
+            <article key={item.num} className="expertise-card">
               <span className="card-number">{item.num}</span>
               <div className="expertise-icon">{item.icon}</div>
               <h3>{item.title}</h3>
