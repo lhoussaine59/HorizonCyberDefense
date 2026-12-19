@@ -223,13 +223,7 @@ body::before{
   background-size: 30px 30px;
 }
 
-@media (max-width: 768px) {
-  .absolute.top-\[30\%\], .absolute.bottom-\[30\%\] {
-    display: none;
-  }
-}
-
-/* --- ANIMATIONS --- */
+/* ANIMATIONS */
 @keyframes spin { to { transform:rotate(360deg); } }
 @keyframes float {
   0%,100% { transform:translateY(0); }
@@ -279,11 +273,13 @@ body::before{
 .animate-binary-scroll { animation: binary-scroll 10s linear infinite; }
 .animate-binary-scroll-reverse { animation: binary-scroll 12s linear infinite reverse; }
 .animate-scan-vertical { animation: scan-vertical 4s linear infinite; }
-.animate-logo-pulse { animation: logo-pulse 3s ease-in-out infinite; }
+
 @keyframes logo-pulse {
   0%, 100% { filter: drop-shadow(0 0 10px rgba(92, 231, 244, 0.4)) drop-shadow(0 0 20px rgba(92, 231, 244, 0.2)); transform: scale(1); }
   50% { filter: drop-shadow(0 0 25px rgba(92, 231, 244, 0.8)) drop-shadow(0 0 50px rgba(92, 231, 244, 0.4)); transform: scale(1.03); }
 }
+.animate-logo-pulse { animation: logo-pulse 3s ease-in-out infinite; }
+
 @keyframes spin-slow {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
@@ -292,11 +288,7 @@ body::before{
   from { transform: rotate(360deg); }
   to { transform: rotate(0deg); }
 }
-@keyframes look-around {
-  0%, 100% { transform: rotate(0deg) translateY(0); }
-  25% { transform: rotate(2deg) translateY(-5px); }
-  75% { transform: rotate(-2deg) translateY(-5px); }
-}
+
 @keyframes orbit-1 {
   0% { transform: rotate(0deg) translateX(175px) rotate(0deg); }
   100% { transform: rotate(360deg) translateX(175px) rotate(-360deg); }
@@ -307,7 +299,6 @@ body::before{
 }
 .animate-spin-slow { animation: spin-slow 20s linear infinite; }
 .animate-spin-reverse { animation: spin-reverse 25s linear infinite; }
-.animate-look { animation: look-around 8s ease-in-out infinite; }
 
 /* BOULE DE FEU (HCD AI) */
 .fire-ball {
