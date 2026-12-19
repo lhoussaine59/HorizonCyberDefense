@@ -435,7 +435,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* HCD AI - NOUVELLE SPHERE DESIGN ANIMEE (SANS SOURIS) */}
+      {/* HCD AI - NOUVELLE BOULE MASCOTTE (CSS FOURNI) */}
       <section id="nexa-ai" className="py-24 border-t border-slate-800/50 relative overflow-hidden z-10">
         <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
           <div className="relative z-10">
@@ -495,25 +495,28 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="flex justify-center items-center relative h-[500px] w-full">
-            {/* Halo lumineux */}
-            <div className="absolute w-[420px] h-[420px] bg-[#5ce7f4]/10 blur-[100px] rounded-full pointer-events-none"></div>
+          {/* LA NOUVELLE BOULE MASCOTTE (votre CSS) */}
+          <div className="hcd-ai-container">
+            <div className="ai-orb">
+              <div className="orb-halo"></div>
 
-            {/* Anneaux orbitaux */}
-            <div className="absolute w-[360px] h-[360px] rounded-full border border-cyan-500/15 animate-spin-slow"></div>
-            <div className="absolute w-[290px] h-[290px] rounded-full border border-dashed border-cyan-500/25 animate-spin-reverse"></div>
-            <div className="absolute w-[220px] h-[220px] rounded-full border border-cyan-500/10 animate-spin-slow"></div>
+              <div className="orb-core">
+                <div className="orb-face">
+                  <div className="orb-eyes">
+                    <span></span>
+                    <span></span>
+                  </div>
+                  <div className="orb-smile"></div>
+                </div>
 
-            {/* Satellites en orbite */}
-            <div className="absolute w-3 h-3 bg-[#5ce7f4] rounded-full shadow-[0_0_15px_#5ce7f4] animate-[orbit-1_12s_linear_infinite]"></div>
-            <div className="absolute w-2.5 h-2.5 bg-[#10b981] rounded-full shadow-[0_0_12px_#10b981] animate-[orbit-2_16s_linear_infinite_reverse]"></div>
+                <div className="hcd-shield">
+                  <span>HCD</span>
+                </div>
+              </div>
 
-            {/* Sphère technologique centrale */}
-            <div className="tech-sphere">
-              <div className="tech-sphere-core"></div>
-              <div className="tech-sphere-ring-1"></div>
-              <div className="tech-sphere-ring-2"></div>
-              <div className="tech-sphere-gloss"></div>
+              <div className="orb-ring ring-1"></div>
+              <div className="orb-ring ring-2"></div>
+              <div className="orb-ring ring-3"></div>
             </div>
           </div>
         </div>
