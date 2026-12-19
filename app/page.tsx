@@ -20,15 +20,19 @@ export default function Home() {
     return () => window.removeEventListener("mousemove", handleMouseMove);
   }, []);
 
-  // EXPERTISES AVEC ICONES SVG BLEU NEON (Identiques à la page 2)
+  // EXPERTISES : 100% SVG VECTORIELS BLEU NEON
   const expertises = [
     {
       num: "01",
       title: "Audit Cybersécurité",
       desc: "Évaluez votre posture de sécurité et identifiez les priorités d'action.",
       icon: (
-        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M4 8V6a2 2 0 012-2h2m8 0h2a2 2 0 012 2v2m0 8v2a2 2 0 01-2 2h-2m-8 0H6a2 2 0 01-2-2v-2m4-4h.01M14 12h.01M12 12h.01" />
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          {/* Cible / Radar */}
+          <circle cx="12" cy="12" r="9" />
+          <circle cx="12" cy="12" r="5" />
+          <circle cx="12" cy="12" r="1" fill="currentColor" />
+          <path d="M12 3v3M12 18v3M3 12h3M18 12h3" />
         </svg>
       ),
     },
@@ -37,8 +41,11 @@ export default function Home() {
       title: "Gestion des Vulnérabilités",
       desc: "Détectez, hiérarchisez et corrigez les failles avant leur exploitation.",
       icon: (
-        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M12 8v4m0 4h.01M7 3h10a2 2 0 012 2v14a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2z" />
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          {/* Bug / Scarabée */}
+          <rect x="8" y="6" width="8" height="12" rx="4" />
+          <path d="M12 6V3M9 6L7 4M15 6l2-2M8 12H3M21 12h-5M8 16l-3 2M16 16l3 2" />
+          <path d="M9 9h6" />
         </svg>
       ),
     },
@@ -47,8 +54,11 @@ export default function Home() {
       title: "SOC / SIEM",
       desc: "Centralisez les signaux et améliorez la détection des incidents.",
       icon: (
-        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          {/* Radar / Œil */}
+          <circle cx="12" cy="12" r="9" />
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 12l5-5" />
         </svg>
       ),
     },
@@ -57,8 +67,12 @@ export default function Home() {
       title: "Microsoft 365",
       desc: "Protégez la collaboration, les identités et les données de vos équipes.",
       icon: (
-        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          {/* Grille / Modules */}
+          <rect x="4" y="4" width="6" height="6" rx="1" />
+          <rect x="14" y="4" width="6" height="6" rx="1" />
+          <rect x="4" y="14" width="6" height="6" rx="1" />
+          <rect x="14" y="14" width="6" height="6" rx="1" />
         </svg>
       ),
     },
@@ -67,8 +81,10 @@ export default function Home() {
       title: "Azure & Azure Arc",
       desc: "Unifiez la gouvernance et la sécurité de vos environnements hybrides.",
       icon: (
-        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          {/* Cloud + Arc */}
+          <path d="M18 10a5 5 0 00-9.5-1.5A4 4 0 006 16h11a3 3 0 001-6z" />
+          <path d="M12 14v3M10 16l2 2 2-2" />
         </svg>
       ),
     },
@@ -77,8 +93,13 @@ export default function Home() {
       title: "Hyper-V",
       desc: "Consolidez et sécurisez vos infrastructures virtualisées.",
       icon: (
-        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2" />
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          {/* Serveurs / Hyperviseur */}
+          <rect x="4" y="5" width="16" height="5" rx="1" />
+          <rect x="4" y="14" width="16" height="5" rx="1" />
+          <circle cx="8" cy="7.5" r="0.8" fill="currentColor" />
+          <circle cx="8" cy="16.5" r="0.8" fill="currentColor" />
+          <path d="M12 10v4" />
         </svg>
       ),
     },
@@ -87,8 +108,11 @@ export default function Home() {
       title: "VMware",
       desc: "Optimisez la résilience de vos plateformes et charges de travail.",
       icon: (
-        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          {/* Couches / Stack */}
+          <path d="M12 3L3 8l9 5 9-5-9-5z" />
+          <path d="M3 12l9 5 9-5" />
+          <path d="M3 16l9 5 9-5" />
         </svg>
       ),
     },
@@ -97,8 +121,12 @@ export default function Home() {
       title: "Sécurité Réseau",
       desc: "Maîtrisez les flux et renforcez chaque point d'accès à vos systèmes.",
       icon: (
-        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2z" />
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          {/* Réseau / Noeuds */}
+          <rect x="9" y="3" width="6" height="5" rx="1" />
+          <rect x="3" y="16" width="6" height="5" rx="1" />
+          <rect x="15" y="16" width="6" height="5" rx="1" />
+          <path d="M12 8v4M6 16v-2a2 2 0 012-2h8a2 2 0 012 2v2" />
         </svg>
       ),
     },
@@ -107,8 +135,11 @@ export default function Home() {
       title: "Sensibilisation Cyber",
       desc: "Faites de vos collaborateurs votre première ligne de défense.",
       icon: (
-        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222" />
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          {/* Chapeau de diplômé */}
+          <path d="M22 10L12 5 2 10l10 5 10-5z" />
+          <path d="M6 12v5c0 1.5 2.5 3 6 3s6-1.5 6-3v-5" />
+          <path d="M22 10v6" />
         </svg>
       ),
     },
