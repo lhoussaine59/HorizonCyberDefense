@@ -22,8 +22,8 @@ export default function Home() {
 
   return (
     <main className="bg-[#030b1d] text-white min-h-screen">
-      <section className="min-h-screen flex items-center">
-        <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12">
+      <section className="cyber-grid min-h-screen">
+        <div className="glass-card rounded-2xl p-6 neon-border">
 
           <div>
             <p className="text-cyan-400 uppercase tracking-widest mb-4">
