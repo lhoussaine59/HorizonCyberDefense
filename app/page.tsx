@@ -205,7 +205,7 @@ export default function Home() {
                  <div className="absolute bottom-0 left-0 w-full h-[2px] bg-[#5ce7f4] shadow-[0_0_15px_#5ce7f4] blur-[1px]"></div>
               </div>
 
-              {/* --- LOGO SVG ANIMÉ --- */}
+              {/* --- LOGO SVG ANIMÉ (Centré) --- */}
               <div className="relative z-20 flex flex-col items-center justify-center animate-logo-pulse">
                 <svg
                   viewBox="0 0 64 64"
@@ -233,9 +233,11 @@ export default function Home() {
                   />
                   <circle cx="10" cy="23" r="2.5" fill="#5ce7f4" />
                   <circle cx="54" cy="41" r="2.5" fill="#5ce7f4" />
+                  
+                  {/* Texte HCD remonté pour être centré */}
                   <text
                     x="32"
-                    y="37"
+                    y="34"
                     textAnchor="middle"
                     fill="#ffffff"
                     fontSize="17"
@@ -244,8 +246,10 @@ export default function Home() {
                   >
                     HCD
                   </text>
+                  
+                  {/* Ligne décorative repositionnée */}
                   <path
-                    d="M24 43h16"
+                    d="M24 41h16"
                     stroke="#5ce7f4"
                     strokeWidth="2"
                     strokeLinecap="round"
@@ -449,8 +453,3 @@ export default function Home() {
       </section>
 
       <footer className="py-10 border-t border-slate-800 text-center text-slate-400">
-        © 2026 Horizon Cyber Defense
-      </footer>
-    </main>
-  );
-}
