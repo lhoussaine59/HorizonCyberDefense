@@ -316,7 +316,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* HCD AI - VERSION BOULE D'ÉNERGIE ANIMÉE */}
+      {/* HCD AI - AVEC L'IMAGE DE LA BOULE FUTURISTE */}
       <section id="nexa-ai" className="bg-[#0b1429] py-24 border-t border-slate-800/50 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
           <div className="relative z-10">
@@ -377,21 +377,21 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Mascotte : Boule d'énergie animée */}
+          {/* Mascotte : Image Boule d'énergie futuriste */}
           <div className="flex justify-center items-center relative h-[500px] w-full">
-            <div className="absolute w-[400px] h-[400px] bg-[#5ce7f4]/10 blur-[100px] rounded-full"></div>
+            
+            {/* Halo lumineux en arrière-plan */}
+            <div className="absolute w-[350px] h-[350px] bg-[#5ce7f4]/20 blur-[100px] rounded-full animate-pulse"></div>
 
-            <div className="relative w-[300px] h-[300px] flex items-center justify-center">
-              {/* Satellites en orbite */}
-              <div className="absolute w-6 h-6 bg-[#5ce7f4] rounded-full shadow-[0_0_20px_#5ce7f4] orbit-1"></div>
-              <div className="absolute w-4 h-4 bg-[#8b5cf6] rounded-full shadow-[0_0_15px_#8b5cf6] orbit-2"></div>
-
-              {/* Boule centrale */}
-              <div className="relative z-10 w-48 h-48 rounded-full bg-gradient-to-br from-[#5ce7f4] via-[#1e3a8a] to-[#0c2038] animate-orb flex items-center justify-center border border-[#5ce7f4]/50">
-                <div className="absolute top-4 left-6 w-12 h-8 bg-white/30 rounded-full blur-[6px] transform rotate-[-30deg]"></div>
-                <div className="w-16 h-16 bg-[#5ce7f4]/40 rounded-full blur-[10px]"></div>
-              </div>
+            {/* Conteneur de l'image avec animations */}
+            <div className="relative z-10 animate-float">
+              <img 
+                src="/boule-futuriste.png" 
+                alt="Mascotte HCD AI - Boule d'énergie" 
+                className="w-[300px] md:w-[400px] object-contain drop-shadow-[0_0_40px_rgba(92,231,244,0.6)] animate-pulse-glow"
+              />
             </div>
+            
           </div>
         </div>
       </section>
