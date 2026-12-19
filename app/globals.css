@@ -25,7 +25,6 @@ body {
   overflow-x: hidden;
   min-height: 100vh;
 
-  /* Grille technique subtile */
   background-image:
     linear-gradient(rgba(113, 170, 237, 0.04) 1px, transparent 1px),
     linear-gradient(90deg, rgba(113, 170, 237, 0.04) 1px, transparent 1px);
@@ -33,7 +32,6 @@ body {
   background-attachment: fixed;
 }
 
-/* Lueurs radiales en arrière-plan */
 body::before {
   content: "";
   position: fixed;
@@ -74,7 +72,6 @@ main {
   box-shadow: 0 16px 45px rgba(0, 0, 0, 0.4), 0 0 25px rgba(88, 207, 255, 0.3);
 }
 
-/* HOLOGRAM / HERO */
 .hcd-glow {
   animation: hcdGlow 3s ease-in-out infinite;
 }
@@ -217,7 +214,6 @@ main {
   transition: all 0.3s ease;
 }
 
-/* Animation des icônes au survol de la carte */
 .expertise-card:hover .expertise-icon {
   border-color: #5ce7f4;
   background: rgba(92, 231, 244, 0.12);
@@ -257,6 +253,78 @@ main {
     linear-gradient(rgba(92, 231, 244, 0.05) 1px, transparent 1px),
     linear-gradient(90deg, rgba(92, 231, 244, 0.05) 1px, transparent 1px);
   background-size: 30px 30px;
+}
+
+/* --- NOUVELLE SPHERE TECHNOLOGIQUE (HCD AI) --- */
+.tech-sphere {
+  position: relative;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #5ce7f4 0%, #2563eb 35%, #0c1f45 75%, #050b18 100%);
+  border: 1px solid rgba(92, 231, 244, 0.4);
+  box-shadow:
+    0 0 40px rgba(92, 231, 244, 0.35),
+    inset 0 0 35px rgba(92, 231, 244, 0.4);
+  animation: sphere-float 6s ease-in-out infinite;
+  overflow: hidden;
+  z-index: 5;
+}
+
+.tech-sphere-core {
+  position: absolute;
+  inset: 25%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, #5ce7f4 40%, transparent 75%);
+  filter: blur(8px);
+  opacity: 0.8;
+  animation: core-pulse 3s ease-in-out infinite;
+}
+
+.tech-sphere-ring-1 {
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  border: 1px solid rgba(92, 231, 244, 0.35);
+  border-top-color: transparent;
+  border-left-color: transparent;
+  animation: spin 9s linear infinite;
+}
+
+.tech-sphere-ring-2 {
+  position: absolute;
+  inset: 18%;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 255, 255, 0.25);
+  animation: spin-reverse 14s linear infinite;
+}
+
+.tech-sphere-gloss {
+  position: absolute;
+  top: 14%;
+  left: 18%;
+  width: 45%;
+  height: 22%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  filter: blur(6px);
+  transform: rotate(-25deg);
+}
+
+@keyframes sphere-float {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    box-shadow: 0 0 40px rgba(92, 231, 244, 0.35), inset 0 0 35px rgba(92, 231, 244, 0.4);
+  }
+  50% {
+    transform: translateY(-14px) scale(1.03);
+    box-shadow: 0 0 65px rgba(92, 231, 244, 0.55), inset 0 0 45px rgba(92, 231, 244, 0.55);
+  }
+}
+
+@keyframes core-pulse {
+  0%, 100% { opacity: 0.7; transform: scale(0.95); }
+  50% { opacity: 1; transform: scale(1.08); }
 }
 
 /* ANIMATIONS */
@@ -358,54 +426,3 @@ main {
 }
 .animate-spin-slow { animation: spin-slow 20s linear infinite; }
 .animate-spin-reverse { animation: spin-reverse 25s linear infinite; }
-
-/* BOULE DE FEU (HCD AI) */
-.fire-ball {
-  position: relative;
-  width: 200px;
-  height: 200px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  border-radius: 50%;
-  animation: fire-pulse 2s ease-in-out infinite;
-}
-.fire-core {
-  position: absolute;
-  width: 80px;
-  height: 80px;
-  background: #ffffff;
-  border-radius: 50%;
-  filter: blur(15px);
-  box-shadow: 0 0 40px #ffffff, 0 0 80px #5ce7f4;
-  z-index: 2;
-  animation: core-flicker 0.15s infinite alternate;
-}
-.fire-glow {
-  position: absolute;
-  inset: -20px;
-  border-radius: 50%;
-  background: conic-gradient(
-    from 0deg,
-    transparent,
-    rgba(92, 231, 244, 0.8),
-    transparent,
-    rgba(88, 138, 255, 0.8),
-    transparent
-  );
-  filter: blur(20px);
-  animation: fire-spin 4s linear infinite;
-  z-index: 1;
-}
-@keyframes fire-pulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.05); }
-}
-@keyframes fire-spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
-}
-@keyframes core-flicker {
-  0% { opacity: 0.9; transform: scale(0.95); }
-  100% { opacity: 1; transform: scale(1.05); }
-}
