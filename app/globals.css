@@ -530,3 +530,17 @@ body::before{
 .orbit-2 {
   animation: orbit-2 8s linear infinite reverse; /* Tourne dans le sens inverse */
 }
+@keyframes pulse-glow {
+  0%, 100% {
+    filter: drop-shadow(0 0 20px rgba(92, 231, 244, 0.4));
+    transform: scale(1);
+  }
+  50% {
+    filter: drop-shadow(0 0 50px rgba(92, 231, 244, 0.8));
+    transform: scale(1.02);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 4s ease-in-out infinite;
+}
