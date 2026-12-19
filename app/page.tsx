@@ -159,7 +159,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* SECURITY - AVEC BALAYAGE BINAIRE HORIZONTAL ET FAISCEAU VERTICAL */}
+      {/* SECURITY - AVEC LOGO ANIMÉ ET BALAYAGE */}
       <section className="bg-[#0b1429] py-24 border-t border-slate-800/50">
         <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
           
@@ -186,17 +186,14 @@ export default function Home() {
 
               {/* --- EFFET DE BALAYAGE BINAIRE HORIZONTAL --- */}
               <div className="absolute inset-0 flex flex-col justify-around pointer-events-none opacity-40 overflow-hidden">
-                {/* Ligne 1 */}
                 <div className="w-[200%] flex animate-binary-scroll whitespace-nowrap text-[#5ce7f4] font-mono text-xs tracking-[0.3em]">
                   <span>01010101 10101010 01100110 10011001 11001100 00110011 01010101 10101010 01100110 10011001</span>
                   <span>01010101 10101010 01100110 10011001 11001100 00110011 01010101 10101010 01100110 10011001</span>
                 </div>
-                {/* Ligne 2 (au centre) */}
                 <div className="w-[200%] flex animate-binary-scroll-reverse whitespace-nowrap text-[#5ce7f4] font-mono text-xs tracking-[0.3em]">
                   <span>11001100 00110011 01010101 10101010 01100110 10011001 11001100 00110011 01010101 10101010</span>
                   <span>11001100 00110011 01010101 10101010 01100110 10011001 11001100 00110011 01010101 10101010</span>
                 </div>
-                {/* Ligne 3 */}
                 <div className="w-[200%] flex animate-binary-scroll whitespace-nowrap text-[#5ce7f4] font-mono text-xs tracking-[0.3em]">
                   <span>10011001 11001100 00110011 01010101 10101010 01100110 10011001 11001100 00110011 01010101</span>
                   <span>10011001 11001100 00110011 01010101 10101010 01100110 10011001 11001100 00110011 01010101</span>
@@ -205,13 +202,58 @@ export default function Home() {
 
               {/* --- BALAYAGE LUMINEUX VERTICAL (Effet écran) --- */}
               <div className="absolute w-full h-[30%] animate-scan-vertical pointer-events-none z-10 bg-gradient-to-b from-transparent via-[#5ce7f4]/20 to-transparent border-b border-[#5ce7f4]/50">
-                 {/* Ligne lumineuse intense en bas du scan */}
                  <div className="absolute bottom-0 left-0 w-full h-[2px] bg-[#5ce7f4] shadow-[0_0_15px_#5ce7f4] blur-[1px]"></div>
               </div>
 
-              {/* Logo central avec effet néon (au-dessus du scan) */}
-              <div className="relative z-20 text-6xl font-black text-white drop-shadow-[0_0_15px_rgba(92,231,244,0.8)] tracking-tighter">
-                HCD
+              {/* --- LOGO SVG ANIMÉ --- */}
+              <div className="relative z-20 flex flex-col items-center justify-center animate-logo-pulse">
+                <svg
+                  viewBox="0 0 64 64"
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="w-32 h-32 md:w-40 md:h-40"
+                >
+                  <path
+                    d="M32 3 55 12v18c0 15-9 25-23 31C18 55 9 45 9 30V12Z"
+                    fill="#0c2038"
+                    stroke="#5ce7f4"
+                    strokeWidth="2"
+                  />
+                  <path
+                    d="M32 8 50 15v15c0 11-7 20-18 25-11-5-18-14-18-25V15Z"
+                    fill="none"
+                    stroke="#588aff"
+                    strokeWidth="1"
+                    opacity="0.75"
+                  />
+                  <path
+                    d="M15 23h-4m4 18h-3m36-18h4m-4 18h3"
+                    stroke="#5ce7f4"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                  />
+                  <circle cx="10" cy="23" r="2.5" fill="#5ce7f4" />
+                  <circle cx="54" cy="41" r="2.5" fill="#5ce7f4" />
+                  <text
+                    x="32"
+                    y="37"
+                    textAnchor="middle"
+                    fill="#ffffff"
+                    fontSize="17"
+                    fontWeight="800"
+                    letterSpacing="0.5"
+                  >
+                    HCD
+                  </text>
+                  <path
+                    d="M24 43h16"
+                    stroke="#5ce7f4"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                  />
+                </svg>
+                <span className="text-[#5ce7f4] font-bold text-[9px] tracking-[0.3em] mt-2 opacity-80 text-center uppercase">
+                  Horizon Cyber Defense
+                </span>
               </div>
             </div>
 
