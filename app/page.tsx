@@ -316,7 +316,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* HCD AI - VERSION BOULE D'ÉNERGIE 100% TAILWIND */}
+      {/* HCD AI - VERSION BOULE DE PLASMA 100% CSS */}
       <section id="nexa-ai" className="bg-[#0b1429] py-24 border-t border-slate-800/50 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
           
@@ -379,30 +379,41 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Colonne de droite : Boule d'énergie (Mascotte) */}
+          {/* Colonne de droite : Boule de plasma (Mascotte) */}
           <div className="flex justify-center items-center relative h-[500px] w-full">
             
             {/* Halo lumineux de fond */}
-            <div className="absolute w-[400px] h-[400px] bg-[#5ce7f4]/10 blur-[100px] rounded-full"></div>
+            <div className="absolute w-[450px] h-[450px] bg-[#5ce7f4]/10 blur-[100px] rounded-full"></div>
 
-            {/* Conteneur de la boule */}
-            <div className="relative flex items-center justify-center w-full h-full">
+            {/* La Boule de Plasma */}
+            <div className="relative z-10 w-64 h-64 rounded-full animate-plasma-glow bg-[#0a1120] flex items-center justify-center overflow-hidden border border-[#5ce7f4]/30">
               
-              {/* Petite boule orbitale 1 (haut/gauche) */}
-              <div className="absolute w-6 h-6 bg-[#5ce7f4] rounded-full shadow-[0_0_20px_#5ce7f4] animate-[spin_6s_linear_infinite] origin-[150px_0]"></div>
-              
-              {/* Petite boule orbitale 2 (bas/droite) */}
-              <div className="absolute w-4 h-4 bg-[#8b5cf6] rounded-full shadow-[0_0_15px_#8b5cf6] animate-[spin_8s_linear_infinite_reverse] origin-[120px_0]"></div>
-
-              {/* La boule principale */}
-              <div className="relative z-10 w-56 h-56 rounded-full bg-gradient-to-br from-[#5ce7f4] via-[#1e3a8a] to-[#0c2038] border border-[#5ce7f4]/50 shadow-[0_0_50px_rgba(92,231,244,0.5)] flex items-center justify-center animate-[pulse_3s_ease-in-out_infinite]">
-                {/* Reflet brillant */}
-                <div className="absolute top-6 left-8 w-16 h-10 bg-white/30 rounded-full blur-[8px] transform rotate-[-30deg]"></div>
-                {/* Noyau lumineux */}
-                <div className="w-20 h-20 bg-[#5ce7f4]/40 rounded-full blur-[15px]"></div>
+              {/* Couche de plasma 1 (Tourbillon bleu clair) */}
+              <div className="absolute inset-2 rounded-full opacity-80 animate-plasma-spin blur-[8px]"
+                   style={{
+                     background: 'conic-gradient(from 90deg, transparent, rgba(92, 231, 244, 0.6), transparent, rgba(88, 138, 255, 0.6), transparent)'
+                   }}>
               </div>
 
+              {/* Couche de plasma 2 (Volutes plus rapides, sens inverse) */}
+              <div className="absolute inset-6 rounded-full opacity-90 blur-[12px]"
+                   style={{
+                     background: 'conic-gradient(from 180deg, transparent, rgba(92, 231, 244, 0.8), transparent, rgba(139, 92, 246, 0.5), transparent)',
+                     animation: 'plasma-spin 8s linear infinite reverse'
+                   }}>
+              </div>
+
+              {/* Noyau central intense */}
+              <div className="relative z-20 w-32 h-32 bg-[#5ce7f4] rounded-full blur-[25px] opacity-70"></div>
+              
+              {/* Reflet brillant pour le volume */}
+              <div className="absolute top-10 left-12 w-16 h-10 bg-white/40 rounded-full blur-[10px] transform rotate-[-45deg] z-30"></div>
             </div>
+
+            {/* Petites particules orbitales */}
+            <div className="absolute w-3 h-3 bg-[#5ce7f4] rounded-full shadow-[0_0_15px_#5ce7f4] animate-[spin_6s_linear_infinite] origin-[180px_0] z-20"></div>
+            <div className="absolute w-2 h-2 bg-[#8b5cf6] rounded-full shadow-[0_0_10px_#8b5cf6] animate-[spin_9s_linear_infinite_reverse] origin-[150px_0] z-20"></div>
+
           </div>
         </div>
       </section>
@@ -416,7 +427,4 @@ export default function Home() {
           </div>
           <form className="glass-card rounded-3xl p-8">
             <input type="text" placeholder="Nom" className="w-full p-4 rounded-xl bg-slate-900 mb-4 outline-none border border-slate-800 focus:border-cyan-500 transition" />
-            <input type="email" placeholder="Email" className="w-full p-4 rounded-xl bg-slate-900 mb-4 outline-none border border-slate-800 focus:border-cyan-500 transition" />
-            <textarea rows={5} placeholder="Message" className="w-full p-4 rounded-xl bg-slate-900 mb-4 outline-none border border-slate-800 focus:border-cyan-500 transition" />
-            <button className="cyber-button w-full bg-cyan-500 text-black py-4 rounded-xl font-bold">Demander un audit</button>
-         
+            <input type="email" placeholder="Email" className="w
