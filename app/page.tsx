@@ -1,555 +1,108 @@
+"use client";
+
+import { useEffect, useState, type FormEvent } from "react";
+
+const serviceData = [
+  ["01", "Audit Cybersécurité", "Évaluez votre posture de sécurité et identifiez les priorités d'action.", "◎"],
+  ["02", "Gestion des Vulnérabilités", "Détectez, hiérarchisez et corrigez les failles avant leur exploitation.", "◇"],
+  ["03", "SOC / SIEM", "Centralisez les signaux et améliorez la détection des incidents.", "◉"],
+  ["04", "Microsoft 365", "Protégez la collaboration, les identités et les données de vos équipes.", "▦"],
+  ["05", "Azure & Azure Arc", "Unifiez la gouvernance et la sécurité de vos environnements hybrides.", "☁"],
+  ["06", "Hyper-V", "Consolidez et sécurisez vos infrastructures virtualisées.", "▤"],
+  ["07", "VMware", "Optimisez la résilience de vos plateformes et charges de travail.", "▱"],
+  ["08", "Sécurité Réseau", "Maîtrisez les flux et renforcez chaque point d'accès à vos systèmes.", "⌘"],
+  ["09", "Sensibilisation Cyber", "Faites de vos collaborateurs votre première ligne de défense.", "✧"],
+] as const;
+const projects = [
+  ["01", "Azure Arc", "Gouvernance et visibilité des ressources hybrides.", "☁"],
+  ["02", "Hyper-V", "Architecture et sécurisation de la virtualisation.", "▤"],
+  ["03", "VMware", "Résilience des infrastructures virtualisées.", "▱"],
+  ["04", "Wireshark", "Analyse des flux réseau et investigation technique.", "⌘"],
+  ["05", "SOC Lab", "Expérimentation et amélioration de la détection.", "〰"],
+  ["06", "Microsoft Sentinel", "Corrélation des événements et réponse aux menaces.", "◇"],
+] as const;
+const responses = [
+  { terms: ["audit", "diagnostic"], reply: "Nous pouvons échanger sur vos besoins d'audit de cybersécurité. Décrivez votre environnement via le formulaire de contact." },
+  { terms: ["cloud", "azure", "microsoft"], reply: "HCD présente des compétences en Microsoft 365, Azure, Azure Arc et sécurité des environnements hybrides." },
+  { terms: ["soc", "siem", "incident"], reply: "La centralisation des journaux, la détection et l'analyse d'incidents figurent parmi nos spécialités." },
+  { terms: ["réseau", "reseau", "wireshark"], reply: "Nous abordons l'analyse des flux et la sécurité des réseaux." },
+];
+
+function Shield({ small = false }: { small?: boolean }) {
+  return <svg className={small ? "nav-shield" : "hcd-logo-svg"} viewBox="0 0 64 64" role="img" aria-label="Logo HCD">
+    <path d="M32 3 55 12v18c0 15-9 25-23 31C18 55 9 45 9 30V12Z" fill="#0c2038" stroke="#73e8f2" strokeWidth="2" />
+    <path d="M32 8 50 15v15c0 11-7 20-18 25-11-5-18-14-18-25V15Z" fill="none" stroke="#618fff" strokeWidth="1" opacity=".75" />
+    <circle cx="8" cy="23" r="2" fill="#5ce7f4" /><circle cx="56" cy="41" r="2" fill="#5ce7f4" />
+    <text x="32" y="36" textAnchor="middle" fontSize="17" fontWeight="800" fill="#e5fbff">HCD</text>
+    <path d="M24 42h16" stroke="#5ce7f4" strokeWidth="1.7" />
+  </svg>;
+}
+
 export default function Home() {
-  const expertises = [
-    {
-      num: "01",
-      title: "Audit Cybersécurité",
-      desc: "Évaluez votre posture de sécurité et identifiez les priorités d'action.",
-      icon: (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-          <circle cx="12" cy="12" r="9" />
-          <circle cx="12" cy="12" r="5" />
-          <circle cx="12" cy="12" r="1" fill="currentColor" />
-          <path d="M12 3v3M12 18v3M3 12h3M18 12h3" />
-        </svg>
-      ),
-    },
-    {
-      num: "02",
-      title: "Gestion des Vulnérabilités",
-      desc: "Détectez, hiérarchisez et corrigez les failles avant leur exploitation.",
-      icon: (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-          <rect x="8" y="6" width="8" height="12" rx="4" />
-          <path d="M12 6V3M9 6L7 4M15 6l2-2M8 12H3M21 12h-5M8 16l-3 2M16 16l3 2" />
-          <path d="M9 9h6" />
-        </svg>
-      ),
-    },
-    {
-      num: "03",
-      title: "SOC / SIEM",
-      desc: "Centralisez les signaux et améliorez la détection des incidents.",
-      icon: (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-          <circle cx="12" cy="12" r="9" />
-          <circle cx="12" cy="12" r="4" />
-          <path d="M12 12l5-5" />
-        </svg>
-      ),
-    },
-    {
-      num: "04",
-      title: "Microsoft 365",
-      desc: "Protégez la collaboration, les identités et les données de vos équipes.",
-      icon: (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-          <rect x="4" y="4" width="6" height="6" rx="1" />
-          <rect x="14" y="4" width="6" height="6" rx="1" />
-          <rect x="4" y="14" width="6" height="6" rx="1" />
-          <rect x="14" y="14" width="6" height="6" rx="1" />
-        </svg>
-      ),
-    },
-    {
-      num: "05",
-      title: "Azure & Azure Arc",
-      desc: "Unifiez la gouvernance et la sécurité de vos environnements hybrides.",
-      icon: (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M18 10a5 5 0 00-9.5-1.5A4 4 0 006 16h11a3 3 0 001-6z" />
-          <path d="M12 14v3M10 16l2 2 2-2" />
-        </svg>
-      ),
-    },
-    {
-      num: "06",
-      title: "Hyper-V",
-      desc: "Consolidez et sécurisez vos infrastructures virtualisées.",
-      icon: (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-          <rect x="4" y="5" width="16" height="5" rx="1" />
-          <rect x="4" y="14" width="16" height="5" rx="1" />
-          <circle cx="8" cy="7.5" r="0.8" fill="currentColor" />
-          <circle cx="8" cy="16.5" r="0.8" fill="currentColor" />
-          <path d="M12 10v4" />
-        </svg>
-      ),
-    },
-    {
-      num: "07",
-      title: "VMware",
-      desc: "Optimisez la résilience de vos plateformes et charges de travail.",
-      icon: (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M12 3L3 8l9 5 9-5-9-5z" />
-          <path d="M3 12l9 5 9-5" />
-          <path d="M3 16l9 5 9-5" />
-        </svg>
-      ),
-    },
-    {
-      num: "08",
-      title: "Sécurité Réseau",
-      desc: "Maîtrisez les flux et renforcez chaque point d'accès à vos systèmes.",
-      icon: (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-          <rect x="9" y="3" width="6" height="5" rx="1" />
-          <rect x="3" y="16" width="6" height="5" rx="1" />
-          <rect x="15" y="16" width="6" height="5" rx="1" />
-          <path d="M12 8v4M6 16v-2a2 2 0 012-2h8a2 2 0 012 2v2" />
-        </svg>
-      ),
-    },
-    {
-      num: "09",
-      title: "Sensibilisation Cyber",
-      desc: "Faites de vos collaborateurs votre première ligne de défense.",
-      icon: (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M22 10L12 5 2 10l10 5 10-5z" />
-          <path d="M6 12v5c0 1.5 2.5 3 6 3s6-1.5 6-3v-5" />
-          <path d="M22 10v6" />
-        </svg>
-      ),
-    },
-  ];
+  const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const [language, setLanguage] = useState<"FR" | "EN">("FR");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [mascotSrc, setMascotSrc] = useState("/mascotte-hcd-ai.png");
+  const [mascotMissing, setMascotMissing] = useState(false);
+  const [chatOpen, setChatOpen] = useState(false);
+  const [question, setQuestion] = useState("");
+  const [messages, setMessages] = useState<{ role: "user" | "bot"; text: string }[]>([
+    { role: "bot", text: "Bonjour ! Je suis HCD AI, votre assistante de démonstration. Que souhaitez-vous découvrir ?" },
+  ]);
 
-  const portfolioData = [
-    {
-      id: "01",
-      title: "Azure Arc",
-      desc: "Gouvernance et visibilité des ressources hybrides.",
-      icon: (
-        <svg className="w-6 h-6 text-[#5ce7f4]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
-        </svg>
-      ),
-    },
-    {
-      id: "02",
-      title: "Hyper-V",
-      desc: "Architecture et sécurisation de la virtualisation.",
-      icon: (
-        <svg className="w-6 h-6 text-[#5ce7f4]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01" />
-        </svg>
-      ),
-    },
-    {
-      id: "03",
-      title: "VMware",
-      desc: "Résilience des infrastructures virtualisées.",
-      icon: (
-        <svg className="w-6 h-6 text-[#5ce7f4]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
-        </svg>
-      ),
-    },
-    {
-      id: "04",
-      title: "Wireshark",
-      desc: "Analyse des flux réseau et investigation technique.",
-      icon: (
-        <svg className="w-6 h-6 text-[#5ce7f4]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-        </svg>
-      ),
-    },
-    {
-      id: "05",
-      title: "SOC Lab",
-      desc: "Expérimentation et amélioration de la détection.",
-      icon: (
-        <svg className="w-6 h-6 text-[#5ce7f4]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M3 12h4l3-9 5 18 3-9h4" />
-        </svg>
-      ),
-    },
-    {
-      id: "06",
-      title: "Microsoft Sentinel",
-      desc: "Corrélation des événements et réponse aux menaces.",
-      icon: (
-        <svg className="w-6 h-6 text-[#5ce7f4]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-        </svg>
-      ),
-    },
-  ];
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("hcd-theme");
+      if (saved === "light" || saved === "dark") setTheme(saved);
+    } catch { /* préférences facultatives */ }
+  }, []);
 
-  return (
-    <main className="hcd-futuristic-bg text-white relative min-h-screen overflow-hidden">
+  function toggleTheme() {
+    const next = theme === "dark" ? "light" : "dark";
+    setTheme(next);
+    try { localStorage.setItem("hcd-theme", next); } catch { /* stockage indisponible */ }
+  }
+  function sendMessage(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const text = question.trim().slice(0, 500);
+    if (!text) return;
+    const matched = responses.find(r => r.terms.some(k => text.toLowerCase().includes(k)));
+    setMessages(m => [...m.slice(-18), { role: "user", text }, { role: "bot", text: matched?.reply || "Je peux vous présenter l'audit, le cloud, le SOC/SIEM et la sécurité réseau. Pour un projet personnalisé, utilisez le formulaire de contact." }]);
+    setQuestion("");
+  }
 
-      {/* FOND FUTURISTE HCD */}
-      <div className="hcd-cyber-background" aria-hidden="true">
-        {/* Grille technologique */}
-        <div className="hcd-grid"></div>
-
-        {/* Halos lumineux */}
-        <div className="hcd-glow hcd-glow-1"></div>
-        <div className="hcd-glow hcd-glow-2"></div>
-        <div className="hcd-glow hcd-glow-3"></div>
-
-        {/* Faisceaux lumineux */}
-        <div className="hcd-beam hcd-beam-1"></div>
-        <div className="hcd-beam hcd-beam-2"></div>
-
-        {/* Particules numériques */}
-        <div className="hcd-particles"></div>
-
-        {/* Balayage lumineux */}
-        <div className="hcd-scanline"></div>
+  return <main className="hcd-futuristic-bg hcd-site relative min-h-screen overflow-hidden" data-theme={theme}>
+    {/* Barre de navigation */}
+    <header className="hcd-navbar">
+      <div className="hcd-nav-container">
+        <a className="hcd-nav-brand" href="#accueil" onClick={() => setMenuOpen(false)}><Shield small /><span>HORIZON <strong>CYBER DEFENSE</strong></span></a>
+        <button type="button" className="hcd-menu-toggle" aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen(m => !m)}>{menuOpen ? "✕" : "☰"}</button>
+        <nav aria-label="Navigation principale" className={`hcd-nav-links ${menuOpen ? "hcd-nav-open" : ""}`}>
+          <a href="#expertises" onClick={() => setMenuOpen(false)}>{language === "FR" ? "Expertises" : "Expertise"}</a>
+          <a href="#pourquoi-nous" onClick={() => setMenuOpen(false)}>{language === "FR" ? "Pourquoi nous" : "Why us"}</a>
+          <a href="#portfolio" onClick={() => setMenuOpen(false)}>Portfolio</a>
+          <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
+          <a href="#contact" className="hcd-nav-audit" onClick={() => setMenuOpen(false)}>{language === "FR" ? "Audit Gratuit" : "Free Audit"} ↗</a>
+          <button type="button" className="hcd-theme-button" onClick={toggleTheme} aria-label={theme === "dark" ? "Activer le mode clair" : "Activer le mode sombre"}> {theme === "dark" ? "☼ Mode clair" : "☾ Mode sombre"}</button>
+          <div className="hcd-language-switch" aria-label="Langue de la navigation"><button type="button" className={language === "FR" ? "active" : ""} onClick={() => setLanguage("FR")} aria-pressed={language === "FR"}>FR</button><span>/</span><button type="button" className={language === "EN" ? "active" : ""} onClick={() => setLanguage("EN")} aria-pressed={language === "EN"}>EN</button></div>
+        </nav>
       </div>
+    </header>
 
-      {/* HERO */}
-      <section className="min-h-screen flex items-center relative z-10">
-        <div className="max-w-7xl mx-auto px-6 py-24 grid lg:grid-cols-2 gap-12">
-          <div>
-            <div className="text-cyan-400 uppercase tracking-[4px] text-sm">
-              Votre partenaire en cybersécurité
-            </div>
+    <div className="hcd-cyber-background" aria-hidden="true"><div className="hcd-grid" /><div className="hcd-glow hcd-glow-1" /><div className="hcd-glow hcd-glow-2" /><div className="hcd-glow hcd-glow-3" /><div className="hcd-beam hcd-beam-1" /><div className="hcd-beam hcd-beam-2" /><div className="hcd-particles" /><div className="hcd-scanline" /><div className="hcd-neural-network"><div className="neural-layer neural-layer-1" /><div className="neural-layer neural-layer-2" /><div className="neural-layer neural-layer-3" /><div className="neural-energy" /></div></div>
 
-            <h1 id="hero-title" className="text-6xl md:text-8xl font-bold mt-6">
-              Horizon
-              <br />
-              Cyber Defense
-            </h1>
+    <section id="accueil" className="min-h-screen flex items-center relative z-10"><div className="max-w-7xl mx-auto w-full px-6 py-24 grid lg:grid-cols-2 gap-12 items-center"><div><p className="section-kicker">Votre partenaire en cybersécurité</p><h1 id="hero-title" className="text-5xl md:text-7xl lg:text-8xl font-bold mt-6">Horizon<br />Cyber Defense</h1><p className="text-xl mt-6 text-slate-300">Sécurisez votre activité.<br />Anticipez les cybermenaces.</p><p className="text-slate-400 mt-6 max-w-xl">De l’audit à la surveillance continue, nous protégeons vos infrastructures et accompagnons votre transformation numérique.</p><div className="flex gap-4 mt-10 flex-wrap"><a href="#contact" className="cyber-button bg-cyan-500 text-black px-6 py-3 rounded-lg font-bold">Audit Gratuit</a><a href="#expertises" className="cyber-button border border-cyan-500 px-6 py-3 rounded-lg">Nos Services</a></div></div><div className="flex items-center justify-center"><div className="relative float-animation hero-radar"><div className="radar-ring" /><div className="radar-sweep" /><div className="absolute inset-0 flex flex-col items-center justify-center"><Shield /><span className="logo-caption">HORIZON CYBER DEFENSE</span></div></div></div></div></section>
 
-            <p className="text-xl mt-6 text-slate-300">
-              Sécurisez votre activité.
-              <br />
-              Anticipez les cybermenaces.
-            </p>
+    <section id="expertises" className="max-w-7xl mx-auto py-24 px-6 relative z-10"><p className="section-kicker">01 / NOS EXPERTISES</p><h2 className="text-5xl md:text-6xl font-bold mb-8">Une défense à <span className="gradient-text">360°</span>.</h2><p className="text-slate-400 text-lg max-w-3xl mb-14">Des compétences complémentaires pour identifier les risques, renforcer votre environnement et garder une longueur d'avance.</p><div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">{serviceData.map(([num, title, desc, icon]) => <article className="expertise-card" key={num}><span className="card-number">{num}</span><div className="expertise-icon" aria-hidden="true">{icon}</div><h3>{title}</h3><p>{desc}</p></article>)}</div></section>
 
-            <p className="text-slate-400 mt-6 max-w-xl">
-              De l’audit à la surveillance continue, nous protégeons vos infrastructures et accompagnons votre transformation numérique.
-            </p>
+    <section id="pourquoi-nous" className="py-24 border-t border-slate-800/50 relative z-10"><div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center"><div className="glass-card rounded-2xl overflow-hidden bg-[#0a1120]"><div className="flex justify-between items-center gap-2 px-6 py-5 border-b border-slate-800/80"><h3 className="font-bold tracking-wider">HCD / <span className="text-cyan-400">SECURITY</span> OVERVIEW</h3><span className="text-emerald-400 text-xs font-bold">● DÉMO</span></div><div className="relative h-[320px] flex items-center justify-center overflow-hidden"><div className="absolute inset-0 bg-grid-pattern" /><div className="security-ring security-ring-1" /><div className="security-ring security-ring-2" /><div className="security-ring security-ring-3" /><div className="absolute inset-0 flex flex-col justify-around opacity-40 pointer-events-none overflow-hidden">{[1,2,3].map(n => <div key={n} className={n === 2 ? "binary-row animate-binary-scroll-reverse" : "binary-row animate-binary-scroll"}>01010101 10101010 01100110 10011001 11001100 00110011 01010101 10101010 01100110</div>)}</div><div className="absolute w-full h-[30%] animate-scan-vertical bg-gradient-to-b from-transparent via-cyan-400/20 to-transparent border-b border-cyan-400/50" /><div className="relative z-20 animate-logo-pulse"><Shield /></div></div><div className="grid grid-cols-3 px-6 py-6 border-t border-slate-800/80"><div><p className="text-slate-400 text-xs">VISIBILITÉ</p><strong>360°</strong></div><div><p className="text-slate-400 text-xs">SURVEILLANCE</p><strong>SOC</strong></div><div><p className="text-slate-400 text-xs">APPROCHE</p><strong>PROACTIVE</strong></div></div></div><div><p className="section-kicker">02 / POURQUOI NOUS CHOISIR</p><h2 className="text-5xl md:text-6xl font-bold leading-tight mb-8">Votre sécurité,<br /><span className="gradient-text">notre priorité.</span></h2><p className="text-slate-400 text-lg mb-10">Une approche humaine et technique pour transformer la complexité cyber en décisions claires.</p><div className="space-y-8">{[["Expertise Cloud", "Une maîtrise des environnements hybrides et des technologies Microsoft."],["Surveillance Continue", "Une vigilance permanente pour mieux détecter et réagir."],["Protection des Données", "Des mesures adaptées pour préserver vos informations essentielles."],["Accompagnement PME et Collectivités", "Des solutions pragmatiques ajustées à vos enjeux et à vos ressources."]].map(([title, desc]) => <div className="flex gap-5 items-start" key={title}><div className="feature-badge">✧</div><div><h4 className="text-lg font-bold mb-1">{title}</h4><p className="text-slate-400 text-sm leading-relaxed">{desc}</p></div></div>)}</div></div></div></section>
 
-            <div className="flex gap-4 mt-10 flex-wrap">
-              <a href="#contact" className="cyber-button bg-cyan-500 text-black px-6 py-3 rounded-lg font-bold">
-                Audit Gratuit
-              </a>
-              <a href="#expertises" className="cyber-button border border-cyan-500 px-6 py-3 rounded-lg">
-                Nos Services
-              </a>
-            </div>
-          </div>
+    <section id="portfolio" className="max-w-7xl mx-auto py-24 px-6 border-t border-slate-800/50 relative z-10"><p className="section-kicker">03 / PORTFOLIO</p><h2 className="text-5xl md:text-6xl font-bold mb-6">Nos domaines d'<span className="gradient-text">intervention.</span></h2><p className="text-slate-400 text-lg max-w-2xl mb-14">Un aperçu des technologies et environnements au cœur de nos missions.</p><div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">{projects.map(([id,title,desc,icon]) => <article key={id} className="glass-card rounded-2xl p-8 min-h-[235px]"><p className="text-slate-400 font-mono text-xs mb-8">DOMAINE / {id}</p><div className="feature-badge mb-6">{icon}</div><h3 className="text-2xl font-bold mb-2">{title}</h3><p className="text-slate-400 text-sm">{desc}</p></article>)}</div></section>
 
-          <div className="flex items-center justify-center">
-            <div className="relative float-animation">
-              <div className="w-[380px] h-[380px] relative">
-                <div className="radar-ring"></div>
-                <div className="radar-sweep"></div>
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="logo-core hcd-logo-container">
-                    <svg className="hcd-logo-svg" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M32 3 55 12v18c0 15-9 25-23 31C18 55 9 45 9 30V12Z" fill="#0c2038" stroke="#73e8f2" strokeWidth="2" />
-                      <path d="M32 8 50 15v15c0 11-7 20-18 25-11-5-18-14-18-25V15Z" fill="none" stroke="#618fff" strokeWidth="1" opacity="0.75" />
-                      <path d="M15 23h-7m7 18h-6m40-18h7m-7 18h6" stroke="#5ce7f4" strokeWidth="1.8" strokeLinecap="round" />
-                      <circle cx="8" cy="23" r="2" fill="#5ce7f4" />
-                      <circle cx="56" cy="41" r="2" fill="#5ce7f4" />
-                      <text x="32" y="37" textAnchor="middle" fill="#e5fbff" fontSize="17" fontWeight="700">HCD</text>
-                      <path d="M23 42h18" stroke="#5ce7f4" strokeWidth="1.6" />
-                    </svg>
-                    <span className="logo-caption">HORIZON CYBER DEFENSE</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+    <section id="nexa-ai" className="py-24 border-t border-slate-800/50 relative z-10 overflow-hidden"><div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center"><div><p className="section-kicker">✦ VOTRE ALLIÉE CYBER INTELLIGENTE</p><h2 className="text-5xl sm:text-6xl md:text-7xl font-bold leading-tight mb-8">Rencontrez<br /><span className="gradient-text">HCD AI</span></h2><p className="text-slate-300 text-lg mb-10 max-w-lg leading-relaxed">La nouvelle mascotte de Horizon Cyber Defense. Une présence futuriste à vos côtés pour comprendre les menaces, éclairer vos décisions et garder une longueur d'avance.</p><div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">{[["Protection", "Une défense pensée pour vos enjeux.", "◇"],["Analyse IA", "Des signaux transformés en clarté.", "▤"],["Réactivité", "La bonne action au bon moment.", "ϟ"]].map(([title,desc,icon]) => <div className="glass-card p-5 rounded-xl" key={title}><div className="text-cyan-400 text-3xl mb-4">{icon}</div><h4 className="font-bold mb-2">{title}</h4><p className="text-slate-400 text-xs leading-relaxed">{desc}</p></div>)}</div><div className="flex gap-4 flex-wrap"><button type="button" onClick={() => setChatOpen(true)} className="cyber-button bg-gradient-to-r from-[#5ce7f4] to-[#588aff] text-[#070c1b] px-6 py-3 rounded-lg font-bold">Discuter avec HCD 💬</button><a href="#contact" className="cyber-button border border-slate-600 px-6 py-3 rounded-lg">Découvrir HCD →</a></div></div><div className="hcd-ai-stage"><div className="ai-stage-halo" /><div className="ai-orbit ai-orbit-1" /><div className="ai-orbit ai-orbit-2" /><div className="ai-orbit ai-orbit-3" /><div className="ai-platform" /><button type="button" className="ai-avatar-button" onClick={() => setChatOpen(true)} aria-label="Discuter avec la mascotte HCD AI">{!mascotMissing ? <img src={mascotSrc} width={540} height={540} alt="Mascotte HCD AI" className="ai-mascot-image" onError={() => { if (mascotSrc === "/mascotte-hcd-ai.png") setMascotSrc("/mascotte-hcd.png"); else setMascotMissing(true); }} /> : <span className="mascot-fallback">HCD AI</span>}<span className="ai-chat-bubble" aria-hidden="true">•••</span></button></div></div></section>
 
-      {/* SERVICES */}
-      <section id="expertises" className="max-w-7xl mx-auto py-24 px-6 relative z-10">
-        <div className="mb-14">
-          <div className="text-cyan-400 uppercase tracking-[4px] text-sm mb-4">
-            01 / NOS EXPERTISES
-          </div>
-          <h2 className="text-[64px] leading-none font-bold mb-8">
-            Une défense à{" "}
-            <span className="bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-400 bg-clip-text text-transparent">
-              360°
-            </span>
-            .
-          </h2>
-          <p className="text-slate-400 text-lg max-w-3xl">
-            Des compétences complémentaires pour identifier les risques, renforcer votre environnement et garder une longueur d'avance.
-          </p>
-        </div>
-
-        <div className="grid lg:grid-cols-3 gap-5">
-          {expertises.map((item) => (
-            <article key={item.num} className="expertise-card">
-              <span className="card-number">{item.num}</span>
-              <div className="expertise-icon">{item.icon}</div>
-              <h3>{item.title}</h3>
-              <p>{item.desc}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {/* SECURITY */}
-      <section className="py-24 border-t border-slate-800/50 relative z-10">
-        <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
-          <div className="glass-card rounded-2xl overflow-hidden border border-slate-700/50 bg-[#0a1120]">
-            <div className="flex justify-between items-center px-8 py-5 border-b border-slate-800/80">
-              <h3 className="text-white text-sm font-bold tracking-wider">
-                HCD / <span className="text-[#5ce7f4]">SECURITY</span> OVERVIEW
-              </h3>
-              <div className="flex items-center gap-2">
-                <div className="w-2 h-2 rounded-full bg-[#10b981] animate-pulse"></div>
-                <span className="text-[#10b981] text-xs font-bold tracking-wider">LIVE STATUS</span>
-              </div>
-            </div>
-
-            <div className="relative h-[320px] flex items-center justify-center overflow-hidden">
-              <div className="absolute inset-0 bg-grid-pattern opacity-20"></div>
-              <div className="absolute w-[280px] h-[280px] rounded-full border border-cyan-500/10"></div>
-              <div className="absolute w-[200px] h-[200px] rounded-full border border-cyan-500/20"></div>
-              <div className="absolute w-[120px] h-[120px] rounded-full border border-cyan-500/30"></div>
-
-              <div className="absolute inset-0 flex flex-col justify-around pointer-events-none opacity-40 overflow-hidden">
-                <div className="w-[200%] flex animate-binary-scroll whitespace-nowrap text-[#5ce7f4] font-mono text-xs tracking-[0.3em]">
-                  <span>01010101 10101010 01100110 10011001 11001100 00110011 01010101 10101010 01100110 10011001</span>
-                  <span>01010101 10101010 01100110 10011001 11001100 00110011 01010101 10101010 01100110 10011001</span>
-                </div>
-                <div className="w-[200%] flex animate-binary-scroll-reverse whitespace-nowrap text-[#5ce7f4] font-mono text-xs tracking-[0.3em]">
-                  <span>11001100 00110011 01010101 10101010 01100110 10011001 11001100 00110011 01010101 10101010</span>
-                  <span>11001100 00110011 01010101 10101010 01100110 10011001 11001100 00110011 01010101 10101010</span>
-                </div>
-                <div className="w-[200%] flex animate-binary-scroll whitespace-nowrap text-[#5ce7f4] font-mono text-xs tracking-[0.3em]">
-                  <span>10011001 11001100 00110011 01010101 10101010 01100110 10011001 11001100 00110011 01010101</span>
-                  <span>10011001 11001100 00110011 01010101 10101010 01100110 10011001 11001100 00110011 01010101</span>
-                </div>
-              </div>
-
-              <div className="absolute w-full h-[30%] animate-scan-vertical pointer-events-none z-10 bg-gradient-to-b from-transparent via-[#5ce7f4]/20 to-transparent border-b border-[#5ce7f4]/50">
-                <div className="absolute bottom-0 left-0 w-full h-[2px] bg-[#5ce7f4] shadow-[0_0_15px_#5ce7f4] blur-[1px]"></div>
-              </div>
-
-              <div className="relative z-20 flex flex-col items-center justify-center animate-logo-pulse">
-                <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" className="w-32 h-32 md:w-40 md:h-40">
-                  <path d="M32 3 55 12v18c0 15-9 25-23 31C18 55 9 45 9 30V12Z" fill="#0c2038" stroke="#5ce7f4" strokeWidth="2" />
-                  <path d="M32 8 50 15v15c0 11-7 20-18 25-11-5-18-14-18-25V15Z" fill="none" stroke="#588aff" strokeWidth="1" opacity="0.75" />
-                  <path d="M15 23h-4m4 18h-3m36-18h4m-4 18h3" stroke="#5ce7f4" strokeWidth="2" strokeLinecap="round" />
-                  <circle cx="10" cy="23" r="2.5" fill="#5ce7f4" />
-                  <circle cx="54" cy="41" r="2.5" fill="#5ce7f4" />
-                  <text x="32" y="34" textAnchor="middle" fill="#ffffff" fontSize="17" fontWeight="800" letterSpacing="0.5">HCD</text>
-                  <path d="M24 41h16" stroke="#5ce7f4" strokeWidth="2" strokeLinecap="round" />
-                </svg>
-                <span className="text-[#5ce7f4] font-bold text-[9px] tracking-[0.3em] mt-2 opacity-80 text-center uppercase">
-                  Horizon Cyber Defense
-                </span>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-3 border-t border-slate-800/80 px-8 py-6">
-              <div>
-                <p className="text-slate-400 text-xs tracking-wider mb-1 uppercase">Visibilité</p>
-                <p className="text-white text-xl font-bold">360°</p>
-              </div>
-              <div>
-                <p className="text-slate-400 text-xs tracking-wider mb-1 uppercase">Surveillance</p>
-                <p className="text-white text-xl font-bold">24/7</p>
-              </div>
-              <div>
-                <p className="text-slate-400 text-xs tracking-wider mb-1 uppercase">Approche</p>
-                <p className="text-white text-xl font-bold">PROACTIVE</p>
-              </div>
-            </div>
-          </div>
-
-          <div>
-            <div className="text-[#5ce7f4] uppercase tracking-[4px] text-sm font-bold mb-6">
-              02 / POURQUOI NOUS CHOISIR
-            </div>
-            <h2 className="text-5xl md:text-[56px] font-bold leading-[1.1] mb-8">
-              Votre sécurité,
-              <br />
-              <span className="bg-gradient-to-r from-[#5ce7f4] via-[#588aff] to-[#8b5cf6] bg-clip-text text-transparent">
-                notre priorité.
-              </span>
-            </h2>
-            <p className="text-slate-400 text-lg mb-10 leading-relaxed">
-              Une approche humaine et technique pour transformer la complexité cyber en décisions claires.
-            </p>
-
-            <div className="space-y-8">
-              {[
-                { title: "Expertise Cloud", desc: "Une maîtrise des environnements hybrides et des technologies Microsoft.", icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" /> },
-                { title: "Surveillance Continue", desc: "Une vigilance permanente pour mieux détecter et réagir.", icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /> },
-                { title: "Protection des Données", desc: "Des mesures adaptées pour préserver vos informations essentielles.", icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /> },
-                { title: "Accompagnement PME et Collectivités", desc: "Des solutions pragmatiques ajustées à vos enjeux et à vos ressources.", icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /> },
-              ].map((feature, index) => (
-                <div key={index} className="flex gap-5 items-start">
-                  <div className="w-12 h-12 rounded-lg bg-[#14233c] border border-slate-700/50 flex items-center justify-center shrink-0">
-                    <svg className="w-5 h-5 text-[#5ce7f4]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      {feature.icon}
-                    </svg>
-                  </div>
-                  <div>
-                    <h4 className="text-white text-lg font-bold mb-1">{feature.title}</h4>
-                    <p className="text-slate-400 text-sm leading-relaxed">{feature.desc}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* PORTFOLIO */}
-      <section id="portfolio" className="max-w-7xl mx-auto py-24 px-6 border-t border-slate-800/50 relative z-10">
-        <div className="mb-14">
-          <div className="text-[#5ce7f4] uppercase tracking-[4px] text-sm font-bold mb-4">
-            03 / PORTFOLIO
-          </div>
-          <h2 className="text-5xl md:text-6xl font-bold mb-6">
-            Nos domaines d'
-            <span className="bg-gradient-to-r from-[#5ce7f4] via-[#588aff] to-[#8b5cf6] bg-clip-text text-transparent">
-              intervention.
-            </span>
-          </h2>
-          <p className="text-slate-400 text-lg max-w-2xl">
-            Un aperçu des technologies et environnements au cœur de nos missions.
-          </p>
-        </div>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {portfolioData.map((projet) => (
-            <div
-              key={projet.id}
-              className="group glass-card p-8 rounded-2xl flex flex-col justify-between cursor-pointer border border-slate-800/80 hover:border-cyan-500/50 transition-all duration-300 relative overflow-hidden"
-            >
-              <div className="absolute -top-10 -right-10 w-32 h-32 bg-cyan-500/10 blur-[50px] group-hover:bg-cyan-400/20 transition-all rounded-full pointer-events-none"></div>
-              <div className="text-slate-500 font-mono text-sm tracking-wider mb-10">
-                PROJET / {projet.id}
-              </div>
-              <div className="w-12 h-12 rounded-lg bg-[#14233c] border border-slate-700/50 flex items-center justify-center mb-6">
-                {projet.icon}
-              </div>
-              <div className="mb-4 relative z-10">
-                <h3 className="text-2xl font-bold mb-2 text-white">{projet.title}</h3>
-                <p className="text-slate-400 text-sm leading-relaxed">{projet.desc}</p>
-              </div>
-              <div className="absolute bottom-8 right-8 text-[#5ce7f4] opacity-50 group-hover:opacity-100 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300">
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                </svg>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* HCD AI - BOULE MASCOTTE */}
-      <section id="nexa-ai" className="py-24 border-t border-slate-800/50 relative overflow-hidden z-10">
-        <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
-          <div className="relative z-10">
-            <div className="text-[#5ce7f4] uppercase tracking-[4px] text-sm font-bold mb-6 flex items-center gap-2">
-              <span>✦</span> VOTRE ALLIÉE CYBER INTELLIGENTE
-            </div>
-            <h2 className="text-6xl md:text-7xl font-bold leading-[1.1] mb-8">
-              Rencontrez
-              <br />
-              <span className="bg-gradient-to-r from-[#5ce7f4] to-[#588aff] bg-clip-text text-transparent">
-                HCD AI
-              </span>
-            </h2>
-            <p className="text-slate-300 text-lg mb-10 max-w-lg leading-relaxed">
-              La nouvelle mascotte de Horizon Cyber Defense. Une présence futuriste à vos côtés pour comprendre les menaces, éclairer vos décisions et garder une longueur d'avance.
-            </p>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">
-              <div className="glass-card p-5 rounded-xl border border-slate-700/50">
-                <div className="w-8 h-8 rounded-lg bg-[#14233c] flex items-center justify-center mb-4">
-                  <svg className="w-5 h-5 text-[#5ce7f4]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                  </svg>
-                </div>
-                <h4 className="text-white font-bold mb-2">Protection</h4>
-                <p className="text-slate-400 text-xs leading-relaxed">Une défense pensée pour vos enjeux.</p>
-              </div>
-
-              <div className="glass-card p-5 rounded-xl border border-slate-700/50">
-                <div className="w-8 h-8 rounded-lg bg-[#14233c] flex items-center justify-center mb-4">
-                  <svg className="w-5 h-5 text-[#5ce7f4]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
-                  </svg>
-                </div>
-                <h4 className="text-white font-bold mb-2">Analyse IA</h4>
-                <p className="text-slate-400 text-xs leading-relaxed">Des signaux transformés en clarté.</p>
-              </div>
-
-              <div className="glass-card p-5 rounded-xl border border-slate-700/50">
-                <div className="w-8 h-8 rounded-lg bg-[#14233c] flex items-center justify-center mb-4">
-                  <svg className="w-5 h-5 text-[#5ce7f4]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
-                  </svg>
-                </div>
-                <h4 className="text-white font-bold mb-2">Réactivité</h4>
-                <p className="text-slate-400 text-xs leading-relaxed">La bonne action au bon moment.</p>
-              </div>
-            </div>
-
-            <div className="flex gap-4 flex-wrap">
-              <a href="#contact" className="cyber-button bg-gradient-to-r from-[#5ce7f4] to-[#588aff] text-[#070c1b] px-6 py-3 rounded-lg font-bold flex items-center gap-2 hover:scale-105 transition-transform">
-                HCD <span className="text-xl">💬</span>
-              </a>
-              <a href="#contact" className="cyber-button border border-slate-600 hover:border-[#5ce7f4] text-white px-6 py-3 rounded-lg font-medium flex items-center gap-2 transition-colors">
-                Découvrir HCD <span>→</span>
-              </a>
-            </div>
-          </div>
-
-          {/* LA NOUVELLE BOULE MASCOTTE */}
-          <div className="hcd-ai-container">
-            <div className="ai-orb">
-              <div className="orb-halo"></div>
-
-              <div className="orb-core">
-                <div className="orb-face">
-                  <div className="orb-eyes">
-                    <span></span>
-                    <span></span>
-                  </div>
-                  <div className="orb-smile"></div>
-                </div>
-
-                <div className="hcd-shield">
-                  <span>HCD</span>
-                </div>
-              </div>
-
-              <div className="orb-ring ring-1"></div>
-              <div className="orb-ring ring-2"></div>
-              <div className="orb-ring ring-3"></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CONTACT */}
-      <section id="contact" className="max-w-7xl mx-auto py-24 px-6 border-t border-slate-800/50 relative z-10">
-        <h2 className="text-5xl font-bold mb-12">Parlons de votre sécurité</h2>
-        <div className="grid lg:grid-cols-2 gap-12">
-          <div>
-            <p className="text-slate-300">Décrivez-nous vos besoins et nous reviendrons vers vous.</p>
-          </div>
-          <form className="glass-card rounded-3xl p-8">
-            <input type="text" placeholder="Nom" className="w-full p-4 rounded-xl bg-slate-900 mb-4 outline-none border border-slate-800 focus:border-cyan-500 transition" />
-            <input type="email" placeholder="Email" className="w-full p-4 rounded-xl bg-slate-900 mb-4 outline-none border border-slate-800 focus:border-cyan-500 transition" />
-            <textarea rows={5} placeholder="Message" className="w-full p-4 rounded-xl bg-slate-900 mb-4 outline-none border border-slate-800 focus:border-cyan-500 transition" />
-            <button className="cyber-button w-full bg-cyan-500 text-black py-4 rounded-xl font-bold">Demander un audit</button>
-          </form>
-        </div>
-      </section>
-
-      <footer className="py-10 border-t border-slate-800 text-center text-slate-400 relative z-10">
-        © 2026 Horizon Cyber Defense
-      </footer>
-    </main>
-  );
+    <section id="contact" className="max-w-7xl mx-auto py-24 px-6 border-t border-slate-800/50 relative z-10"><h2 className="text-4xl md:text-5xl font-bold mb-12">Parlons de votre sécurité</h2><div className="grid lg:grid-cols-2 gap-12"><p className="text-slate-300">Décrivez-nous vos besoins et nous reviendrons vers vous.</p><form className="glass-card rounded-3xl p-8" onSubmit={e => { e.preventDefault(); alert("Formulaire de démonstration : aucun message n'a été envoyé. Un service d'envoi sécurisé reste à connecter."); }}><label htmlFor="hcd-name" className="sr-only">Nom</label><input required id="hcd-name" name="name" placeholder="Nom" className="hcd-input" /><label htmlFor="hcd-email" className="sr-only">E-mail</label><input required id="hcd-email" name="email" type="email" placeholder="Email" className="hcd-input" /><label htmlFor="hcd-message" className="sr-only">Message</label><textarea required id="hcd-message" name="message" rows={5} placeholder="Message" className="hcd-input" /><button className="cyber-button w-full bg-cyan-500 text-black py-4 rounded-xl font-bold" type="submit">Demander un audit</button></form></div></section>
+    <footer className="py-10 border-t border-slate-800 text-center text-slate-400 relative z-10">© 2026 Horizon Cyber Defense</footer>
+    {chatOpen && <div className="hcd-chat-backdrop" onMouseDown={e => { if (e.target === e.currentTarget) setChatOpen(false); }}><section className="hcd-chat-window" role="dialog" aria-modal="true" aria-label="Discussion HCD AI"><header className="hcd-chat-header"><div><strong>HCD AI</strong><p>Assistant de démonstration</p></div><button type="button" onClick={() => setChatOpen(false)} aria-label="Fermer la discussion">✕</button></header><div className="hcd-chat-messages" aria-live="polite">{messages.map((m,i) => <p key={i} className={m.role === "user" ? "chat-message chat-user" : "chat-message chat-bot"}>{m.text}</p>)}</div><form className="hcd-chat-form" onSubmit={sendMessage}><label htmlFor="hcd-question" className="sr-only">Votre question</label><input id="hcd-question" value={question} maxLength={500} onChange={e => setQuestion(e.target.value)} placeholder="Votre question…" /><button type="submit">Envoyer</button></form><p className="hcd-chat-disclaimer">Démo locale : réponses prédéfinies, sans connexion à une IA.</p></section></div>}
+  </main>;
 }
