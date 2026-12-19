@@ -453,3 +453,37 @@ body::before{
   animation: scan-binary 8s linear infinite;
   animation-delay: -4s;
 }
+/* Défilement des lignes de binaire de gauche à droite */
+@keyframes binary-scroll {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(50%); }
+}
+
+/* Balayage lumineux de haut en bas (effet écran qui scanne) */
+@keyframes scan-vertical {
+  0% { top: -10%; opacity: 0; }
+  10% { opacity: 0.8; }
+  90% { opacity: 0.8; }
+  100% { top: 110%; opacity: 0; }
+}
+
+.animate-binary-scroll {
+  animation: binary-scroll 10s linear infinite;
+}
+
+.animate-binary-scroll-reverse {
+  animation: binary-scroll 12s linear infinite reverse; /* Vitesse différente et sens inverse */
+}
+
+.animate-scan-vertical {
+  animation: scan-vertical 4s linear infinite;
+}
+
+/* Assurez-vous d'avoir l'animation float pour la mascotte */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
