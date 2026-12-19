@@ -1,25 +1,4 @@
-"use client";
-
-import { useEffect, useRef } from "react";
-
 export default function Home() {
-  const mascotRef = useRef<HTMLDivElement>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      if (!mascotRef.current || !containerRef.current) return;
-      const containerRect = containerRef.current.getBoundingClientRect();
-      const centerX = containerRect.left + containerRect.width / 2;
-      const centerY = containerRect.top + containerRect.height / 2;
-      const deltaX = (e.clientX - centerX) * 0.08;
-      const deltaY = (e.clientY - centerY) * 0.08;
-      mascotRef.current.style.transform = `translate(${deltaX}px, ${deltaY}px)`;
-    };
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, []);
-
   // EXPERTISES : 100% SVG VECTORIELS BLEU NEON
   const expertises = [
     {
@@ -28,7 +7,6 @@ export default function Home() {
       desc: "Évaluez votre posture de sécurité et identifiez les priorités d'action.",
       icon: (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-          {/* Cible / Radar */}
           <circle cx="12" cy="12" r="9" />
           <circle cx="12" cy="12" r="5" />
           <circle cx="12" cy="12" r="1" fill="currentColor" />
@@ -42,7 +20,6 @@ export default function Home() {
       desc: "Détectez, hiérarchisez et corrigez les failles avant leur exploitation.",
       icon: (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-          {/* Bug / Scarabée */}
           <rect x="8" y="6" width="8" height="12" rx="4" />
           <path d="M12 6V3M9 6L7 4M15 6l2-2M8 12H3M21 12h-5M8 16l-3 2M16 16l3 2" />
           <path d="M9 9h6" />
@@ -55,7 +32,6 @@ export default function Home() {
       desc: "Centralisez les signaux et améliorez la détection des incidents.",
       icon: (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-          {/* Radar / Œil */}
           <circle cx="12" cy="12" r="9" />
           <circle cx="12" cy="12" r="4" />
           <path d="M12 12l5-5" />
@@ -68,7 +44,6 @@ export default function Home() {
       desc: "Protégez la collaboration, les identités et les données de vos équipes.",
       icon: (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-          {/* Grille / Modules */}
           <rect x="4" y="4" width="6" height="6" rx="1" />
           <rect x="14" y="4" width="6" height="6" rx="1" />
           <rect x="4" y="14" width="6" height="6" rx="1" />
@@ -82,7 +57,6 @@ export default function Home() {
       desc: "Unifiez la gouvernance et la sécurité de vos environnements hybrides.",
       icon: (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-          {/* Cloud + Arc */}
           <path d="M18 10a5 5 0 00-9.5-1.5A4 4 0 006 16h11a3 3 0 001-6z" />
           <path d="M12 14v3M10 16l2 2 2-2" />
         </svg>
@@ -94,7 +68,6 @@ export default function Home() {
       desc: "Consolidez et sécurisez vos infrastructures virtualisées.",
       icon: (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-          {/* Serveurs / Hyperviseur */}
           <rect x="4" y="5" width="16" height="5" rx="1" />
           <rect x="4" y="14" width="16" height="5" rx="1" />
           <circle cx="8" cy="7.5" r="0.8" fill="currentColor" />
@@ -109,7 +82,6 @@ export default function Home() {
       desc: "Optimisez la résilience de vos plateformes et charges de travail.",
       icon: (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-          {/* Couches / Stack */}
           <path d="M12 3L3 8l9 5 9-5-9-5z" />
           <path d="M3 12l9 5 9-5" />
           <path d="M3 16l9 5 9-5" />
@@ -122,7 +94,6 @@ export default function Home() {
       desc: "Maîtrisez les flux et renforcez chaque point d'accès à vos systèmes.",
       icon: (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-          {/* Réseau / Noeuds */}
           <rect x="9" y="3" width="6" height="5" rx="1" />
           <rect x="3" y="16" width="6" height="5" rx="1" />
           <rect x="15" y="16" width="6" height="5" rx="1" />
@@ -136,7 +107,6 @@ export default function Home() {
       desc: "Faites de vos collaborateurs votre première ligne de défense.",
       icon: (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-          {/* Chapeau de diplômé */}
           <path d="M22 10L12 5 2 10l10 5 10-5z" />
           <path d="M6 12v5c0 1.5 2.5 3 6 3s6-1.5 6-3v-5" />
           <path d="M22 10v6" />
@@ -465,7 +435,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* HCD AI */}
+      {/* HCD AI - NOUVELLE SPHERE DESIGN ANIMEE (SANS SOURIS) */}
       <section id="nexa-ai" className="py-24 border-t border-slate-800/50 relative overflow-hidden z-10">
         <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
           <div className="relative z-10">
@@ -525,18 +495,25 @@ export default function Home() {
             </div>
           </div>
 
-          <div ref={containerRef} className="flex justify-center items-center relative h-[500px] w-full">
-            <div className="absolute w-[450px] h-[450px] bg-[#5ce7f4]/10 blur-[100px] rounded-full pointer-events-none"></div>
-            <div className="absolute w-[350px] h-[350px] rounded-full border border-cyan-500/20 animate-spin-slow"></div>
-            <div className="absolute w-[280px] h-[280px] rounded-full border border-dashed border-cyan-500/30 animate-spin-reverse"></div>
-            <div className="absolute w-3 h-3 bg-[#5ce7f4] rounded-full shadow-[0_0_15px_#5ce7f4] animate-[orbit-1_10s_linear_infinite]"></div>
-            <div className="absolute w-3 h-3 bg-[#10b981] rounded-full shadow-[0_0_15px_#10b981] animate-[orbit-2_12s_linear_infinite_reverse]"></div>
+          <div className="flex justify-center items-center relative h-[500px] w-full">
+            {/* Halo lumineux */}
+            <div className="absolute w-[420px] h-[420px] bg-[#5ce7f4]/10 blur-[100px] rounded-full pointer-events-none"></div>
 
-            <div ref={mascotRef} className="relative z-10 transition-transform duration-200 ease-out">
-              <div className="fire-ball">
-                <div className="fire-core"></div>
-                <div className="fire-glow"></div>
-              </div>
+            {/* Anneaux orbitaux */}
+            <div className="absolute w-[360px] h-[360px] rounded-full border border-cyan-500/15 animate-spin-slow"></div>
+            <div className="absolute w-[290px] h-[290px] rounded-full border border-dashed border-cyan-500/25 animate-spin-reverse"></div>
+            <div className="absolute w-[220px] h-[220px] rounded-full border border-cyan-500/10 animate-spin-slow"></div>
+
+            {/* Satellites en orbite */}
+            <div className="absolute w-3 h-3 bg-[#5ce7f4] rounded-full shadow-[0_0_15px_#5ce7f4] animate-[orbit-1_12s_linear_infinite]"></div>
+            <div className="absolute w-2.5 h-2.5 bg-[#10b981] rounded-full shadow-[0_0_12px_#10b981] animate-[orbit-2_16s_linear_infinite_reverse]"></div>
+
+            {/* Sphère technologique centrale */}
+            <div className="tech-sphere">
+              <div className="tech-sphere-core"></div>
+              <div className="tech-sphere-ring-1"></div>
+              <div className="tech-sphere-ring-2"></div>
+              <div className="tech-sphere-gloss"></div>
             </div>
           </div>
         </div>
