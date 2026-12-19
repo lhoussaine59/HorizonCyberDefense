@@ -350,3 +350,46 @@ body::before{
   0% { opacity: 0.9; transform: scale(0.95); }
   100% { opacity: 1; transform: scale(1.05); }
 }
+/* --- ANIMATIONS SPÉCIFIQUES AU SHIELD RADAR --- */
+
+/* Effet de cône pour le radar */
+.clip-path-radar {
+  clip-path: polygon(100% 100%, 100% 0, 0 0);
+  /* Le dégradé est géré par Tailwind, on crée juste la forme */
+}
+
+/* Pulsation lente du carré central */
+@keyframes pulse-slow {
+  0%, 100% { box-shadow: 0 0 50px rgba(92,231,244,0.15); transform: scale(1); }
+  50% { box-shadow: 0 0 80px rgba(92,231,244,0.3); transform: scale(1.02); }
+}
+.animate-pulse-slow {
+  animation: pulse-slow 4s ease-in-out infinite;
+}
+
+/* Flottement pour les badges */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes float-delayed {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(10px); }
+}
+
+.animate-float { animation: float 6s ease-in-out infinite; }
+.animate-float-delayed { animation: float-delayed 7s ease-in-out infinite; }
+
+/* Orbites pour les points lumineux */
+@keyframes orbit-1 {
+  0% { transform: rotate(0deg) translateX(300px) rotate(0deg); }
+  100% { transform: rotate(360deg) translateX(300px) rotate(-360deg); }
+}
+@keyframes orbit-2 {
+  0% { transform: rotate(120deg) translateX(250px) rotate(-120deg); }
+  100% { transform: rotate(480deg) translateX(250px) rotate(-480deg); }
+}
+@keyframes orbit-3 {
+  0% { transform: rotate(240deg) translateX(200px) rotate(-240deg); }
+  100% { transform: rotate(600deg) translateX(200px) rotate(-600deg); }
+}
