@@ -436,3 +436,20 @@ body::before{
 .animate-float {
   animation: float 6s ease-in-out infinite;
 }
+/* Animation de défilement pour les lignes de code binaire */
+@keyframes scan-binary {
+  0% { transform: translateY(-100%); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(100%); opacity: 0; }
+}
+
+.animate-scan-binary {
+  animation: scan-binary 8s linear infinite;
+}
+
+/* Un délai pour la deuxième colonne de texte pour un effet décalé */
+.animate-scan-binary-delay {
+  animation: scan-binary 8s linear infinite;
+  animation-delay: -4s;
+}
