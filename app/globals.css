@@ -58,3 +58,201 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 @media(max-width:1200px){.hcd-menu-toggle{display:block}.hcd-nav-container{position:relative}.hcd-nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;padding:24px;background:var(--nav);border-bottom:1px solid var(--border);gap:18px}.hcd-nav-links.hcd-nav-open{display:flex}.hcd-nav-links>a,.hcd-theme-button{text-align:center}.hcd-language-switch{justify-content:center}}
 @media(max-width:768px){.hcd-nav-container{padding:12px 16px}.hcd-nav-brand{font-size:11px;gap:8px}.nav-shield{width:38px;height:38px}.hcd-glow{width:350px;height:350px;filter:blur(75px);opacity:.2}.hcd-neural-network{opacity:.3}.hcd-ai-stage{min-height:350px}.ai-avatar-button{width:min(380px,94%)}.ai-platform{bottom:4%}.ai-chat-bubble{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.hcd-site *, .hcd-site *::before, .hcd-site *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+/* =========================================================
+   HORIZON CYBER DEFENSE - Chatbot HCD AI (compatible page.tsx)
+   Ajouter APRES les styles du globals.css existant.
+   Les classes existantes et les animations ne sont pas supprimées.
+   ========================================================= */
+
+/* Fenêtre au-dessus des animations et de la barre de navigation */
+.hcd-site .hcd-chat-backdrop {
+  z-index: 9999;
+  padding: 16px;
+}
+.hcd-site .hcd-chat-window {
+  width: min(440px, 100%);
+  height: min(570px, calc(100dvh - 32px));
+  min-height: 0;
+  background: #0b172b;
+  color: #f3fbff;
+  overflow: hidden;
+}
+
+/* Le CSS initial donnait les mêmes styles à tous les boutons d'en-tête.
+   On sépare maintenant le titre des deux contrôles de fenêtre. */
+.hcd-site .hcd-chat-header {
+  gap: 12px;
+  flex-shrink: 0;
+}
+.hcd-site .hcd-chat-header > div:first-child {
+  min-width: 0;
+  flex: 1;
+}
+.hcd-site .hcd-chat-header strong {
+  display: block;
+  line-height: 1.25;
+}
+.hcd-site .hcd-chat-header p {
+  margin: 4px 0 0;
+  line-height: 1.4;
+}
+.hcd-site .hcd-chat-header .hcd-chat-controls {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.hcd-site .hcd-chat-header .hcd-chat-controls button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  font-size: 21px;
+  line-height: 1;
+  border: 1px solid rgba(92,231,244,.42);
+  border-radius: 9px;
+  background: rgba(92,231,244,.08);
+  color: #e9fbff;
+  transition: border-color .2s, background .2s, box-shadow .2s;
+}
+.hcd-site .hcd-chat-header .hcd-chat-controls button:hover {
+  border-color: #5ce7f4;
+  background: rgba(92,231,244,.20);
+  box-shadow: 0 0 14px rgba(92,231,244,.35);
+}
+
+/* Quota IA. Même palette que la mascotte et le logo. */
+.hcd-site .hcd-quota {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 11px 16px;
+  background: linear-gradient(90deg, rgba(92,231,244,.12), rgba(88,138,255,.09));
+  border-bottom: 1px solid rgba(92,231,244,.3);
+  color: #d4f8ff;
+  font-size: 12px;
+  line-height: 1.5;
+  flex-shrink: 0;
+}
+.hcd-site .hcd-quota strong {
+  display: inline-block;
+  padding: 4px 11px;
+  border: 1px solid rgba(92,231,244,.62);
+  background: rgba(1,33,58,.8);
+  border-radius: 999px;
+  color: #77f5ff;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 9px rgba(92,231,244,.8);
+  white-space: nowrap;
+}
+.hcd-site .hcd-quota small {
+  flex-basis: 100%;
+  color: #ffcc96;
+  font-size: 11px;
+}
+
+/* Messages, saisie et états désactivés */
+.hcd-site .hcd-chat-messages {
+  min-height: 0;
+  scrollbar-color: #236c91 transparent;
+  overscroll-behavior: contain;
+}
+.hcd-site .chat-message {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.hcd-site .hcd-chat-form {
+  flex-shrink: 0;
+}
+.hcd-site .hcd-chat-form input:focus-visible {
+  outline: 2px solid #5ce7f4;
+  outline-offset: 0;
+}
+.hcd-site .hcd-chat-form button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+.hcd-site .hcd-chat-disclaimer {
+  line-height: 1.45;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+/* Réduction de la modale : le site reste cliquable.
+   page.tsx applique aussi des styles inline ciblés pour ce mode. */
+.hcd-site .hcd-chat-backdrop-minimized {
+  position: fixed;
+  inset: auto 16px 16px auto;
+  width: min(380px, calc(100vw - 32px));
+  height: auto;
+  padding: 0;
+  background: transparent;
+  backdrop-filter: none;
+  pointer-events: none;
+  display: block;
+}
+.hcd-site .hcd-chat-backdrop-minimized .hcd-chat-window,
+.hcd-site .hcd-chat-window.hcd-chat-minimized {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  min-height: 0;
+  margin: 0;
+  pointer-events: auto;
+  border-radius: 16px;
+}
+.hcd-site .hcd-chat-window.hcd-chat-minimized .hcd-chat-header {
+  border-bottom: 0;
+}
+
+/* Le chat garde son thème sombre lisible en mode clair du site. */
+.hcd-site[data-theme="light"] .hcd-chat-window {
+  color: #f3fbff;
+  background: #0b172b;
+}
+.hcd-site[data-theme="light"] .hcd-quota {
+  color: #d4f8ff;
+}
+
+/* Petits téléphones et fenêtres courtes */
+@media (max-width: 480px) {
+  .hcd-site .hcd-chat-backdrop { padding: 10px; }
+  .hcd-site .hcd-chat-window {
+    width: 100%;
+    height: min(570px, calc(100dvh - 20px));
+    border-radius: 16px;
+  }
+  .hcd-site .hcd-chat-header { padding: 12px; }
+  .hcd-site .hcd-chat-header strong { font-size: 17px; }
+  .hcd-site .hcd-chat-header p { font-size: 11px; }
+  .hcd-site .hcd-chat-header .hcd-chat-controls { gap: 5px; }
+  .hcd-site .hcd-chat-header .hcd-chat-controls button {
+    width: 32px; height: 32px;
+  }
+  .hcd-site .hcd-chat-messages { padding: 12px; }
+  .hcd-site .hcd-quota { padding: 10px 12px; }
+  .hcd-site .hcd-chat-backdrop-minimized {
+    inset: auto 10px 10px auto;
+    width: calc(100vw - 20px);
+    padding: 0;
+  }
+}
+@media (max-height: 510px) {
+  .hcd-site .hcd-chat-window {
+    height: calc(100dvh - 20px);
+  }
+  .hcd-site .hcd-chat-window.hcd-chat-minimized {
+    height: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hcd-site .hcd-chat-header .hcd-chat-controls button {
+    transition: none;
+  }
+}
