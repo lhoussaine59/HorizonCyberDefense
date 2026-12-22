@@ -271,3 +271,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 /* Assistant IA HCD (iframe) */
 .hcd-ia-panel{position:relative;z-index:2;width:min(460px,100%);filter:drop-shadow(0 0 25px #00e0ff5e)}
 .hcd-ia-iframe{display:block;width:100%;height:min(640px,80vh);border:0;border-radius:24px;background:transparent;color-scheme:normal;box-shadow:0 0 0 1px #3de7ff55}
+
+/* Logo 3D (iframe) */
+.nav-logo-frame{width:56px;height:56px;flex-shrink:0;border:0;background:transparent;color-scheme:normal;pointer-events:none}
+.hcd-logo-frame{display:block;width:clamp(180px,24vw,300px);aspect-ratio:1/1;border:0;background:transparent;color-scheme:normal;pointer-events:none}

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 
@@ -53,13 +53,7 @@ function safeQuota(value: unknown): number | null {
   return typeof value === "number" && Number.isFinite(value) ? Math.max(0, Math.min(MAX_QUESTIONS, Math.floor(value))) : null;
 }
 function Shield({ small = false }: { small?: boolean }) {
-  return <svg className={small ? "nav-shield" : "hcd-logo-svg"} viewBox="0 0 64 64" role="img" aria-label="Logo HCD">
-    <path d="M32 3 55 12v18c0 15-9 25-23 31C18 55 9 45 9 30V12Z" fill="#0c2038" stroke="#73e8f2" strokeWidth="2" />
-    <path d="M32 8 50 15v15c0 11-7 20-18 25-11-5-18-14-18-25V15Z" fill="none" stroke="#618fff" strokeWidth="1" opacity=".75" />
-    <circle cx="8" cy="23" r="2" fill="#5ce7f4" /><circle cx="56" cy="41" r="2" fill="#5ce7f4" />
-    <text x="32" y="36" textAnchor="middle" fontSize="17" fontWeight="800" fill="#e5fbff">HCD</text>
-    <path d="M24 42h16" stroke="#5ce7f4" strokeWidth="1.7" />
-  </svg>;
+  return <iframe src="/HCD-LOGO.html" title="Logo HCD" aria-label="Logo HCD" loading="lazy" tabIndex={-1} className={small ? "nav-logo-frame" : "hcd-logo-frame"} />;
 }
 
 export default function Home() {
@@ -243,3 +237,4 @@ export default function Home() {
     </div>}
   </main>;
 }
+
