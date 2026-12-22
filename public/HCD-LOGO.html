@@ -1,1 +1,127 @@
-﻿
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>HCD – Logo 3D animé</title>
+<meta name="claude:search" content="Logo HCD en 3D animé : une sphère bleue futuriste avec anneaux lumineux qui tournent et un cœur sombre portant les lettres HCD. Bouger la souris ou le doigt incline l'orbe. Style hi-tech, néon cyan.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:normal}
+html,body{margin:0;height:100%;background:transparent;overflow:hidden}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+</style>
+</head>
+<body>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(40,1,0.1,100);camera.position.z=13;
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setClearColor(0x000000,0);
+document.body.appendChild(renderer.domElement);
+
+const R=3,SZ=0.4;
+const zAt=r=>SZ*Math.sqrt(Math.max(0,R*R-r*r));
+const orb=new THREE.Group();scene.add(orb);
+
+// lumières
+scene.add(new THREE.AmbientLight(0x6aa8ff,0.7));
+const l1=new THREE.PointLight(0x7fe9ff,1.6,40);l1.position.set(-5,5,7);scene.add(l1);
+const l2=new THREE.PointLight(0x2255ff,1.2,40);l2.position.set(5,-4,5);scene.add(l2);
+
+// corps
+const body=new THREE.Mesh(new THREE.SphereGeometry(R,96,64),
+ new THREE.MeshPhysicalMaterial({color:0x0b3d91,metalness:0.2,roughness:0.25,clearcoat:1,clearcoatRoughness:0.1}));
+body.scale.z=SZ/R*1;orb.add(body);
+
+// liseré extérieur
+const rim=new THREE.Mesh(new THREE.TorusGeometry(R,0.06,16,128),new THREE.MeshBasicMaterial({color:0x35c8ff}));
+rim.scale.z=0.6;orb.add(rim);
+
+// arcs tournants
+const rings=[];
+function arc(r,start,len,tube,color,speed){
+  const g=new THREE.Group();
+  const m=new THREE.Mesh(new THREE.TorusGeometry(r,tube,8,48,len),new THREE.MeshBasicMaterial({color}));
+  m.rotation.z=start;g.add(m);g.position.z=zAt(r)+0.03;g.userData.s=speed;
+  orb.add(g);rings.push(g);
+}
+const C1=0x19d3ff,C2=0x00b4e6,C3=0x7df3ff;
+arc(2.45,0.3,1.1,0.07,C1,0.25);
+arc(2.45,3.0,0.7,0.06,C2,0.25);
+arc(2.15,1.8,1.3,0.05,C2,-0.4);
+arc(2.15,4.6,0.9,0.05,C1,-0.4);
+arc(2.75,0.9,0.6,0.035,C3,0.12);
+arc(2.75,3.8,1.2,0.035,C3,0.12);
+arc(2.0,5.4,0.5,0.08,C1,0.6);
+
+// graduations
+const ticks=new THREE.Group();
+const tm=new THREE.MeshBasicMaterial({color:0x5fdcff});
+for(let i=0;i<72;i++){
+  const a=i/72*Math.PI*2,len=0.15+Math.random()*0.35,r=2.9-len/2;
+  const t=new THREE.Mesh(new THREE.BoxGeometry(len,0.018,0.018),tm);
+  t.position.set(Math.cos(a)*r,Math.sin(a)*r,0);t.rotation.z=a;ticks.add(t);
+  const d=new THREE.Mesh(new THREE.SphereGeometry(0.03,8,8),tm);
+  d.position.set(Math.cos(a)*(2.9-len),Math.sin(a)*(2.9-len),0);ticks.add(d);
+}
+ticks.position.z=zAt(2.6)+0.02;orb.add(ticks);
+
+// cœur sombre
+const cc=document.createElement('canvas');cc.width=cc.height=256;
+let x=cc.getContext('2d'),gr=x.createRadialGradient(128,110,10,128,128,128);
+gr.addColorStop(0,'#0b2a5c');gr.addColorStop(1,'#020a18');x.fillStyle=gr;x.fillRect(0,0,256,256);
+const core=new THREE.Mesh(new THREE.CircleGeometry(1.7,64),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cc)}));
+core.position.z=zAt(1.7)+0.01;orb.add(core);
+const bezel=new THREE.Mesh(new THREE.TorusGeometry(1.75,0.05,12,96),new THREE.MeshBasicMaterial({color:0x1eb4ff}));
+bezel.position.z=zAt(1.75)+0.03;orb.add(bezel);
+
+// texte HCD
+const tc=document.createElement('canvas');tc.width=512;tc.height=256;
+x=tc.getContext('2d');x.font='900 190px Arial, Helvetica, sans-serif';x.textAlign='center';x.textBaseline='middle';
+x.shadowColor='#ffffff';x.shadowBlur=30;x.fillStyle='#ffffff';x.fillText('HCD',256,135);
+const text=new THREE.Mesh(new THREE.PlaneGeometry(2.8,1.4),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(tc),transparent:true}));
+text.position.set(0,0.25,zAt(1.7)+0.35);orb.add(text);
+const sc=document.createElement('canvas');sc.width=1024;sc.height=128;
+x=sc.getContext('2d');x.font='700 56px Arial, Helvetica, sans-serif';x.letterSpacing='3px';x.textAlign='center';x.textBaseline='middle';
+x.shadowColor='#ffffff';x.shadowBlur=14;x.fillStyle='#ffffff';x.fillText('HORIZON CYBER DEFENSE',512,66);
+const sub=new THREE.Mesh(new THREE.PlaneGeometry(2.5,0.31),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sc),transparent:true}));
+sub.position.set(0,-0.8,zAt(1.7)+0.3);orb.add(sub);
+
+// halo
+const gc=document.createElement('canvas');gc.width=gc.height=256;
+x=gc.getContext('2d');gr=x.createRadialGradient(128,128,40,128,128,128);
+gr.addColorStop(0,'rgba(40,170,255,.55)');gr.addColorStop(1,'rgba(40,170,255,0)');x.fillStyle=gr;x.fillRect(0,0,256,256);
+const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(gc),blending:THREE.AdditiveBlending,depthWrite:false}));
+glow.scale.set(12,12,1);glow.position.z=-1.5;scene.add(glow);
+
+// interaction
+let mx=0,my=0;
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1;});
+function resize(){
+  const w=innerWidth,h=innerHeight;renderer.setSize(w,h);camera.aspect=w/h;
+  camera.position.z=w/h<1?13/ (w/h)*0.95:13;camera.updateProjectionMatrix();
+}
+addEventListener('resize',resize);resize();
+
+const clock=new THREE.Clock();
+(function loop(){
+  const t=clock.getElapsedTime(),dt=Math.min(clock.getDelta(),0.05);
+  const k=Math.min(1,t/1.4),e=1-Math.pow(1-k,3);
+  orb.scale.setScalar(0.2+0.8*e);
+  orb.rotation.y+=((Math.sin(t*0.6)*0.45+mx*0.5)-orb.rotation.y)*0.06;
+  orb.rotation.x+=((Math.sin(t*0.45)*0.15+my*0.35)-orb.rotation.x)*0.06;
+  rings.forEach(g=>g.rotation.z=t*g.userData.s);
+  ticks.rotation.z=-t*0.05;
+  text.position.z=zAt(1.7)+0.35+Math.sin(t*1.5)*0.05;sub.position.z=zAt(1.7)+0.3+Math.sin(t*1.5+0.5)*0.04;
+  text.material.color.setHSL((0.5+t*0.08)%1,1,0.62);
+  sub.material.color.setHSL((0.5+t*0.08)%1,1,0.62);
+  glow.material.opacity=0.8+Math.sin(t*2)*0.15;
+  renderer.render(scene,camera);
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
+
