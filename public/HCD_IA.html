@@ -1,0 +1,40 @@
+<!doctype html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><style>
+html,body{margin:0;background:transparent;color:#e7fbff;font-family:Arial,sans-serif}main{min-height:100vh;display:flex;flex-direction:column;align-items:center;gap:12px;padding:15px;box-sizing:border-box;background:radial-gradient(ellipse at 50% 20%,#0c3969,#04162d 70%)}.orb{width:155px;height:155px;display:grid;place-items:center;border-radius:50%;font-size:44px;font-weight:900;color:#93ffff;text-shadow:0 0 15px cyan;background:radial-gradient(circle at 25% 20%,#8defff,#0967c0 30%,#03133d 76%);box-shadow:inset -12px -12px 35px #000b,0 0 25px #0cefff;animation:float 3s ease-in-out infinite;position:relative}.orb:after{content:'';position:absolute;inset:12px;border:4px dashed #53edff;border-radius:50%;animation:spin 12s linear infinite}.orb.talk{box-shadow:0 0 45px cyan,inset -12px -12px 35px #000b}@keyframes float{50%{transform:translateY(-7px)}}@keyframes spin{to{transform:rotate(360deg)}}.controls{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}button{border:1px solid #4cdbff;background:#093e67;color:white;border-radius:16px;padding:9px;cursor:pointer}button:hover{background:#17628a}input{width:100%;box-sizing:border-box;padding:12px;background:#071c35;color:white;border:1px solid #44c6ef;border-radius:12px}#answerBox{max-height:180px;overflow:auto;background:#082f52;border-radius:12px;padding:10px;line-height:1.5;width:100%;box-sizing:border-box}#faqChoices{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;max-height:140px;overflow:auto}#faqChoices button:hover{background:#115781;border-color:#69edff}#faqChoices button{font-size:12px}form{display:flex;gap:5px;width:100%}#voiceState{font-size:12px;color:#7fe8ff}@media(prefers-reduced-motion:reduce){.orb,.orb:after{animation:none}}
+</style></head><body><main><div class='orb' id='orb'>HCD</div><strong>Assistant IA • Cybersécurité PME</strong><div class='controls'><button id='speakButton'>🔊 Tester la voix</button><button id='micButton'>🎤 Parler</button><button id='stopListenButton'>⏹ Arrêter l’écoute</button></div><form id='questionForm'><input id='questionInput' placeholder='Votre question en cybersécurité…' maxlength='300' required><button>Envoyer</button></form><div id='faqChoices'></div><div id='answerBox' role='status' aria-live='polite'>Bonjour ! Posez-moi une question sur la protection de votre PME.</div><span id='voiceState'>Prêt à répondre</span></main><script>
+const answerBox=document.getElementById('answerBox'),questionInput=document.getElementById('questionInput'),voiceState=document.getElementById('voiceState'),orb=document.getElementById('orb');let chatHistory=[];let recognition=null;let speaking=false;
+const faq=['Comment sécuriser Microsoft 365 ?','Comment protéger une PME du phishing ?','Comment organiser les sauvegardes ?','Que faire en cas de rançongiciel ?','Comment sécuriser le télétravail ?','Comment établir un PRA ?','Comment protéger les données clients ?','Quels investissements cyber prioriser ?'];
+faq.forEach(q=>{const b=document.createElement('button');b.textContent=q;b.onclick=()=>processQuestion(q);document.getElementById('faqChoices').appendChild(b)});
+function setSpeaking(v){speaking=v;orb.classList.toggle('talk',v)}
+function stopSpeaking(){speechSynthesis?.cancel();setSpeaking(false)}
+function sayAnswer(text){if(!('speechSynthesis' in window))return;stopSpeaking();const u=new SpeechSynthesisUtterance(text);u.lang='fr-FR';u.rate=.95;u.onstart=()=>setSpeaking(true);u.onend=()=>setSpeaking(false);u.onerror=()=>setSpeaking(false);speechSynthesis.speak(u)}
+document.getElementById('speakButton').onclick=()=>sayAnswer('Bonjour ! Je suis HCD, votre assistant en cybersécurité.');
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SR){recognition=new SR();recognition.lang='fr-FR';recognition.interimResults=true;recognition.onresult=e=>{let t='';for(const r of e.results)t+=r[0].transcript+' ';questionInput.value=t.trim();if(e.results[e.results.length-1].isFinal){recognition.stop();processQuestion(questionInput.value)}};recognition.onerror=e=>voiceState.textContent='Micro : '+e.error;recognition.onend=()=>{if(!voiceState.textContent.startsWith('Micro'))voiceState.textContent='Prêt à répondre'}}
+document.getElementById('micButton').onclick=()=>{if(!recognition){voiceState.textContent='Reconnaissance vocale non prise en charge';return}stopSpeaking();try{recognition.start();voiceState.textContent='Écoute active…'}catch{voiceState.textContent='Micro déjà actif'}};
+document.getElementById('stopListenButton').onclick=()=>{if(recognition)recognition.abort();voiceState.textContent='Écoute arrêtée'};
+document.getElementById('questionForm').onsubmit=e=>{e.preventDefault();processQuestion(questionInput.value)};
+function demoAnswer(q){return 'Pour une PME, commencez par inventorier les risques, activer la MFA, vérifier les sauvegardes, maintenir les systèmes à jour et sensibiliser les équipes. Un diagnostic permettra de prioriser les actions.'}
+function processQuestion(raw){
+  const question=raw.trim().slice(0,300);if(!question)return;
+  questionInput.value=question;
+  if(true){
+     answerBox.hidden=false;answerBox.textContent='HCD analyse votre question…';
+     const historyForRequest=chatHistory.slice(-10);
+     fetch('/api/hcd-chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:question,history:historyForRequest})})
+       .then(async response=>{const data=await response.json();if(!response.ok)throw new Error(data.error||'Service indisponible');return data})
+       .then(data=>{
+         const answer=String(data.answer||'').trim();if(!answer)throw new Error('Réponse vide');
+         chatHistory.push({role:'user',content:question},{role:'assistant',content:answer});
+         chatHistory=chatHistory.slice(-12);
+         answerBox.textContent=answer;
+         sayAnswer(answer);
+       })
+       .catch(error=>{
+         answerBox.textContent='IA indisponible : '+error.message+' Réponse FAQ : '+demoAnswer(question);
+         voiceState.textContent='Connexion IA non disponible';
+       });
+     return;
+  }
+  const answer=demoAnswer(question);answerBox.textContent=answer;sayAnswer(answer);
+}
+</script></body></html>

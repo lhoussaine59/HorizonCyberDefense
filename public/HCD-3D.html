@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta charset="utf-8">
+<title>HCD | Mascotte IA 3D parlante</title>
+<meta name="claude:search" content="Logo HCD en 3D animé : une sphère bleue futuriste avec anneaux lumineux qui tournent et un cœur sombre portant les lettres HCD. Bouger la souris ou le doigt incline l'orbe. Style hi-tech, néon cyan.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:normal}
+html,body{margin:0;height:100%;background:transparent;overflow:hidden;font-family:Arial,Helvetica,sans-serif}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+#speechPanel{position:absolute;bottom:14px;right:15px;left:auto;transform:none;display:flex;flex-direction:column;align-items:center;gap:8px;z-index:5;width:min(440px,94%);}
+#speakButton{border:1px solid #4fe4fc;border-radius:24px;background:rgba(2,20,49,.88);color:#dcfbff;padding:12px 21px;font-weight:700;cursor:pointer;box-shadow:0 0 19px #00cfff55;letter-spacing:.3px}
+#speakButton:hover,#speakButton:focus-visible{background:#10436b;outline:2px solid #9cf7ff;outline-offset:3px}
+#micButton,#askButton,#stopListenButton{border:1px solid #4fe4fc;border-radius:22px;background:#063953;color:#f2ffff;padding:10px 14px;cursor:pointer;font-weight:bold}
+#micButton:focus-visible,#stopListenButton:focus-visible,#askButton:focus-visible,#questionInput:focus-visible{outline:2px solid white;outline-offset:2px}
+#micButton[aria-pressed="true"]{background:#713042;border-color:#ff7593}
+#questionForm{display:flex;width:100%;gap:7px;align-items:center}
+#questionInput{min-width:0;flex:1;padding:10px;border:1px solid #4ad6f2;border-radius:20px;background:rgba(2,20,49,.9);color:#fff}
+#questionInput::placeholder{color:#adcad5}
+#answerBox{max-height:132px;overflow:auto;text-align:center;color:#defbff;padding:6px 10px;border-radius:12px;background:rgba(0,25,54,.8);font-size:13px;line-height:1.4}
+#stopListenButton{background:#502337;border-color:#e77a92}#stopListenButton:disabled{opacity:.4;cursor:not-allowed}
+#faqBox{width:100%;display:flex;flex-direction:column;gap:6px;max-height:145px;overflow:auto;padding:4px 2px;box-sizing:border-box}
+#faqBox strong{font-size:13px;color:#a7ffff;text-align:center}
+#faqChoices{display:flex;flex-wrap:wrap;justify-content:center;gap:5px}
+#faqChoices button{font-size:12px;border:1px solid #367e9b;color:#dcfaff;background:#062643;border-radius:16px;padding:6px 9px;cursor:pointer}
+#faqChoices button:focus-visible{outline:2px solid white;outline-offset:2px}
+@media(max-width:720px){#speechPanel{right:50%;transform:translateX(50%);bottom:6px;width:min(440px,96%)}#faqBox{max-height:110px}#speakButton{padding:8px 15px!important}#answerBox{max-height:65px!important}}
+#voiceState{font-size:12px;font-weight:600;color:#35c9e7;text-shadow:0 1px 4px #002;min-height:14px}
+@media(prefers-reduced-motion:reduce){#speakButton{box-shadow:none}}
+</style>
+</head>
+<body>
+<div id="speechPanel">
+<button id="speakButton" type="button">🔊 Tester la voix HCD</button>
+<form id="questionForm"><button id="micButton" type="button" aria-pressed="false" aria-label="Poser une question au microphone">🎤 Parler</button><input id="questionInput" aria-label="Votre question" placeholder="Posez votre question à HCD…" required maxlength="300"><button id="askButton" type="submit">Envoyer</button></form>
+<button id="stopListenButton" type="button" disabled aria-label="Arrêter l’écoute du microphone">⏹ Arrêter l’écoute</button>
+<section id="faqBox" aria-label="Questions fréquentes en cybersécurité"><strong>Questions fréquentes en cybersécurité</strong><div id="faqChoices"></div></section>
+<div id="answerBox" role="status" aria-live="polite" hidden></div>
+<span id="voiceState" role="status" aria-live="polite">Assistant IA • Prêt à répondre</span></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(40,1,0.1,100);camera.position.z=12;
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setClearColor(0x000000,0);
+document.body.appendChild(renderer.domElement);
+
+const R=3,SZ=1.65;
+const zAt=r=>SZ*Math.sqrt(Math.max(0,1-r*r/(R*R)));
+const orb=new THREE.Group();scene.add(orb);
+
+// lumières
+scene.add(new THREE.AmbientLight(0x6aa8ff,0.85));
+const key=new THREE.DirectionalLight(0xd6ffff,2.0);key.position.set(-3,7,8);scene.add(key);
+const l1=new THREE.PointLight(0x7fe9ff,1.6,40);l1.position.set(-5,5,7);scene.add(l1);
+const l2=new THREE.PointLight(0x2255ff,1.2,40);l2.position.set(5,-4,5);scene.add(l2);
+
+// corps
+const body=new THREE.Mesh(new THREE.SphereGeometry(R,96,64),
+ new THREE.MeshPhysicalMaterial({color:0x08428b,metalness:0.66,roughness:0.18,clearcoat:1,clearcoatRoughness:0.07,reflectivity:1}));
+body.scale.z=SZ/R*1;orb.add(body);
+
+// liseré extérieur
+const rim=new THREE.Mesh(new THREE.TorusGeometry(R,0.06,16,128),new THREE.MeshBasicMaterial({color:0x35c8ff}));
+rim.scale.z=0.6;orb.add(rim);
+// Liseré interne et reflets en relief
+const innerRim=new THREE.Mesh(new THREE.TorusGeometry(2.87,.022,10,144),new THREE.MeshBasicMaterial({color:0x8dedff,transparent:true,opacity:.66}));innerRim.position.z=zAt(2.87)+.05;orb.add(innerRim);
+const glint=new THREE.Mesh(new THREE.TorusGeometry(2.93,.032,10,112,1.05),new THREE.MeshBasicMaterial({color:0xc5ffff,transparent:true,opacity:.85}));glint.rotation.z=2.15;glint.position.z=zAt(2.93)+.07;orb.add(glint);
+
+// arcs tournants
+const rings=[];
+function arc(r,start,len,tube,color,speed){
+  const g=new THREE.Group();
+  const m=new THREE.Mesh(new THREE.TorusGeometry(r,tube,8,48,len),new THREE.MeshBasicMaterial({color}));
+  m.rotation.z=start;g.add(m);g.position.z=zAt(r)+0.03;g.userData.s=speed;
+  orb.add(g);rings.push(g);
+}
+const C1=0x19d3ff,C2=0x00b4e6,C3=0x7df3ff;
+arc(2.45,0.3,1.1,0.07,C1,0.25);
+arc(2.45,3.0,0.7,0.06,C2,0.25);
+arc(2.15,1.8,1.3,0.05,C2,-0.4);
+arc(2.15,4.6,0.9,0.05,C1,-0.4);
+arc(2.75,0.9,0.6,0.035,C3,0.12);
+arc(2.75,3.8,1.2,0.035,C3,0.12);
+arc(2.0,5.4,0.5,0.08,C1,0.6);
+
+// graduations
+const ticks=new THREE.Group();
+const tm=new THREE.MeshBasicMaterial({color:0x5fdcff});
+for(let i=0;i<72;i++){
+  const a=i/72*Math.PI*2,len=0.15+Math.random()*0.35,r=2.9-len/2;
+  const t=new THREE.Mesh(new THREE.BoxGeometry(len,0.018,0.018),tm);
+  t.position.set(Math.cos(a)*r,Math.sin(a)*r,0);t.rotation.z=a;ticks.add(t);
+  const d=new THREE.Mesh(new THREE.SphereGeometry(0.03,8,8),tm);
+  d.position.set(Math.cos(a)*(2.9-len),Math.sin(a)*(2.9-len),0);ticks.add(d);
+}
+ticks.position.z=zAt(2.6)+0.02;orb.add(ticks);
+
+// cœur sombre
+const cc=document.createElement('canvas');cc.width=cc.height=256;
+let x=cc.getContext('2d'),gr=x.createRadialGradient(128,110,10,128,128,128);
+gr.addColorStop(0,'#0b2a5c');gr.addColorStop(1,'#020a18');x.fillStyle=gr;x.fillRect(0,0,256,256);
+const core=new THREE.Mesh(new THREE.CircleGeometry(1.7,64),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cc)}));
+core.position.z=zAt(1.7)+0.01;orb.add(core);
+const bezel=new THREE.Mesh(new THREE.TorusGeometry(1.75,0.05,12,96),new THREE.MeshBasicMaterial({color:0x1eb4ff}));
+bezel.position.z=zAt(1.75)+0.03;orb.add(bezel);
+
+// texte HCD
+const tc=document.createElement('canvas');tc.width=512;tc.height=256;
+x=tc.getContext('2d');x.font='900 190px Arial, Helvetica, sans-serif';x.textAlign='center';x.textBaseline='middle';
+x.shadowColor='#ffffff';x.shadowBlur=30;x.fillStyle='#ffffff';x.fillText('HCD',256,135);
+const text=new THREE.Mesh(new THREE.PlaneGeometry(2.8,1.4),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(tc),transparent:true}));
+text.position.set(0,0.25,zAt(1.7)+0.35);orb.add(text);
+const sc=document.createElement('canvas');sc.width=1024;sc.height=128;
+x=sc.getContext('2d');x.font='700 56px Arial, Helvetica, sans-serif';x.letterSpacing='3px';x.textAlign='center';x.textBaseline='middle';
+x.shadowColor='#ffffff';x.shadowBlur=14;x.fillStyle='#ffffff';x.fillText('HORIZON CYBER DEFENSE',512,66);
+const sub=new THREE.Mesh(new THREE.PlaneGeometry(2.5,0.31),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sc),transparent:true}));
+sub.position.set(0,-0.8,zAt(1.7)+0.3);orb.add(sub);
+
+// halo
+const gc=document.createElement('canvas');gc.width=gc.height=256;
+x=gc.getContext('2d');gr=x.createRadialGradient(128,128,40,128,128,128);
+gr.addColorStop(0,'rgba(40,170,255,.55)');gr.addColorStop(1,'rgba(40,170,255,0)');x.fillStyle=gr;x.fillRect(0,0,256,256);
+const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(gc),blending:THREE.AdditiveBlending,depthWrite:false}));
+glow.scale.set(12,12,1);glow.position.z=-1.5;scene.add(glow);
+
+
+// Réseau de circuits en relief sur la coque sphérique
+const tracks=new THREE.Group();orb.add(tracks);
+const trackMaterial=new THREE.LineBasicMaterial({color:0x34cfff,transparent:true,opacity:.5});
+for(let i=0;i<30;i++){
+  const a=i*Math.PI*2/30,b=a+.09,r1=2.0+(i%5)*.11,r2=2.72+(i%3)*.08;
+  const pts=[new THREE.Vector3(Math.cos(a)*r1,Math.sin(a)*r1,zAt(r1)+.07),new THREE.Vector3(Math.cos(a)*r2,Math.sin(a)*r2,zAt(r2)+.07),new THREE.Vector3(Math.cos(b)*r2,Math.sin(b)*r2,zAt(r2)+.07)];
+  tracks.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),trackMaterial));
+  const spot=new THREE.Mesh(new THREE.SphereGeometry(.025,8,8),new THREE.MeshBasicMaterial({color:0x8cf9ff}));spot.position.copy(pts[2]);tracks.add(spot);
+}
+// Halo de parole devant et à droite de HCD : barres animées en 3D
+const voiceGroup=new THREE.Group();orb.add(voiceGroup);
+voiceGroup.position.set(2.22,.0,zAt(2.22)+.45);
+const voiceBars=[];
+for(let i=0;i<5;i++){
+  const mat=new THREE.MeshBasicMaterial({color:i%2?0x7af9ff:0x1ce2ff,transparent:true,opacity:.95});
+  const bar=new THREE.Mesh(new THREE.CapsuleGeometry(.055,.22,4,8),mat);
+  bar.position.set((i-2)*.155,0,0);voiceGroup.add(bar);voiceBars.push(bar);
+}
+const voiceAura=new THREE.Mesh(new THREE.RingGeometry(.38,.40,48),new THREE.MeshBasicMaterial({color:0x43edff,transparent:true,opacity:.2,side:THREE.DoubleSide}));voiceAura.position.z=-.12;voiceGroup.add(voiceAura);
+let speaking=false,speechTimer=null;
+const speakButton=document.getElementById('speakButton'),voiceState=document.getElementById('voiceState');
+function setSpeaking(value){speaking=value;voiceState.textContent=value?'HCD est en train de parler…':'Assistant IA • Prêt à répondre';speakButton.textContent=value?'■ Arrêter la voix':'🎙️ Faire parler HCD';}
+function stopSpeaking(){if('speechSynthesis' in window)window.speechSynthesis.cancel();clearTimeout(speechTimer);setSpeaking(false);}
+speakButton.addEventListener('click',()=>{
+  if(speaking){stopSpeaking();return;}
+  setSpeaking(true);
+  if('speechSynthesis' in window){
+    window.speechSynthesis.cancel();
+    const utterance=new SpeechSynthesisUtterance('Bonjour ! Je suis HCD, votre assistant en cybersécurité. Comment puis-je vous aider aujourd’hui ?');
+    utterance.lang='fr-FR';utterance.rate=.95;utterance.pitch=.92;
+    utterance.onend=()=>{clearTimeout(speechTimer);setSpeaking(false)};
+    utterance.onerror=()=>{clearTimeout(speechTimer);setSpeaking(false)};
+    window.speechSynthesis.speak(utterance);
+    speechTimer=setTimeout(()=>{if(speaking)stopSpeaking()},18000);
+  }else{speechTimer=setTimeout(()=>setSpeaking(false),5200)}
+});
+
+
+// Reconnaissance vocale française : l'utilisateur démarre et arrête lui-même le micro.
+const micButton=document.getElementById('micButton');
+const questionForm=document.getElementById('questionForm');
+const questionInput=document.getElementById('questionInput');
+const stopListenButton=document.getElementById('stopListenButton');
+const answerBox=document.getElementById('answerBox');
+const SpeechRecognitionAPI=window.SpeechRecognition||window.webkitSpeechRecognition;
+let recognition=null,listening=false,manualStop=false;
+function listenState(on){
+  listening=on;
+  stopListenButton.disabled=!on;
+  micButton.setAttribute('aria-pressed',String(on));
+  micButton.textContent=on?'■ Arrêter':'🎤 Parler';
+  voiceState.textContent=on?'🎧 J’écoute votre question…':'Assistant IA • Prêt à répondre';
+}
+const frequentQuestions=[
+  {question:'Comment reconnaître un phishing ?', keys:['phishing','hameçonnage','hameconnage','mail suspect','faux mail'],answer:'Pour une PME : demandez aux salariés de ne pas ouvrir les liens ou pièces jointes suspects. Vérifiez toute demande urgente de virement par téléphone auprès du contact connu et signalez les messages douteux au référent informatique.'},
+  {question:'Comment sécuriser mes mots de passe ?',keys:['mot de passe','gestionnaire','identifiant'],answer:'Pour une PME : imposez des mots de passe uniques et robustes pour les comptes professionnels, privilégiez un gestionnaire d’entreprise et supprimez sans délai les accès des salariés qui partent.'},
+  {question:'Qu’est-ce que la double authentification ?',keys:['double authentification','mfa','2fa','deux facteurs'],answer:'Pour une PME : activez la double authentification en priorité sur la messagerie, les comptes administrateurs, les services cloud et les accès distants. Prévoyez des procédures de récupération sécurisées.'},
+  {question:'Que faire en cas de rançongiciel ?',keys:['rançongiciel','ransomware','rancongiciel','rançon'],answer:'Pour une PME touchée par un rançongiciel : isolez rapidement les postes concernés du réseau, alertez votre responsable informatique ou prestataire, conservez les éléments de preuve et activez votre procédure de crise. Ne restaurez qu’après analyse et contrôle.'},
+  {question:'Comment sauvegarder mes données ?',keys:['sauvegarde','sauvegarder','backup'],answer:'Pour une PME : identifiez d’abord les fichiers et applications métier essentiels, établissez des sauvegardes automatiques protégées et une copie hors ligne, puis testez régulièrement une restauration complète.'},
+  {question:'Pourquoi faire les mises à jour ?',keys:['mise à jour','mettre à jour','correctif','patch'],answer:'Pour une PME : tenez un inventaire des ordinateurs, serveurs, routeurs et logiciels. Planifiez les correctifs de sécurité prioritaires, testez les mises à jour sensibles et remplacez les systèmes qui ne sont plus pris en charge.'},
+  {question:'Comment sécuriser mon Wi-Fi ?',keys:['wifi','wi-fi','routeur','box internet'],answer:'Pour une PME : séparez le Wi-Fi des invités de celui des salariés, sécurisez le réseau avec un chiffrement récent, limitez les droits d’administration du routeur et mettez son micrologiciel à jour.'},
+  {question:'Que faire si mon compte est piraté ?',keys:['compte piraté','compte pirate','piratage de compte','compte compromis'],answer:'Pour une PME : faites réinitialiser le compte compromis, révoquez les sessions actives et les jetons d’accès, contrôlez les redirections de messagerie et les connexions inhabituelles. Alertez rapidement le prestataire informatique.'},
+  {question:'À quoi sert un audit de cybersécurité ?',keys:['audit','vulnérabilité','vulnerabilite','diagnostic cyber'],answer:'Pour une PME : démarrez par un diagnostic de vos comptes, sauvegardes, postes, réseau et services cloud. Priorisez les corrections selon leur impact métier, leur urgence et vos moyens disponibles.'},
+  {question:'Comment protéger mon entreprise ?',keys:['entreprise','pme','tpe','protéger mon activité'],answer:'Pour une PME : désignez un responsable du suivi cyber, inventoriez les équipements et services critiques, activez la MFA, organisez les sauvegardes et correctifs, puis formez régulièrement les collaborateurs. Établissez également un contact d’urgence.'},
+  {question:'Comment éviter une arnaque au faux support ?',keys:['faux support','support technique','ordinateur bloqué'],answer:'Pour une PME : interdisez aux collaborateurs de rappeler un numéro affiché par une alerte inattendue et de donner un accès à distance non vérifié. Contactez uniquement votre support informatique connu.'},
+  {question:'Qu’est-ce que le SOC et le SIEM ?',keys:['soc','siem','surveillance de sécurité'],answer:'Pour une PME : un SOC peut surveiller les alertes et aider à réagir aux incidents, tandis qu’un SIEM regroupe les journaux de sécurité. Commencez par identifier vos besoins et vérifier les capacités de votre prestataire avant d’investir.'}
+  ,{question:'Comment sécuriser Microsoft 365 ?',keys:['microsoft 365','office 365','m365','exchange online'],answer:'Pour une PME avec Microsoft 365 : activez la MFA pour tous les utilisateurs, contrôlez les comptes administrateurs, surveillez les alertes de connexion et appliquez des règles de protection de la messagerie. Vérifiez vos licences et les options disponibles.'}
+  ,{question:'Comment sécuriser le télétravail ?',keys:['télétravail','teletravail','vpn','accès distant','acces distant'],answer:'Pour une PME : utilisez des appareils gérés et mis à jour, sécurisez les accès distants par MFA, limitez les autorisations aux besoins professionnels et donnez aux salariés une procédure simple pour signaler un incident.'}
+  ,{question:'Que faire lors du départ d’un salarié ?',keys:['départ salarié','depart salarie','offboarding','collaborateur quitte'],answer:'Pour une PME : prévoyez une checklist de départ. Désactivez les comptes et sessions, récupérez les équipements et badges, transférez les documents métiers autorisés et vérifiez les accès aux applications cloud.'}
+  ,{question:'Comment construire un plan de reprise d’activité ?',keys:['reprise activité','reprise d’activite','pra','pca','continuité','continuite'],answer:'Pour une PME : identifiez les activités prioritaires, les délais d’interruption acceptables, les responsables de crise, les contacts clés et une procédure de restauration testée. Préparez également une solution de fonctionnement temporaire.'}
+  ,{question:'Comment protéger les données clients ?',keys:['rgpd','données clients','donnees clients','données personnelles','donnees personnelles'],answer:'Pour une PME : limitez l’accès aux données clients aux seules personnes concernées, protégez les postes et sauvegardes, gérez les durées de conservation et préparez une procédure de traitement des incidents de données personnelles.'}
+  ,{question:'Faut-il un pare-feu pour une PME ?',keys:['pare-feu','firewall','filtrage réseau','filtrage reseau'],answer:'Pour une PME : déployez un pare-feu adapté à votre réseau, fermez les services inutiles et faites vérifier régulièrement les règles de filtrage et les accès exposés à Internet.'}
+  ,{question:'Comment sensibiliser les employés ?',keys:['sensibilisation','former salariés','former salaries','formation cyber'],answer:'Pour une PME : organisez des rappels courts et réguliers sur le phishing, les mots de passe, les données clients et le signalement des incidents. Adaptez les exemples aux tâches réelles des équipes.'}
+  ,{question:'Quel budget cybersécurité prioriser ?',keys:['budget cyber','budget sécurité','budget securite','priorités sécurité','priorites securite'],answer:'Pour une PME avec des moyens limités : commencez par l’inventaire, la sécurisation des comptes, la MFA, les sauvegardes vérifiées, les mises à jour et la sensibilisation. Un diagnostic aidera à prioriser les investissements suivants.'}
+
+];
+const faqChoices=document.getElementById('faqChoices');
+frequentQuestions.forEach(item=>{
+  const button=document.createElement('button');button.type='button';button.textContent=item.question;
+  button.addEventListener('click',()=>{if(listening&&recognition){recognition.abort();listenState(false)}processQuestion(item.question)});
+  faqChoices.appendChild(button);
+});
+function demoAnswer(input){
+  const normalized=text=>text.toLocaleLowerCase('fr-FR').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const q=normalized(input);
+  const exact=frequentQuestions.find(item=>normalized(item.question)===q);
+  const found=exact||frequentQuestions.find(item=>item.keys.some(key=>q.includes(normalized(key))));
+  if(found)return found.answer;
+  if(/bonjour|salut|qui es.tu|qui etes.vous/.test(q))return 'Bonjour ! Je suis HCD, votre assistant de sensibilisation à la cybersécurité.';
+  return 'Je peux répondre aux questions fréquentes affichées à l’écran. Pour des réponses libres et personnalisées, il faudra connecter un véritable service d’intelligence artificielle.';
+}
+function sayAnswer(message){
+  if(!('speechSynthesis' in window)){setSpeaking(false);return;}
+  window.speechSynthesis.cancel();
+  setSpeaking(true);
+  const u=new SpeechSynthesisUtterance(message);
+  u.lang='fr-FR';u.rate=.94;u.pitch=.94;
+  u.onend=()=>setSpeaking(false);
+  u.onerror=()=>setSpeaking(false);
+  window.speechSynthesis.speak(u);
+}
+function processQuestion(raw){
+  const question=raw.trim().slice(0,300);
+  if(!question)return;
+  questionInput.value=question;
+  if(typeof window.HCD_onQuestion==='function'){
+     // Point d'intégration facultatif : callback externe, synchrone ou Promise.
+     answerBox.hidden=false;answerBox.textContent='Recherche d’une réponse…';
+     Promise.resolve().then(()=>window.HCD_onQuestion(question)).then(answer=>{
+       if(typeof answer!=='string'||!answer.trim())throw new Error('Réponse vide');
+       answerBox.textContent=answer;sayAnswer(answer);
+     }).catch(()=>{answerBox.textContent='Le service de réponse est indisponible.';});
+     return;
+  }
+  const answer=demoAnswer(question);
+  answerBox.hidden=false;answerBox.textContent=answer;sayAnswer(answer);
+}
+stopListenButton.addEventListener('click',()=>{if(recognition&&listening){manualStop=true;recognition.abort();listenState(false);voiceState.textContent='Écoute arrêtée. Vous pouvez écrire une question ou relancer le microphone.'}});
+questionForm.addEventListener('submit',e=>{e.preventDefault();if(listening&&recognition){manualStop=true;recognition.abort();listenState(false)}processQuestion(questionInput.value)});
+if(SpeechRecognitionAPI){
+  recognition=new SpeechRecognitionAPI();
+  recognition.lang='fr-FR';recognition.maxAlternatives=1;
+  recognition.continuous=false;recognition.interimResults=true;
+  recognition.onresult=e=>{
+    let transcript='';let final=false;
+    for(let i=0;i<e.results.length;i++){
+      transcript+=e.results[i][0].transcript+' ';
+      if(e.results[i].isFinal)final=true;
+    }
+    questionInput.value=transcript.trim();
+    if(final){manualStop=true;recognition.stop();listenState(false);processQuestion(questionInput.value)}
+  };
+  recognition.onerror=e=>{
+    listenState(false);
+    const messages={'not-allowed':'Accès au microphone refusé. Autorisez-le dans les réglages du navigateur.', 'no-speech':'Aucune parole détectée. Réessayez.', 'audio-capture':'Aucun microphone disponible.', 'network':'Le service de reconnaissance vocale est indisponible.'};
+    voiceState.textContent=messages[e.error]||'Erreur de reconnaissance vocale. Réessayez.';
+  };
+  recognition.onend=()=>{if(listening)listenState(false)};
+  micButton.addEventListener('click',()=>{
+    if(listening){manualStop=true;recognition.abort();listenState(false);return}
+    stopSpeaking();manualStop=false;
+    try{recognition.start();listenState(true)}catch(e){listenState(false);voiceState.textContent='Impossible de démarrer le microphone.'}
+  });
+}else{
+ micButton.disabled=true;stopListenButton.disabled=true;
+ micButton.title='Reconnaissance vocale indisponible dans ce navigateur';
+ voiceState.textContent='Micro non pris en charge : saisissez une question au clavier.';
+}
+
+// interaction
+let mx=0,my=0;
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1;});
+function resize(){
+  const w=innerWidth,h=innerHeight;renderer.setSize(w,h);camera.aspect=w/h;
+  camera.position.z=w/h<1?12/(w/h)*0.95:12;camera.updateProjectionMatrix();
+}
+addEventListener('resize',resize);resize();
+
+const clock=new THREE.Clock();
+(function loop(){
+  const t=clock.getElapsedTime(),dt=Math.min(clock.getDelta(),0.05);
+  const k=Math.min(1,t/1.4),e=1-Math.pow(1-k,3);
+  orb.scale.setScalar(0.2+0.8*e);
+  orb.rotation.y+=((Math.sin(t*0.6)*0.45+mx*0.5)-orb.rotation.y)*0.06;
+  orb.rotation.x+=((Math.sin(t*0.45)*0.15+my*0.35)-orb.rotation.x)*0.06;
+  rings.forEach(g=>g.rotation.z=t*g.userData.s);
+  ticks.rotation.z=-t*0.05;
+  tracks.rotation.z=Math.sin(t*.17)*.025;
+  voiceBars.forEach((bar,i)=>{
+    const amp=speaking ? .8+.65*Math.abs(Math.sin(t*(9+i*1.5)+i*1.4)) : .16+.09*Math.abs(Math.sin(t*2+i));
+    bar.scale.y += (amp-bar.scale.y)*.23;
+    bar.material.opacity=speaking?1:.35;
+  });
+  voiceAura.material.opacity=speaking?.25+.24*Math.abs(Math.sin(t*7)):.1;
+  voiceAura.scale.setScalar(speaking?1+.3*Math.abs(Math.sin(t*6)):1);
+  l1.intensity=speaking?2.2+.6*Math.abs(Math.sin(t*9)):1.6;
+  text.position.z=zAt(1.7)+0.35+Math.sin(t*1.5)*0.05;sub.position.z=zAt(1.7)+0.3+Math.sin(t*1.5+0.5)*0.04;
+  text.material.color.setHSL(0.51,0.85,0.73);
+  sub.material.color.setHSL(0.51,0.85,0.73);
+  glow.material.opacity=0.8+Math.sin(t*2)*0.15;
+  renderer.render(scene,camera);
+  requestAnimationFrame(loop);
+})();
+</script>
+<footer style="position:absolute;top:7px;right:9px;color:#5f91a7;font:10px Arial,sans-serif;opacity:.7">Références des réponses : Cybermalveillance.gouv.fr • ANSSI (guide TPE/PME)</footer>
+</body>
+</html>
