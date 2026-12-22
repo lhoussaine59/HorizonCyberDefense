@@ -1,9 +1,8 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>HCD – Logo 3D animé</title>
-<meta name="claude:search" content="Logo HCD en 3D animé : une sphère bleue futuriste avec anneaux lumineux qui tournent et un cœur sombre portant les lettres HCD. Bouger la souris ou le doigt incline l'orbe. Style hi-tech, néon cyan.">
+<title>Logo HCD – Bouclier 3D</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{color-scheme:normal}
@@ -15,113 +14,164 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const scene=new THREE.Scene();
-const camera=new THREE.PerspectiveCamera(40,1,0.1,100);camera.position.z=13;
+const camera=new THREE.PerspectiveCamera(40,1,0.1,100);camera.position.z=14;
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.setClearColor(0x000000,0);
 document.body.appendChild(renderer.domElement);
 
-const R=3,SZ=0.4;
-const zAt=r=>SZ*Math.sqrt(Math.max(0,R*R-r*r));
-const orb=new THREE.Group();scene.add(orb);
+scene.add(new THREE.AmbientLight(0x6aa8ff,0.8));
+const l1=new THREE.PointLight(0x7fe9ff,1.6,60);l1.position.set(-5,5,8);scene.add(l1);
+const l2=new THREE.PointLight(0x2255ff,1.2,60);l2.position.set(5,-4,6);scene.add(l2);
 
-// lumières
-scene.add(new THREE.AmbientLight(0x6aa8ff,0.7));
-const l1=new THREE.PointLight(0x7fe9ff,1.6,40);l1.position.set(-5,5,7);scene.add(l1);
-const l2=new THREE.PointLight(0x2255ff,1.2,40);l2.position.set(5,-4,5);scene.add(l2);
+function glowTex(rgb){
+  const c=document.createElement('canvas');c.width=c.height=128;
+  const g=c.getContext('2d'),r=g.createRadialGradient(64,64,4,64,64,64);
+  r.addColorStop(0,'rgba('+rgb+',1)');r.addColorStop(.35,'rgba('+rgb+',.4)');r.addColorStop(1,'rgba('+rgb+',0)');
+  g.fillStyle=r;g.fillRect(0,0,128,128);return new THREE.CanvasTexture(c);
+}
+function addSprite(tex,size,z,parent){
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}));
+  s.scale.set(size,size,1);s.position.z=z;(parent||scene).add(s);return s;
+}
+const blueGlow=addSprite(glowTex('40,170,255'),13,-2);
 
-// corps
-const body=new THREE.Mesh(new THREE.SphereGeometry(R,96,64),
- new THREE.MeshPhysicalMaterial({color:0x0b3d91,metalness:0.2,roughness:0.25,clearcoat:1,clearcoatRoughness:0.1}));
-body.scale.z=SZ/R*1;orb.add(body);
+// ---------- Bouclier ----------
+const shape=new THREE.Shape();
+shape.moveTo(0,2.4);shape.lineTo(1.7,1.8);shape.lineTo(1.7,0.3);
+shape.bezierCurveTo(1.7,-1.1,0.9,-1.9,0,-2.4);
+shape.bezierCurveTo(-0.9,-1.9,-1.7,-1.1,-1.7,0.3);
+shape.lineTo(-1.7,1.8);shape.closePath();
+const shield=new THREE.Group();scene.add(shield);
 
-// liseré extérieur
-const rim=new THREE.Mesh(new THREE.TorusGeometry(R,0.06,16,128),new THREE.MeshBasicMaterial({color:0x35c8ff}));
-rim.scale.z=0.6;orb.add(rim);
+const rimMat=new THREE.MeshPhysicalMaterial({color:0x19c4f0,emissive:0x0a6f9a,emissiveIntensity:0.6,metalness:0.4,roughness:0.25,clearcoat:1});
+shield.add(new THREE.Mesh(new THREE.ExtrudeGeometry(shape,{depth:0.3,bevelEnabled:true,bevelThickness:0.08,bevelSize:0.08,bevelSegments:4,curveSegments:24}),rimMat));
+const inner=new THREE.Mesh(new THREE.ExtrudeGeometry(shape,{depth:0.14,bevelEnabled:true,bevelThickness:0.03,bevelSize:0.03,bevelSegments:3,curveSegments:24}),
+  new THREE.MeshPhysicalMaterial({color:0x0b1f3d,metalness:0.3,roughness:0.35,clearcoat:1}));
+inner.scale.set(0.88,0.88,1);inner.position.z=0.32;shield.add(inner);
+const outline=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(shape.getPoints(48)),new THREE.LineBasicMaterial({color:0x6a95ff}));
+outline.scale.set(0.78,0.78,1);outline.position.z=0.52;shield.add(outline);
 
-// arcs tournants
+const cyan=new THREE.MeshBasicMaterial({color:0x5ce7f4});
+const line=new THREE.Mesh(new THREE.BoxGeometry(1.0,0.05,0.03),cyan);line.position.set(0,-0.55,0.54);shield.add(line);
+[[-1.9,1.0],[1.9,-0.4]].forEach(p=>{
+  const d=new THREE.Mesh(new THREE.SphereGeometry(0.09,16,16),cyan);d.position.set(p[0],p[1],0.2);shield.add(d);
+  addSprite(glowTex('92,231,244'),0.8,0.2,shield).position.set(p[0],p[1],0.2);
+});
+
+function textPlane(txt,font,cw,ch,w,h,y,z,blur,spacing){
+  const c=document.createElement('canvas');c.width=cw;c.height=ch;
+  const x=c.getContext('2d');x.font=font;if(spacing)x.letterSpacing=spacing;
+  x.textAlign='center';x.textBaseline='middle';x.shadowColor='#fff';x.shadowBlur=blur;x.fillStyle='#fff';x.fillText(txt,cw/2,ch/2+6);
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true}));
+  m.position.set(0,y,z);shield.add(m);return m;
+}
+const text=textPlane('HCD','900 190px Arial, Helvetica, sans-serif',512,256,2.3,1.15,0.4,0.56,30);
+const sub=textPlane('HORIZON CYBER DEFENSE','700 56px Arial, Helvetica, sans-serif',1024,128,1.7,0.21,-1.0,0.54,12,'3px');
+
+// ---------- Anneaux de l'orbe autour du bouclier ----------
 const rings=[];
 function arc(r,start,len,tube,color,speed){
   const g=new THREE.Group();
-  const m=new THREE.Mesh(new THREE.TorusGeometry(r,tube,8,48,len),new THREE.MeshBasicMaterial({color}));
-  m.rotation.z=start;g.add(m);g.position.z=zAt(r)+0.03;g.userData.s=speed;
-  orb.add(g);rings.push(g);
+  const m=new THREE.Mesh(new THREE.TorusGeometry(r,tube,8,64,len),new THREE.MeshBasicMaterial({color}));
+  m.rotation.z=start;g.add(m);g.position.z=-0.3;g.userData.s=speed;shield.add(g);rings.push(g);
 }
-const C1=0x19d3ff,C2=0x00b4e6,C3=0x7df3ff;
-arc(2.45,0.3,1.1,0.07,C1,0.25);
-arc(2.45,3.0,0.7,0.06,C2,0.25);
-arc(2.15,1.8,1.3,0.05,C2,-0.4);
-arc(2.15,4.6,0.9,0.05,C1,-0.4);
-arc(2.75,0.9,0.6,0.035,C3,0.12);
-arc(2.75,3.8,1.2,0.035,C3,0.12);
-arc(2.0,5.4,0.5,0.08,C1,0.6);
-
-// graduations
-const ticks=new THREE.Group();
-const tm=new THREE.MeshBasicMaterial({color:0x5fdcff});
+arc(3.3,0.3,1.2,0.07,0x19d3ff,0.25);arc(3.3,3.0,0.8,0.06,0x00b4e6,0.25);
+arc(3.55,1.8,1.3,0.045,0x00b4e6,-0.35);arc(3.55,4.6,0.9,0.045,0x19d3ff,-0.35);
+arc(3.1,5.2,0.5,0.08,0x7df3ff,0.6);
+const ticks=new THREE.Group();const tm=new THREE.MeshBasicMaterial({color:0x5fdcff});
 for(let i=0;i<72;i++){
-  const a=i/72*Math.PI*2,len=0.15+Math.random()*0.35,r=2.9-len/2;
+  const a=i/72*Math.PI*2,len=0.1+Math.random()*0.22,r=3.95-len/2;
   const t=new THREE.Mesh(new THREE.BoxGeometry(len,0.018,0.018),tm);
   t.position.set(Math.cos(a)*r,Math.sin(a)*r,0);t.rotation.z=a;ticks.add(t);
-  const d=new THREE.Mesh(new THREE.SphereGeometry(0.03,8,8),tm);
-  d.position.set(Math.cos(a)*(2.9-len),Math.sin(a)*(2.9-len),0);ticks.add(d);
 }
-ticks.position.z=zAt(2.6)+0.02;orb.add(ticks);
+ticks.position.z=-0.3;shield.add(ticks);
 
-// cœur sombre
-const cc=document.createElement('canvas');cc.width=cc.height=256;
-let x=cc.getContext('2d'),gr=x.createRadialGradient(128,110,10,128,128,128);
-gr.addColorStop(0,'#0b2a5c');gr.addColorStop(1,'#020a18');x.fillStyle=gr;x.fillRect(0,0,256,256);
-const core=new THREE.Mesh(new THREE.CircleGeometry(1.7,64),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cc)}));
-core.position.z=zAt(1.7)+0.01;orb.add(core);
-const bezel=new THREE.Mesh(new THREE.TorusGeometry(1.75,0.05,12,96),new THREE.MeshBasicMaterial({color:0x1eb4ff}));
-bezel.position.z=zAt(1.75)+0.03;orb.add(bezel);
+// ---------- Champ d'énergie et attaques ----------
+const DOME=3.0;
+const domeMat=new THREE.MeshBasicMaterial({color:0x2ad4ff,transparent:true,opacity:0.05,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
+scene.add(new THREE.Mesh(new THREE.SphereGeometry(DOME,48,32),domeMat));
 
-// texte HCD
-const tc=document.createElement('canvas');tc.width=512;tc.height=256;
-x=tc.getContext('2d');x.font='900 190px Arial, Helvetica, sans-serif';x.textAlign='center';x.textBaseline='middle';
-x.shadowColor='#ffffff';x.shadowBlur=30;x.fillStyle='#ffffff';x.fillText('HCD',256,135);
-const text=new THREE.Mesh(new THREE.PlaneGeometry(2.8,1.4),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(tc),transparent:true}));
-text.position.set(0,0.25,zAt(1.7)+0.35);orb.add(text);
-const sc=document.createElement('canvas');sc.width=1024;sc.height=128;
-x=sc.getContext('2d');x.font='700 56px Arial, Helvetica, sans-serif';x.letterSpacing='3px';x.textAlign='center';x.textBaseline='middle';
-x.shadowColor='#ffffff';x.shadowBlur=14;x.fillStyle='#ffffff';x.fillText('HORIZON CYBER DEFENSE',512,66);
-const sub=new THREE.Mesh(new THREE.PlaneGeometry(2.5,0.31),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sc),transparent:true}));
-sub.position.set(0,-0.8,zAt(1.7)+0.3);orb.add(sub);
+const redGlow=glowTex('255,80,60');
+const atk=[];
+for(let i=0;i<6;i++){
+  const sp=addSprite(redGlow,0.7,0);sp.visible=false;
+  const geo=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3()]);
+  const ln=new THREE.Line(geo,new THREE.LineBasicMaterial({color:0xff5040,transparent:true,opacity:0.8}));ln.visible=false;ln.frustumCulled=false;scene.add(ln);
+  atk.push({sp,ln,pos:new THREE.Vector3(),dir:new THREE.Vector3(),speed:0,on:false,wait:Math.random()*3});
+}
+function spawn(a){
+  const th=Math.random()*Math.PI*2,ph=Math.random()*1.1;
+  const d=new THREE.Vector3(Math.sin(ph)*Math.cos(th),Math.sin(ph)*Math.sin(th),Math.cos(ph));
+  a.pos.copy(d).multiplyScalar(9);
+  a.dir.copy(d).multiplyScalar(-1);a.dir.x+=(Math.random()-.5)*0.15;a.dir.y+=(Math.random()-.5)*0.15;a.dir.normalize();
+  a.speed=6+Math.random()*3;a.on=true;a.sp.visible=true;a.ln.visible=true;
+}
+const ripples=[];
+for(let i=0;i<8;i++){
+  const m=new THREE.Mesh(new THREE.RingGeometry(0.1,0.16,40),new THREE.MeshBasicMaterial({color:0x7df3ff,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
+  m.visible=false;scene.add(m);ripples.push({m,t:1});
+}
+const sparks=[];const sparkGeo=new THREE.SphereGeometry(0.045,6,6),sparkMat=new THREE.MeshBasicMaterial({color:0xffb35a});
+for(let i=0;i<40;i++){const m=new THREE.Mesh(sparkGeo,sparkMat);m.visible=false;scene.add(m);sparks.push({m,vel:new THREE.Vector3(),life:0});}
+let flash=0,ri=0,si=0;
+function burst(p){
+  const n=p.clone().normalize();
+  const r=ripples[ri++%ripples.length];r.t=0;r.m.visible=true;r.m.position.copy(p);r.m.lookAt(0,0,0);
+  for(let k=0;k<7;k++){
+    const s=sparks[si++%sparks.length];s.m.visible=true;s.m.position.copy(p);s.life=0.6;
+    s.vel.copy(n).multiplyScalar(2.2).add(new THREE.Vector3((Math.random()-.5)*2.4,(Math.random()-.5)*2.4,(Math.random()-.5)*2.4));
+  }
+  flash=1;
+}
 
-// halo
-const gc=document.createElement('canvas');gc.width=gc.height=256;
-x=gc.getContext('2d');gr=x.createRadialGradient(128,128,40,128,128,128);
-gr.addColorStop(0,'rgba(40,170,255,.55)');gr.addColorStop(1,'rgba(40,170,255,0)');x.fillStyle=gr;x.fillRect(0,0,256,256);
-const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(gc),blending:THREE.AdditiveBlending,depthWrite:false}));
-glow.scale.set(12,12,1);glow.position.z=-1.5;scene.add(glow);
-
-// interaction
+// ---------- Interaction ----------
 let mx=0,my=0;
 addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1;});
 function resize(){
   const w=innerWidth,h=innerHeight;renderer.setSize(w,h);camera.aspect=w/h;
-  camera.position.z=w/h<1?13/ (w/h)*0.95:13;camera.updateProjectionMatrix();
+  camera.position.z=w/h<1?14/(w/h)*0.95:14;camera.updateProjectionMatrix();
 }
 addEventListener('resize',resize);resize();
 
-const clock=new THREE.Clock();
+const clock=new THREE.Clock();let last=0;
 (function loop(){
-  const t=clock.getElapsedTime(),dt=Math.min(clock.getDelta(),0.05);
+  const t=clock.getElapsedTime(),dt=Math.min(t-last,0.05);last=t;
   const k=Math.min(1,t/1.4),e=1-Math.pow(1-k,3);
-  orb.scale.setScalar(0.2+0.8*e);
-  orb.rotation.y+=((Math.sin(t*0.6)*0.45+mx*0.5)-orb.rotation.y)*0.06;
-  orb.rotation.x+=((Math.sin(t*0.45)*0.15+my*0.35)-orb.rotation.x)*0.06;
-  rings.forEach(g=>g.rotation.z=t*g.userData.s);
-  ticks.rotation.z=-t*0.05;
-  text.position.z=zAt(1.7)+0.35+Math.sin(t*1.5)*0.05;sub.position.z=zAt(1.7)+0.3+Math.sin(t*1.5+0.5)*0.04;
-  text.material.color.setHSL((0.5+t*0.08)%1,1,0.62);
-  sub.material.color.setHSL((0.5+t*0.08)%1,1,0.62);
-  glow.material.opacity=0.8+Math.sin(t*2)*0.15;
+  shield.scale.setScalar(0.2+0.8*e);
+  shield.rotation.y+=((Math.sin(t*0.6)*0.35+mx*0.45)-shield.rotation.y)*0.06;
+  shield.rotation.x+=((Math.sin(t*0.45)*0.1+my*0.3)-shield.rotation.x)*0.06;
+  rings.forEach(g=>g.rotation.z=t*g.userData.s);ticks.rotation.z=-t*0.05;
+  const col=(0.5+t*0.08)%1;
+  text.material.color.setHSL(col,1,0.62);sub.material.color.setHSL(col,1,0.62);
+
+  atk.forEach(a=>{
+    if(!a.on){a.wait-=dt;if(a.wait<=0)spawn(a);return;}
+    a.pos.addScaledVector(a.dir,a.speed*dt);
+    a.sp.position.copy(a.pos);
+    const tail=a.pos.clone().addScaledVector(a.dir,-1.3),arr=a.ln.geometry.attributes.position;
+    arr.setXYZ(0,a.pos.x,a.pos.y,a.pos.z);arr.setXYZ(1,tail.x,tail.y,tail.z);arr.needsUpdate=true;
+    if(a.pos.length()<=DOME){
+      burst(a.pos.clone().setLength(DOME));
+      a.on=false;a.sp.visible=false;a.ln.visible=false;a.wait=0.4+Math.random()*1.8;
+    }
+  });
+  ripples.forEach(r=>{
+    if(!r.m.visible)return;r.t+=dt/0.7;
+    if(r.t>=1){r.m.visible=false;return;}
+    r.m.scale.setScalar(1+r.t*12);r.m.material.opacity=0.9*(1-r.t);
+  });
+  sparks.forEach(s=>{
+    if(!s.m.visible)return;s.life-=dt;
+    if(s.life<=0){s.m.visible=false;return;}
+    s.m.position.addScaledVector(s.vel,dt);s.vel.multiplyScalar(0.96);s.m.scale.setScalar(s.life/0.6);
+  });
+  flash=Math.max(0,flash-dt*3);
+  domeMat.opacity=0.05+flash*0.2;rimMat.emissiveIntensity=0.6+flash*1.4;
+  blueGlow.material.opacity=0.8+Math.sin(t*2)*0.15;
   renderer.render(scene,camera);
   requestAnimationFrame(loop);
 })();
 </script>
 </body>
 </html>
-
