@@ -24,10 +24,10 @@ const FR = {
   ],
   why: { kicker: "02 / POURQUOI NOUS CHOISIR", h2a: "Votre sécurité,", h2b: "notre priorité.", intro: "Une approche humaine et technique pour transformer la complexité cyber en décisions claires.", s1: "VISIBILITÉ", s2: "SURVEILLANCE", s3: "APPROCHE", s3v: "PROACTIVE",
     features: [
-      { title: "Expertise Cloud", desc: "Une maîtrise des environnements hybrides et des technologies Microsoft." },
-      { title: "Surveillance Continue", desc: "Une vigilance permanente pour mieux détecter et réagir." },
-      { title: "Protection des Données", desc: "Des mesures adaptées pour préserver vos informations essentielles." },
-      { title: "Accompagnement PME et Collectivités", desc: "Des solutions pragmatiques ajustées à vos enjeux et à vos ressources." },
+      { title: "Cloud, Kubernetes & Virtualisation", desc: "Des compétences en cloud hybride, conteneurisation, Kubernetes et virtualisation pour concevoir, administrer et sécuriser des infrastructures modernes." },
+      { title: "Détection & Réponse aux Incidents", desc: "Une expertise en SOC, SIEM et analyse réseau pour identifier les anomalies, détecter les intrusions et améliorer la réponse aux incidents." },
+      { title: "Protection & Récupération des Données", desc: "Des compétences en sauvegarde, récupération de fichiers, restauration de systèmes et sécurisation des supports de stockage." },
+      { title: "Expertise & Solutions Informatiques", desc: "Un accompagnement personnalisé en systèmes, réseaux, cloud et cybersécurité pour répondre aux défis techniques et sécuritaires des organisations." },
     ] },
   portfolio: { kicker: "04 / PORTFOLIO", h2a: "Nos domaines d'", h2b: "intervention.", intro: "Un aperçu des technologies et environnements au cœur de nos missions.", domain: "DOMAINE / ",
     items: [
@@ -78,10 +78,10 @@ const EN: Dict = {
   ],
   why: { kicker: "02 / WHY CHOOSE US", h2a: "Your security,", h2b: "our priority.", intro: "A human and technical approach that turns cyber complexity into clear decisions.", s1: "VISIBILITY", s2: "MONITORING", s3: "APPROACH", s3v: "PROACTIVE",
     features: [
-      { title: "Cloud Expertise", desc: "Mastery of hybrid environments and Microsoft technologies." },
-      { title: "Continuous Monitoring", desc: "Permanent vigilance to detect and respond faster." },
-      { title: "Data Protection", desc: "Appropriate measures to safeguard your essential information." },
-      { title: "Support for SMEs and Local Authorities", desc: "Pragmatic solutions tailored to your challenges and resources." },
+      { title: "Cloud, Kubernetes & Virtualization", desc: "Skills in hybrid cloud, containerization, Kubernetes and virtualization to design, manage and secure modern infrastructures." },
+      { title: "Incident Detection & Response", desc: "Expertise in SOC, SIEM and network analysis to identify anomalies, detect intrusions and improve incident response." },
+      { title: "Data Protection & Recovery", desc: "Skills in backup, file recovery, system restoration and securing storage media." },
+      { title: "IT Expertise & Solutions", desc: "Tailored support in systems, networks, cloud and cybersecurity to meet organizations' technical and security challenges." },
     ] },
   portfolio: { kicker: "04 / PORTFOLIO", h2a: "Our areas of ", h2b: "expertise.", intro: "An overview of the technologies and environments at the heart of our missions.", domain: "DOMAIN / ",
     items: [
