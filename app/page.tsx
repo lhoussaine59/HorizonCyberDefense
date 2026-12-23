@@ -40,6 +40,8 @@ const FR = {
     ] },
   method: { kicker: "03 / NOTRE MÉTHODE", h2a: "Trois étapes pour ", h2b: "vous protéger.", intro: "Une démarche simple, concrète et sans jargon : on regarde, on protège, puis on vous rend autonome.", cta: "Demander un audit gratuit",
     diagLabels: ["Mots de passe", "Sauvegardes", "Messagerie", "Réseau"], board: "Cybersécurité", boardItems: ["Reconnaître le phishing", "Fiche d'urgence", "Suivi après l'intervention"],
+    ticker: ["HORIZON CYBER DEFENSE", "TESTS D'INTRUSION", "HAMEÇONNAGE", "MACHINES VIRTUELLES", "MATÉRIEL", "RÉSEAU", "INGÉNIERIE CYBER"],
+    tickerText: ["Horizon Cyber Defense accompagne les PME et les collectivités : audit, protection et formation.", "Tests d'intrusion : trouver vos failles avant les attaquants.", "Sensibilisation au hameçonnage (phishing) et aux arnaques par e-mail.", "Sécurisation des machines virtuelles Hyper-V et VMware.", "Contrôle du matériel : postes, serveurs, pare-feu et objets connectés.", "Réseau segmenté, supervisé et surveillé en continu.", "Ingénierie de la cybersécurité : concevoir des systèmes sûrs dès le départ."],
     steps: [
       { n: "01", title: "Diagnostic", desc: "Nous passons en revue vos mots de passe, vos sauvegardes, votre messagerie, vos accès en ligne et votre réseau. Vous recevez un état des lieux écrit et un plan d'action classé par priorité.", tag: "Vous savez précisément où agir." },
       { n: "02", title: "Protection", desc: "Nous mettons en place les mesures avec vous, sur vos appareils : gestionnaire de mots de passe, double authentification, sauvegardes automatiques, réglages de la messagerie.", tag: "Tout est configuré et testé ensemble." },
@@ -92,6 +94,8 @@ const EN: Dict = {
     ] },
   method: { kicker: "03 / OUR METHOD", h2a: "Three steps to ", h2b: "protect you.", intro: "A simple, practical approach without jargon: we look, we protect, then we make you independent.", cta: "Request a free audit",
     diagLabels: ["Passwords", "Backups", "Email", "Network"], board: "Cybersecurity", boardItems: ["Spot phishing", "Emergency sheet", "Follow-up after the work"],
+    ticker: ["HORIZON CYBER DEFENSE", "PENETRATION TESTING", "PHISHING", "VIRTUAL MACHINES", "HARDWARE", "NETWORK", "CYBER ENGINEERING"],
+    tickerText: ["Horizon Cyber Defense supports SMEs and local authorities: audit, protection and training.", "Penetration testing: find your weaknesses before attackers do.", "Awareness of phishing and email scams.", "Securing Hyper-V and VMware virtual machines.", "Hardware checks: workstations, servers, firewalls and connected devices.", "Segmented, supervised and continuously monitored networks.", "Cybersecurity engineering: designing secure systems from the start."],
     steps: [
       { n: "01", title: "Assessment", desc: "We review your passwords, backups, email, online access and network. You receive a written status report and an action plan sorted by priority.", tag: "You know exactly where to act." },
       { n: "02", title: "Protection", desc: "We put the measures in place with you, on your devices: password manager, two-factor authentication, automatic backups, email settings.", tag: "Everything is configured and tested together." },
@@ -162,6 +166,7 @@ const METHOD_CSS = `
 @keyframes mvLine{0%,10%{opacity:0;transform:translateX(-8px)}22%,88%{opacity:1;transform:none}100%{opacity:0;transform:translateX(-8px)}}
 @keyframes mvWave{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(12deg)}}
 @keyframes mvHand{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(9deg)}}
+@keyframes mvMarq{from{transform:translateX(0)}to{transform:translateX(calc(var(--w) * -1))}}
 @keyframes mvBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 .mv-fb{transform-box:fill-box;transform-origin:center}
 .mv-scan{animation:mvScan 3.4s ease-in-out infinite alternate}
@@ -175,6 +180,8 @@ const METHOD_CSS = `
 .mv-line{animation:mvLine 7s ease-in-out infinite;animation-delay:var(--d,0s)}
 .mv-wave{animation:mvWave 2.2s ease-in-out infinite}
 .mv-hand{animation:mvHand 2.4s ease-in-out infinite}
+.mv-marq{animation:mvMarq linear infinite}
+.mv-media:hover .mv-marq{animation-play-state:paused}
 .mv-bob{animation:mvBob 2.4s ease-in-out infinite;animation-delay:var(--d,0s)}
 @media (prefers-reduced-motion:reduce){.mv-step *{animation:none!important}.mv-step{opacity:1;transform:none;transition:none}.mv-check{opacity:1}}
 `;
@@ -276,43 +283,35 @@ function ProtectionVisual() {
   );
 }
 
-function AutonomyVisual({ board, items }: { board: string; items: string[] }) {
-  type Style = "short" | "bun" | "curly" | "glasses";
-  const person = (x: number, o: { skin: string; hair: string; top: string; style: Style; d: number; hand?: boolean }) => (
-    <g key={x} className="mv-bob" style={delay(o.d)}>
-      {o.style === "curly" && (
-        <g fill={o.hair}>
-          <circle cx={x - 11} cy={229} r={8} /><circle cx={x} cy={222} r={10} /><circle cx={x + 11} cy={229} r={8} />
-          <circle cx={x - 13.5} cy={238} r={6} /><circle cx={x + 13.5} cy={238} r={6} />
-        </g>
-      )}
-      {o.style === "bun" && <circle cx={x} cy={216} r={6.5} fill={o.hair} />}
-      <rect x={x - 4} y={245} width={8} height={14} fill={o.skin} />
-      <path d={`M${x - 27} 298Q${x - 27} 262 ${x - 10} 257L${x + 10} 257Q${x + 27} 262 ${x + 27} 298Z`} fill={o.top} />
-      <path d={`M${x - 6.5} 257L${x} 269L${x + 6.5} 257Z`} fill={o.skin} />
-      <path d={`M${x - 10} 257L${x - 2} 272L${x - 13} 266Z`} fill="#fff" fillOpacity=".22" />
-      <circle cx={x} cy={234} r={13} fill={o.skin} />
-      <path d={`M${x - 13.5} 233Q${x - 15} 218 ${x} 218Q${x + 15} 218 ${x + 13.5} 233Q${x + 8} 225.5 ${x} 225.5Q${x - 8} 225.5 ${x - 13.5} 233Z`} fill={o.hair} />
-      <circle cx={x - 4.6} cy={234} r={1.4} fill="#1a1a22" /><circle cx={x + 4.6} cy={234} r={1.4} fill="#1a1a22" />
-      <path d={`M${x - 4} 239Q${x} 242.6 ${x + 4} 239`} fill="none" stroke="#3a2418" strokeWidth="1.3" strokeLinecap="round" />
-      {o.style === "glasses" && (
-        <g fill="none" stroke="#10213a" strokeWidth="1.2">
-          <circle cx={x - 4.8} cy={234} r={3.6} /><circle cx={x + 4.8} cy={234} r={3.6} /><path d={`M${x - 1.2} 234h2.4`} />
-        </g>
-      )}
-      {o.hand && (
-        <g className="mv-hand" style={{ transformOrigin: `${x + 20}px 270px` }}>
-          <path d={`M${x + 20} 271L${x + 31} 252L${x + 29} 237`} fill="none" stroke={o.top} strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
-          <circle cx={x + 29} cy={233} r={4.6} fill={o.skin} />
-        </g>
-      )}
+function Marquee({ text, y, size, weight, fill, speed, reverse, spacing }: { text: string; y: number; size: number; weight: number; fill: string; speed: number; reverse?: boolean; spacing?: string }) {
+  const ref = useRef<SVGTextElement>(null);
+  const [w, setW] = useState(1200);
+  useEffect(() => {
+    const measure = () => { const l = ref.current?.getComputedTextLength(); if (l && l > 50) setW(l); };
+    measure();
+    void document.fonts?.ready.then(measure);
+  }, [text]);
+  const style = { "--w": `${w}px`, animationDuration: `${(w / speed).toFixed(1)}s`, animationDirection: reverse ? "reverse" : "normal" } as React.CSSProperties;
+  const common = { y, fontSize: size, fill, fontWeight: weight, fontFamily: "Arial, Helvetica, sans-serif", letterSpacing: spacing };
+  return (
+    <g className="mv-marq" style={style}>
+      <text ref={ref} x={0} {...common}>{text}</text>
+      <text x={w} {...common}>{text}</text>
+      <text x={w * 2} {...common}>{text}</text>
     </g>
   );
+}
+
+function AutonomyVisual({ board, items, ticker, tickerText }: { board: string; items: string[]; ticker: string[]; tickerText: string[] }) {
   return (
     <svg viewBox="0 0 400 300" role="img" aria-hidden="true">
       <defs>
         <linearGradient id="mva-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#0a1c3a" /><stop offset="1" stopColor="#0d3a63" /></linearGradient>
         <filter id="mva-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
+        <clipPath id="mva-band1"><rect x="48" y="206" width="334" height="32" /></clipPath>
+        <clipPath id="mva-band2"><rect x="18" y="248" width="364" height="34" /></clipPath>
+        <linearGradient id="mva-fl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#061a33" /><stop offset="1" stopColor="#061a33" stopOpacity="0" /></linearGradient>
+        <linearGradient id="mva-fr" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stopColor="#061a33" /><stop offset="1" stopColor="#061a33" stopOpacity="0" /></linearGradient>
         <clipPath id="mva-title"><rect className="mv-reveal" x="42" y="34" width="178" height="30" /></clipPath>
       </defs>
       <rect width="400" height="300" fill="url(#mva-bg)" />
@@ -364,11 +363,18 @@ function AutonomyVisual({ board, items }: { board: string; items: string[] }) {
         <circle cx="257.5" cy="98.5" r="5" fill="#b9805c" />
       </g>
 
-      {/* Public */}
-      {person(66, { skin: "#f1c9a5", hair: "#3a2a1c", top: "#2c7fb8", style: "short", d: 0 })}
-      {person(148, { skin: "#d9a07a", hair: "#1b1b1f", top: "#3aa6d8", style: "bun", d: 0.5 })}
-      {person(230, { skin: "#8d5a3b", hair: "#18110d", top: "#1f5f94", style: "curly", d: 1, hand: true })}
-      {person(312, { skin: "#e8b88f", hair: "#7a4a2a", top: "#4cc3e8", style: "glasses", d: 1.5 })}
+      {/* Bandeaux de texte défilant */}
+      <rect x="16" y="204" width="368" height="36" rx="8" fill="#061a33" stroke="#5ce7f4" strokeOpacity=".5" />
+      <rect x="16" y="246" width="368" height="38" rx="8" fill="#061a33" stroke="#5ce7f4" strokeOpacity=".3" />
+      <g clipPath="url(#mva-band1)">
+        <Marquee text={ticker.join("\u00A0\u00A0◆\u00A0\u00A0") + "\u00A0\u00A0◆\u00A0\u00A0"} y={227} size={15} weight={700} fill="#5ce7f4" speed={55} spacing="1" />
+      </g>
+      <g clipPath="url(#mva-band2)">
+        <Marquee text={tickerText.join("\u00A0\u00A0•\u00A0\u00A0") + "\u00A0\u00A0•\u00A0\u00A0"} y={270} size={13} weight={400} fill="#d6f6ff" speed={42} reverse />
+      </g>
+      <rect x="18" y="248" width="30" height="34" fill="url(#mva-fl)" /><rect x="352" y="248" width="30" height="34" fill="url(#mva-fr)" />
+      <rect x="352" y="206" width="30" height="32" fill="url(#mva-fr)" />
+      <circle className="mv-pulse" cx="34" cy="222" r="5" fill="#ff5a4a" />
     </svg>
   );
 }
@@ -555,7 +561,7 @@ export default function Home() {
     <section id="expertises" className="max-w-7xl mx-auto py-24 px-6 relative z-10"><p className="section-kicker">{t.exp.kicker}</p><h2 className="text-5xl md:text-6xl font-bold mb-8">{t.exp.h2a}<span className="gradient-text">360°</span>.</h2><p className="text-slate-400 text-lg max-w-3xl mb-14">{t.exp.intro}</p><div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">{t.services.map((s) => <article className="expertise-card" key={s.n}><span className="card-number">{s.n}</span><div className="expertise-icon" aria-hidden="true">{s.icon}</div><h3>{s.title}</h3><p>{s.desc}</p></article>)}</div></section>
 
     {/* Méthode en 3 étapes, illustrations animées */}
-    <section id="methode" className="max-w-6xl mx-auto py-24 px-6 border-t border-slate-800/50 relative z-10"><style dangerouslySetInnerHTML={{ __html: METHOD_CSS }} /><p className="section-kicker">{t.method.kicker}</p><h2 className="text-5xl md:text-6xl font-bold mb-6">{t.method.h2a}<span className="gradient-text">{t.method.h2b}</span></h2><p className="text-slate-400 text-lg max-w-2xl mb-16">{t.method.intro}</p>{t.method.steps.map((s, i) => <MethodStep key={s.n} index={i} step={s}>{i === 0 ? <DiagnosticVisual labels={t.method.diagLabels} /> : i === 1 ? <ProtectionVisual /> : <AutonomyVisual board={t.method.board} items={t.method.boardItems} />}</MethodStep>)}<a href="#contact" className="cyber-button border border-cyan-500 px-6 py-3 rounded-lg inline-block">{t.method.cta}</a></section>
+    <section id="methode" className="max-w-6xl mx-auto py-24 px-6 border-t border-slate-800/50 relative z-10"><style dangerouslySetInnerHTML={{ __html: METHOD_CSS }} /><p className="section-kicker">{t.method.kicker}</p><h2 className="text-5xl md:text-6xl font-bold mb-6">{t.method.h2a}<span className="gradient-text">{t.method.h2b}</span></h2><p className="text-slate-400 text-lg max-w-2xl mb-16">{t.method.intro}</p>{t.method.steps.map((s, i) => <MethodStep key={s.n} index={i} step={s}>{i === 0 ? <DiagnosticVisual labels={t.method.diagLabels} /> : i === 1 ? <ProtectionVisual /> : <AutonomyVisual board={t.method.board} items={t.method.boardItems} ticker={t.method.ticker} tickerText={t.method.tickerText} />}</MethodStep>)}<a href="#contact" className="cyber-button border border-cyan-500 px-6 py-3 rounded-lg inline-block">{t.method.cta}</a></section>
 
     {/* Pourquoi nous + panneau Security Overview */}
     <section id="pourquoi-nous" className="py-24 border-t border-slate-800/50 relative z-10"><div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center"><div className="glass-card rounded-2xl overflow-hidden bg-[#0a1120]"><div className="flex justify-between items-center gap-2 px-6 py-5 border-b border-slate-800/80"><h3 className="font-bold tracking-wider">HCD / <span className="text-cyan-400">SECURITY</span> OVERVIEW</h3></div><div className="relative h-[320px] flex items-center justify-center overflow-hidden"><div className="absolute inset-0 bg-grid-pattern" /><div className="security-ring security-ring-1" /><div className="security-ring security-ring-2" /><div className="security-ring security-ring-3" /><div className="absolute inset-0 flex flex-col justify-around opacity-40 pointer-events-none overflow-hidden">{[1,2,3].map(n => <div key={n} className={n === 2 ? "binary-row animate-binary-scroll-reverse" : "binary-row animate-binary-scroll"}>01010101 10101010 01100110 10011001 11001100 00110011 01010101 10101010 01100110</div>)}</div><div className="absolute w-full h-[30%] animate-scan-vertical bg-gradient-to-b from-transparent via-cyan-400/20 to-transparent border-b border-cyan-400/50" /><div className="relative z-20 animate-logo-pulse"><Shield /></div></div><div className="grid grid-cols-3 px-6 py-6 border-t border-slate-800/80"><div><p className="text-slate-400 text-xs">{t.why.s1}</p><strong>360°</strong></div><div><p className="text-slate-400 text-xs">{t.why.s2}</p><strong>SOC</strong></div><div><p className="text-slate-400 text-xs">{t.why.s3}</p><strong>{t.why.s3v}</strong></div></div></div><div><p className="section-kicker">{t.why.kicker}</p><h2 className="text-5xl md:text-6xl font-bold leading-tight mb-8">{t.why.h2a}<br /><span className="gradient-text">{t.why.h2b}</span></h2><p className="text-slate-400 text-lg mb-10">{t.why.intro}</p><div className="space-y-8">{t.why.features.map((f) => <div className="flex gap-5 items-start" key={f.title}><div className="feature-badge">✧</div><div><h4 className="text-lg font-bold mb-1">{f.title}</h4><p className="text-slate-400 text-sm leading-relaxed">{f.desc}</p></div></div>)}</div></div></div></section>
