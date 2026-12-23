@@ -2,52 +2,136 @@
 
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 
+type Lang = "FR" | "EN";
 type ChatMessage = { role: "user" | "bot"; text: string; local?: boolean };
 type QuotaReply = { remaining?: number; limit?: number; reset?: number; retryAfter?: number; reply?: string; error?: string };
 const MAX_QUESTIONS = 10;
 
-const serviceData = [
-  ["01", "Audit Cybersécurité", "Évaluez votre posture de sécurité et identifiez les priorités d'action.", "◎"],
-  ["02", "Gestion des Vulnérabilités", "Détectez, hiérarchisez et corrigez les failles avant leur exploitation.", "◇"],
-  ["03", "SOC / SIEM", "Centralisez les signaux et améliorez la détection des incidents.", "◉"],
-  ["04", "Microsoft 365", "Protégez la collaboration, les identités et les données de vos équipes.", "▦"],
-  ["05", "Azure & Azure Arc", "Unifiez la gouvernance et la sécurité de vos environnements hybrides.", "☁"],
-  ["06", "Hyper-V", "Consolidez et sécurisez vos infrastructures virtualisées.", "▤"],
-  ["07", "VMware", "Optimisez la résilience de vos plateformes et charges de travail.", "▱"],
-  ["08", "Sécurité Réseau", "Maîtrisez les flux et renforcez chaque point d'accès à vos systèmes.", "⌘"],
-  ["09", "Sensibilisation Cyber", "Faites de vos collaborateurs votre première ligne de défense.", "✧"],
-] as const;
+const FR = {
+  nav: { exp: "Expertises", why: "Pourquoi nous", portfolio: "Portfolio", contact: "Contact", audit: "Audit Gratuit", toLight: "☼ Mode clair", toDark: "☾ Mode sombre", toLightLabel: "Activer le mode clair", toDarkLabel: "Activer le mode sombre", menuOpen: "Ouvrir le menu", menuClose: "Fermer le menu", navLabel: "Navigation principale", langLabel: "Langue de la navigation" },
+  hero: { kicker: "Votre partenaire en cybersécurité", l1: "Sécurisez votre activité.", l2: "Anticipez les cybermenaces.", text: "De l’audit à la surveillance continue, nous protégeons vos infrastructures et accompagnons votre transformation numérique.", cta1: "Audit Gratuit", cta2: "Nos Services" },
+  exp: { kicker: "01 / NOS EXPERTISES", h2a: "Une défense à ", intro: "Des compétences complémentaires pour identifier les risques, renforcer votre environnement et garder une longueur d'avance." },
+  services: [
+    { n: "01", title: "Audit Cybersécurité", desc: "Évaluez votre posture de sécurité et identifiez les priorités d'action.", icon: "◎" },
+    { n: "02", title: "Gestion des Vulnérabilités", desc: "Détectez, hiérarchisez et corrigez les failles avant leur exploitation.", icon: "◇" },
+    { n: "03", title: "SOC / SIEM", desc: "Centralisez les signaux et améliorez la détection des incidents.", icon: "◉" },
+    { n: "04", title: "Microsoft 365", desc: "Protégez la collaboration, les identités et les données de vos équipes.", icon: "▦" },
+    { n: "05", title: "Azure & Azure Arc", desc: "Unifiez la gouvernance et la sécurité de vos environnements hybrides.", icon: "☁" },
+    { n: "06", title: "Hyper-V", desc: "Consolidez et sécurisez vos infrastructures virtualisées.", icon: "▤" },
+    { n: "07", title: "VMware", desc: "Optimisez la résilience de vos plateformes et charges de travail.", icon: "▱" },
+    { n: "08", title: "Sécurité Réseau", desc: "Maîtrisez les flux et renforcez chaque point d'accès à vos systèmes.", icon: "⌘" },
+    { n: "09", title: "Sensibilisation Cyber", desc: "Faites de vos collaborateurs votre première ligne de défense.", icon: "✧" },
+  ],
+  why: { kicker: "02 / POURQUOI NOUS CHOISIR", h2a: "Votre sécurité,", h2b: "notre priorité.", intro: "Une approche humaine et technique pour transformer la complexité cyber en décisions claires.", s1: "VISIBILITÉ", s2: "SURVEILLANCE", s3: "APPROCHE", s3v: "PROACTIVE",
+    features: [
+      { title: "Expertise Cloud", desc: "Une maîtrise des environnements hybrides et des technologies Microsoft." },
+      { title: "Surveillance Continue", desc: "Une vigilance permanente pour mieux détecter et réagir." },
+      { title: "Protection des Données", desc: "Des mesures adaptées pour préserver vos informations essentielles." },
+      { title: "Accompagnement PME et Collectivités", desc: "Des solutions pragmatiques ajustées à vos enjeux et à vos ressources." },
+    ] },
+  portfolio: { kicker: "04 / PORTFOLIO", h2a: "Nos domaines d'", h2b: "intervention.", intro: "Un aperçu des technologies et environnements au cœur de nos missions.", domain: "DOMAINE / ",
+    items: [
+      { id: "01", title: "Azure Arc", desc: "Gouvernance et visibilité des ressources hybrides.", icon: "☁" },
+      { id: "02", title: "Hyper-V", desc: "Architecture et sécurisation de la virtualisation.", icon: "▤" },
+      { id: "03", title: "VMware", desc: "Résilience des infrastructures virtualisées.", icon: "▱" },
+      { id: "04", title: "Wireshark", desc: "Analyse des flux réseau et investigation technique.", icon: "⌘" },
+      { id: "05", title: "SOC Lab", desc: "Expérimentation et amélioration de la détection.", icon: "〰" },
+      { id: "06", title: "Microsoft Sentinel", desc: "Corrélation des événements et réponse aux menaces.", icon: "◇" },
+    ] },
+  method: { kicker: "03 / NOTRE MÉTHODE", h2a: "Trois étapes pour ", h2b: "vous protéger.", intro: "Une démarche simple, concrète et sans jargon : on regarde, on protège, puis on vous rend autonome.", cta: "Demander un audit gratuit",
+    diagLabels: ["Mots de passe", "Sauvegardes", "Messagerie", "Réseau"], board: "Cybersécurité", boardItems: ["Reconnaître le phishing", "Fiche d'urgence", "Suivi après l'intervention"],
+    steps: [
+      { n: "01", title: "Diagnostic", desc: "Nous passons en revue vos mots de passe, vos sauvegardes, votre messagerie, vos accès en ligne et votre réseau. Vous recevez un état des lieux écrit et un plan d'action classé par priorité.", tag: "Vous savez précisément où agir." },
+      { n: "02", title: "Protection", desc: "Nous mettons en place les mesures avec vous, sur vos appareils : gestionnaire de mots de passe, double authentification, sauvegardes automatiques, réglages de la messagerie.", tag: "Tout est configuré et testé ensemble." },
+      { n: "03", title: "Autonomie", desc: "Une formation courte pour reconnaître les menaces, une fiche d'urgence à garder sous la main et un suivi après l'intervention.", tag: "Vous savez réagir en cas de doute." },
+    ] },
+  ai: { kicker: "✦ VOTRE ALLIÉE CYBER INTELLIGENTE", h2a: "Rencontrez", text: "La nouvelle mascotte de Horizon Cyber Defense. Une présence futuriste à vos côtés pour comprendre les menaces, éclairer vos décisions et garder une longueur d'avance.", btnChat: "Discuter avec HCD 💬", btnMore: "Découvrir HCD →", frameTitle: "Assistant IA HCD",
+    cards: [
+      { title: "Protection", desc: "Une défense pensée pour vos enjeux.", icon: "◇" },
+      { title: "Analyse IA", desc: "Des signaux transformés en clarté.", icon: "▤" },
+      { title: "Réactivité", desc: "La bonne action au bon moment.", icon: "ϟ" },
+    ] },
+  contact: { h2: "Parlons de votre sécurité", text: "Décrivez-nous vos besoins et nous reviendrons vers vous.", name: "Nom", email: "Email", message: "Message", emailLabel: "E-mail", submit: "Demander un audit", alert: "Formulaire de démonstration : aucun message n'a été envoyé. Un service d'envoi sécurisé reste à connecter." },
+  chat: { dialog: "Discussion HCD AI", subtitle: "Assistant intelligent Horizon Cyber Defense", expand: "Agrandir la fenêtre", reduce: "Réduire la fenêtre", expandT: "Agrandir", reduceT: "Réduire", closeLabel: "Fermer la discussion", closeT: "Fermer", quota: "⚡ Questions IA restantes", unavailable: "Indisponible", exhausted: "Quota épuisé pour le moment. Les réponses prédéfinies restent disponibles.", rolling: "Le quota se renouvelle selon une fenêtre glissante.", analyzing: "✨ HCD AI analyse votre question...", placeholder: "Votre question…", send: "Envoyer", questionLabel: "Votre question", disclaimer: "HCD AI combine réponses prédéfinies et API d'IA externe. Ne communiquez pas de mots de passe ni de données sensibles.", noAnswer: "Aucune réponse reçue.",
+    welcome: "Bonjour ! 🛡️ Je suis HCD AI, votre assistant virtuel. Je peux vous renseigner sur la cybersécurité, Microsoft 365, Azure, le SOC/SIEM et les réseaux. Comment puis-je vous aider ?",
+    quotaMsg: (m: number) => `🛡️ Votre quota IA est épuisé. Réessayez dans environ ${m} minute(s). Les réponses prédéfinies restent disponibles.`,
+    down: "⚠️ HCD AI est momentanément indisponible. Vous pouvez réessayer ou utiliser les questions prédéfinies." },
+};
+type Dict = typeof FR;
 
-const projects = [
-  ["01", "Azure Arc", "Gouvernance et visibilité des ressources hybrides.", "☁"],
-  ["02", "Hyper-V", "Architecture et sécurisation de la virtualisation.", "▤"],
-  ["03", "VMware", "Résilience des infrastructures virtualisées.", "▱"],
-  ["04", "Wireshark", "Analyse des flux réseau et investigation technique.", "⌘"],
-  ["05", "SOC Lab", "Expérimentation et amélioration de la détection.", "〰"],
-  ["06", "Microsoft Sentinel", "Corrélation des événements et réponse aux menaces.", "◇"],
-] as const;
+const EN: Dict = {
+  nav: { exp: "Expertise", why: "Why us", portfolio: "Portfolio", contact: "Contact", audit: "Free Audit", toLight: "☼ Light mode", toDark: "☾ Dark mode", toLightLabel: "Switch to light mode", toDarkLabel: "Switch to dark mode", menuOpen: "Open menu", menuClose: "Close menu", navLabel: "Main navigation", langLabel: "Navigation language" },
+  hero: { kicker: "Your cybersecurity partner", l1: "Secure your business.", l2: "Anticipate cyber threats.", text: "From auditing to continuous monitoring, we protect your infrastructure and support your digital transformation.", cta1: "Free Audit", cta2: "Our Services" },
+  exp: { kicker: "01 / OUR EXPERTISE", h2a: "A defense at ", intro: "Complementary skills to identify risks, strengthen your environment and stay one step ahead." },
+  services: [
+    { n: "01", title: "Cybersecurity Audit", desc: "Assess your security posture and identify action priorities.", icon: "◎" },
+    { n: "02", title: "Vulnerability Management", desc: "Detect, prioritize and fix flaws before they are exploited.", icon: "◇" },
+    { n: "03", title: "SOC / SIEM", desc: "Centralize signals and improve incident detection.", icon: "◉" },
+    { n: "04", title: "Microsoft 365", desc: "Protect your teams' collaboration, identities and data.", icon: "▦" },
+    { n: "05", title: "Azure & Azure Arc", desc: "Unify governance and security across your hybrid environments.", icon: "☁" },
+    { n: "06", title: "Hyper-V", desc: "Consolidate and secure your virtualized infrastructure.", icon: "▤" },
+    { n: "07", title: "VMware", desc: "Improve the resilience of your platforms and workloads.", icon: "▱" },
+    { n: "08", title: "Network Security", desc: "Control traffic flows and strengthen every access point to your systems.", icon: "⌘" },
+    { n: "09", title: "Cyber Awareness", desc: "Turn your employees into your first line of defense.", icon: "✧" },
+  ],
+  why: { kicker: "02 / WHY CHOOSE US", h2a: "Your security,", h2b: "our priority.", intro: "A human and technical approach that turns cyber complexity into clear decisions.", s1: "VISIBILITY", s2: "MONITORING", s3: "APPROACH", s3v: "PROACTIVE",
+    features: [
+      { title: "Cloud Expertise", desc: "Mastery of hybrid environments and Microsoft technologies." },
+      { title: "Continuous Monitoring", desc: "Permanent vigilance to detect and respond faster." },
+      { title: "Data Protection", desc: "Appropriate measures to safeguard your essential information." },
+      { title: "Support for SMEs and Local Authorities", desc: "Pragmatic solutions tailored to your challenges and resources." },
+    ] },
+  portfolio: { kicker: "04 / PORTFOLIO", h2a: "Our areas of ", h2b: "expertise.", intro: "An overview of the technologies and environments at the heart of our missions.", domain: "DOMAIN / ",
+    items: [
+      { id: "01", title: "Azure Arc", desc: "Governance and visibility of hybrid resources.", icon: "☁" },
+      { id: "02", title: "Hyper-V", desc: "Architecture and security of virtualization.", icon: "▤" },
+      { id: "03", title: "VMware", desc: "Resilience of virtualized infrastructures.", icon: "▱" },
+      { id: "04", title: "Wireshark", desc: "Network flow analysis and technical investigation.", icon: "⌘" },
+      { id: "05", title: "SOC Lab", desc: "Experimentation and improvement of detection.", icon: "〰" },
+      { id: "06", title: "Microsoft Sentinel", desc: "Event correlation and threat response.", icon: "◇" },
+    ] },
+  method: { kicker: "03 / OUR METHOD", h2a: "Three steps to ", h2b: "protect you.", intro: "A simple, practical approach without jargon: we look, we protect, then we make you independent.", cta: "Request a free audit",
+    diagLabels: ["Passwords", "Backups", "Email", "Network"], board: "Cybersecurity", boardItems: ["Spot phishing", "Emergency sheet", "Follow-up after the work"],
+    steps: [
+      { n: "01", title: "Assessment", desc: "We review your passwords, backups, email, online access and network. You receive a written status report and an action plan sorted by priority.", tag: "You know exactly where to act." },
+      { n: "02", title: "Protection", desc: "We put the measures in place with you, on your devices: password manager, two-factor authentication, automatic backups, email settings.", tag: "Everything is configured and tested together." },
+      { n: "03", title: "Independence", desc: "A short training to recognize threats, an emergency sheet to keep at hand and a follow-up after the work.", tag: "You know how to react when in doubt." },
+    ] },
+  ai: { kicker: "✦ YOUR INTELLIGENT CYBER ALLY", h2a: "Meet", text: "The new mascot of Horizon Cyber Defense. A futuristic presence by your side to understand threats, inform your decisions and stay ahead.", btnChat: "Chat with HCD 💬", btnMore: "Discover HCD →", frameTitle: "HCD AI Assistant",
+    cards: [
+      { title: "Protection", desc: "A defense designed around your needs.", icon: "◇" },
+      { title: "AI Analysis", desc: "Signals turned into clarity.", icon: "▤" },
+      { title: "Responsiveness", desc: "The right action at the right time.", icon: "ϟ" },
+    ] },
+  contact: { h2: "Let's talk about your security", text: "Describe your needs and we will get back to you.", name: "Name", email: "Email", message: "Message", emailLabel: "Email", submit: "Request an audit", alert: "Demo form: no message has been sent. A secure sending service remains to be connected." },
+  chat: { dialog: "HCD AI chat", subtitle: "Horizon Cyber Defense intelligent assistant", expand: "Expand window", reduce: "Minimize window", expandT: "Expand", reduceT: "Minimize", closeLabel: "Close chat", closeT: "Close", quota: "⚡ AI questions remaining", unavailable: "Unavailable", exhausted: "Quota exhausted for now. Preset answers remain available.", rolling: "The quota renews on a rolling window.", analyzing: "✨ HCD AI is analyzing your question...", placeholder: "Your question…", send: "Send", questionLabel: "Your question", disclaimer: "HCD AI combines preset answers and an external AI API. Do not share passwords or sensitive data.", noAnswer: "No answer received.",
+    welcome: "Hello! 🛡️ I'm HCD AI, your virtual assistant. I can help with cybersecurity, Microsoft 365, Azure, SOC/SIEM and networks. How can I help you?",
+    quotaMsg: (m: number) => `🛡️ Your AI quota is used up. Try again in about ${m} minute(s). Preset answers remain available.`,
+    down: "⚠️ HCD AI is temporarily unavailable. You can try again or use the preset questions." },
+};
+const I18N: Record<Lang, Dict> = { FR, EN };
 
-const responses: { terms: string[]; reply: string; exact?: boolean }[] = [
-  { terms: ["bonjour", "salut", "hello"], reply: "Bonjour ! 👋 Bienvenue chez Horizon Cyber Defense. Souhaitez-vous découvrir nos expertises, notre portfolio ou obtenir des informations sur les risques cyber ?", exact: true },
-  { terms: ["audit", "diagnostic"], reply: "🛡️ Un audit sert à évaluer la posture de sécurité, identifier les vulnérabilités et prioriser les corrections. Le formulaire de contact du site est encore en démonstration : il ne transmet pas de demande pour le moment." },
-  { terms: ["vulnerabilite", "vulnerabilites", "faille"], reply: "🔍 La gestion des vulnérabilités consiste à identifier, hiérarchiser et suivre les corrections selon leur criticité et l'exposition des systèmes." },
-  { terms: ["microsoft 365", "azure", "cloud", "m365"], reply: "☁️ HCD présente des compétences en Microsoft 365, Azure, Azure Arc et sécurisation des environnements hybrides : gestion des accès, protection des données et gouvernance." },
-  { terms: ["soc", "siem", "sentinel"], reply: "◉ Un SOC assure la surveillance des événements de sécurité, tandis qu'un SIEM aide à centraliser et corréler les journaux. Microsoft Sentinel figure parmi les technologies présentées par HCD." },
-  { terms: ["incident", "intrusion"], reply: "🚨 En cas d'incident, il faut évaluer la situation, limiter les risques, préserver les éléments utiles à l'analyse et suivre un plan de réponse approprié." },
-  { terms: ["wireshark", "reseau", "pare-feu", "firewall"], reply: "🌐 HCD aborde l'analyse des flux, la supervision, le diagnostic et la sécurisation des réseaux. Wireshark permet notamment d'étudier le trafic réseau." },
-  { terms: ["rgpd", "donnees personnelles"], reply: "⚖️ Le RGPD encadre les traitements de données personnelles. La cybersécurité contribue à leur protection par des mesures adaptées aux risques et une bonne gestion des accès." },
-  { terms: ["hyper-v", "vmware", "virtualisation"], reply: "🖥️ La virtualisation permet de faire fonctionner plusieurs environnements sur une même infrastructure. HCD présente Hyper-V et VMware avec un intérêt pour la sécurité et la résilience." },
-  { terms: ["pentest", "red team", "blue team"], reply: "🔐 Le pentest évalue la sécurité dans un cadre autorisé. La Red Team simule des scénarios d'attaque, tandis que la Blue Team privilégie la détection et la défense." },
-  { terms: ["contact", "devis", "rendez-vous"], reply: "📩 Le formulaire de contact est actuellement une démonstration et n'envoie pas encore de message. Aucun devis ni rendez-vous n'est enregistré automatiquement." },
+const presets: { terms: string[]; exact?: boolean; reply: Record<Lang, string> }[] = [
+  { terms: ["bonjour", "salut", "hello", "hi", "hey"], exact: true, reply: { FR: "Bonjour ! 👋 Bienvenue chez Horizon Cyber Defense. Souhaitez-vous découvrir nos expertises, notre portfolio ou obtenir des informations sur les risques cyber ?", EN: "Hello! 👋 Welcome to Horizon Cyber Defense. Would you like to explore our expertise, our portfolio or get information about cyber risks?" } },
+  { terms: ["audit", "diagnostic", "assessment"], reply: { FR: "🛡️ Un audit sert à évaluer la posture de sécurité, identifier les vulnérabilités et prioriser les corrections. Le formulaire de contact du site est encore en démonstration : il ne transmet pas de demande pour le moment.", EN: "🛡️ An audit assesses your security posture, identifies vulnerabilities and prioritizes fixes. The site's contact form is still a demo: it does not send requests for now." } },
+  { terms: ["vulnerabilite", "vulnerabilites", "faille", "vulnerability", "vulnerabilities", "flaw"], reply: { FR: "🔍 La gestion des vulnérabilités consiste à identifier, hiérarchiser et suivre les corrections selon leur criticité et l'exposition des systèmes.", EN: "🔍 Vulnerability management means identifying, prioritizing and tracking fixes according to their severity and the exposure of systems." } },
+  { terms: ["microsoft 365", "azure", "cloud", "m365"], reply: { FR: "☁️ HCD présente des compétences en Microsoft 365, Azure, Azure Arc et sécurisation des environnements hybrides : gestion des accès, protection des données et gouvernance.", EN: "☁️ HCD presents skills in Microsoft 365, Azure, Azure Arc and securing hybrid environments: access management, data protection and governance." } },
+  { terms: ["soc", "siem", "sentinel"], reply: { FR: "◉ Un SOC assure la surveillance des événements de sécurité, tandis qu'un SIEM aide à centraliser et corréler les journaux. Microsoft Sentinel figure parmi les technologies présentées par HCD.", EN: "◉ A SOC monitors security events, while a SIEM helps centralize and correlate logs. Microsoft Sentinel is among the technologies presented by HCD." } },
+  { terms: ["incident", "intrusion", "breach"], reply: { FR: "🚨 En cas d'incident, il faut évaluer la situation, limiter les risques, préserver les éléments utiles à l'analyse et suivre un plan de réponse approprié.", EN: "🚨 During an incident, assess the situation, limit the risks, preserve evidence useful for analysis and follow an appropriate response plan." } },
+  { terms: ["wireshark", "reseau", "pare-feu", "firewall", "network"], reply: { FR: "🌐 HCD aborde l'analyse des flux, la supervision, le diagnostic et la sécurisation des réseaux. Wireshark permet notamment d'étudier le trafic réseau.", EN: "🌐 HCD covers traffic analysis, monitoring, troubleshooting and network security. Wireshark notably lets you study network traffic." } },
+  { terms: ["rgpd", "donnees personnelles", "gdpr", "personal data"], reply: { FR: "⚖️ Le RGPD encadre les traitements de données personnelles. La cybersécurité contribue à leur protection par des mesures adaptées aux risques et une bonne gestion des accès.", EN: "⚖️ The GDPR governs the processing of personal data. Cybersecurity helps protect it through measures suited to the risks and good access management." } },
+  { terms: ["hyper-v", "vmware", "virtualisation", "virtualization"], reply: { FR: "🖥️ La virtualisation permet de faire fonctionner plusieurs environnements sur une même infrastructure. HCD présente Hyper-V et VMware avec un intérêt pour la sécurité et la résilience.", EN: "🖥️ Virtualization lets you run several environments on the same infrastructure. HCD presents Hyper-V and VMware with a focus on security and resilience." } },
+  { terms: ["pentest", "red team", "blue team", "penetration"], reply: { FR: "🔐 Le pentest évalue la sécurité dans un cadre autorisé. La Red Team simule des scénarios d'attaque, tandis que la Blue Team privilégie la détection et la défense.", EN: "🔐 Penetration testing assesses security within an authorized scope. The Red Team simulates attack scenarios, while the Blue Team focuses on detection and defense." } },
+  { terms: ["contact", "devis", "rendez-vous", "quote", "appointment"], reply: { FR: "📩 Le formulaire de contact est actuellement une démonstration et n'envoie pas encore de message. Aucun devis ni rendez-vous n'est enregistré automatiquement.", EN: "📩 The contact form is currently a demo and does not send messages yet. No quote or appointment is recorded automatically." } },
 ];
 
 function normalizeText(value: string) {
   return value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
 }
-function presetAnswer(question: string): string | null {
+function presetAnswer(question: string, lang: Lang): string | null {
   const q = normalizeText(question);
-  const match = responses.find((item) => item.terms.some((term) => item.exact ? q === normalizeText(term) : q.includes(normalizeText(term))));
-  return match?.reply ?? null;
+  const match = presets.find((item) => item.terms.some((term) => item.exact ? q === normalizeText(term) : q.includes(normalizeText(term))));
+  return match?.reply[lang] ?? null;
 }
 function safeQuota(value: unknown): number | null {
   return typeof value === "number" && Number.isFinite(value) ? Math.max(0, Math.min(MAX_QUESTIONS, Math.floor(value))) : null;
@@ -56,31 +140,254 @@ function Shield({ small = false }: { small?: boolean }) {
   return <iframe src="/HCD-LOGO.html" title="Logo HCD" aria-label="Logo HCD" loading="lazy" tabIndex={-1} className={small ? "nav-logo-frame" : "hcd-logo-frame"} />;
 }
 
+/* ====== Section « Méthode » : illustrations animées ====== */
+const METHOD_CSS = `
+.mv-step{display:grid;gap:2.5rem;align-items:center;margin-bottom:5rem;opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s ease}
+.mv-step.mv-in{opacity:1;transform:none}
+@media(min-width:768px){.mv-step{grid-template-columns:1fr 1fr;gap:4rem}.mv-step.mv-flip .mv-media{order:2}}
+.mv-media{border-radius:20px;overflow:hidden;border:1px solid rgba(60,200,255,.3);box-shadow:0 18px 60px rgba(0,120,200,.28);transition:transform .5s ease,box-shadow .5s ease;background:#071428}
+.mv-media:hover{transform:translateY(-6px) scale(1.015);box-shadow:0 26px 80px rgba(0,170,255,.38)}
+.mv-media svg{display:block;width:100%;height:auto}
+.mv-num{font-family:Georgia,'Times New Roman',serif;font-size:3.4rem;line-height:1;color:#19c4f0;margin-bottom:.4rem}
+.mv-tag{border-left:3px solid #19c4f0;padding-left:.8rem;color:#7de6ff;font-weight:600;font-size:.92rem;margin-top:1.2rem}
+[data-theme="light"] .mv-tag{color:#0a7da0}
+@keyframes mvScan{from{transform:translateY(0)}to{transform:translateY(150px)}}
+@keyframes mvBar{0%{transform:scaleX(0)}20%,88%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+@keyframes mvCheck{0%,22%{opacity:0;transform:scale(.3)}30%,88%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.3)}}
+@keyframes mvFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes mvPulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.07);opacity:1}}
+@keyframes mvRing{0%{transform:scale(1);opacity:.6}100%{transform:scale(2);opacity:0}}
+@keyframes mvDash{to{stroke-dashoffset:-22}}
+@keyframes mvReveal{0%{transform:scaleX(0)}35%,85%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+@keyframes mvLine{0%,10%{opacity:0;transform:translateX(-8px)}22%,88%{opacity:1;transform:none}100%{opacity:0;transform:translateX(-8px)}}
+@keyframes mvWave{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(12deg)}}
+@keyframes mvBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.mv-fb{transform-box:fill-box;transform-origin:center}
+.mv-scan{animation:mvScan 3.4s ease-in-out infinite alternate}
+.mv-bar{transform-box:fill-box;transform-origin:left center;animation:mvBar 8s ease-in-out infinite;animation-delay:var(--d,0s)}
+.mv-check{transform-box:fill-box;transform-origin:center;opacity:0;animation:mvCheck 8s ease-in-out infinite;animation-delay:var(--d,0s)}
+.mv-float{animation:mvFloat 4s ease-in-out infinite}
+.mv-pulse{transform-box:fill-box;transform-origin:center;animation:mvPulse 2.6s ease-in-out infinite;animation-delay:var(--d,0s)}
+.mv-ring{transform-box:fill-box;transform-origin:center;animation:mvRing 2.4s ease-out infinite;animation-delay:var(--d,0s)}
+.mv-dash{stroke-dasharray:4 7;animation:mvDash 1.1s linear infinite}
+.mv-reveal{transform-box:fill-box;transform-origin:left center;animation:mvReveal 7s ease-in-out infinite}
+.mv-line{animation:mvLine 7s ease-in-out infinite;animation-delay:var(--d,0s)}
+.mv-wave{animation:mvWave 2.2s ease-in-out infinite}
+.mv-bob{animation:mvBob 2.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+@media (prefers-reduced-motion:reduce){.mv-step *{animation:none!important}.mv-step{opacity:1;transform:none;transition:none}.mv-check{opacity:1}}
+`;
+
+const hexPts = (cx: number, cy: number, r: number) =>
+  Array.from({ length: 6 }, (_, i) => {
+    const a = (Math.PI / 3) * i + Math.PI / 6;
+    return `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`;
+  }).join(" ");
+const delay = (s: number) => ({ "--d": `${s}s` }) as React.CSSProperties;
+
+function DiagnosticVisual({ labels }: { labels: string[] }) {
+  const rows = [82, 112, 142, 172];
+  return (
+    <svg viewBox="0 0 400 300" role="img" aria-hidden="true">
+      <defs>
+        <linearGradient id="mvd-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#0a1f40" /><stop offset="1" stopColor="#0b3566" /></linearGradient>
+        <filter id="mvd-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
+        <clipPath id="mvd-screen"><rect x="70" y="50" width="260" height="160" rx="10" /></clipPath>
+      </defs>
+      <rect width="400" height="300" fill="url(#mvd-bg)" />
+      {[60, 120, 180, 240, 300, 360].map((x) => <line key={x} x1={x} y1="0" x2={x} y2="300" stroke="#2ab8ff" strokeOpacity=".07" />)}
+      {[50, 100, 150, 200, 250].map((y) => <line key={y} x1="0" y1={y} x2="400" y2={y} stroke="#2ab8ff" strokeOpacity=".07" />)}
+      <path d="M50 214h300l-18 24H68z" fill="#102a52" stroke="#2ab8ff" strokeOpacity=".5" />
+      <rect x="70" y="50" width="260" height="160" rx="10" fill="#071a36" stroke="#1eb4ff" strokeOpacity=".7" strokeWidth="2" />
+      {rows.map((y, i) => (
+        <g key={y}>
+          <text x="90" y={y + 4} fontSize="12" fill="#bfeaff" fontFamily="Arial, Helvetica, sans-serif">{labels[i]}</text>
+          <rect x="196" y={y - 4} width="84" height="8" rx="4" fill="#12335f" />
+          <rect className="mv-bar" style={delay(i * 1.2)} x="196" y={y - 4} width="84" height="8" rx="4" fill="#19d3ff" />
+          <g className="mv-check" style={delay(i * 1.2)}>
+            <circle cx="304" cy={y} r="9" fill="#12c98a" />
+            <path d={`M299.5 ${y}l3.2 3.4 6-6.6`} fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+          </g>
+        </g>
+      ))}
+      <g clipPath="url(#mvd-screen)">
+        <rect className="mv-scan" x="72" y="52" width="256" height="4" fill="#5ce7f4" opacity=".85" filter="url(#mvd-glow)" />
+      </g>
+      <g className="mv-float">
+        <circle className="mv-ring" cx="332" cy="58" r="26" fill="none" stroke="#5ce7f4" strokeWidth="2" />
+        <circle cx="332" cy="58" r="26" fill="#0b2a5c" stroke="#5ce7f4" strokeWidth="2" filter="url(#mvd-glow)" />
+        <g transform="translate(332 58)">
+          <rect x="-10" y="-2" width="20" height="15" rx="3" fill="#fff" />
+          <path d="M-6 -2v-5a6 6 0 0 1 12 0v5" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" />
+          <circle cx="0" cy="5" r="2.2" fill="#0b2a5c" />
+        </g>
+      </g>
+    </svg>
+  );
+}
+
+function ProtectionVisual() {
+  const sats = [
+    { x: 100, y: 90, r: 30, d: 0, icon: "monitor" },
+    { x: 305, y: 92, r: 28, d: 0.6, icon: "backup" },
+    { x: 92, y: 212, r: 30, d: 1.2, icon: "mail" },
+    { x: 306, y: 210, r: 32, d: 1.8, icon: "phone" },
+  ] as const;
+  const icon = (k: string) => {
+    const p = { fill: "none", stroke: "#fff", strokeWidth: 2.4, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+    if (k === "monitor") return <g {...p}><rect x="-13" y="-11" width="26" height="17" rx="2" /><path d="M-6 12h12M0 6v6" /></g>;
+    if (k === "mail") return <g {...p}><rect x="-13" y="-9" width="26" height="18" rx="2" /><path d="M-13 -7L0 3l13-10" /></g>;
+    if (k === "phone") return <g {...p}><rect x="-8" y="-14" width="16" height="28" rx="3" /><path d="M-2 10h4" /></g>;
+    return <g {...p}><ellipse cx="0" cy="-8" rx="12" ry="4.5" /><path d="M-12 -8v16c0 2.5 5.4 4.5 12 4.5s12-2 12-4.5V-8M-12 0c0 2.5 5.4 4.5 12 4.5s12-2 12-4.5" /></g>;
+  };
+  return (
+    <svg viewBox="0 0 400 300" role="img" aria-hidden="true">
+      <defs>
+        <linearGradient id="mvp-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#0b2347" /><stop offset="1" stopColor="#0a4a7a" /></linearGradient>
+        <radialGradient id="mvp-core" cx=".5" cy=".5" r=".6"><stop offset="0" stopColor="#1fb8ff" stopOpacity=".55" /><stop offset="1" stopColor="#1fb8ff" stopOpacity="0" /></radialGradient>
+        <filter id="mvp-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.5" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
+      </defs>
+      <rect width="400" height="300" fill="url(#mvp-bg)" />
+      <circle cx="200" cy="150" r="120" fill="url(#mvp-core)" />
+      {sats.map((s, i) => (
+        <g key={i}>
+          <line className="mv-dash" x1="200" y1="150" x2={s.x} y2={s.y} stroke="#7df3ff" strokeOpacity=".7" strokeWidth="1.6" />
+          <circle r="3.4" fill="#fff" filter="url(#mvp-glow)">
+            <animateMotion dur={`${2.2 + i * 0.4}s`} repeatCount="indefinite" path={`M${s.x},${s.y} L200,150`} />
+          </circle>
+        </g>
+      ))}
+      {sats.map((s, i) => (
+        <g key={`h${i}`}>
+          <polygon className="mv-pulse" style={delay(s.d)} points={hexPts(s.x, s.y, s.r)} fill="#0b2a5c" fillOpacity=".75" stroke="#e8fbff" strokeWidth="2" />
+          <g transform={`translate(${s.x} ${s.y})`}>{icon(s.icon)}</g>
+        </g>
+      ))}
+      <polygon className="mv-ring" points={hexPts(200, 150, 52)} fill="none" stroke="#5ce7f4" strokeWidth="2" />
+      <polygon className="mv-pulse" points={hexPts(200, 150, 52)} fill="#0b2a5c" fillOpacity=".85" stroke="#fff" strokeWidth="2.6" filter="url(#mvp-glow)" />
+      <g transform="translate(200 150)">
+        <rect x="-17" y="-4" width="34" height="26" rx="5" fill="#fff" />
+        <path d="M-10 -4v-8a10 10 0 0 1 20 0v8" fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round" />
+        <circle cx="0" cy="8" r="4" fill="#0b2a5c" />
+        <rect x="-1.8" y="8" width="3.6" height="9" rx="1.8" fill="#0b2a5c" />
+      </g>
+    </svg>
+  );
+}
+
+function AutonomyVisual({ board, items }: { board: string; items: string[] }) {
+  const heads = [
+    { x: 70, c: "#2c7fb8", d: 0 },
+    { x: 140, c: "#3aa6d8", d: 0.5 },
+    { x: 210, c: "#1f5f94", d: 1 },
+    { x: 280, c: "#4cc3e8", d: 1.5 },
+  ];
+  return (
+    <svg viewBox="0 0 400 300" role="img" aria-hidden="true">
+      <defs>
+        <linearGradient id="mva-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#0a1c3a" /><stop offset="1" stopColor="#0d3a63" /></linearGradient>
+        <filter id="mva-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
+        <clipPath id="mva-title"><rect className="mv-reveal" x="42" y="34" width="170" height="30" /></clipPath>
+      </defs>
+      <rect width="400" height="300" fill="url(#mva-bg)" />
+      <rect x="338" y="0" width="62" height="190" fill="#7df3ff" opacity=".06" />
+      <rect x="26" y="24" width="228" height="154" rx="10" fill="#0a2a52" fillOpacity=".9" stroke="#5ce7f4" strokeOpacity=".8" strokeWidth="2" />
+      <g clipPath="url(#mva-title)">
+        <text x="44" y="58" fontSize="24" fontStyle="italic" fontFamily="Georgia, 'Times New Roman', serif" fill="#9ef3ff">{board}</text>
+      </g>
+      <g transform="translate(228 48)">
+        <g className="mv-pulse">
+          <path d="M0 -14l12 4v9c0 8-5 13-12 16-7-3-12-8-12-16v-9z" fill="#0b2a5c" stroke="#5ce7f4" strokeWidth="2" filter="url(#mva-glow)" />
+          <path d="M-5 0l4 4 7-8" fill="none" stroke="#5ce7f4" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+        </g>
+      </g>
+      {items.map((txt, i) => (
+        <g key={i} transform={`translate(0 ${i * 28})`}>
+          <g className="mv-line" style={delay(1.2 + i * 1.1)}>
+            <circle cx="50" cy="94" r="8" fill="#12c98a" />
+            <path d="M46 94l3 3.2 5.4-6" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            <text x="66" y="98" fontSize="12.5" fill="#d6f6ff" fontFamily="Arial, Helvetica, sans-serif">{txt}</text>
+          </g>
+        </g>
+      ))}
+      <g>
+        <path d="M278 190q0-62 26-66 26 4 26 66z" fill="#7fd8ff" />
+        <circle cx="304" cy="104" r="15" fill="#bdeaff" />
+        <g className="mv-wave" style={{ transformOrigin: "286px 138px" }}>
+          <path d="M286 138L262 108" stroke="#7fd8ff" strokeWidth="9" strokeLinecap="round" fill="none" />
+          <circle cx="260" cy="105" r="5.5" fill="#bdeaff" />
+        </g>
+      </g>
+      {heads.map((h, i) => (
+        <g key={i} className="mv-bob" style={delay(h.d)}>
+          <path d={`M${h.x - 26} 292q0-30 26-32 26 2 26 32z`} fill={h.c} />
+          <circle cx={h.x} cy="236" r="14" fill="#cfeefd" />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+type MethodStepData = { n: string; title: string; desc: string; tag: string };
+function MethodStep({ index, step, children }: { index: number; step: MethodStepData; children: React.ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === "undefined") { setSeen(true); return; }
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); io.disconnect(); } }, { threshold: 0.2 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <div ref={ref} className={`mv-step ${seen ? "mv-in" : ""} ${index % 2 === 1 ? "mv-flip" : ""}`}>
+      <div className="mv-media">{children}</div>
+      <div>
+        <div className="mv-num">{step.n}</div>
+        <h3 className="text-3xl font-bold mb-4">{step.title}</h3>
+        <p className="text-slate-400 leading-relaxed max-w-md">{step.desc}</p>
+        <p className="mv-tag">{step.tag}</p>
+      </div>
+    </div>
+  );
+}
+
 export default function Home() {
   const [theme, setTheme] = useState<"dark" | "light">("dark");
-  const [language, setLanguage] = useState<"FR" | "EN">("FR");
+  const [language, setLanguage] = useState<Lang>("FR");
   const [menuOpen, setMenuOpen] = useState(false);
   const [chatOpen, setChatOpen] = useState(false);
   const [chatMinimized, setChatMinimized] = useState(false);
   const [chatLoading, setChatLoading] = useState(false);
   const [question, setQuestion] = useState("");
-  const [messages, setMessages] = useState<ChatMessage[]>([
-    { role: "bot", local: true, text: "Bonjour ! 🛡️ Je suis HCD AI, votre assistant virtuel. Je peux vous renseigner sur la cybersécurité, Microsoft 365, Azure, le SOC/SIEM et les réseaux. Comment puis-je vous aider ?" },
-  ]);
+  const [messages, setMessages] = useState<ChatMessage[]>([{ role: "bot", local: true, text: FR.chat.welcome }]);
   const [remaining, setRemaining] = useState<number | null>(null);
   const [quotaReset, setQuotaReset] = useState<number | null>(null);
   const [quotaError, setQuotaError] = useState(false);
   const sendingRef = useRef(false);
   const quotaRequestRef = useRef(0);
   const chatScrollRef = useRef<HTMLDivElement>(null);
+  const t = I18N[language];
 
   useEffect(() => {
     try {
       const saved = localStorage.getItem("hcd-theme");
       if (saved === "light" || saved === "dark") setTheme(saved);
+      const savedLang = localStorage.getItem("hcd-lang");
+      if (savedLang === "FR" || savedLang === "EN") setLanguage(savedLang);
     } catch { /* stockage facultatif */ }
   }, []);
 
+  useEffect(() => {
+    document.documentElement.lang = language.toLowerCase();
+    const welcome = I18N[language].chat.welcome;
+    setMessages((prev) => prev.map((m, i) => (i === 0 && m.local && m.role === "bot" ? { ...m, text: welcome } : m)));
+  }, [language]);
+
+  function changeLanguage(next: Lang) {
+    setLanguage(next);
+    try { localStorage.setItem("hcd-lang", next); } catch { /* stockage facultatif */ }
+  }
   function toggleTheme() {
     const next = theme === "dark" ? "light" : "dark";
     setTheme(next);
@@ -133,7 +440,7 @@ export default function Home() {
     setMessages(updated.slice(-40));
     setQuestion("");
 
-    const preset = presetAnswer(text);
+    const preset = presetAnswer(text, language);
     if (preset) {
       setMessages((prev) => [...prev.slice(-39), { role: "bot", text: preset, local: true }]);
       sendingRef.current = false;
@@ -160,13 +467,13 @@ export default function Home() {
         setRemaining(0);
         const seconds = typeof data.retryAfter === "number" && Number.isFinite(data.retryAfter) ? data.retryAfter : 3600;
         const minutes = Math.max(1, Math.ceil(seconds / 60));
-        setMessages((prev) => [...prev.slice(-39), { role: "bot", local: true, text: `🛡️ Votre quota IA est épuisé. Réessayez dans environ ${minutes} minute(s). Les réponses prédéfinies restent disponibles.` }]);
+        setMessages((prev) => [...prev.slice(-39), { role: "bot", local: true, text: t.chat.quotaMsg(minutes) }]);
         return;
       }
       if (!res.ok) throw new Error(data.error || "API indisponible");
-      setMessages((prev) => [...prev.slice(-39), { role: "bot", text: typeof data.reply === "string" && data.reply.trim() ? data.reply.trim() : "Aucune réponse reçue.", local: false }]);
+      setMessages((prev) => [...prev.slice(-39), { role: "bot", text: typeof data.reply === "string" && data.reply.trim() ? data.reply.trim() : t.chat.noAnswer, local: false }]);
     } catch {
-      setMessages((prev) => [...prev.slice(-39), { role: "bot", local: true, text: "⚠️ HCD AI est momentanément indisponible. Vous pouvez réessayer ou utiliser les questions prédéfinies." }]);
+      setMessages((prev) => [...prev.slice(-39), { role: "bot", local: true, text: t.chat.down }]);
       void loadQuota();
     } finally {
       sendingRef.current = false;
@@ -179,15 +486,15 @@ export default function Home() {
     <header className="hcd-navbar">
       <div className="hcd-nav-container">
         <a className="hcd-nav-brand" href="#accueil" onClick={() => setMenuOpen(false)}><Shield small /><span>HORIZON <strong>CYBER DEFENSE</strong></span></a>
-        <button type="button" className="hcd-menu-toggle" aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen(m => !m)}>{menuOpen ? "✕" : "☰"}</button>
-        <nav aria-label="Navigation principale" className={`hcd-nav-links ${menuOpen ? "hcd-nav-open" : ""}`}>
-          <a href="#expertises" onClick={() => setMenuOpen(false)}>{language === "FR" ? "Expertises" : "Expertise"}</a>
-          <a href="#pourquoi-nous" onClick={() => setMenuOpen(false)}>{language === "FR" ? "Pourquoi nous" : "Why us"}</a>
-          <a href="#portfolio" onClick={() => setMenuOpen(false)}>Portfolio</a>
-          <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
-          <a href="#contact" className="hcd-nav-audit" onClick={() => setMenuOpen(false)}>{language === "FR" ? "Audit Gratuit" : "Free Audit"} ↗</a>
-          <button type="button" className="hcd-theme-button" onClick={toggleTheme} aria-label={theme === "dark" ? "Activer le mode clair" : "Activer le mode sombre"}>{theme === "dark" ? "☼ Mode clair" : "☾ Mode sombre"}</button>
-          <div className="hcd-language-switch" aria-label="Langue de la navigation"><button type="button" className={language === "FR" ? "active" : ""} onClick={() => setLanguage("FR")} aria-pressed={language === "FR"}>FR</button><span>/</span><button type="button" className={language === "EN" ? "active" : ""} onClick={() => setLanguage("EN")} aria-pressed={language === "EN"}>EN</button></div>
+        <button type="button" className="hcd-menu-toggle" aria-label={menuOpen ? t.nav.menuClose : t.nav.menuOpen} aria-expanded={menuOpen} onClick={() => setMenuOpen(m => !m)}>{menuOpen ? "✕" : "☰"}</button>
+        <nav aria-label={t.nav.navLabel} className={`hcd-nav-links ${menuOpen ? "hcd-nav-open" : ""}`}>
+          <a href="#expertises" onClick={() => setMenuOpen(false)}>{t.nav.exp}</a>
+          <a href="#pourquoi-nous" onClick={() => setMenuOpen(false)}>{t.nav.why}</a>
+          <a href="#portfolio" onClick={() => setMenuOpen(false)}>{t.nav.portfolio}</a>
+          <a href="#contact" onClick={() => setMenuOpen(false)}>{t.nav.contact}</a>
+          <a href="#contact" className="hcd-nav-audit" onClick={() => setMenuOpen(false)}>{t.nav.audit} ↗</a>
+          <button type="button" className="hcd-theme-button" onClick={toggleTheme} aria-label={theme === "dark" ? t.nav.toLightLabel : t.nav.toDarkLabel}>{theme === "dark" ? t.nav.toLight : t.nav.toDark}</button>
+          <div className="hcd-language-switch" aria-label={t.nav.langLabel}><button type="button" className={language === "FR" ? "active" : ""} onClick={() => changeLanguage("FR")} aria-pressed={language === "FR"}>FR</button><span>/</span><button type="button" className={language === "EN" ? "active" : ""} onClick={() => changeLanguage("EN")} aria-pressed={language === "EN"}>EN</button></div>
         </nav>
       </div>
     </header>
@@ -196,46 +503,47 @@ export default function Home() {
     <div className="hcd-cyber-background" aria-hidden="true"><div className="hcd-grid" /><div className="hcd-glow hcd-glow-1" /><div className="hcd-glow hcd-glow-2" /><div className="hcd-glow hcd-glow-3" /><div className="hcd-beam hcd-beam-1" /><div className="hcd-beam hcd-beam-2" /><div className="hcd-particles" /><div className="hcd-scanline" /><div className="hcd-neural-network"><div className="neural-layer neural-layer-1" /><div className="neural-layer neural-layer-2" /><div className="neural-layer neural-layer-3" /><div className="neural-energy" /></div></div>
 
     {/* Accueil */}
-    <section id="accueil" className="min-h-screen flex items-center relative z-10"><div className="max-w-7xl mx-auto w-full px-6 py-24 grid lg:grid-cols-2 gap-12 items-center"><div><p className="section-kicker">Votre partenaire en cybersécurité</p><h1 id="hero-title" className="text-5xl md:text-7xl lg:text-8xl font-bold mt-6">Horizon<br />Cyber Defense</h1><p className="text-xl mt-6 text-slate-300">Sécurisez votre activité.<br />Anticipez les cybermenaces.</p><p className="text-slate-400 mt-6 max-w-xl">De l’audit à la surveillance continue, nous protégeons vos infrastructures et accompagnons votre transformation numérique.</p><div className="flex gap-4 mt-10 flex-wrap"><a href="#contact" className="cyber-button bg-cyan-500 text-black px-6 py-3 rounded-lg font-bold">Audit Gratuit</a><a href="#expertises" className="cyber-button border border-cyan-500 px-6 py-3 rounded-lg">Nos Services</a></div></div><div className="flex items-center justify-center"><div className="relative float-animation hero-radar"><div className="radar-ring" /><div className="radar-sweep" /><div className="absolute inset-0 flex flex-col items-center justify-center"><Shield /><span className="logo-caption">HORIZON CYBER DEFENSE</span></div></div></div></div></section>
+    <section id="accueil" className="min-h-screen flex items-center relative z-10"><div className="max-w-7xl mx-auto w-full px-6 py-24 grid lg:grid-cols-2 gap-12 items-center"><div><p className="section-kicker">{t.hero.kicker}</p><h1 id="hero-title" className="text-5xl md:text-7xl lg:text-8xl font-bold mt-6">Horizon<br />Cyber Defense</h1><p className="text-xl mt-6 text-slate-300">{t.hero.l1}<br />{t.hero.l2}</p><p className="text-slate-400 mt-6 max-w-xl">{t.hero.text}</p><div className="flex gap-4 mt-10 flex-wrap"><a href="#contact" className="cyber-button bg-cyan-500 text-black px-6 py-3 rounded-lg font-bold">{t.hero.cta1}</a><a href="#expertises" className="cyber-button border border-cyan-500 px-6 py-3 rounded-lg">{t.hero.cta2}</a></div></div><div className="flex items-center justify-center"><div className="relative float-animation hero-radar"><div className="radar-ring" /><div className="radar-sweep" /><div className="absolute inset-0 flex flex-col items-center justify-center"><Shield /><span className="logo-caption">HORIZON CYBER DEFENSE</span></div></div></div></div></section>
 
-    {/* Expertises, toutes conservées */}
-    <section id="expertises" className="max-w-7xl mx-auto py-24 px-6 relative z-10"><p className="section-kicker">01 / NOS EXPERTISES</p><h2 className="text-5xl md:text-6xl font-bold mb-8">Une défense à <span className="gradient-text">360°</span>.</h2><p className="text-slate-400 text-lg max-w-3xl mb-14">Des compétences complémentaires pour identifier les risques, renforcer votre environnement et garder une longueur d'avance.</p><div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">{serviceData.map(([num, title, desc, icon]) => <article className="expertise-card" key={num}><span className="card-number">{num}</span><div className="expertise-icon" aria-hidden="true">{icon}</div><h3>{title}</h3><p>{desc}</p></article>)}</div></section>
+    {/* Expertises */}
+    <section id="expertises" className="max-w-7xl mx-auto py-24 px-6 relative z-10"><p className="section-kicker">{t.exp.kicker}</p><h2 className="text-5xl md:text-6xl font-bold mb-8">{t.exp.h2a}<span className="gradient-text">360°</span>.</h2><p className="text-slate-400 text-lg max-w-3xl mb-14">{t.exp.intro}</p><div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">{t.services.map((s) => <article className="expertise-card" key={s.n}><span className="card-number">{s.n}</span><div className="expertise-icon" aria-hidden="true">{s.icon}</div><h3>{s.title}</h3><p>{s.desc}</p></article>)}</div></section>
+
+    {/* Méthode en 3 étapes, illustrations animées */}
+    <section id="methode" className="max-w-6xl mx-auto py-24 px-6 border-t border-slate-800/50 relative z-10"><style dangerouslySetInnerHTML={{ __html: METHOD_CSS }} /><p className="section-kicker">{t.method.kicker}</p><h2 className="text-5xl md:text-6xl font-bold mb-6">{t.method.h2a}<span className="gradient-text">{t.method.h2b}</span></h2><p className="text-slate-400 text-lg max-w-2xl mb-16">{t.method.intro}</p>{t.method.steps.map((s, i) => <MethodStep key={s.n} index={i} step={s}>{i === 0 ? <DiagnosticVisual labels={t.method.diagLabels} /> : i === 1 ? <ProtectionVisual /> : <AutonomyVisual board={t.method.board} items={t.method.boardItems} />}</MethodStep>)}<a href="#contact" className="cyber-button border border-cyan-500 px-6 py-3 rounded-lg inline-block">{t.method.cta}</a></section>
 
     {/* Pourquoi nous + panneau Security Overview */}
-    <section id="pourquoi-nous" className="py-24 border-t border-slate-800/50 relative z-10"><div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center"><div className="glass-card rounded-2xl overflow-hidden bg-[#0a1120]"><div className="flex justify-between items-center gap-2 px-6 py-5 border-b border-slate-800/80"><h3 className="font-bold tracking-wider">HCD / <span className="text-cyan-400">SECURITY</span> OVERVIEW</h3></div><div className="relative h-[320px] flex items-center justify-center overflow-hidden"><div className="absolute inset-0 bg-grid-pattern" /><div className="security-ring security-ring-1" /><div className="security-ring security-ring-2" /><div className="security-ring security-ring-3" /><div className="absolute inset-0 flex flex-col justify-around opacity-40 pointer-events-none overflow-hidden">{[1,2,3].map(n => <div key={n} className={n === 2 ? "binary-row animate-binary-scroll-reverse" : "binary-row animate-binary-scroll"}>01010101 10101010 01100110 10011001 11001100 00110011 01010101 10101010 01100110</div>)}</div><div className="absolute w-full h-[30%] animate-scan-vertical bg-gradient-to-b from-transparent via-cyan-400/20 to-transparent border-b border-cyan-400/50" /><div className="relative z-20 animate-logo-pulse"><Shield /></div></div><div className="grid grid-cols-3 px-6 py-6 border-t border-slate-800/80"><div><p className="text-slate-400 text-xs">VISIBILITÉ</p><strong>360°</strong></div><div><p className="text-slate-400 text-xs">SURVEILLANCE</p><strong>SOC</strong></div><div><p className="text-slate-400 text-xs">APPROCHE</p><strong>PROACTIVE</strong></div></div></div><div><p className="section-kicker">02 / POURQUOI NOUS CHOISIR</p><h2 className="text-5xl md:text-6xl font-bold leading-tight mb-8">Votre sécurité,<br /><span className="gradient-text">notre priorité.</span></h2><p className="text-slate-400 text-lg mb-10">Une approche humaine et technique pour transformer la complexité cyber en décisions claires.</p><div className="space-y-8">{[["Expertise Cloud", "Une maîtrise des environnements hybrides et des technologies Microsoft."],["Surveillance Continue", "Une vigilance permanente pour mieux détecter et réagir."],["Protection des Données", "Des mesures adaptées pour préserver vos informations essentielles."],["Accompagnement PME et Collectivités", "Des solutions pragmatiques ajustées à vos enjeux et à vos ressources."]].map(([title, desc]) => <div className="flex gap-5 items-start" key={title}><div className="feature-badge">✧</div><div><h4 className="text-lg font-bold mb-1">{title}</h4><p className="text-slate-400 text-sm leading-relaxed">{desc}</p></div></div>)}</div></div></div></section>
+    <section id="pourquoi-nous" className="py-24 border-t border-slate-800/50 relative z-10"><div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center"><div className="glass-card rounded-2xl overflow-hidden bg-[#0a1120]"><div className="flex justify-between items-center gap-2 px-6 py-5 border-b border-slate-800/80"><h3 className="font-bold tracking-wider">HCD / <span className="text-cyan-400">SECURITY</span> OVERVIEW</h3></div><div className="relative h-[320px] flex items-center justify-center overflow-hidden"><div className="absolute inset-0 bg-grid-pattern" /><div className="security-ring security-ring-1" /><div className="security-ring security-ring-2" /><div className="security-ring security-ring-3" /><div className="absolute inset-0 flex flex-col justify-around opacity-40 pointer-events-none overflow-hidden">{[1,2,3].map(n => <div key={n} className={n === 2 ? "binary-row animate-binary-scroll-reverse" : "binary-row animate-binary-scroll"}>01010101 10101010 01100110 10011001 11001100 00110011 01010101 10101010 01100110</div>)}</div><div className="absolute w-full h-[30%] animate-scan-vertical bg-gradient-to-b from-transparent via-cyan-400/20 to-transparent border-b border-cyan-400/50" /><div className="relative z-20 animate-logo-pulse"><Shield /></div></div><div className="grid grid-cols-3 px-6 py-6 border-t border-slate-800/80"><div><p className="text-slate-400 text-xs">{t.why.s1}</p><strong>360°</strong></div><div><p className="text-slate-400 text-xs">{t.why.s2}</p><strong>SOC</strong></div><div><p className="text-slate-400 text-xs">{t.why.s3}</p><strong>{t.why.s3v}</strong></div></div></div><div><p className="section-kicker">{t.why.kicker}</p><h2 className="text-5xl md:text-6xl font-bold leading-tight mb-8">{t.why.h2a}<br /><span className="gradient-text">{t.why.h2b}</span></h2><p className="text-slate-400 text-lg mb-10">{t.why.intro}</p><div className="space-y-8">{t.why.features.map((f) => <div className="flex gap-5 items-start" key={f.title}><div className="feature-badge">✧</div><div><h4 className="text-lg font-bold mb-1">{f.title}</h4><p className="text-slate-400 text-sm leading-relaxed">{f.desc}</p></div></div>)}</div></div></div></section>
 
     {/* Portfolio */}
-    <section id="portfolio" className="max-w-7xl mx-auto py-24 px-6 border-t border-slate-800/50 relative z-10"><p className="section-kicker">03 / PORTFOLIO</p><h2 className="text-5xl md:text-6xl font-bold mb-6">Nos domaines d'<span className="gradient-text">intervention.</span></h2><p className="text-slate-400 text-lg max-w-2xl mb-14">Un aperçu des technologies et environnements au cœur de nos missions.</p><div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">{projects.map(([id,title,desc,icon]) => <article key={id} className="glass-card rounded-2xl p-8 min-h-[235px]"><p className="text-slate-400 font-mono text-xs mb-8">DOMAINE / {id}</p><div className="feature-badge mb-6">{icon}</div><h3 className="text-2xl font-bold mb-2">{title}</h3><p className="text-slate-400 text-sm">{desc}</p></article>)}</div></section>
+    <section id="portfolio" className="max-w-7xl mx-auto py-24 px-6 border-t border-slate-800/50 relative z-10"><p className="section-kicker">{t.portfolio.kicker}</p><h2 className="text-5xl md:text-6xl font-bold mb-6">{t.portfolio.h2a}<span className="gradient-text">{t.portfolio.h2b}</span></h2><p className="text-slate-400 text-lg max-w-2xl mb-14">{t.portfolio.intro}</p><div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">{t.portfolio.items.map((p) => <article key={p.id} className="glass-card rounded-2xl p-8 min-h-[235px]"><p className="text-slate-400 font-mono text-xs mb-8">{t.portfolio.domain}{p.id}</p><div className="feature-badge mb-6">{p.icon}</div><h3 className="text-2xl font-bold mb-2">{p.title}</h3><p className="text-slate-400 text-sm">{p.desc}</p></article>)}</div></section>
 
-    {/* Présentation HCD AI et mascotte 3D */}
-    <section id="nexa-ai" className="py-24 border-t border-slate-800/50 relative z-10 overflow-hidden"><div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center"><div><p className="section-kicker">✦ VOTRE ALLIÉE CYBER INTELLIGENTE</p><h2 className="text-5xl sm:text-6xl md:text-7xl font-bold leading-tight mb-8">Rencontrez<br /><span className="gradient-text">HCD AI</span></h2><p className="text-slate-300 text-lg mb-10 max-w-lg leading-relaxed">La nouvelle mascotte de Horizon Cyber Defense. Une présence futuriste à vos côtés pour comprendre les menaces, éclairer vos décisions et garder une longueur d'avance.</p><div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">{[["Protection", "Une défense pensée pour vos enjeux.", "◇"],["Analyse IA", "Des signaux transformés en clarté.", "▤"],["Réactivité", "La bonne action au bon moment.", "ϟ"]].map(([title,desc,icon]) => <div className="glass-card p-5 rounded-xl" key={title}><div className="text-cyan-400 text-3xl mb-4">{icon}</div><h4 className="font-bold mb-2">{title}</h4><p className="text-slate-400 text-xs leading-relaxed">{desc}</p></div>)}</div><div className="flex gap-4 flex-wrap"><button type="button" onClick={openChat} className="cyber-button bg-gradient-to-r from-[#5ce7f4] to-[#588aff] text-[#070c1b] px-6 py-3 rounded-lg font-bold">Discuter avec HCD 💬</button><a href="#contact" className="cyber-button border border-slate-600 px-6 py-3 rounded-lg">Découvrir HCD →</a></div></div><div className="hcd-ai-stage"><div className="ai-stage-halo" /><div className="ai-orbit ai-orbit-1" /><div className="ai-orbit ai-orbit-2" /><div className="ai-orbit ai-orbit-3" /><div className="ai-platform" /><div className="hcd-ia-panel"><iframe src="/HCD_IA.html" title="Assistant IA HCD" loading="lazy" allow="microphone" className="hcd-ia-iframe" /></div></div></div></section>
+    {/* Présentation HCD AI et assistant */}
+    <section id="nexa-ai" className="py-24 border-t border-slate-800/50 relative z-10 overflow-hidden"><div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center"><div><p className="section-kicker">{t.ai.kicker}</p><h2 className="text-5xl sm:text-6xl md:text-7xl font-bold leading-tight mb-8">{t.ai.h2a}<br /><span className="gradient-text">HCD AI</span></h2><p className="text-slate-300 text-lg mb-10 max-w-lg leading-relaxed">{t.ai.text}</p><div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">{t.ai.cards.map((c) => <div className="glass-card p-5 rounded-xl" key={c.title}><div className="text-cyan-400 text-3xl mb-4">{c.icon}</div><h4 className="font-bold mb-2">{c.title}</h4><p className="text-slate-400 text-xs leading-relaxed">{c.desc}</p></div>)}</div><div className="flex gap-4 flex-wrap"><button type="button" onClick={openChat} className="cyber-button bg-gradient-to-r from-[#5ce7f4] to-[#588aff] text-[#070c1b] px-6 py-3 rounded-lg font-bold">{t.ai.btnChat}</button><a href="#contact" className="cyber-button border border-slate-600 px-6 py-3 rounded-lg">{t.ai.btnMore}</a></div></div><div className="hcd-ai-stage"><div className="ai-stage-halo" /><div className="ai-orbit ai-orbit-1" /><div className="ai-orbit ai-orbit-2" /><div className="ai-orbit ai-orbit-3" /><div className="ai-platform" /><div className="hcd-ia-panel"><iframe key={language} src={`/HCD_IA.html?lang=${language.toLowerCase()}`} title={t.ai.frameTitle} loading="lazy" allow="microphone" className="hcd-ia-iframe" /></div></div></div></section>
 
     {/* Contact : toujours démo, sans faux envoi */}
-    <section id="contact" className="max-w-7xl mx-auto py-24 px-6 border-t border-slate-800/50 relative z-10"><h2 className="text-4xl md:text-5xl font-bold mb-12">Parlons de votre sécurité</h2><div className="grid lg:grid-cols-2 gap-12"><p className="text-slate-300">Décrivez-nous vos besoins et nous reviendrons vers vous.</p><form className="glass-card rounded-3xl p-8" onSubmit={e => { e.preventDefault(); alert("Formulaire de démonstration : aucun message n'a été envoyé. Un service d'envoi sécurisé reste à connecter."); }}><label htmlFor="hcd-name" className="sr-only">Nom</label><input required id="hcd-name" name="name" placeholder="Nom" className="hcd-input" /><label htmlFor="hcd-email" className="sr-only">E-mail</label><input required id="hcd-email" name="email" type="email" placeholder="Email" className="hcd-input" /><label htmlFor="hcd-message" className="sr-only">Message</label><textarea required id="hcd-message" name="message" rows={5} placeholder="Message" className="hcd-input" /><button className="cyber-button w-full bg-cyan-500 text-black py-4 rounded-xl font-bold" type="submit">Demander un audit</button></form></div></section>
+    <section id="contact" className="max-w-7xl mx-auto py-24 px-6 border-t border-slate-800/50 relative z-10"><h2 className="text-4xl md:text-5xl font-bold mb-12">{t.contact.h2}</h2><div className="grid lg:grid-cols-2 gap-12"><p className="text-slate-300">{t.contact.text}</p><form className="glass-card rounded-3xl p-8" onSubmit={e => { e.preventDefault(); alert(t.contact.alert); }}><label htmlFor="hcd-name" className="sr-only">{t.contact.name}</label><input required id="hcd-name" name="name" placeholder={t.contact.name} className="hcd-input" /><label htmlFor="hcd-email" className="sr-only">{t.contact.emailLabel}</label><input required id="hcd-email" name="email" type="email" placeholder={t.contact.email} className="hcd-input" /><label htmlFor="hcd-message" className="sr-only">{t.contact.message}</label><textarea required id="hcd-message" name="message" rows={5} placeholder={t.contact.message} className="hcd-input" /><button className="cyber-button w-full bg-cyan-500 text-black py-4 rounded-xl font-bold" type="submit">{t.contact.submit}</button></form></div></section>
     <footer className="py-10 border-t border-slate-800 text-center text-slate-400 relative z-10">© 2026 Horizon Cyber Defense</footer>
 
     {/* Chatbot intégré à la page : ne pas ajouter un second composant */}
     {chatOpen && <div className={`hcd-chat-backdrop ${chatMinimized ? "hcd-chat-backdrop-minimized" : ""}`}
       style={chatMinimized ? { position: "fixed", inset: "auto 16px 16px auto", width: "min(380px, calc(100vw - 32px))", height: "auto", display: "block", pointerEvents: "none", background: "transparent", backdropFilter: "none", zIndex: 9999 } : undefined}
       onMouseDown={e => { if (e.target === e.currentTarget && !chatMinimized) closeChat(); }}>
-      <section className={`hcd-chat-window ${chatMinimized ? "hcd-chat-minimized" : ""}`} role="dialog" aria-modal={!chatMinimized} aria-label="Discussion HCD AI"
+      <section className={`hcd-chat-window ${chatMinimized ? "hcd-chat-minimized" : ""}`} role="dialog" aria-modal={!chatMinimized} aria-label={t.chat.dialog}
         style={chatMinimized ? { width: "100%", height: "auto", maxHeight: "none", minHeight: 0, margin: 0, pointerEvents: "auto" } : undefined}>
         <header className="hcd-chat-header">
-          <div><strong>🛡️ HCD AI</strong><p>Assistant intelligent Horizon Cyber Defense</p></div>
+          <div><strong>🛡️ HCD AI</strong><p>{t.chat.subtitle}</p></div>
           <div className="hcd-chat-controls" style={{ display: "flex", flexDirection: "row", alignItems: "center", gap: 8 }}>
-            <button type="button" onClick={() => setChatMinimized(v => !v)} aria-label={chatMinimized ? "Agrandir la fenêtre" : "Réduire la fenêtre"} title={chatMinimized ? "Agrandir" : "Réduire"}>{chatMinimized ? "□" : "−"}</button>
-            <button type="button" onClick={closeChat} aria-label="Fermer la discussion" title="Fermer">✕</button>
+            <button type="button" onClick={() => setChatMinimized(v => !v)} aria-label={chatMinimized ? t.chat.expand : t.chat.reduce} title={chatMinimized ? t.chat.expandT : t.chat.reduceT}>{chatMinimized ? "□" : "−"}</button>
+            <button type="button" onClick={closeChat} aria-label={t.chat.closeLabel} title={t.chat.closeT}>✕</button>
           </div>
         </header>
         {!chatMinimized && <>
-          <div className="hcd-quota" role="status" aria-live="polite"><span>⚡ Questions IA restantes</span><strong>{quotaError || remaining === null ? "Indisponible" : `${remaining} / ${MAX_QUESTIONS}`}</strong>{remaining === 0 && <small>Quota épuisé pour le moment. Les réponses prédéfinies restent disponibles.</small>}{quotaReset !== null && remaining === 0 && <small>Le quota se renouvelle selon une fenêtre glissante.</small>}</div>
-          <div className="hcd-chat-messages" role="log" aria-live="polite" aria-relevant="additions">{messages.map((m,i) => <p key={i} className={m.role === "user" ? "chat-message chat-user" : "chat-message chat-bot"}>{m.text}</p>)}{chatLoading && <p className="chat-message chat-bot">✨ HCD AI analyse votre question...</p>}<div ref={chatScrollRef} /></div>
-          <form className="hcd-chat-form" onSubmit={sendMessage}><label htmlFor="hcd-question" className="sr-only">Votre question</label><input id="hcd-question" value={question} maxLength={500} disabled={chatLoading} onChange={e => setQuestion(e.target.value)} placeholder="Votre question…" /><button type="submit" disabled={chatLoading || !question.trim()}>{chatLoading ? "…" : "Envoyer"}</button></form>
-          <p className="hcd-chat-disclaimer">HCD AI combine réponses prédéfinies et API d'IA externe. Ne communiquez pas de mots de passe ni de données sensibles.</p>
+          <div className="hcd-quota" role="status" aria-live="polite"><span>{t.chat.quota}</span><strong>{quotaError || remaining === null ? t.chat.unavailable : `${remaining} / ${MAX_QUESTIONS}`}</strong>{remaining === 0 && <small>{t.chat.exhausted}</small>}{quotaReset !== null && remaining === 0 && <small>{t.chat.rolling}</small>}</div>
+          <div className="hcd-chat-messages" role="log" aria-live="polite" aria-relevant="additions">{messages.map((m,i) => <p key={i} className={m.role === "user" ? "chat-message chat-user" : "chat-message chat-bot"}>{m.text}</p>)}{chatLoading && <p className="chat-message chat-bot">{t.chat.analyzing}</p>}<div ref={chatScrollRef} /></div>
+          <form className="hcd-chat-form" onSubmit={sendMessage}><label htmlFor="hcd-question" className="sr-only">{t.chat.questionLabel}</label><input id="hcd-question" value={question} maxLength={500} disabled={chatLoading} onChange={e => setQuestion(e.target.value)} placeholder={t.chat.placeholder} /><button type="submit" disabled={chatLoading || !question.trim()}>{chatLoading ? "…" : t.chat.send}</button></form>
+          <p className="hcd-chat-disclaimer">{t.chat.disclaimer}</p>
         </>}
       </section>
     </div>}
   </main>;
 }
-
-
