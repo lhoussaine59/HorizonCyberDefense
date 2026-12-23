@@ -10,7 +10,7 @@ const MAX_QUESTIONS = 10;
 const FR = {
   nav: { exp: "Expertises", why: "Pourquoi nous", portfolio: "Portfolio", contact: "Contact", audit: "Audit Gratuit", toLight: "☼ Mode clair", toDark: "☾ Mode sombre", toLightLabel: "Activer le mode clair", toDarkLabel: "Activer le mode sombre", menuOpen: "Ouvrir le menu", menuClose: "Fermer le menu", navLabel: "Navigation principale", langLabel: "Langue de la navigation" },
   hero: { kicker: "Votre partenaire en cybersécurité", l1: "Sécurisez votre activité.", l2: "Anticipez les cybermenaces.", text: "De l’audit à la surveillance continue, nous protégeons vos infrastructures et accompagnons votre transformation numérique.", cta1: "Audit Gratuit", cta2: "Nos Services" },
-  exp: { kicker: "01 / NOS EXPERTISES", h2a: "Une défense à ", intro: "Des compétences complémentaires pour identifier les risques, renforcer votre environnement et garder une longueur d'avance." },
+  exp: { band: ["🛡️ Votre sécurité, |notre priorité.", "Anticipez les menaces, |protégez votre avenir.", "Des infrastructures sécurisées, |une activité protégée.", "Du réseau au cloud, |maîtrisez votre sécurité.", "La cybersécurité au service |de votre croissance.", "Protégez vos données, |préservez votre activité.", "Identifiez les risques, |gardez une longueur d'avance.", "Votre entreprise mérite |une protection adaptée."], bandLabel: "Nos engagements en cybersécurité" },
   services: [
     { n: "01", title: "Protection & Sécurisation", lead: "Protégez votre entreprise et assurez la continuité de votre activité.", points: ["Sécurisez vos réseaux, serveurs et environnements cloud.", "Renforcez la protection de vos accès et données sensibles.", "Déployez des solutions de sécurité adaptées à vos besoins.", "Gardez le contrôle de votre infrastructure informatique."], icon: "◎" },
     { n: "02", title: "Gestion des Vulnérabilités", lead: "Gardez une longueur d’avance sur les cybermenaces.", points: ["Détectez les failles avant qu’elles ne mettent votre activité en danger.", "Protégez vos serveurs, réseaux et applications critiques.", "Bénéficiez de recommandations ciblées et de corrections adaptées.", "Réduisez vos risques et sécurisez l’avenir de votre entreprise."], icon: "◇" },
@@ -64,7 +64,7 @@ type Dict = typeof FR;
 const EN: Dict = {
   nav: { exp: "Expertise", why: "Why us", portfolio: "Portfolio", contact: "Contact", audit: "Free Audit", toLight: "☼ Light mode", toDark: "☾ Dark mode", toLightLabel: "Switch to light mode", toDarkLabel: "Switch to dark mode", menuOpen: "Open menu", menuClose: "Close menu", navLabel: "Main navigation", langLabel: "Navigation language" },
   hero: { kicker: "Your cybersecurity partner", l1: "Secure your business.", l2: "Anticipate cyber threats.", text: "From auditing to continuous monitoring, we protect your infrastructure and support your digital transformation.", cta1: "Free Audit", cta2: "Our Services" },
-  exp: { kicker: "01 / OUR EXPERTISE", h2a: "A defense at ", intro: "Complementary skills to identify risks, strengthen your environment and stay one step ahead." },
+  exp: { band: ["🛡️ Your security, |our priority.", "Anticipate threats, |protect your future.", "Secure infrastructures, |a protected business.", "From network to cloud, |master your security.", "Cybersecurity serving |your growth.", "Protect your data, |preserve your business.", "Identify risks, |stay one step ahead.", "Your business deserves |tailored protection."], bandLabel: "Our cybersecurity commitments" },
   services: [
     { n: "01", title: "Protection & Security Hardening", lead: "Protect your business and ensure the continuity of your operations.", points: ["Secure your networks, servers and cloud environments.", "Strengthen the protection of your access and sensitive data.", "Deploy security solutions tailored to your needs.", "Stay in control of your IT infrastructure."], icon: "◎" },
     { n: "02", title: "Vulnerability Management", lead: "Stay one step ahead of cyber threats.", points: ["Detect flaws before they put your business at risk.", "Protect your servers, networks and critical applications.", "Benefit from targeted recommendations and suitable fixes.", "Reduce your risks and secure your company's future."], icon: "◇" },
@@ -194,6 +194,24 @@ const METHOD_CSS = `
 `;
 
 const EXP_CSS = `
+.exp-band{position:relative;margin:0 calc(50% - 50vw) 3rem;width:100vw;overflow:hidden;border-block:1px solid rgba(47,212,255,.35);background:linear-gradient(90deg,rgba(10,30,64,.9),rgba(14,40,84,.75),rgba(10,30,64,.9));padding:1.4rem 0}
+.exp-band::before,.exp-band::after{content:"";position:absolute;top:0;bottom:0;width:10vw;z-index:2;pointer-events:none}
+.exp-band::before{left:0;background:linear-gradient(90deg,#070f24,transparent)}
+.exp-band::after{right:0;background:linear-gradient(-90deg,#070f24,transparent)}
+.exp-track{display:flex;width:max-content;animation:expScroll 70s linear infinite}
+.exp-band:hover .exp-track{animation-play-state:paused}
+.exp-group{display:flex;flex-shrink:0}
+.exp-item{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:clamp(1.1rem,2vw,1.7rem);white-space:nowrap;color:#f1f8ff;display:flex;align-items:center}
+.exp-item b{color:#2fd4ff;font-weight:700;margin-left:.3em}
+.exp-item i{font-style:normal;color:#2fd4ff;font-size:.7em;margin:0 1.4rem}
+@keyframes expScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.exp-track{animation:none}.exp-band{overflow-x:auto}}
+[data-theme="light"] .exp-band{background:linear-gradient(90deg,#eaf4ff,#dcecff,#eaf4ff);border-color:rgba(10,90,160,.3)}
+[data-theme="light"] .exp-band::before{background:linear-gradient(90deg,#f4f9ff,transparent)}
+[data-theme="light"] .exp-band::after{background:linear-gradient(-90deg,#f4f9ff,transparent)}
+[data-theme="light"] .exp-item{color:#10304f}
+[data-theme="light"] .exp-item b,[data-theme="light"] .exp-item i{color:#0a7fb0}
+
 .expertise-card .exp-lead{font-weight:600;color:#d7efff;line-height:1.45;margin:.2rem 0 .9rem}
 .expertise-card .exp-list{list-style:none;margin:0;padding:0;display:grid;gap:.55rem}
 .expertise-card .exp-list li{position:relative;padding-left:1.45rem;font-size:.86rem;line-height:1.45;color:#a9bfd3}
@@ -573,7 +591,7 @@ export default function Home() {
     <section id="accueil" className="min-h-screen flex items-center relative z-10"><div className="max-w-7xl mx-auto w-full px-6 py-24 grid lg:grid-cols-2 gap-12 items-center"><div><p className="section-kicker">{t.hero.kicker}</p><h1 id="hero-title" className="text-5xl md:text-7xl lg:text-8xl font-bold mt-6">Horizon<br />Cyber Defense</h1><p className="text-xl mt-6 text-slate-300">{t.hero.l1}<br />{t.hero.l2}</p><p className="text-slate-400 mt-6 max-w-xl">{t.hero.text}</p><div className="flex gap-4 mt-10 flex-wrap"><a href="#contact" className="cyber-button bg-cyan-500 text-black px-6 py-3 rounded-lg font-bold">{t.hero.cta1}</a><a href="#expertises" className="cyber-button border border-cyan-500 px-6 py-3 rounded-lg">{t.hero.cta2}</a></div></div><div className="flex items-center justify-center"><div className="relative float-animation hero-radar"><div className="radar-ring" /><div className="radar-sweep" /><div className="absolute inset-0 flex flex-col items-center justify-center"><Shield /><span className="logo-caption">HORIZON CYBER DEFENSE</span></div></div></div></div></section>
 
     {/* Expertises */}
-    <section id="expertises" className="max-w-7xl mx-auto py-24 px-6 relative z-10"><style dangerouslySetInnerHTML={{ __html: EXP_CSS }} /><p className="section-kicker">{t.exp.kicker}</p><h2 className="text-5xl md:text-6xl font-bold mb-8">{t.exp.h2a}<span className="gradient-text">360°</span>.</h2><p className="text-slate-400 text-lg max-w-3xl mb-14">{t.exp.intro}</p><div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">{t.services.map((s) => <article className="expertise-card" key={s.n}><span className="card-number">{s.n}</span><div className="expertise-icon" aria-hidden="true">{s.icon}</div><h3>{s.title}</h3><p className="exp-lead">{s.lead}</p><ul className="exp-list">{s.points.map((pt) => <li key={pt}>{pt}</li>)}</ul></article>)}</div></section>
+    <section id="expertises" className="max-w-7xl mx-auto pt-16 pb-24 px-6 relative z-10"><style dangerouslySetInnerHTML={{ __html: EXP_CSS }} /><div className="exp-band" role="region" aria-label={t.exp.bandLabel}><div className="exp-track" aria-hidden="true">{[0, 1].map((k) => <div className="exp-group" key={k}>{t.exp.band.map((x) => { const [a, b] = x.split("|"); return <span className="exp-item" key={k + x}>{a}<b>{b}</b><i>◆</i></span>; })}</div>)}</div></div><div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">{t.services.map((s) => <article className="expertise-card" key={s.n}><span className="card-number">{s.n}</span><div className="expertise-icon" aria-hidden="true">{s.icon}</div><h3>{s.title}</h3><p className="exp-lead">{s.lead}</p><ul className="exp-list">{s.points.map((pt) => <li key={pt}>{pt}</li>)}</ul></article>)}</div></section>
 
     {/* Méthode en 3 étapes, illustrations animées */}
     <section id="methode" className="max-w-6xl mx-auto py-24 px-6 border-t border-slate-800/50 relative z-10"><style dangerouslySetInnerHTML={{ __html: METHOD_CSS }} /><p className="section-kicker">{t.method.kicker}</p><h2 className="text-5xl md:text-6xl font-bold mb-6">{t.method.h2a}<span className="gradient-text">{t.method.h2b}</span></h2><p className="text-slate-400 text-lg max-w-2xl mb-16">{t.method.intro}</p>{t.method.steps.map((s, i) => <MethodStep key={s.n} index={i} step={s}>{i === 0 ? <DiagnosticVisual labels={t.method.diagLabels} /> : i === 1 ? <ProtectionVisual /> : <AutonomyVisual board={t.method.board} items={t.method.boardItems} ticker={t.method.ticker} tickerText={t.method.tickerText} />}</MethodStep>)}<a href="#contact" className="cyber-button border border-cyan-500 px-6 py-3 rounded-lg inline-block">{t.method.cta}</a></section>
