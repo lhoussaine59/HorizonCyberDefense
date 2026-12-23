@@ -1,40 +1,106 @@
 ﻿<!doctype html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><style>
-html,body{margin:0;background:transparent;color:#e7fbff;font-family:Arial,sans-serif}main{min-height:100vh;display:flex;flex-direction:column;align-items:center;gap:12px;padding:15px;box-sizing:border-box;background:radial-gradient(ellipse at 50% 20%,#0c3969,#04162d 70%)}.orb{width:170px;height:170px;position:relative;animation:float 3s ease-in-out infinite;flex-shrink:0}.orb iframe{display:block;width:100%;height:100%;border:0;background:transparent;color-scheme:normal;pointer-events:none}.orb.talk{animation:float 3s ease-in-out infinite,talk .5s ease-in-out infinite alternate}@keyframes talk{to{filter:drop-shadow(0 0 22px #5ce7f4)}}@keyframes float{50%{transform:translateY(-7px)}}@keyframes spin{to{transform:rotate(360deg)}}.controls{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}button{border:1px solid #4cdbff;background:#093e67;color:white;border-radius:16px;padding:9px;cursor:pointer}button:hover{background:#17628a}input{width:100%;box-sizing:border-box;padding:12px;background:#071c35;color:white;border:1px solid #44c6ef;border-radius:12px}#answerBox{max-height:180px;overflow:auto;background:#082f52;border-radius:12px;padding:10px;line-height:1.5;width:100%;box-sizing:border-box}#faqChoices{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;max-height:140px;overflow:auto}#faqChoices button:hover{background:#115781;border-color:#69edff}#faqChoices button{font-size:12px}form{display:flex;gap:5px;width:100%}#voiceState{font-size:12px;color:#7fe8ff}@media(prefers-reduced-motion:reduce){.orb,.orb.talk{animation:none}}
-</style></head><body><main><div class='orb' id='orb'><iframe src='/HCD-LOGO.html' title='Logo HCD' aria-label='Logo HCD'></iframe></div><strong>Assistant IA • Cybersécurité PME</strong><div class='controls'><button id='speakButton'>🔊 Tester la voix</button><button id='micButton'>🎤 Parler</button><button id='stopListenButton'>⏹ Arrêter l’écoute</button></div><form id='questionForm'><input id='questionInput' placeholder='Votre question en cybersécurité…' maxlength='300' required><button>Envoyer</button></form><div id='faqChoices'></div><div id='answerBox' role='status' aria-live='polite'>Bonjour ! Posez-moi une question sur la protection de votre PME.</div><span id='voiceState'>Prêt à répondre</span></main><script>
+html,body{margin:0;background:transparent;color:#e7fbff;font-family:'Segoe UI',Arial,sans-serif}
+main{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:12px 16px;box-sizing:border-box;max-width:480px;margin:0 auto;background:transparent}
+.orb{width:240px;height:240px;position:relative;animation:float 3s ease-in-out infinite;flex-shrink:0;cursor:pointer;border-radius:50%;outline-offset:4px}
+.orb iframe{display:block;width:100%;height:100%;border:0;background:transparent;color-scheme:normal;pointer-events:none}
+.orb.talk{animation:float 3s ease-in-out infinite,talk .5s ease-in-out infinite alternate}
+@keyframes talk{to{filter:drop-shadow(0 0 22px #5ce7f4)}}
+@keyframes float{50%{transform:translateY(-7px)}}
+main>strong{font-size:17px;letter-spacing:.02em;text-align:center}
+main>strong span{color:#2fd4ff}
+.controls{display:flex;gap:14px;justify-content:center;align-items:center}
+.ib{width:46px;height:46px;padding:0;border-radius:50%;border:1px solid rgba(47,212,255,.55);background:rgba(10,40,80,.55);color:#bdefff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 0 16px rgba(47,212,255,.18);transition:transform .15s,background .15s}
+.ib:hover{background:rgba(23,98,138,.8);transform:translateY(-2px)}
+.ib.main{width:54px;height:54px;background:linear-gradient(135deg,#2fd4ff,#3b82f6);border:none;color:#04142a;box-shadow:0 0 22px rgba(47,212,255,.55)}
+.ib svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ib.main svg{width:24px;height:24px}
+form{display:flex;align-items:center;width:100%;box-sizing:border-box;height:46px;border-radius:23px;border:1px solid rgba(47,212,255,.45);background:rgba(4,16,36,.55);padding:0 6px 0 20px}
+form:focus-within{border-color:#69edff;box-shadow:0 0 0 3px rgba(47,212,255,.18)}
+input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#fff;font-size:14px;font-family:inherit}
+input::placeholder{color:#6f86a0}
+.go{width:34px;height:34px;padding:0;border-radius:50%;border:0;background:linear-gradient(135deg,#2fd4ff,#3b82f6);color:#04142a;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.go svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#answerBox{width:100%;box-sizing:border-box;min-height:84px;max-height:180px;overflow:auto;margin-top:4px;padding:14px 18px;border-radius:14px;background:rgba(14,44,84,.6);border:1px solid rgba(47,212,255,.18);font-size:16px;line-height:1.45;color:#fff;transition:opacity .5s}
+#answerBox b{color:#2fd4ff;font-weight:600}
+.cur{display:inline-block;width:2px;height:1.05em;background:#2fd4ff;vertical-align:-3px;margin-left:1px;animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+#voiceState{font-size:12px;color:#7fd8f0;display:flex;align-items:center;gap:6px}
+#voiceState::before{content:'';width:7px;height:7px;border-radius:50%;background:#12c98a;box-shadow:0 0 8px #12c98a}
+body.light{color:#10304f}
+body.light main>strong span{color:#0a7fb0}
+body.light .ib{background:rgba(255,255,255,.75);border-color:rgba(10,127,176,.55);color:#0a5f86;box-shadow:0 0 12px rgba(10,127,176,.12)}
+body.light .ib.main{background:linear-gradient(135deg,#2fd4ff,#3b82f6);color:#04142a}
+body.light form{background:rgba(255,255,255,.8);border-color:rgba(10,127,176,.45)}
+body.light input{color:#10304f}
+body.light input::placeholder{color:#6b8299}
+body.light #answerBox{background:rgba(255,255,255,.8);border-color:rgba(10,127,176,.25);color:#10304f}
+body.light #answerBox b{color:#0a7fb0}
+body.light .cur{background:#0a7fb0}
+body.light #voiceState{color:#0a6a90}
+@media(prefers-reduced-motion:reduce){.orb,.orb.talk{animation:none}#answerBox{transition:none}.cur{animation:none}.ib{transition:none}}
+</style></head><body><main><div class='orb' id='orb' role='button' tabindex='0'><iframe src='/HCD-LOGO.html' title='Logo HCD' aria-hidden='true' tabindex='-1'></iframe></div><strong id='title'></strong><div class='controls'><button type='button' class='ib' id='speakButton'><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M4 9v6h4l5 4V5L8 9H4z'/><path d='M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12'/></svg></button><button type='button' class='ib main' id='micButton'><svg viewBox='0 0 24 24' aria-hidden='true'><rect x='9' y='3' width='6' height='12' rx='3'/><path d='M5 11a7 7 0 0 0 14 0M12 18v3'/></svg></button><button type='button' class='ib' id='stopListenButton'><svg viewBox='0 0 24 24' aria-hidden='true'><rect x='6' y='6' width='12' height='12' rx='2'/></svg></button></div><form id='questionForm'><input id='questionInput' maxlength='300' required><button class='go' id='sendButton'><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M5 12h14M13 6l6 6-6 6'/></svg></button></form><div id='answerBox' role='status' aria-live='off'></div><span id='voiceState'></span></main><script>
+const LANG=new URLSearchParams(location.search).get('lang')==='en'?'en':'fr';
+const TX={
+fr:{title:'Assistant IA • *Cybersécurité PME*',test:'Tester la voix',mic:'Parler',stop:'Arrêter l’écoute',ph:'Votre question en cybersécurité…',send:'Envoyer',hello:'Bonjour ! Posez-moi une question sur la protection de votre PME.',ready:'Prêt à répondre',sayHello:'Bonjour ! Je suis HCD, votre assistant en cybersécurité.',sp:'fr-FR',micErr:'Micro : ',unsupported:'Reconnaissance vocale non prise en charge',listening:'Écoute active…',micActive:'Micro déjà actif',stopped:'Écoute arrêtée',analyzing:'HCD analyse votre question…',unavail:'IA indisponible : ',faqAns:' Réponse FAQ : ',noConn:'Connexion IA non disponible',down:'Service indisponible',empty:'Réponse vide',
+ demo:'Pour une PME, commencez par inventorier les risques, activer la MFA, vérifier les sauvegardes, maintenir les systèmes à jour et sensibiliser les équipes. Un diagnostic permettra de prioriser les actions.',
+ tips:['Salut ! Moi, c’est *HCD*, votre *assistant cyber intelligent* !','Je suis là pour répondre à vos questions en *cybersécurité*.','Vous pensez avoir été *piraté* ? Parlons-en !','Besoin de conseils pour *protéger vos données* ?','*Azure*, *Microsoft 365*, *réseaux*… Je peux vous renseigner !','Votre téléphone présente un *comportement suspect* ?','Découvrez les *bons réflexes* face aux *cybermenaces*.','*Cliquez sur moi* et posez votre question !']},
+en:{title:'AI Assistant • *SME Cybersecurity*',test:'Test voice',mic:'Speak',stop:'Stop listening',ph:'Your cybersecurity question…',send:'Send',hello:'Hello! Ask me a question about protecting your business.',ready:'Ready to answer',sayHello:'Hello! I am HCD, your cybersecurity assistant.',sp:'en-US',micErr:'Mic: ',unsupported:'Speech recognition is not supported',listening:'Listening…',micActive:'Mic already active',stopped:'Listening stopped',analyzing:'HCD is analyzing your question…',unavail:'AI unavailable: ',faqAns:' FAQ answer: ',noConn:'AI connection unavailable',down:'Service unavailable',empty:'Empty answer',
+ demo:'For a small business, start by listing your risks, enabling MFA, checking your backups, keeping systems up to date and training your staff. An assessment will help prioritize actions.',
+ tips:['Hi! I’m *HCD*, your *smart cyber assistant*!','I’m here to answer your *cybersecurity* questions.','Think you’ve been *hacked*? Let’s talk about it!','Need advice to *protect your data*?','*Azure*, *Microsoft 365*, *networks*… I can help!','Is your phone acting *suspiciously*?','Discover the *right reflexes* against *cyber threats*.','*Click on me* and ask your question!']}};
+const I=TX[LANG];document.documentElement.lang=LANG;
 const answerBox=document.getElementById('answerBox'),questionInput=document.getElementById('questionInput'),voiceState=document.getElementById('voiceState'),orb=document.getElementById('orb');let chatHistory=[];let recognition=null;let speaking=false;
-const faq=['Comment sécuriser Microsoft 365 ?','Comment protéger une PME du phishing ?','Comment organiser les sauvegardes ?','Que faire en cas de rançongiciel ?','Comment sécuriser le télétravail ?','Comment établir un PRA ?','Comment protéger les données clients ?','Quels investissements cyber prioriser ?'];
-faq.forEach(q=>{const b=document.createElement('button');b.textContent=q;b.onclick=()=>processQuestion(q);document.getElementById('faqChoices').appendChild(b)});
+/* Textes et libellés */
+function fill(el,s){el.textContent='';s.split('*').forEach((t,i)=>{if(!t)return;if(i%2){const b=document.createElement('span');b.textContent=t;el.appendChild(b)}else el.appendChild(document.createTextNode(t))})}
+fill(document.getElementById('title'),I.title);
+[['speakButton',I.test],['micButton',I.mic],['stopListenButton',I.stop],['sendButton',I.send]].forEach(([id,l])=>{const b=document.getElementById(id);b.title=l;b.setAttribute('aria-label',l)});
+orb.setAttribute('aria-label',LANG==='en'?'HCD assistant: click to ask a question':'Assistant HCD : cliquer pour poser une question');
+questionInput.placeholder=I.ph;questionInput.setAttribute('aria-label',I.ph);voiceState.textContent=I.ready;
+orb.onclick=()=>questionInput.focus();orb.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();questionInput.focus()}};
+/* Thème clair/sombre du site (iframe de même origine) */
+function syncTheme(){try{const el=parent.document.querySelector('[data-theme]');document.body.classList.toggle('light',!!el&&el.getAttribute('data-theme')==='light')}catch{}}
+syncTheme();try{const el=parent.document.querySelector('[data-theme]');if(el)new MutationObserver(syncTheme).observe(el,{attributes:true,attributeFilter:['data-theme']})}catch{}
+/* Messages qui défilent : machine à écrire, 4 s par phrase */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let tipsOn=true,tipTimer=null,tipIdx=0,curSegs=null;
+const parse=s=>s.split('*').map((t,i)=>({t,c:i%2===1}));
+function renderTip(segs,n,caret){answerBox.textContent='';let left=n;for(const s of segs){if(left<=0)break;const part=s.t.slice(0,left);left-=part.length;if(!part)continue;if(s.c){const b=document.createElement('b');b.textContent=part;answerBox.appendChild(b)}else answerBox.appendChild(document.createTextNode(part))}if(caret){const c=document.createElement('span');c.className='cur';answerBox.appendChild(c)}}
+function playTip(){if(!tipsOn)return;const segs=parse(I.tips[tipIdx%I.tips.length]);curSegs=segs;const total=segs.reduce((a,s)=>a+s.t.length,0);answerBox.style.opacity=1;
+ if(reduce){renderTip(segs,total,false);tipTimer=setTimeout(nextTip,4000);return}
+ const step=Math.max(18,Math.min(45,2500/total));let n=0;
+ (function tick(){if(!tipsOn)return;n++;renderTip(segs,n,n<total);if(n<total){tipTimer=setTimeout(tick,step)}else{const hold=Math.max(1000,3500-total*step);tipTimer=setTimeout(()=>{answerBox.style.opacity=0;tipTimer=setTimeout(nextTip,500)},hold)}})()}
+function nextTip(){tipIdx++;playTip()}
+function stopTips(){if(!tipsOn)return;tipsOn=false;clearTimeout(tipTimer);if(curSegs)renderTip(curSegs,1e6,false);answerBox.style.opacity=1;answerBox.setAttribute('aria-live','polite')}
+playTip();
+questionInput.addEventListener('input',stopTips);
+/* Voix et micro */
 function setSpeaking(v){speaking=v;orb.classList.toggle('talk',v)}
 function stopSpeaking(){speechSynthesis?.cancel();setSpeaking(false)}
-function sayAnswer(text){if(!('speechSynthesis' in window))return;stopSpeaking();const u=new SpeechSynthesisUtterance(text);u.lang='fr-FR';u.rate=.95;u.onstart=()=>setSpeaking(true);u.onend=()=>setSpeaking(false);u.onerror=()=>setSpeaking(false);speechSynthesis.speak(u)}
-document.getElementById('speakButton').onclick=()=>sayAnswer('Bonjour ! Je suis HCD, votre assistant en cybersécurité.');
+function sayAnswer(text){if(!('speechSynthesis' in window))return;stopSpeaking();const u=new SpeechSynthesisUtterance(text);u.lang=I.sp;u.rate=.95;u.onstart=()=>setSpeaking(true);u.onend=()=>setSpeaking(false);u.onerror=()=>setSpeaking(false);speechSynthesis.speak(u)}
+document.getElementById('speakButton').onclick=()=>{stopTips();answerBox.textContent=I.sayHello;sayAnswer(I.sayHello)};
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(SR){recognition=new SR();recognition.lang='fr-FR';recognition.interimResults=true;recognition.onresult=e=>{let t='';for(const r of e.results)t+=r[0].transcript+' ';questionInput.value=t.trim();if(e.results[e.results.length-1].isFinal){recognition.stop();processQuestion(questionInput.value)}};recognition.onerror=e=>voiceState.textContent='Micro : '+e.error;recognition.onend=()=>{if(!voiceState.textContent.startsWith('Micro'))voiceState.textContent='Prêt à répondre'}}
-document.getElementById('micButton').onclick=()=>{if(!recognition){voiceState.textContent='Reconnaissance vocale non prise en charge';return}stopSpeaking();try{recognition.start();voiceState.textContent='Écoute active…'}catch{voiceState.textContent='Micro déjà actif'}};
-document.getElementById('stopListenButton').onclick=()=>{if(recognition)recognition.abort();voiceState.textContent='Écoute arrêtée'};
+if(SR){recognition=new SR();recognition.lang=I.sp;recognition.interimResults=true;recognition.onresult=e=>{let t='';for(const r of e.results)t+=r[0].transcript+' ';questionInput.value=t.trim();if(e.results[e.results.length-1].isFinal){recognition.stop();processQuestion(questionInput.value)}};recognition.onerror=e=>voiceState.textContent=I.micErr+e.error;recognition.onend=()=>{if(!voiceState.textContent.startsWith(I.micErr))voiceState.textContent=I.ready}}
+document.getElementById('micButton').onclick=()=>{stopTips();if(!recognition){voiceState.textContent=I.unsupported;return}stopSpeaking();try{recognition.start();voiceState.textContent=I.listening}catch{voiceState.textContent=I.micActive}};
+document.getElementById('stopListenButton').onclick=()=>{if(recognition)recognition.abort();voiceState.textContent=I.stopped};
 document.getElementById('questionForm').onsubmit=e=>{e.preventDefault();processQuestion(questionInput.value)};
-function demoAnswer(q){return 'Pour une PME, commencez par inventorier les risques, activer la MFA, vérifier les sauvegardes, maintenir les systèmes à jour et sensibiliser les équipes. Un diagnostic permettra de prioriser les actions.'}
+function demoAnswer(q){return I.demo}
 function processQuestion(raw){
   const question=raw.trim().slice(0,300);if(!question)return;
+  stopTips();
   questionInput.value=question;
-  if(true){
-     answerBox.hidden=false;answerBox.textContent='HCD analyse votre question…';
-     const historyForRequest=chatHistory.slice(-10);
-     fetch('/api/hcd-chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:question,history:historyForRequest})})
-       .then(async response=>{const data=await response.json();if(!response.ok)throw new Error(data.error||'Service indisponible');return data})
-       .then(data=>{
-         const answer=String(data.answer||'').trim();if(!answer)throw new Error('Réponse vide');
-         chatHistory.push({role:'user',content:question},{role:'assistant',content:answer});
-         chatHistory=chatHistory.slice(-12);
-         answerBox.textContent=answer;
-         sayAnswer(answer);
-       })
-       .catch(error=>{
-         answerBox.textContent='IA indisponible : '+error.message+' Réponse FAQ : '+demoAnswer(question);
-         voiceState.textContent='Connexion IA non disponible';
-       });
-     return;
-  }
-  const answer=demoAnswer(question);answerBox.textContent=answer;sayAnswer(answer);
+  answerBox.hidden=false;answerBox.textContent=I.analyzing;
+  const historyForRequest=chatHistory.slice(-10);
+  fetch('/api/hcd-chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:question,history:historyForRequest,lang:LANG})})
+    .then(async response=>{const data=await response.json();if(!response.ok)throw new Error(data.error||I.down);return data})
+    .then(data=>{
+      const answer=String(data.answer||'').trim();if(!answer)throw new Error(I.empty);
+      chatHistory.push({role:'user',content:question},{role:'assistant',content:answer});
+      chatHistory=chatHistory.slice(-12);
+      answerBox.textContent=answer;
+      sayAnswer(answer);
+    })
+    .catch(error=>{
+      answerBox.textContent=I.unavail+error.message+I.faqAns+demoAnswer(question);
+      voiceState.textContent=I.noConn;
+    });
 }
 </script></body></html>
