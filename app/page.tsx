@@ -147,7 +147,7 @@ const METHOD_CSS = `
 @media(min-width:768px){.mv-step{grid-template-columns:1fr 1fr;gap:4rem}.mv-step.mv-flip .mv-media{order:2}}
 .mv-media{border-radius:20px;overflow:hidden;border:1px solid rgba(60,200,255,.3);box-shadow:0 18px 60px rgba(0,120,200,.28);transition:transform .5s ease,box-shadow .5s ease;background:#071428}
 .mv-media:hover{transform:translateY(-6px) scale(1.015);box-shadow:0 26px 80px rgba(0,170,255,.38)}
-.mv-media svg{display:block;width:100%;height:auto}
+.mv-media svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
 .mv-num{font-family:Georgia,'Times New Roman',serif;font-size:3.4rem;line-height:1;color:#19c4f0;margin-bottom:.4rem}
 .mv-tag{border-left:3px solid #19c4f0;padding-left:.8rem;color:#7de6ff;font-weight:600;font-size:.92rem;margin-top:1.2rem}
 [data-theme="light"] .mv-tag{color:#0a7da0}
@@ -161,6 +161,7 @@ const METHOD_CSS = `
 @keyframes mvReveal{0%{transform:scaleX(0)}35%,85%{transform:scaleX(1)}100%{transform:scaleX(0)}}
 @keyframes mvLine{0%,10%{opacity:0;transform:translateX(-8px)}22%,88%{opacity:1;transform:none}100%{opacity:0;transform:translateX(-8px)}}
 @keyframes mvWave{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(12deg)}}
+@keyframes mvHand{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(9deg)}}
 @keyframes mvBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 .mv-fb{transform-box:fill-box;transform-origin:center}
 .mv-scan{animation:mvScan 3.4s ease-in-out infinite alternate}
@@ -173,6 +174,7 @@ const METHOD_CSS = `
 .mv-reveal{transform-box:fill-box;transform-origin:left center;animation:mvReveal 7s ease-in-out infinite}
 .mv-line{animation:mvLine 7s ease-in-out infinite;animation-delay:var(--d,0s)}
 .mv-wave{animation:mvWave 2.2s ease-in-out infinite}
+.mv-hand{animation:mvHand 2.4s ease-in-out infinite}
 .mv-bob{animation:mvBob 2.4s ease-in-out infinite;animation-delay:var(--d,0s)}
 @media (prefers-reduced-motion:reduce){.mv-step *{animation:none!important}.mv-step{opacity:1;transform:none;transition:none}.mv-check{opacity:1}}
 `;
@@ -275,24 +277,51 @@ function ProtectionVisual() {
 }
 
 function AutonomyVisual({ board, items }: { board: string; items: string[] }) {
-  const heads = [
-    { x: 70, c: "#2c7fb8", d: 0 },
-    { x: 140, c: "#3aa6d8", d: 0.5 },
-    { x: 210, c: "#1f5f94", d: 1 },
-    { x: 280, c: "#4cc3e8", d: 1.5 },
-  ];
+  type Style = "short" | "bun" | "curly" | "glasses";
+  const person = (x: number, o: { skin: string; hair: string; top: string; style: Style; d: number; hand?: boolean }) => (
+    <g key={x} className="mv-bob" style={delay(o.d)}>
+      {o.style === "curly" && (
+        <g fill={o.hair}>
+          <circle cx={x - 11} cy={229} r={8} /><circle cx={x} cy={222} r={10} /><circle cx={x + 11} cy={229} r={8} />
+          <circle cx={x - 13.5} cy={238} r={6} /><circle cx={x + 13.5} cy={238} r={6} />
+        </g>
+      )}
+      {o.style === "bun" && <circle cx={x} cy={216} r={6.5} fill={o.hair} />}
+      <rect x={x - 4} y={245} width={8} height={14} fill={o.skin} />
+      <path d={`M${x - 27} 298Q${x - 27} 262 ${x - 10} 257L${x + 10} 257Q${x + 27} 262 ${x + 27} 298Z`} fill={o.top} />
+      <path d={`M${x - 6.5} 257L${x} 269L${x + 6.5} 257Z`} fill={o.skin} />
+      <path d={`M${x - 10} 257L${x - 2} 272L${x - 13} 266Z`} fill="#fff" fillOpacity=".22" />
+      <circle cx={x} cy={234} r={13} fill={o.skin} />
+      <path d={`M${x - 13.5} 233Q${x - 15} 218 ${x} 218Q${x + 15} 218 ${x + 13.5} 233Q${x + 8} 225.5 ${x} 225.5Q${x - 8} 225.5 ${x - 13.5} 233Z`} fill={o.hair} />
+      <circle cx={x - 4.6} cy={234} r={1.4} fill="#1a1a22" /><circle cx={x + 4.6} cy={234} r={1.4} fill="#1a1a22" />
+      <path d={`M${x - 4} 239Q${x} 242.6 ${x + 4} 239`} fill="none" stroke="#3a2418" strokeWidth="1.3" strokeLinecap="round" />
+      {o.style === "glasses" && (
+        <g fill="none" stroke="#10213a" strokeWidth="1.2">
+          <circle cx={x - 4.8} cy={234} r={3.6} /><circle cx={x + 4.8} cy={234} r={3.6} /><path d={`M${x - 1.2} 234h2.4`} />
+        </g>
+      )}
+      {o.hand && (
+        <g className="mv-hand" style={{ transformOrigin: `${x + 20}px 270px` }}>
+          <path d={`M${x + 20} 271L${x + 31} 252L${x + 29} 237`} fill="none" stroke={o.top} strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx={x + 29} cy={233} r={4.6} fill={o.skin} />
+        </g>
+      )}
+    </g>
+  );
   return (
     <svg viewBox="0 0 400 300" role="img" aria-hidden="true">
       <defs>
         <linearGradient id="mva-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#0a1c3a" /><stop offset="1" stopColor="#0d3a63" /></linearGradient>
         <filter id="mva-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
-        <clipPath id="mva-title"><rect className="mv-reveal" x="42" y="34" width="170" height="30" /></clipPath>
+        <clipPath id="mva-title"><rect className="mv-reveal" x="42" y="34" width="178" height="30" /></clipPath>
       </defs>
       <rect width="400" height="300" fill="url(#mva-bg)" />
-      <rect x="338" y="0" width="62" height="190" fill="#7df3ff" opacity=".06" />
+      <rect x="342" y="0" width="58" height="192" fill="#7df3ff" opacity=".06" />
+      <rect x="0" y="192" width="400" height="108" fill="#0a2c52" opacity=".7" />
+      <line x1="0" y1="192" x2="400" y2="192" stroke="#5ce7f4" strokeOpacity=".25" />
       <rect x="26" y="24" width="228" height="154" rx="10" fill="#0a2a52" fillOpacity=".9" stroke="#5ce7f4" strokeOpacity=".8" strokeWidth="2" />
       <g clipPath="url(#mva-title)">
-        <text x="44" y="58" fontSize="24" fontStyle="italic" fontFamily="Georgia, 'Times New Roman', serif" fill="#9ef3ff">{board}</text>
+        <text x="44" y="57" fontSize="22" fontStyle="italic" fontFamily="Georgia, 'Times New Roman', serif" fill="#9ef3ff">{board}</text>
       </g>
       <g transform="translate(228 48)">
         <g className="mv-pulse">
@@ -309,20 +338,37 @@ function AutonomyVisual({ board, items }: { board: string; items: string[] }) {
           </g>
         </g>
       ))}
-      <g>
-        <path d="M278 190q0-62 26-66 26 4 26 66z" fill="#7fd8ff" />
-        <circle cx="304" cy="104" r="15" fill="#bdeaff" />
-        <g className="mv-wave" style={{ transformOrigin: "286px 138px" }}>
-          <path d="M286 138L262 108" stroke="#7fd8ff" strokeWidth="9" strokeLinecap="round" fill="none" />
-          <circle cx="260" cy="105" r="5.5" fill="#bdeaff" />
-        </g>
+
+      {/* Présentatrice */}
+      <ellipse cx="300" cy="194" rx="26" ry="4.5" fill="#000" opacity=".28" />
+      <rect x="289" y="150" width="9.5" height="42" rx="3" fill="#182744" />
+      <rect x="301.5" y="150" width="9.5" height="42" rx="3" fill="#182744" />
+      <ellipse cx="292.5" cy="193" rx="7.5" ry="3.2" fill="#0b1220" /><ellipse cx="307.5" cy="193" rx="7.5" ry="3.2" fill="#0b1220" />
+      <g fill="#2a1f1a">
+        <circle cx="290" cy="79" r="9" /><circle cx="300" cy="73" r="11" /><circle cx="310" cy="79" r="9" />
+        <circle cx="287" cy="89" r="7" /><circle cx="313" cy="89" r="7" />
       </g>
-      {heads.map((h, i) => (
-        <g key={i} className="mv-bob" style={delay(h.d)}>
-          <path d={`M${h.x - 26} 292q0-30 26-32 26 2 26 32z`} fill={h.c} />
-          <circle cx={h.x} cy="236" r="14" fill="#cfeefd" />
-        </g>
-      ))}
+      <rect x="296" y="97" width="8" height="12" fill="#b9805c" />
+      <path d="M281 115Q281 106 291 104L309 104Q319 106 319 115L317 157L283 157Z" fill="#dbe9f6" />
+      <path d="M294 104L300 127L306 104Z" fill="#19c4f0" />
+      <path d="M296.5 104L300 113L303.5 104Z" fill="#b9805c" />
+      <path d="M294 104L299 131M306 104L301 131" stroke="#a9c3db" strokeWidth="1.4" strokeLinecap="round" fill="none" />
+      <circle cx="300" cy="86" r="13" fill="#b9805c" />
+      <path d="M287 85Q289 71 300 71Q311 71 313 85Q306 77 300 77Q294 77 287 85Z" fill="#2a1f1a" />
+      <circle cx="295.5" cy="87" r="1.4" fill="#1a1a22" /><circle cx="304.5" cy="87" r="1.4" fill="#1a1a22" />
+      <path d="M296 92Q300 95.6 304 92" fill="none" stroke="#4a2a1a" strokeWidth="1.4" strokeLinecap="round" />
+      <path d="M318 113L324 133L316 151" fill="none" stroke="#dbe9f6" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="316" cy="152" r="4.6" fill="#b9805c" />
+      <g className="mv-wave" style={{ transformOrigin: "282px 112px" }}>
+        <path d="M282 112L270 116L259 101" fill="none" stroke="#dbe9f6" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="257.5" cy="98.5" r="5" fill="#b9805c" />
+      </g>
+
+      {/* Public */}
+      {person(66, { skin: "#f1c9a5", hair: "#3a2a1c", top: "#2c7fb8", style: "short", d: 0 })}
+      {person(148, { skin: "#d9a07a", hair: "#1b1b1f", top: "#3aa6d8", style: "bun", d: 0.5 })}
+      {person(230, { skin: "#8d5a3b", hair: "#18110d", top: "#1f5f94", style: "curly", d: 1, hand: true })}
+      {person(312, { skin: "#e8b88f", hair: "#7a4a2a", top: "#4cc3e8", style: "glasses", d: 1.5 })}
     </svg>
   );
 }
