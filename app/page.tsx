@@ -43,9 +43,9 @@ const FR = {
     ticker: ["HORIZON CYBER DEFENSE", "TESTS D'INTRUSION", "HAMEÇONNAGE", "MACHINES VIRTUELLES", "MATÉRIEL", "RÉSEAU", "INGÉNIERIE CYBER"],
     tickerText: ["Horizon Cyber Defense accompagne les PME et les collectivités : audit, protection et formation.", "Tests d'intrusion : trouver vos failles avant les attaquants.", "Sensibilisation au hameçonnage (phishing) et aux arnaques par e-mail.", "Sécurisation des machines virtuelles Hyper-V et VMware.", "Contrôle du matériel : postes, serveurs, pare-feu et objets connectés.", "Réseau segmenté, supervisé et surveillé en continu.", "Ingénierie de la cybersécurité : concevoir des systèmes sûrs dès le départ."],
     steps: [
-      { n: "01", title: "Diagnostic", desc: "Nous passons en revue vos mots de passe, vos sauvegardes, votre messagerie, vos accès en ligne et votre réseau. Vous recevez un état des lieux écrit et un plan d'action classé par priorité.", tag: "Vous savez précisément où agir." },
-      { n: "02", title: "Protection", desc: "Nous mettons en place les mesures avec vous, sur vos appareils : gestionnaire de mots de passe, double authentification, sauvegardes automatiques, réglages de la messagerie.", tag: "Tout est configuré et testé ensemble." },
-      { n: "03", title: "Autonomie", desc: "Une formation courte pour reconnaître les menaces, une fiche d'urgence à garder sous la main et un suivi après l'intervention.", tag: "Vous savez réagir en cas de doute." },
+      { n: "01", sub: "Diagnostic & Audit de Cybersécurité", points: ["Nous évaluons la sécurité de votre infrastructure informatique.", "Nous analysons vos réseaux, systèmes, accès et solutions cloud.", "Nous identifions les vulnérabilités et les risques prioritaires.", "Vous recevez des recommandations concrètes et un plan d’action adapté."] },
+      { n: "02", sub: "Protection adaptée aux PME", points: ["Nous renforçons la sécurité de votre infrastructure informatique.", "Protection de vos réseaux, serveurs et environnements cloud.", "Sécurisation des accès, messageries et données sensibles.", "Mise en place de sauvegardes et de mesures de protection adaptées.", "Vérification et tests pour garantir une configuration fiable."] },
+      { n: "03", sub: "Autonomie & Accompagnement", points: ["Nous formons vos collaborateurs aux enjeux de la cybersécurité.", "Identification du phishing, des cyberattaques et des comportements à risque.", "Apprentissage des bons réflexes face aux incidents informatiques.", "Mise à disposition de guides pratiques et de procédures d'urgence.", "Accompagnement et suivi pour une sécurité durable."] },
     ] },
   ai: { kicker: "✦ VOTRE ALLIÉE CYBER INTELLIGENTE", h2a: "Rencontrez", text: "La nouvelle mascotte de Horizon Cyber Defense. Une présence futuriste à vos côtés pour comprendre les menaces, éclairer vos décisions et garder une longueur d'avance.", btnChat: "Discuter avec HCD 💬", btnMore: "Découvrir HCD →", frameTitle: "Assistant IA HCD",
     cards: [
@@ -97,9 +97,9 @@ const EN: Dict = {
     ticker: ["HORIZON CYBER DEFENSE", "PENETRATION TESTING", "PHISHING", "VIRTUAL MACHINES", "HARDWARE", "NETWORK", "CYBER ENGINEERING"],
     tickerText: ["Horizon Cyber Defense supports SMEs and local authorities: audit, protection and training.", "Penetration testing: find your weaknesses before attackers do.", "Awareness of phishing and email scams.", "Securing Hyper-V and VMware virtual machines.", "Hardware checks: workstations, servers, firewalls and connected devices.", "Segmented, supervised and continuously monitored networks.", "Cybersecurity engineering: designing secure systems from the start."],
     steps: [
-      { n: "01", title: "Assessment", desc: "We review your passwords, backups, email, online access and network. You receive a written status report and an action plan sorted by priority.", tag: "You know exactly where to act." },
-      { n: "02", title: "Protection", desc: "We put the measures in place with you, on your devices: password manager, two-factor authentication, automatic backups, email settings.", tag: "Everything is configured and tested together." },
-      { n: "03", title: "Independence", desc: "A short training to recognize threats, an emergency sheet to keep at hand and a follow-up after the work.", tag: "You know how to react when in doubt." },
+      { n: "01", sub: "Cybersecurity Assessment & Audit", points: ["We assess the security of your IT infrastructure.", "We analyze your networks, systems, access and cloud solutions.", "We identify vulnerabilities and priority risks.", "You receive concrete recommendations and a tailored action plan."] },
+      { n: "02", sub: "Protection tailored to SMEs", points: ["We strengthen the security of your IT infrastructure.", "Protection of your networks, servers and cloud environments.", "Securing access, email and sensitive data.", "Setting up backups and suitable protection measures.", "Verification and testing to guarantee a reliable configuration."] },
+      { n: "03", sub: "Independence & Support", points: ["We train your employees on cybersecurity challenges.", "Identifying phishing, cyberattacks and risky behavior.", "Learning the right reflexes when facing IT incidents.", "Practical guides and emergency procedures provided.", "Support and follow-up for lasting security."] },
     ] },
   ai: { kicker: "✦ YOUR INTELLIGENT CYBER ALLY", h2a: "Meet", text: "The new mascot of Horizon Cyber Defense. A futuristic presence by your side to understand threats, inform your decisions and stay ahead.", btnChat: "Chat with HCD 💬", btnMore: "Discover HCD →", frameTitle: "HCD AI Assistant",
     cards: [
@@ -155,6 +155,13 @@ const METHOD_CSS = `
 .mv-num{font-family:Georgia,'Times New Roman',serif;font-size:3.4rem;line-height:1;color:#19c4f0;margin-bottom:.4rem}
 .mv-tag{border-left:3px solid #19c4f0;padding-left:.8rem;color:#7de6ff;font-weight:600;font-size:.92rem;margin-top:1.2rem}
 [data-theme="light"] .mv-tag{color:#0a7da0}
+.mv-card{margin-top:.2rem;padding:1.1rem 1.3rem;border:1px solid rgba(60,200,255,.28);border-radius:16px;background:linear-gradient(135deg,rgba(10,40,80,.55),rgba(8,24,50,.35));box-shadow:0 10px 30px rgba(0,100,180,.15)}
+.mv-card h4{font-size:1.4rem;font-weight:700;color:#7de6ff;margin:0 0 .9rem;line-height:1.25}
+[data-theme="light"] .mv-card h4{color:#0a7da0}
+.mv-card ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.mv-card li{position:relative;padding-left:1.5rem;font-size:.9rem;line-height:1.45;color:#b9cde0}
+.mv-card li::before{content:"✓";position:absolute;left:0;top:0;width:1.05rem;height:1.05rem;border-radius:50%;background:#12c98a;color:#fff;font-size:.68rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:.15rem}
+[data-theme="light"] .mv-card li{color:#3b5168}
 @keyframes mvScan{from{transform:translateY(0)}to{transform:translateY(150px)}}
 @keyframes mvBar{0%{transform:scaleX(0)}20%,88%{transform:scaleX(1)}100%{transform:scaleX(0)}}
 @keyframes mvCheck{0%,22%{opacity:0;transform:scale(.3)}30%,88%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.3)}}
@@ -286,12 +293,13 @@ function ProtectionVisual() {
 function Marquee({ text, y, size, weight, fill, speed, reverse, spacing }: { text: string; y: number; size: number; weight: number; fill: string; speed: number; reverse?: boolean; spacing?: string }) {
   const ref = useRef<SVGTextElement>(null);
   const [w, setW] = useState(1200);
+  const [ready, setReady] = useState(false);
   useEffect(() => {
-    const measure = () => { const l = ref.current?.getComputedTextLength(); if (l && l > 50) setW(l); };
+    const measure = () => { const l = ref.current?.getComputedTextLength(); if (l && l > 50) { setW(l); setReady(true); } };
     measure();
     void document.fonts?.ready.then(measure);
   }, [text]);
-  const style = { "--w": `${w}px`, animationDuration: `${(w / speed).toFixed(1)}s`, animationDirection: reverse ? "reverse" : "normal" } as React.CSSProperties;
+  const style = { "--w": `${w}px`, animationDuration: `${(w / speed).toFixed(1)}s`, animationDirection: reverse ? "reverse" : "normal", opacity: ready ? 1 : 0 } as React.CSSProperties;
   const common = { y, fontSize: size, fill, fontWeight: weight, fontFamily: "Arial, Helvetica, sans-serif", letterSpacing: spacing };
   return (
     <g className="mv-marq" style={style}>
@@ -379,7 +387,7 @@ function AutonomyVisual({ board, items, ticker, tickerText }: { board: string; i
   );
 }
 
-type MethodStepData = { n: string; title: string; desc: string; tag: string };
+type MethodStepData = { n: string; sub: string; points: string[] };
 function MethodStep({ index, step, children }: { index: number; step: MethodStepData; children: React.ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   const [seen, setSeen] = useState(false);
@@ -396,9 +404,7 @@ function MethodStep({ index, step, children }: { index: number; step: MethodStep
       <div className="mv-media">{children}</div>
       <div>
         <div className="mv-num">{step.n}</div>
-        <h3 className="text-3xl font-bold mb-4">{step.title}</h3>
-        <p className="text-slate-400 leading-relaxed max-w-md">{step.desc}</p>
-        <p className="mv-tag">{step.tag}</p>
+        <div className="mv-card"><h4>{step.sub}</h4><ul>{step.points.map((pt) => <li key={pt}>{pt}</li>)}</ul></div>
       </div>
     </div>
   );
