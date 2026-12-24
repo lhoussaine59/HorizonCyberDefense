@@ -1,0 +1,113 @@
+"use client";
+
+import { useEffect, useState, type ReactNode } from "react";
+
+export type Lang = "FR" | "EN";
+export type Theme = "dark" | "light";
+export type NavKey = "services" | "ateliers" | "blog" | "";
+
+/** Langue et thème partagés avec la page d'accueil (mêmes clés de stockage). */
+export function usePrefs() {
+  const [lang, setLangState] = useState<Lang>("FR");
+  const [theme, setThemeState] = useState<Theme>("dark");
+  useEffect(() => {
+    try {
+      const l = localStorage.getItem("hcd-lang");
+      if (l === "FR" || l === "EN") setLangState(l);
+      const t = localStorage.getItem("hcd-theme");
+      if (t === "dark" || t === "light") setThemeState(t);
+    } catch { /* stockage facultatif */ }
+  }, []);
+  useEffect(() => { document.documentElement.lang = lang.toLowerCase(); }, [lang]);
+  function setLang(next: Lang) {
+    setLangState(next);
+    try { localStorage.setItem("hcd-lang", next); } catch { /* facultatif */ }
+  }
+  function toggleTheme() {
+    const next: Theme = theme === "dark" ? "light" : "dark";
+    setThemeState(next);
+    try { localStorage.setItem("hcd-theme", next); } catch { /* facultatif */ }
+  }
+  return { lang, theme, setLang, toggleTheme };
+}
+
+const NAV = {
+  FR: { home: "Accueil", services: "Services", ateliers: "Ateliers", blog: "Blog", contact: "Contact", light: "☼ Mode clair", dark: "☾ Mode sombre", aria: "Navigation principale", rights: "Tous droits réservés." },
+  EN: { home: "Home", services: "Services", ateliers: "Workshops", blog: "Blog", contact: "Contact", light: "☼ Light mode", dark: "☾ Dark mode", aria: "Main navigation", rights: "All rights reserved." },
+} as const;
+
+export const SITE_CSS = `
+.st{--bg:#050c1c;--fg:#e8f4ff;--mut:#9fb6cc;--acc:#2fd4ff;--acc2:#3b82f6;--card:rgba(14,32,66,.62);--line:rgba(80,160,255,.25);--chip:rgba(47,212,255,.12);
+ min-height:100vh;color:var(--fg);font-family:"Segoe UI",Arial,sans-serif;line-height:1.55;
+ background:radial-gradient(900px 420px at 50% -8%,#12305c 0,transparent 70%),linear-gradient(180deg,#07142b,var(--bg))}
+.st[data-theme="light"]{--bg:#f3f8fd;--fg:#10304f;--mut:#4a6178;--acc:#0a7fb0;--acc2:#2563eb;--card:#fff;--line:#cfe0ee;--chip:#e3f3fa;background:linear-gradient(180deg,#eef5fb,var(--bg))}
+.st *{box-sizing:border-box}
+.st a{color:inherit}
+.st-wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+.st-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px 0;border-bottom:1px solid var(--line)}
+.st-brand{font-weight:800;letter-spacing:.02em;text-decoration:none;font-size:.95rem}.st-brand span{color:var(--acc)}
+.st-nav{display:flex;align-items:center;gap:6px 20px;flex-wrap:wrap;font-size:.88rem}
+.st-nav a{text-decoration:none;color:var(--mut);padding:4px 2px;border-bottom:2px solid transparent}
+.st-nav a:hover{color:var(--fg)}.st-nav a[aria-current="page"]{color:var(--acc);border-bottom-color:var(--acc)}
+.st-tools{display:flex;gap:8px;align-items:center}
+.st-tools button{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:8px;padding:6px 11px;font-size:.78rem;cursor:pointer;font-weight:600}
+.st-tools button[aria-pressed="true"]{background:var(--acc);color:#04142a;border-color:var(--acc)}
+.st a:focus-visible,.st button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.st-kick{font-size:.7rem;letter-spacing:.18em;font-weight:700;color:var(--acc);margin:0 0 12px}
+.st-hero{padding:56px 0 34px}
+.st h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.1;margin:0 0 16px}
+.st h1 em{font-style:normal;color:var(--acc)}
+.st-lead{color:var(--mut);font-size:1.05rem;max-width:720px;margin:0 0 26px}
+.st-btn{display:inline-block;padding:12px 22px;border-radius:9px;font-weight:700;font-size:.9rem;text-decoration:none;border:1px solid var(--acc);background:linear-gradient(90deg,var(--acc),var(--acc2));color:#04142a!important}
+.st-btn.o{background:transparent;color:var(--acc)!important}
+.st-sec{padding:30px 0 20px}.st-sec h2{font-size:1.35rem;margin:0 0 18px}
+.st-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.st-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 22px 20px}
+.st-ic{width:40px;height:40px;border-radius:10px;border:1px solid var(--acc);color:var(--acc);display:flex;align-items:center;justify-content:center;font-size:1.1rem;margin-bottom:12px}
+.st-card h3{font-size:1.08rem;margin:0 0 6px}
+.st-card .lead{font-weight:600;margin:0 0 10px;font-size:.92rem}
+.st-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.st-list li{position:relative;padding-left:1.4rem;font-size:.86rem;color:var(--mut);line-height:1.45}
+.st-list li::before{content:"✓";position:absolute;left:0;top:.1rem;width:1rem;height:1rem;border-radius:50%;background:#12c98a;color:#fff;font-size:.62rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+.st-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.st-num{font:700 .8rem monospace;color:var(--acc);margin-bottom:8px}
+.st-cta{margin:40px 0;padding:34px;border:1px solid var(--line);border-radius:16px;background:var(--card);text-align:center}
+.st-cta h2{margin:0 0 8px;font-family:Georgia,serif}.st-cta p{color:var(--mut);margin:0 0 18px}
+.st-foot{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--mut);font-size:.8rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:900px){.st-grid,.st-steps{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.st-grid,.st-steps{grid-template-columns:1fr}.st-wrap{padding:0 18px}}
+@media (prefers-reduced-motion:reduce){.st *{transition:none!important;animation:none!important}}
+`;
+
+type Props = { active: NavKey; lang: Lang; theme: Theme; onLang: (l: Lang) => void; onTheme: () => void; children: ReactNode };
+
+export function SiteShell({ active, lang, theme, onLang, onTheme, children }: Props) {
+  const n = NAV[lang];
+  const link = (key: NavKey, href: string, label: string) => (
+    <a href={href} aria-current={active === key && key !== "" ? "page" : undefined}>{label}</a>
+  );
+  return (
+    <div className="st" data-theme={theme}>
+      <style dangerouslySetInnerHTML={{ __html: SITE_CSS }} />
+      <div className="st-wrap">
+        <header className="st-head">
+          <a className="st-brand" href="/">HORIZON <span>CYBER DEFENSE</span></a>
+          <nav className="st-nav" aria-label={n.aria}>
+            {link("", "/", n.home)}
+            {link("services", "/services", n.services)}
+            {link("ateliers", "/ateliers-enfants", n.ateliers)}
+            {link("blog", "/blog", n.blog)}
+            {link("", "/#contact", n.contact)}
+          </nav>
+          <div className="st-tools">
+            <button type="button" onClick={onTheme}>{theme === "dark" ? n.light : n.dark}</button>
+            <button type="button" aria-pressed={lang === "FR"} onClick={() => onLang("FR")}>FR</button>
+            <button type="button" aria-pressed={lang === "EN"} onClick={() => onLang("EN")}>EN</button>
+          </div>
+        </header>
+        {children}
+        <footer className="st-foot"><span>© Horizon Cyber Defense. {n.rights}</span><span><a href="/">{n.home}</a> · <a href="/services">{n.services}</a> · <a href="/blog">{n.blog}</a></span></footer>
+      </div>
+    </div>
+  );
+}
