@@ -53,7 +53,7 @@ const FR = {
       { title: "Analyse Intelligente", desc: "Des analyses intelligentes pour mieux comprendre les cybermenaces, identifier les comportements suspects et renforcer votre sécurité informatique.", icon: "▤" },
       { title: "Détection & Réponse", desc: "Anticipez les incidents, réagissez efficacement aux cybermenaces et renforcez la résilience de votre infrastructure informatique.", icon: "ϟ" },
     ] },
-  contact: { h2: "Parlons de votre sécurité", text: "Décrivez-nous vos besoins et nous reviendrons vers vous.", name: "Nom", email: "Email", message: "Message", emailLabel: "E-mail", submit: "Demander un diagnostic", alert: "Formulaire de démonstration : aucun message n'a été envoyé. Un service d'envoi sécurisé reste à connecter." },
+  contact: { h2: "Parlons de votre sécurité", text: "Décrivez-nous vos besoins et nous reviendrons vers vous.", name: "Nom", email: "Email", message: "Message", emailLabel: "E-mail", phone: "Téléphone (facultatif)", company: "Entreprise / organisation", phoneCard: "TÉLÉPHONE", emailCard: "E-MAIL", whoLabel: "VOUS ÊTES", who: ["PME", "Collectivité", "Particulier", "Parent (atelier jeunes)"], topicLabel: "SUJET", topics: ["Diagnostic", "Services", "Atelier jeunes", "Autre"], whenLabel: "MEILLEUR MOMENT POUR VOUS RAPPELER", when: ["Matin", "Après-midi", "Fin de journée"], consent: "J'accepte que mes informations soient utilisées pour répondre à ma demande. Elles ne sont pas transmises à des tiers.", submit: "Demander un diagnostic", alert: "Formulaire de démonstration : aucun message n'a été envoyé. Un service d'envoi sécurisé reste à connecter." },
   chat: { dialog: "Discussion HCD AI", subtitle: "Assistant intelligent Horizon Cyber Defense", expand: "Agrandir la fenêtre", reduce: "Réduire la fenêtre", expandT: "Agrandir", reduceT: "Réduire", closeLabel: "Fermer la discussion", closeT: "Fermer", quota: "⚡ Questions IA restantes", unavailable: "Indisponible", exhausted: "Quota épuisé pour le moment. Les réponses prédéfinies restent disponibles.", rolling: "Le quota se renouvelle selon une fenêtre glissante.", analyzing: "✨ HCD AI analyse votre question...", placeholder: "Votre question…", send: "Envoyer", questionLabel: "Votre question", disclaimer: "HCD AI combine réponses prédéfinies et API d'IA externe. Ne communiquez pas de mots de passe ni de données sensibles.", noAnswer: "Aucune réponse reçue.",
     welcome: "Bonjour ! 🛡️ Je suis HCD AI, votre assistant virtuel. Je peux vous renseigner sur la cybersécurité, Microsoft 365, Azure, le SOC/SIEM et les réseaux. Comment puis-je vous aider ?",
     quotaMsg: (m: number) => `🛡️ Votre quota IA est épuisé. Réessayez dans environ ${m} minute(s). Les réponses prédéfinies restent disponibles.`,
@@ -107,7 +107,7 @@ const EN: Dict = {
       { title: "Intelligent Analysis", desc: "Intelligent analysis to better understand cyber threats, identify suspicious behavior and strengthen your IT security.", icon: "▤" },
       { title: "Detection & Response", desc: "Anticipate incidents, respond effectively to cyber threats and strengthen the resilience of your IT infrastructure.", icon: "ϟ" },
     ] },
-  contact: { h2: "Let's talk about your security", text: "Describe your needs and we will get back to you.", name: "Name", email: "Email", message: "Message", emailLabel: "Email", submit: "Request a diagnosis", alert: "Demo form: no message has been sent. A secure sending service remains to be connected." },
+  contact: { h2: "Let's talk about your security", text: "Describe your needs and we will get back to you.", name: "Name", email: "Email", message: "Message", emailLabel: "Email", phone: "Phone (optional)", company: "Company / organisation", phoneCard: "PHONE", emailCard: "EMAIL", whoLabel: "YOU ARE", who: ["Small business", "Local authority", "Individual", "Parent (youth workshop)"], topicLabel: "TOPIC", topics: ["Diagnosis", "Services", "Youth workshop", "Other"], whenLabel: "BEST TIME TO CALL YOU BACK", when: ["Morning", "Afternoon", "Late afternoon"], consent: "I agree that my information may be used to answer my request. It is not shared with third parties.", submit: "Request a diagnosis", alert: "Demo form: no message has been sent. A secure sending service remains to be connected." },
   chat: { dialog: "HCD AI chat", subtitle: "Horizon Cyber Defense intelligent assistant", expand: "Expand window", reduce: "Minimize window", expandT: "Expand", reduceT: "Minimize", closeLabel: "Close chat", closeT: "Close", quota: "⚡ AI questions remaining", unavailable: "Unavailable", exhausted: "Quota exhausted for now. Preset answers remain available.", rolling: "The quota renews on a rolling window.", analyzing: "✨ HCD AI is analyzing your question...", placeholder: "Your question…", send: "Send", questionLabel: "Your question", disclaimer: "HCD AI combines preset answers and an external AI API. Do not share passwords or sensitive data.", noAnswer: "No answer received.",
     welcome: "Hello! 🛡️ I'm HCD AI, your virtual assistant. I can help with cybersecurity, Microsoft 365, Azure, SOC/SIEM and networks. How can I help you?",
     quotaMsg: (m: number) => `🛡️ Your AI quota is used up. Try again in about ${m} minute(s). Preset answers remain available.`,
@@ -193,6 +193,31 @@ const METHOD_CSS = `
 .mv-media:hover .mv-marq{animation-play-state:paused}
 .mv-bob{animation:mvBob 2.4s ease-in-out infinite;animation-delay:var(--d,0s)}
 @media (prefers-reduced-motion:reduce){.mv-step *{animation:none!important}.mv-step{opacity:1;transform:none;transition:none}.mv-check{opacity:1}}
+`;
+
+// Coordonnées affichées dans la section Contact : renseignez-les, une carte vide n'est pas affichée.
+const CONTACT_PHONE: string = "";
+const CONTACT_EMAIL: string = "";
+
+const CT_CSS = `
+.ct-card{display:flex;gap:14px;align-items:center;padding:16px 18px;border:1px solid rgba(80,160,255,.25);border-radius:14px;background:rgba(14,32,66,.55);margin-top:12px;text-decoration:none;color:inherit}
+.ct-ic{width:42px;height:42px;border-radius:11px;border:1px solid #2fd4ff;color:#2fd4ff;display:flex;align-items:center;justify-content:center;font-size:18px;flex:none}
+.ct-card small{display:block;color:#8aa6c1;font-size:12px;letter-spacing:.08em}.ct-card b{font-size:16px}
+.ct-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ct-lab{font-size:12px;letter-spacing:.1em;color:#8aa6c1;margin:6px 0 8px;border:0;padding:0}
+fieldset.ct-set{border:0;margin:0;padding:0;min-width:0}
+.ct-chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.ct-chips label{cursor:pointer}
+.ct-chips input{position:absolute;opacity:0;width:1px;height:1px}
+.ct-chips span{display:inline-block;border:1px solid #27406a;border-radius:999px;padding:7px 14px;font-size:13px;color:#9fb6cc}
+.ct-chips input:checked+span{background:#2fd4ff;color:#04142a;border-color:#2fd4ff;font-weight:700}
+.ct-chips input:focus-visible+span{outline:3px solid #2fd4ff;outline-offset:2px}
+.ct-ck{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:#9fb6cc;margin:6px 0 16px;line-height:1.4}
+.ct-ck input{margin-top:2px;accent-color:#2fd4ff;width:18px;height:18px;flex:none}
+[data-theme="light"] .ct-card{background:#fff;border-color:#cfe0ee}
+[data-theme="light"] .ct-chips span{border-color:#cfe0ee;color:#4a6178}
+[data-theme="light"] .ct-lab,[data-theme="light"] .ct-card small,[data-theme="light"] .ct-ck{color:#4a6178}
+@media (max-width:560px){.ct-row{grid-template-columns:1fr}}
 `;
 
 const PF_CSS = `
@@ -601,7 +626,20 @@ export default function Home() {
     <section id="nexa-ai" className="py-24 border-t border-slate-800/50 relative z-10 overflow-hidden"><div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center"><div><p className="section-kicker">{t.ai.kicker}</p><h2 className="text-5xl sm:text-6xl md:text-7xl font-bold leading-tight mb-8">{t.ai.h2a}<br /><span className="gradient-text">HCD AI</span></h2><p className="text-slate-300 text-lg mb-10 max-w-lg leading-relaxed">{t.ai.text}</p><div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">{t.ai.cards.map((c) => <div className="glass-card p-5 rounded-xl" key={c.title}><div className="text-cyan-400 text-3xl mb-4">{c.icon}</div><h4 className="font-bold mb-2">{c.title}</h4><p className="text-slate-400 text-xs leading-relaxed">{c.desc}</p></div>)}</div><div className="flex gap-4 flex-wrap"><button type="button" onClick={openChat} className="cyber-button bg-gradient-to-r from-[#5ce7f4] to-[#588aff] text-[#070c1b] px-6 py-3 rounded-lg font-bold">{t.ai.btnChat}</button><a href="#contact" className="cyber-button border border-slate-600 px-6 py-3 rounded-lg">{t.ai.btnMore}</a></div></div><div className="hcd-ai-stage"><div className="ai-stage-halo" /><div className="ai-orbit ai-orbit-1" /><div className="ai-orbit ai-orbit-2" /><div className="ai-orbit ai-orbit-3" /><div className="ai-platform" /><div className="hcd-ia-panel" style={{ border: "none", background: "transparent", boxShadow: "none", borderRadius: 0, backdropFilter: "none" }}><iframe key={language} src={`/HCD_IA.html?lang=${language.toLowerCase()}`} title={t.ai.frameTitle} loading="lazy" allow="microphone" className="hcd-ia-iframe" style={{ border: 0, background: "transparent" }} /></div></div></div></section>
 
     {/* Contact : toujours démo, sans faux envoi */}
-    <section id="contact" className="max-w-7xl mx-auto py-24 px-6 border-t border-slate-800/50 relative z-10"><h2 className="text-4xl md:text-5xl font-bold mb-12">{t.contact.h2}</h2><div className="grid lg:grid-cols-2 gap-12"><p className="text-slate-300">{t.contact.text}</p><form className="glass-card rounded-3xl p-8" onSubmit={e => { e.preventDefault(); alert(t.contact.alert); }}><label htmlFor="hcd-name" className="sr-only">{t.contact.name}</label><input required id="hcd-name" name="name" placeholder={t.contact.name} className="hcd-input" /><label htmlFor="hcd-email" className="sr-only">{t.contact.emailLabel}</label><input required id="hcd-email" name="email" type="email" placeholder={t.contact.email} className="hcd-input" /><label htmlFor="hcd-message" className="sr-only">{t.contact.message}</label><textarea required id="hcd-message" name="message" rows={5} placeholder={t.contact.message} className="hcd-input" /><button className="cyber-button w-full bg-cyan-500 text-black py-4 rounded-xl font-bold" type="submit">{t.contact.submit}</button></form></div></section>
+    <section id="contact" className="max-w-7xl mx-auto py-24 px-6 border-t border-slate-800/50 relative z-10"><style dangerouslySetInnerHTML={{ __html: CT_CSS }} /><h2 className="text-4xl md:text-5xl font-bold mb-12">{t.contact.h2}</h2><div className="grid lg:grid-cols-2 gap-12"><div><p className="text-slate-300">{t.contact.text}</p>
+      {CONTACT_PHONE && <a className="ct-card" href={`tel:${CONTACT_PHONE.replace(/\s/g, "")}`}><span className="ct-ic" aria-hidden="true">☎</span><span><small>{t.contact.phoneCard}</small><b>{CONTACT_PHONE}</b></span></a>}
+      {CONTACT_EMAIL && <a className="ct-card" href={`mailto:${CONTACT_EMAIL}`}><span className="ct-ic" aria-hidden="true">✉</span><span><small>{t.contact.emailCard}</small><b>{CONTACT_EMAIL}</b></span></a>}
+    </div>
+    <form className="glass-card rounded-3xl p-8" onSubmit={e => { e.preventDefault(); alert(t.contact.alert); }}>
+      <div className="ct-row"><div><label htmlFor="hcd-name" className="sr-only">{t.contact.name}</label><input required id="hcd-name" name="name" autoComplete="name" placeholder={t.contact.name + " *"} className="hcd-input" /></div><div><label htmlFor="hcd-company" className="sr-only">{t.contact.company}</label><input id="hcd-company" name="company" autoComplete="organization" placeholder={t.contact.company} className="hcd-input" /></div></div>
+      <div className="ct-row"><div><label htmlFor="hcd-email" className="sr-only">{t.contact.emailLabel}</label><input required id="hcd-email" name="email" type="email" autoComplete="email" placeholder={t.contact.email + " *"} className="hcd-input" /></div><div><label htmlFor="hcd-phone" className="sr-only">{t.contact.phone}</label><input id="hcd-phone" name="phone" type="tel" autoComplete="tel" placeholder={t.contact.phone} className="hcd-input" /></div></div>
+      <fieldset className="ct-set"><legend className="ct-lab">{t.contact.whoLabel}</legend><div className="ct-chips">{t.contact.who.map((w, i) => <label key={w}><input type="radio" name="who" value={w} defaultChecked={i === 0} /><span>{w}</span></label>)}</div></fieldset>
+      <fieldset className="ct-set"><legend className="ct-lab">{t.contact.topicLabel}</legend><div className="ct-chips">{t.contact.topics.map((w, i) => <label key={w}><input type="radio" name="topic" value={w} defaultChecked={i === 0} /><span>{w}</span></label>)}</div></fieldset>
+      <fieldset className="ct-set"><legend className="ct-lab">{t.contact.whenLabel}</legend><div className="ct-chips">{t.contact.when.map((w, i) => <label key={w}><input type="radio" name="when" value={w} defaultChecked={i === 1} /><span>{w}</span></label>)}</div></fieldset>
+      <label htmlFor="hcd-message" className="sr-only">{t.contact.message}</label><textarea required id="hcd-message" name="message" rows={5} placeholder={t.contact.message + " *"} className="hcd-input" />
+      <label className="ct-ck"><input required type="checkbox" name="consent" /><span>{t.contact.consent}</span></label>
+      <button className="cyber-button w-full bg-cyan-500 text-black py-4 rounded-xl font-bold" type="submit">{t.contact.submit}</button>
+    </form></div></section>
     <footer className="py-10 border-t border-slate-800 text-center text-slate-400 relative z-10">© 2026 Horizon Cyber Defense</footer>
 
     {/* Chatbot intégré à la page : ne pas ajouter un second composant */}
