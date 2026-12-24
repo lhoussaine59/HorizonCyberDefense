@@ -567,7 +567,7 @@ export default function Home() {
         <nav aria-label={t.nav.navLabel} className={`hcd-nav-links ${menuOpen ? "hcd-nav-open" : ""}`}>
           <a href="#expertises" onClick={() => setMenuOpen(false)}>{t.nav.exp}</a>
           <a href="/services" onClick={() => setMenuOpen(false)}>{t.nav.services}</a>
-          <a href="/ateliers-enfants" onClick={() => setMenuOpen(false)}>{t.nav.workshops}</a>
+          <a href="/ateliers-jeunes" onClick={() => setMenuOpen(false)}>{t.nav.workshops}</a>
           <a href="/blog" onClick={() => setMenuOpen(false)}>{t.nav.blog}</a>
           <a href="#pourquoi-nous" onClick={() => setMenuOpen(false)}>{t.nav.why}</a>
           <a href="#portfolio" onClick={() => setMenuOpen(false)}>{t.nav.portfolio}</a>

@@ -1,0 +1,133 @@
+"use client";
+
+import { useEffect } from "react";
+import { SiteShell, usePrefs, type Lang } from "../_site/chrome";
+
+const CSS = `
+.aj-trio{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);margin:6px 0 10px}
+.aj-trio div{padding:26px 18px;text-align:center;border-right:1px solid var(--line)}
+.aj-trio div:last-child{border-right:0}
+.aj-trio strong{display:block;font:800 1.25rem Georgia,serif;letter-spacing:.14em;color:var(--acc)}
+.aj-trio span{display:block;margin-top:6px;font-size:.84rem;color:var(--mut)}
+.aj-btns{display:flex;gap:12px;flex-wrap:wrap}
+.aj-two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.aj-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.aj-table th,.aj-table td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line)}
+.aj-table th{color:var(--mut);font-weight:600;width:38%}
+.aj-small{font-size:.78rem;color:var(--mut);margin:10px 0 0}
+.aj-age{font-weight:800;color:var(--acc);font-size:1.05rem;margin:0 0 4px}
+@media(max-width:760px){.aj-trio{grid-template-columns:1fr}.aj-trio div{border-right:0;border-bottom:1px solid var(--line)}.aj-trio div:last-child{border-bottom:0}.aj-two{grid-template-columns:1fr}}
+`;
+
+type Item = { icon: string; title: string; text: string };
+const T: Record<Lang, { title: string; kicker: string; h1a: string; h1b: string; lead: string; lead2: string; discover: string; book: string; trio: [string, string][]; wsTitle: string; ws: Item[]; pedaTitle: string; ages: [string, string][]; peda: string; trainerTitle: string; trainer: string; infoTitle: string; info: [string, string][]; note: string; ctaTitle: string; ctaText: string }> = {
+  FR: {
+    title: "Ateliers cybersécurité pour les jeunes | Horizon Cyber Defense",
+    kicker: "ATELIERS JEUNES", h1a: "Apprendre la cybersécurité ", h1b: "dès le plus jeune âge.",
+    lead: "Comprendre le numérique, reconnaître les dangers et adopter les bons réflexes.",
+    lead2: "Des ateliers interactifs et accessibles pour accompagner les enfants de 9 à 15 ans vers une utilisation plus sûre et responsable d'Internet.",
+    discover: "Découvrir le programme", book: "Réserver une place",
+    trio: [["DÉCOUVRIR", "le numérique et ses usages"], ["COMPRENDRE", "les risques et les pièges"], ["SE PROTÉGER", "avec de bons réflexes"]],
+    wsTitle: "Les ateliers",
+    ws: [
+      { icon: "🛡️", title: "Sécurité sur Internet", text: "Apprendre à reconnaître les sites suspects, les arnaques et les tentatives de phishing." },
+      { icon: "🔐", title: "Mots de passe et comptes", text: "Découvrir comment protéger ses comptes et ses informations personnelles." },
+      { icon: "📱", title: "Smartphones et réseaux sociaux", text: "Comprendre les risques liés aux applications, aux publications et au partage de données." },
+      { icon: "🎮", title: "Jeux vidéo et sécurité", text: "Identifier les arnaques dans les jeux en ligne et adopter les bons comportements." },
+      { icon: "🤖", title: "Intelligence artificielle", text: "Découvrir l'IA, comprendre ses possibilités et apprendre à vérifier les informations." },
+      { icon: "🚨", title: "Réagir face aux cybermenaces", text: "Savoir quoi faire en cas de piratage, de message suspect ou de cyberharcèlement." },
+    ],
+    pedaTitle: "Une pédagogie adaptée à chaque âge",
+    ages: [["9 à 11 ans", "Découverte, jeux pédagogiques et sensibilisation."], ["12 à 15 ans", "Mises en situation, exercices pratiques et compréhension des cybermenaces."]],
+    peda: "Une approche pédagogique fondée sur l'expérience technique, des exemples concrets et des exercices adaptés aux jeunes.",
+    trainerTitle: "Votre intervenant",
+    trainer: "Technicien systèmes et réseaux spécialisé en cybersécurité, et formateur. Les ateliers s'appuient sur des situations réelles, expliquées avec des mots simples.",
+    infoTitle: "Informations pratiques",
+    info: [["Public", "9 à 15 ans"], ["Durée", "1 h 30"], ["Participants", "4 à 8 enfants"], ["Modalité", "Visioconférence"], ["Tarif", "25 € par enfant"], ["Programme", "Ateliers interactifs et quiz"]],
+    note: "Les modalités et le tarif sont donnés à titre indicatif.",
+    ctaTitle: "Une place pour votre enfant ?", ctaText: "Écrivez-nous : nous vous indiquons les prochaines séances disponibles.",
+  },
+  EN: {
+    title: "Cybersecurity workshops for young people | Horizon Cyber Defense",
+    kicker: "YOUTH WORKSHOPS", h1a: "Learn cybersecurity ", h1b: "from an early age.",
+    lead: "Understand the digital world, recognise dangers and adopt good habits.",
+    lead2: "Interactive, accessible workshops to help children aged 9 to 15 use the Internet more safely and responsibly.",
+    discover: "Discover the programme", book: "Book a seat",
+    trio: [["DISCOVER", "the digital world and its uses"], ["UNDERSTAND", "the risks and the traps"], ["PROTECT YOURSELF", "with good habits"]],
+    wsTitle: "The workshops",
+    ws: [
+      { icon: "🛡️", title: "Internet safety", text: "Learn to recognise suspicious websites, scams and phishing attempts." },
+      { icon: "🔐", title: "Passwords and accounts", text: "Discover how to protect your accounts and personal information." },
+      { icon: "📱", title: "Smartphones and social media", text: "Understand the risks of apps, posts and data sharing." },
+      { icon: "🎮", title: "Video games and security", text: "Spot scams in online games and adopt good behaviour." },
+      { icon: "🤖", title: "Artificial intelligence", text: "Discover AI, understand what it can do and learn to check information." },
+      { icon: "🚨", title: "Reacting to cyber threats", text: "Know what to do after a hack, a suspicious message or cyberbullying." },
+    ],
+    pedaTitle: "Teaching adapted to each age",
+    ages: [["Ages 9 to 11", "Discovery, educational games and awareness."], ["Ages 12 to 15", "Role-play, practical exercises and understanding cyber threats."]],
+    peda: "A teaching approach based on technical experience, concrete examples and exercises suited to young people.",
+    trainerTitle: "Your instructor",
+    trainer: "Systems and network technician specialised in cybersecurity, and trainer. The workshops rely on real situations, explained in simple words.",
+    infoTitle: "Practical information",
+    info: [["Audience", "Ages 9 to 15"], ["Duration", "1 h 30"], ["Participants", "4 to 8 children"], ["Format", "Video call"], ["Price", "€25 per child"], ["Programme", "Interactive workshops and quiz"]],
+    note: "Format and price are given as a guide.",
+    ctaTitle: "A seat for your child?", ctaText: "Write to us: we will tell you about the next available sessions.",
+  },
+};
+
+export default function AteliersJeunesPage() {
+  const { lang, theme, setLang, toggleTheme } = usePrefs();
+  const t = T[lang];
+  useEffect(() => { document.title = t.title; }, [t.title]);
+  return (
+    <SiteShell active="ateliers" lang={lang} theme={theme} onLang={setLang} onTheme={toggleTheme}>
+      <style dangerouslySetInnerHTML={{ __html: CSS }} />
+      <main>
+        <section className="st-hero">
+          <p className="st-kick">HORIZON CYBER DEFENSE · {t.kicker}</p>
+          <h1>{t.h1a}<em>{t.h1b}</em></h1>
+          <p className="st-lead" style={{ marginBottom: 8, color: "var(--fg)", fontWeight: 600 }}>{t.lead}</p>
+          <p className="st-lead">{t.lead2}</p>
+          <div className="aj-btns">
+            <a className="st-btn" href="/#contact">{t.book}</a>
+            <a className="st-btn o" href="#programme">{t.discover}</a>
+          </div>
+        </section>
+        <div className="aj-trio" aria-label="DÉCOUVRIR · COMPRENDRE · SE PROTÉGER">
+          {t.trio.map(([a, b]) => <div key={a}><strong>{a}</strong><span>{b}</span></div>)}
+        </div>
+        <section className="st-sec" id="programme" aria-labelledby="aj-ws">
+          <h2 id="aj-ws">{t.wsTitle}</h2>
+          <div className="st-grid">
+            {t.ws.map((w) => (
+              <article className="st-card" key={w.title}>
+                <div className="st-ic" aria-hidden="true">{w.icon}</div>
+                <h3>{w.title}</h3>
+                <p style={{ margin: 0, color: "var(--mut)", fontSize: ".9rem" }}>{w.text}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+        <section className="st-sec aj-two">
+          <div className="st-card">
+            <h2 style={{ fontSize: "1.15rem" }}>{t.pedaTitle}</h2>
+            {t.ages.map(([a, b]) => <div key={a} style={{ marginBottom: 12 }}><p className="aj-age">{a}</p><p style={{ margin: 0, color: "var(--mut)", fontSize: ".9rem" }}>{b}</p></div>)}
+            <p style={{ margin: "14px 0 0", fontSize: ".9rem" }}>{t.peda}</p>
+          </div>
+          <div className="st-card">
+            <h2 style={{ fontSize: "1.15rem" }}>{t.trainerTitle}</h2>
+            <p style={{ margin: 0, color: "var(--mut)", fontSize: ".92rem" }}>{t.trainer}</p>
+            <h2 style={{ fontSize: "1.15rem", marginTop: 22 }}>{t.infoTitle}</h2>
+            <table className="aj-table"><tbody>{t.info.map(([k, v]) => <tr key={k}><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody></table>
+            <p className="aj-small">{t.note}</p>
+          </div>
+        </section>
+        <section className="st-cta">
+          <h2>{t.ctaTitle}</h2>
+          <p>{t.ctaText}</p>
+          <a className="st-btn" href="/#contact">{t.book}</a>
+        </section>
+      </main>
+    </SiteShell>
+  );
+}

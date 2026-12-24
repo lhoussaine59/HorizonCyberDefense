@@ -95,7 +95,7 @@ export function SiteShell({ active, lang, theme, onLang, onTheme, children }: Pr
           <nav className="st-nav" aria-label={n.aria}>
             {link("", "/", n.home)}
             {link("services", "/services", n.services)}
-            {link("ateliers", "/ateliers-enfants", n.ateliers)}
+            {link("ateliers", "/ateliers-jeunes", n.ateliers)}
             {link("blog", "/blog", n.blog)}
             {link("", "/#contact", n.contact)}
           </nav>
