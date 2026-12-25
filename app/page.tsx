@@ -9,7 +9,7 @@ const MAX_QUESTIONS = 10;
 
 const FR = {
   nav: { exp: "Expertises", services: "Services", workshops: "Ateliers", blog: "Blog", why: "Pourquoi nous", portfolio: "Portfolio", contact: "Contact", audit: "Diagnostic", toLight: "☼ Mode clair", toDark: "☾ Mode sombre", toLightLabel: "Activer le mode clair", toDarkLabel: "Activer le mode sombre", menuOpen: "Ouvrir le menu", menuClose: "Fermer le menu", navLabel: "Navigation principale", langLabel: "Langue de la navigation" },
-  hero: { kicker: "Votre partenaire en cybersécurité", l1: "Sécurisez votre activité.", l2: "Anticipez les cybermenaces.", text: "De l’audit à la surveillance continue, nous protégeons vos infrastructures et accompagnons votre transformation numérique.", cta1: "Diagnostic", cta2: "Nos Services" },
+  hero: { kicker: "Votre partenaire en cybersécurité", l1: "Sécurisez votre activité.", l2: "Anticipez les cybermenaces.", text: "De l’audit à la surveillance continue, nous protégeons vos infrastructures et accompagnons votre transformation numérique.", cta1: "Demander un diagnostic", cta2: "Voir les services", role: "Expert cybersécurité · Cloud & Data · Formateur", sub: "Un interlocuteur unique pour les PME et les collectivités.", trust: ["Diagnostic clair, sans jargon", "Audit, protection et formation", "PME et collectivités", "Ateliers jeunes de 9 à 15 ans"], soon: "à venir", cardTitle: "Expert en cybersécurité, Cloud & Data", tags: ["Cybersécurité", "Cloud", "Data", "Formation"], stats: [["9", "expertises"], ["3", "étapes de méthode"], ["9–15", "ans : ateliers jeunes"]], call: "Appeler", write: "Écrire", yt: "Chaîne YouTube", srcBadge: "SOURCE ANSSI", srcTitle: "Panorama de la cybermenace 2025 :", srcItems: ["1 366 incidents traités", "196 incidents de vol de données (130 en 2024)", "3 586 événements de sécurité traités"] },
   exp: { band: ["🛡️ Votre sécurité, |notre priorité.", "Anticipez les menaces, |protégez votre avenir.", "Des infrastructures sécurisées, |une activité protégée.", "Du réseau au cloud, |maîtrisez votre sécurité.", "La cybersécurité au service |de votre croissance.", "Protégez vos données, |préservez votre activité.", "Identifiez les risques, |gardez une longueur d'avance.", "Votre entreprise mérite |une protection adaptée."], bandLabel: "Nos engagements en cybersécurité" },
   services: [
     { n: "01", title: "Protection & Sécurisation", lead: "Protégez votre entreprise et assurez la continuité de votre activité.", points: ["Sécurisez vos réseaux, serveurs et environnements cloud.", "Renforcez la protection de vos accès et données sensibles.", "Déployez des solutions de sécurité adaptées à vos besoins.", "Gardez le contrôle de votre infrastructure informatique."], icon: "◎" },
@@ -63,7 +63,7 @@ type Dict = typeof FR;
 
 const EN: Dict = {
   nav: { exp: "Expertise", services: "Services", workshops: "Workshops", blog: "Blog", why: "Why us", portfolio: "Portfolio", contact: "Contact", audit: "Diagnosis", toLight: "☼ Light mode", toDark: "☾ Dark mode", toLightLabel: "Switch to light mode", toDarkLabel: "Switch to dark mode", menuOpen: "Open menu", menuClose: "Close menu", navLabel: "Main navigation", langLabel: "Navigation language" },
-  hero: { kicker: "Your cybersecurity partner", l1: "Secure your business.", l2: "Anticipate cyber threats.", text: "From auditing to continuous monitoring, we protect your infrastructure and support your digital transformation.", cta1: "Diagnosis", cta2: "Our Services" },
+  hero: { kicker: "Your cybersecurity partner", l1: "Secure your business.", l2: "Anticipate cyber threats.", text: "From auditing to continuous monitoring, we protect your infrastructure and support your digital transformation.", cta1: "Request a diagnosis", cta2: "See the services", role: "Cybersecurity · Cloud & Data expert · Trainer", sub: "A single point of contact for small businesses and local authorities.", trust: ["Clear diagnosis, no jargon", "Audit, protection and training", "Small businesses and local authorities", "Youth workshops for ages 9 to 15"], soon: "coming soon", cardTitle: "Cybersecurity, Cloud & Data expert", tags: ["Cybersecurity", "Cloud", "Data", "Training"], stats: [["9", "areas of expertise"], ["3", "method steps"], ["9–15", "years old: youth workshops"]], call: "Call", write: "Write", yt: "YouTube channel", srcBadge: "ANSSI SOURCE", srcTitle: "2025 Cyber Threat Overview:", srcItems: ["1,366 incidents handled", "196 data-theft incidents (130 in 2024)", "3,586 security events handled"] },
   exp: { band: ["🛡️ Your security, |our priority.", "Anticipate threats, |protect your future.", "Secure infrastructures, |a protected business.", "From network to cloud, |master your security.", "Cybersecurity serving |your growth.", "Protect your data, |preserve your business.", "Identify risks, |stay one step ahead.", "Your business deserves |tailored protection."], bandLabel: "Our cybersecurity commitments" },
   services: [
     { n: "01", title: "Protection & Security Hardening", lead: "Protect your business and ensure the continuity of your operations.", points: ["Secure your networks, servers and cloud environments.", "Strengthen the protection of your access and sensitive data.", "Deploy security solutions tailored to your needs.", "Stay in control of your IT infrastructure."], icon: "◎" },
@@ -198,6 +198,37 @@ const METHOD_CSS = `
 // Coordonnées affichées dans la section Contact : renseignez-les, une carte vide n'est pas affichée.
 const CONTACT_PHONE: string = "";
 const CONTACT_EMAIL: string = "";
+
+const HERO_CSS = `
+.hp-k{font-size:12px;letter-spacing:.2em;color:#2fd4ff;font-weight:700;margin:0}
+.hp-h1 em{font-style:normal;color:#2fd4ff}
+.hp-tr{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;max-width:540px;margin-top:28px;padding:0;list-style:none}
+.hp-tr li{font-size:14px;color:#cfe3f5;padding-left:26px;position:relative}
+.hp-tr li:before{content:"✓";position:absolute;left:0;top:1px;width:18px;height:18px;border-radius:50%;background:#12c98a;color:#fff;font-size:11px;font-weight:700;text-align:center;line-height:18px}
+.hp-soon{font-style:normal;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#ffd27a;border:1px solid #b58a3a;border-radius:5px;padding:1px 6px;margin-left:6px;white-space:nowrap;font-weight:600}
+.hp-card{background:linear-gradient(160deg,rgba(20,37,72,.9),rgba(10,24,50,.9));border:1px solid rgba(80,160,255,.35);border-radius:22px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.45);width:100%;max-width:520px}
+.hp-top{display:flex;gap:18px;align-items:center}
+.hp-av{width:150px;height:150px;border-radius:18px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#16407a,#050c1c);flex:none;position:relative}
+.hp-av img{position:absolute;left:50%;top:-4px;transform:translateX(-50%);height:190px;width:auto;max-width:none}
+.hp-nm{font-size:22px;font-weight:800;margin:0}.hp-ti{font-size:14px;color:#2fd4ff;margin:4px 0 10px;font-weight:600}
+.hp-ch{display:flex;gap:6px;flex-wrap:wrap}.hp-ch span{border:1px solid #27406a;background:rgba(47,212,255,.08);color:#bfe8ff;border-radius:999px;padding:5px 11px;font-size:12px}
+.hp-st{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.hp-st div{border:1px solid #27406a;border-radius:12px;padding:12px 8px;text-align:center;background:rgba(5,12,28,.4)}
+.hp-st b{display:block;font-size:26px;color:#2fd4ff}.hp-st span{font-size:11.5px;color:#9fb6cc}
+.hp-ac{display:flex;gap:10px;margin-top:16px}
+.hp-ac a,.hp-ac span.hp-dis{flex:1;text-align:center;border:1px solid #2fd4ff;color:#2fd4ff;border-radius:10px;padding:10px 6px;font-size:13px;font-weight:600;text-decoration:none}
+.hp-ac span.hp-dis{border-style:dashed;opacity:.75;color:#bfe8ff}
+.hp-src{position:absolute;left:0;right:0;bottom:0;background:rgba(5,12,28,.92);border-top:1px solid rgba(80,160,255,.3)}
+.hp-src>div{max-width:80rem;margin:0 auto;padding:12px 24px;display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center;font-size:13px;color:#cfe3f5}
+.hp-src b{color:#04142a;background:#2fd4ff;border-radius:5px;padding:3px 8px;font-size:11px;letter-spacing:.08em}.hp-src i{color:#2fd4ff;font-style:normal}
+[data-theme="light"] .hp-card{background:#fff;border-color:#cfe0ee;box-shadow:0 12px 40px rgba(16,48,79,.15)}
+[data-theme="light"] .hp-tr li,[data-theme="light"] .hp-src>div{color:#10304f}
+[data-theme="light"] .hp-src{background:rgba(255,255,255,.95)}
+[data-theme="light"] .hp-st div,[data-theme="light"] .hp-ch span{background:#eef5fb;border-color:#cfe0ee;color:#10304f}
+[data-theme="light"] .hp-st span{color:#4a6178}
+@media (max-width:1023px){.hp-src{position:static}}
+@media (max-width:560px){.hp-tr{grid-template-columns:1fr}.hp-top{flex-direction:column;align-items:flex-start}}
+`;
 
 const CT_CSS = `
 .ct-card{display:flex;gap:14px;align-items:center;padding:16px 18px;border:1px solid rgba(80,160,255,.25);border-radius:14px;background:rgba(14,32,66,.55);margin-top:12px;text-decoration:none;color:inherit}
@@ -592,7 +623,7 @@ export default function Home() {
         <nav aria-label={t.nav.navLabel} className={`hcd-nav-links ${menuOpen ? "hcd-nav-open" : ""}`}>
           <a href="#expertises" onClick={() => setMenuOpen(false)}>{t.nav.exp}</a>
           <a href="/services" onClick={() => setMenuOpen(false)}>{t.nav.services}</a>
-          <a href="/ateliers-jeunes" onClick={() => setMenuOpen(false)}>{t.nav.workshops}</a>
+          <a href="/ateliers-jeunes" onClick={() => setMenuOpen(false)}>{t.nav.workshops} <em className="hp-soon">{t.hero.soon}</em></a>
           <a href="/blog" onClick={() => setMenuOpen(false)}>{t.nav.blog}</a>
           <a href="#pourquoi-nous" onClick={() => setMenuOpen(false)}>{t.nav.why}</a>
           <a href="#portfolio" onClick={() => setMenuOpen(false)}>{t.nav.portfolio}</a>
@@ -608,7 +639,12 @@ export default function Home() {
     <div className="hcd-cyber-background" aria-hidden="true"><div className="hcd-grid" /><div className="hcd-glow hcd-glow-1" /><div className="hcd-glow hcd-glow-2" /><div className="hcd-glow hcd-glow-3" /><div className="hcd-beam hcd-beam-1" /><div className="hcd-beam hcd-beam-2" /><div className="hcd-particles" /><div className="hcd-scanline" /><div className="hcd-neural-network"><div className="neural-layer neural-layer-1" /><div className="neural-layer neural-layer-2" /><div className="neural-layer neural-layer-3" /><div className="neural-energy" /></div></div>
 
     {/* Accueil */}
-    <section id="accueil" className="min-h-screen flex items-center relative z-10"><div className="max-w-7xl mx-auto w-full px-6 py-24 grid lg:grid-cols-2 gap-12 items-center"><div><p className="section-kicker">{t.hero.kicker}</p><h1 id="hero-title" className="text-5xl md:text-7xl lg:text-8xl font-bold mt-6">Horizon<br />Cyber Defense</h1><p className="text-xl mt-6 text-slate-300">{t.hero.l1}<br />{t.hero.l2}</p><p className="text-slate-400 mt-6 max-w-xl">{t.hero.text}</p><div className="flex gap-4 mt-10 flex-wrap"><a href="#contact" className="cyber-button bg-cyan-500 text-black px-6 py-3 rounded-lg font-bold">{t.hero.cta1}</a><a href="#expertises" className="cyber-button border border-cyan-500 px-6 py-3 rounded-lg">{t.hero.cta2}</a></div></div><div className="flex items-center justify-center"><div className="relative float-animation hero-radar"><div className="radar-ring" /><div className="radar-sweep" /><div className="absolute inset-0 flex flex-col items-center justify-center"><Shield /><span className="logo-caption">HORIZON CYBER DEFENSE</span></div></div></div></div></section>
+    <section id="accueil" className="min-h-screen flex items-center relative z-10"><style dangerouslySetInnerHTML={{ __html: HERO_CSS }} /><div className="max-w-7xl mx-auto w-full px-6 pt-24 pb-32 grid lg:grid-cols-2 gap-12 items-center"><div><p className="hp-k">{t.hero.role}</p><h1 id="hero-title" className="hp-h1 text-4xl md:text-6xl lg:text-7xl font-bold mt-6">{t.hero.l1}<br /><em>{t.hero.l2}</em></h1><p className="text-xl mt-6 text-slate-300">{t.hero.sub}</p><p className="text-slate-400 mt-4 max-w-xl">{t.hero.text}</p><div className="flex gap-4 mt-8 flex-wrap"><a href="#contact" className="cyber-button bg-cyan-500 text-black px-6 py-3 rounded-lg font-bold">{t.hero.cta1}</a><a href="/services" className="cyber-button border border-cyan-500 px-6 py-3 rounded-lg">{t.hero.cta2}</a></div>
+      <ul className="hp-tr">{t.hero.trust.map((x, i) => <li key={x}>{x}{i === 3 && <em className="hp-soon">{t.hero.soon}</em>}</li>)}</ul></div>
+      <div className="flex items-center justify-center"><div className="hp-card"><div className="hp-top"><div className="hp-av"><img src={ROBOT_SRC} alt="" width={100} height={150} /></div><div><p className="hp-nm">Horizon Cyber Defense</p><p className="hp-ti">{t.hero.cardTitle}</p><div className="hp-ch">{t.hero.tags.map(x => <span key={x}>{x}</span>)}</div></div></div>
+        <div className="hp-st">{t.hero.stats.map(([a, b], i) => <div key={b}><b>{a}</b><span>{b}{i === 2 && <em className="hp-soon">{t.hero.soon}</em>}</span></div>)}</div>
+        <div className="hp-ac">{CONTACT_PHONE && <a href={`tel:${CONTACT_PHONE.replace(/\s/g, "")}`}>☎ {t.hero.call}</a>}<a href="#contact">✉ {t.hero.write}</a><span className="hp-dis" aria-disabled="true">▶ {t.hero.yt} <em className="hp-soon">{t.hero.soon}</em></span></div></div></div></div>
+      <div className="hp-src"><div><b>{t.hero.srcBadge}</b><span>{t.hero.srcTitle}</span>{t.hero.srcItems.map(x => <span key={x}>{x}</span>)}</div></div></section>
 
     {/* Expertises */}
     <section id="expertises" className="max-w-7xl mx-auto pt-16 pb-24 px-6 relative z-10"><style dangerouslySetInnerHTML={{ __html: EXP_CSS }} /><div className="exp-band" role="region" aria-label={t.exp.bandLabel}><div className="exp-track" aria-hidden="true">{[0, 1].map((k) => <div className="exp-group" key={k}>{t.exp.band.map((x) => { const [a, b] = x.split("|"); return <span className="exp-item" key={k + x}>{a}<b>{b}</b><i>◆</i></span>; })}</div>)}</div></div><div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">{t.services.map((s) => <article className="expertise-card" key={s.n}><span className="card-number">{s.n}</span><div className="expertise-icon" aria-hidden="true">{s.icon}</div><h3>{s.title}</h3><p className="exp-lead">{s.lead}</p><ul className="exp-list">{s.points.map((pt) => <li key={pt}>{pt}</li>)}</ul></article>)}</div></section>
