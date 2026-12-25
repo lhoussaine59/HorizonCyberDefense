@@ -241,6 +241,23 @@ const HERO_CSS = `
 `;
 
 const FOOT_CSS = `
+/* Puces animées (carte d'accueil + en-tête) */
+.hp-ch a,.hd-chips a{position:relative;overflow:hidden;display:inline-block;text-decoration:none;animation:chipFloat 4.4s ease-in-out infinite;transition:transform .25s ease,box-shadow .25s ease,background .25s ease,color .25s ease,border-color .25s ease}
+.hp-ch a{border:1px solid #27406a;background:rgba(47,212,255,.08);color:#bfe8ff;border-radius:999px;padding:5px 11px;font-size:12px;box-shadow:0 0 10px rgba(47,212,255,.16)}
+.hp-ch a:nth-child(2),.hd-chips a:nth-child(2){animation-delay:.5s}.hp-ch a:nth-child(3),.hd-chips a:nth-child(3){animation-delay:1s}.hp-ch a:nth-child(4),.hd-chips a:nth-child(4){animation-delay:1.5s}
+.hp-ch a::after,.hd-chips a::after{content:"";position:absolute;top:0;left:-60%;width:36px;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-18deg);animation:chipShine 5.5s ease-in-out infinite}
+.hp-ch a:nth-child(2)::after,.hd-chips a:nth-child(2)::after{animation-delay:.35s}.hp-ch a:nth-child(3)::after,.hd-chips a:nth-child(3)::after{animation-delay:.7s}.hp-ch a:nth-child(4)::after,.hd-chips a:nth-child(4)::after{animation-delay:1.05s}
+.hp-ch a:hover,.hp-ch a:focus-visible,.hd-chips a:hover,.hd-chips a:focus-visible{animation-play-state:paused;transform:translateY(-4px);background:linear-gradient(90deg,#2fd4ff,#3b82f6);color:#04142a;border-color:#2fd4ff;font-weight:700;box-shadow:0 8px 22px rgba(47,212,255,.5);outline:none}
+[data-theme="light"] .hp-ch a{background:#eef5fb;border-color:#cfe0ee;color:#10304f;box-shadow:0 0 8px rgba(10,127,176,.15)}
+[data-theme="light"] .hp-ch a:hover,[data-theme="light"] .hp-ch a:focus-visible,[data-theme="light"] .hd-chips a:hover,[data-theme="light"] .hd-chips a:focus-visible{background:linear-gradient(90deg,#0a7fb0,#2563eb);color:#fff;border-color:#0a7fb0}
+@keyframes chipFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes chipShine{0%,70%{left:-60%}100%{left:130%}}
+/* Liens du pied de page */
+.ft-nav a{position:relative;border-bottom:0!important;transition:transform .2s ease,color .2s ease,text-shadow .2s ease}
+.ft-nav a::before{content:"";position:absolute;left:0;bottom:-3px;height:2px;width:100%;background:linear-gradient(90deg,#2fd4ff,#5eead4);box-shadow:0 0 8px #2fd4ff;transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+.ft-nav a:hover,.ft-nav a:focus-visible{transform:translateY(-2px);text-shadow:0 0 12px rgba(94,234,212,.6);outline:none}
+.ft-nav a:hover::before,.ft-nav a:focus-visible::before{transform:scaleX(1)}
+@media (prefers-reduced-motion:reduce){.hp-ch a,.hd-chips a,.hp-ch a::after,.hd-chips a::after{animation:none!important}.hp-ch a:hover,.hd-chips a:hover,.ft-nav a:hover{transform:none}.ft-nav a::before{transition:none}}
 .hd-chips{display:flex;gap:10px;margin:0 auto;padding:0 16px}
 .hd-chips a{padding:7px 16px;border-radius:999px;background:rgba(16,35,63,.85);border:1px solid rgba(56,189,248,.28);font-size:.82rem;color:#e2e8f0;white-space:nowrap;text-decoration:none}
 .hd-chips a:hover,.hd-chips a:focus-visible{border-color:#5eead4;color:#5eead4}
@@ -736,7 +753,7 @@ export default function Home() {
     {/* Accueil */}
     <section id="accueil" className="min-h-screen flex items-center relative z-10"><style dangerouslySetInnerHTML={{ __html: HERO_CSS }} /><div className="max-w-7xl mx-auto w-full px-6 pt-24 pb-32 grid lg:grid-cols-2 gap-12 items-center"><div><p className="hp-k">{t.hero.role}</p><h1 id="hero-title" className="hp-h1 text-4xl md:text-6xl lg:text-7xl font-bold mt-6">{t.hero.l1}<br /><em>{t.hero.l2}</em></h1><p className="text-xl mt-6 text-slate-300">{t.hero.sub}</p><p className="text-slate-400 mt-4 max-w-xl">{t.hero.text}</p><div className="flex gap-4 mt-8 flex-wrap"><a href="#contact" className="cyber-button bg-cyan-500 text-black px-6 py-3 rounded-lg font-bold">{t.hero.cta1}</a><a href="/services" className="cyber-button border border-cyan-500 px-6 py-3 rounded-lg">{t.hero.cta2}</a></div>
       <ul className="hp-tr">{t.hero.trust.map((x, i) => <li key={x}>{x}{i === 3 && <em className="hp-soon">{t.hero.soon}</em>}</li>)}</ul></div>
-      <div className="flex items-center justify-center"><div className="hp-card"><div className="hp-top"><div className="hp-av"><img src={ROBOT_SRC} alt="" width={100} height={150} /></div><div><p className="hp-nm">Horizon Cyber Defense</p><p className="hp-ti">{t.hero.cardTitle}</p><div className="hp-ch">{t.hero.tags.map(x => <span key={x}>{x}</span>)}</div></div></div>
+      <div className="flex items-center justify-center"><div className="hp-card"><div className="hp-top"><div className="hp-av"><img src={ROBOT_SRC} alt="" width={100} height={150} /></div><div><p className="hp-nm">Horizon Cyber Defense</p><p className="hp-ti">{t.hero.cardTitle}</p><div className="hp-ch">{t.hero.tags.map((x, i) => <a key={x} href={["/cybersecurite", "/cloud", "/data", "/formation"][i]}>{x}</a>)}</div></div></div>
         <div className="hp-st">{t.hero.stats.map(([a, b], i) => <div key={b}><b>{a}</b><span>{b}{i === 2 && <em className="hp-soon">{t.hero.soon}</em>}</span></div>)}</div>
         <div className="hp-ac">{CONTACT_PHONE && <a href={`tel:${CONTACT_PHONE.replace(/\s/g, "")}`}>☎ {t.hero.call}</a>}<a href="#contact">✉ {t.hero.write}</a><span className="hp-dis" aria-disabled="true">▶ {t.hero.yt} <em className="hp-soon">{t.hero.soon}</em></span></div></div></div></div>
       <div className="hp-src"><div><b>{t.hero.srcBadge}</b><span>{t.hero.srcTitle}</span>{t.hero.srcItems.map(x => <span key={x}>{x}</span>)}</div></div></section>
