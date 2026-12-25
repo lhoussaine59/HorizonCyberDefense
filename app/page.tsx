@@ -22,12 +22,17 @@ const FR = {
     { n: "08", title: "Protection & Performance", lead: "Un réseau sécurisé, c’est une entreprise mieux protégée.", points: ["Protégez vos connexions et vos données contre les cybermenaces.", "Sécurisez les accès à distance et les échanges professionnels.", "Réduisez les risques d’intrusion et les interruptions d’activité.", "Travaillez sereinement grâce à une infrastructure réseau maîtrisée."], icon: "⌘" },
     { n: "09", title: "Formation & Prévention", lead: "Des collaborateurs sensibilisés, une entreprise mieux protégée.", points: ["Transformez vos équipes en véritables acteurs de votre sécurité.", "Apprenez à reconnaître les emails frauduleux et les cybermenaces.", "Adoptez les bons réflexes pour éviter les erreurs humaines.", "Protégez votre activité grâce à une prévention simple et efficace."], icon: "✧" },
   ],
-  why: { kicker: "02 / POURQUOI NOUS CHOISIR", h2a: "Votre sécurité,", h2b: "notre priorité.", intro: "Une approche humaine et technique pour transformer la complexité cyber en décisions claires.", s1: "VISIBILITÉ", s2: "SURVEILLANCE", s3: "APPROCHE", s3v: "PROACTIVE",
+  why: { kicker: "02 / POURQUOI NOUS CHOISIR", h2a: "Votre sécurité,", h2b: "notre priorité.", introA: "Une approche ", introB: "humaine et technique", introC: " pour transformer la complexité cyber en décisions claires. Cybersécurité, Cloud & Data réunis, pour avancer sereinement.", s1: "VISIBILITÉ", s2: "SURVEILLANCE", s3: "APPROCHE", s3v: "PROACTIVE",
+    panel: "SUPERVISION", panelB: "RÉSEAU", demo: "Données de démonstration",
+    kpis: [{ l: "CPU moyen", v: "43 %", w: 43, c: "#3fe0ff" }, { l: "RAM moyenne", v: "55 %", w: 55, c: "#3fe0ff" }, { l: "Disponibilité 24 h", v: "99,2 %", w: 99.2, c: "#35d68a" }, { l: "Alertes actives", v: "2", w: 100, c: "linear-gradient(90deg,#ffa62b 50%,#ff5468 50%)" }],
+    cols: ["Hôte", "Rôle", "CPU", "RAM", "Statut"],
+    hosts: [{ n: "srv-web-01", r: "Serveur web", cpu: "32 %", ram: "48 %", s: "OK" }, { n: "srv-db-01", r: "Base de données", cpu: "78 %", ram: "86 %", s: "WARNING" }, { n: "srv-backup-01", r: "Sauvegarde", cpu: "96 %", ram: "92 %", s: "CRITICAL" }, { n: "fw-edge-01", r: "Pare-feu", cpu: "35 %", ram: "41 %", s: "OK" }, { n: "sw-core-01", r: "Commutateur", cpu: "18 %", ram: "37 %", s: "OK" }],
+    ctaT: "Prêt à passer à la vitesse supérieure ?", ctaS: "Un diagnostic pour savoir par où commencer.", ctaB: "Demander un diagnostic",
     features: [
-      { title: "Cloud, Kubernetes & Virtualisation", desc: "Des compétences en cloud hybride, conteneurisation, Kubernetes et virtualisation pour concevoir, administrer et sécuriser des infrastructures modernes." },
-      { title: "Détection & Réponse aux Incidents", desc: "Une expertise en SOC, SIEM et analyse réseau pour identifier les anomalies, détecter les intrusions et améliorer la réponse aux incidents." },
-      { title: "Protection & Récupération des Données", desc: "Des compétences en sauvegarde, récupération de fichiers, restauration de systèmes et sécurisation des supports de stockage." },
-      { title: "Expertise & Solutions Informatiques", desc: "Un accompagnement personnalisé en systèmes, réseaux, cloud et cybersécurité pour répondre aux défis techniques et sécuritaires des organisations." },
+      { title: "Cloud, Kubernetes & Virtualisation", desc: "Des compétences en cloud hybride, conteneurisation, Kubernetes et virtualisation pour concevoir, administrer et sécuriser des infrastructures modernes.", tags: ["Cloud hybride", "Kubernetes", "Virtualisation"] },
+      { title: "Détection & Réponse aux Incidents", desc: "Une expertise en SOC, SIEM et analyse réseau pour identifier les anomalies, détecter les intrusions et améliorer la réponse aux incidents.", tags: ["SOC", "SIEM", "Analyse réseau"] },
+      { title: "Protection & Récupération des Données", desc: "Des compétences en sauvegarde, récupération de fichiers, restauration de systèmes et sécurisation des supports de stockage.", tags: ["Sauvegarde", "Récupération", "Restauration"] },
+      { title: "Expertise & Solutions Informatiques", desc: "Un accompagnement personnalisé en systèmes, réseaux, cloud et cybersécurité pour répondre aux défis techniques et sécuritaires des organisations.", tags: ["Systèmes", "Réseaux", "Cloud", "Cybersécurité"] },
     ] },
   portfolio: { kicker: "04 / PORTFOLIO", h2a: "Nos domaines d'", h2b: "intervention.", intro: "Un aperçu des technologies et environnements au cœur de nos missions.", domain: "DOMAINE / ",
     items: [
@@ -76,12 +81,17 @@ const EN: Dict = {
     { n: "08", title: "Protection & Performance", lead: "A secure network means a better protected business.", points: ["Protect your connections and data against cyber threats.", "Secure remote access and professional exchanges.", "Reduce the risks of intrusion and business interruptions.", "Work with peace of mind on a well-managed network infrastructure."], icon: "⌘" },
     { n: "09", title: "Training & Prevention", lead: "Aware employees, a better protected business.", points: ["Turn your teams into real contributors to your security.", "Learn to recognize fraudulent emails and cyber threats.", "Adopt the right reflexes to avoid human error.", "Protect your business with simple and effective prevention."], icon: "✧" },
   ],
-  why: { kicker: "02 / WHY CHOOSE US", h2a: "Your security,", h2b: "our priority.", intro: "A human and technical approach that turns cyber complexity into clear decisions.", s1: "VISIBILITY", s2: "MONITORING", s3: "APPROACH", s3v: "PROACTIVE",
+  why: { kicker: "02 / WHY CHOOSE US", h2a: "Your security,", h2b: "our priority.", introA: "A ", introB: "human and technical approach", introC: " that turns cyber complexity into clear decisions. Cybersecurity, Cloud & Data together, to move forward with confidence.", s1: "VISIBILITY", s2: "MONITORING", s3: "APPROACH", s3v: "PROACTIVE",
+    panel: "NETWORK", panelB: "MONITORING", demo: "Demo data",
+    kpis: [{ l: "Avg CPU", v: "43%", w: 43, c: "#3fe0ff" }, { l: "Avg RAM", v: "55%", w: 55, c: "#3fe0ff" }, { l: "24 h availability", v: "99.2%", w: 99.2, c: "#35d68a" }, { l: "Active alerts", v: "2", w: 100, c: "linear-gradient(90deg,#ffa62b 50%,#ff5468 50%)" }],
+    cols: ["Host", "Role", "CPU", "RAM", "Status"],
+    hosts: [{ n: "srv-web-01", r: "Web server", cpu: "32%", ram: "48%", s: "OK" }, { n: "srv-db-01", r: "Database", cpu: "78%", ram: "86%", s: "WARNING" }, { n: "srv-backup-01", r: "Backup", cpu: "96%", ram: "92%", s: "CRITICAL" }, { n: "fw-edge-01", r: "Firewall", cpu: "35%", ram: "41%", s: "OK" }, { n: "sw-core-01", r: "Switch", cpu: "18%", ram: "37%", s: "OK" }],
+    ctaT: "Ready to step up a gear?", ctaS: "A diagnosis to know where to start.", ctaB: "Request a diagnosis",
     features: [
-      { title: "Cloud, Kubernetes & Virtualization", desc: "Skills in hybrid cloud, containerization, Kubernetes and virtualization to design, manage and secure modern infrastructures." },
-      { title: "Incident Detection & Response", desc: "Expertise in SOC, SIEM and network analysis to identify anomalies, detect intrusions and improve incident response." },
-      { title: "Data Protection & Recovery", desc: "Skills in backup, file recovery, system restoration and securing storage media." },
-      { title: "IT Expertise & Solutions", desc: "Tailored support in systems, networks, cloud and cybersecurity to meet organizations' technical and security challenges." },
+      { title: "Cloud, Kubernetes & Virtualization", desc: "Skills in hybrid cloud, containerization, Kubernetes and virtualization to design, manage and secure modern infrastructures.", tags: ["Hybrid cloud", "Kubernetes", "Virtualization"] },
+      { title: "Incident Detection & Response", desc: "Expertise in SOC, SIEM and network analysis to identify anomalies, detect intrusions and improve incident response.", tags: ["SOC", "SIEM", "Network analysis"] },
+      { title: "Data Protection & Recovery", desc: "Skills in backup, file recovery, system restoration and securing storage media.", tags: ["Backup", "Recovery", "Restoration"] },
+      { title: "IT Expertise & Solutions", desc: "Tailored support in systems, networks, cloud and cybersecurity to meet organizations' technical and security challenges.", tags: ["Systems", "Networks", "Cloud", "Cybersecurity"] },
     ] },
   portfolio: { kicker: "04 / PORTFOLIO", h2a: "Our areas of ", h2b: "expertise.", intro: "An overview of the technologies and environments at the heart of our missions.", domain: "DOMAIN / ",
     items: [
@@ -228,6 +238,45 @@ const HERO_CSS = `
 [data-theme="light"] .hp-st span{color:#4a6178}
 @media (max-width:1023px){.hp-src{position:static}}
 @media (max-width:560px){.hp-tr{grid-template-columns:1fr}.hp-top{flex-direction:column;align-items:flex-start}}
+`;
+
+const WHY_CSS = `
+.wy-card{background:linear-gradient(160deg,rgba(14,32,66,.9),rgba(6,16,36,.95));border:1px solid rgba(47,212,255,.5);border-radius:20px;padding:22px;box-shadow:0 0 70px rgba(47,212,255,.14);color:#e8f4ff}
+.wy-ct{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;letter-spacing:.06em;font-size:15px}.wy-ct b{color:#2fd4ff;font-weight:800}.wy-ct small{font-size:11px;color:#8aa6c1;letter-spacing:.04em;font-weight:600}
+.wy-vis{position:relative;height:220px;margin:10px 0;border-radius:14px;overflow:hidden;background:radial-gradient(circle at 50% 50%,#12386e,#06101f)}
+.wy-vis svg.wy-orb{position:absolute;inset:0;width:100%;height:100%}
+.wy-vis .wy-sh{position:absolute;left:50%;top:50%;width:170px;height:170px;transform:translate(-50%,-50%);z-index:3}
+.wy-vis .wy-sh iframe{width:100%!important;height:100%!important;border:0;background:transparent}
+.wy-ring{transform-box:fill-box;transform-origin:center;animation:wySpin 50s linear infinite}
+@keyframes wySpin{to{transform:rotate(360deg)}}
+.wy-kp{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+.wy-kp div{background:rgba(10,31,66,.8);border-radius:10px;padding:8px 10px}
+.wy-kp small{display:block;font-size:11px;color:#9fb6cc}.wy-kp b{display:block;font:700 20px/28px Consolas,monospace}
+.wy-kp i{display:block;height:4px;border-radius:2px;background:#173a63;position:relative;overflow:hidden}.wy-kp i:after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w);background:var(--c)}
+.wy-tb{width:100%;border-collapse:collapse;font-size:12.5px;background:rgba(10,31,66,.8);border-radius:10px;overflow:hidden;margin-bottom:10px}
+.wy-tb th{font-weight:500;color:#9fb6cc;text-align:left;padding:7px 10px;border-bottom:1px solid #1d4a74}
+.wy-tb td{padding:6px 10px;border-bottom:1px solid #14355b;color:#c5dcef}.wy-tb tr:last-child td{border:0}
+.wy-tb td:first-child{font-family:Consolas,monospace;color:#e8f4ff}.wy-tb .r{text-align:right}
+.wy-tbw{overflow-x:auto}.wy-tbw .wy-tb{min-width:400px}
+.wy-st{display:inline-block;padding:0 8px;border-radius:4px;font-weight:700;font-size:11px;line-height:20px}
+.wy-st.ok{background:#35d68a;color:#03150d}.wy-st.wa{background:#ffa62b;color:#1d0f00}.wy-st.cr{background:#ff5468;color:#1c0005}
+.wy-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.wy-row div{border:1px solid #27406a;border-radius:12px;padding:10px 12px;background:rgba(5,12,28,.45)}
+.wy-row small{display:block;font-size:11px;color:#8aa6c1;letter-spacing:.08em}.wy-row b{font-size:17px;color:#2fd4ff}
+.wy-f{display:flex;gap:16px;padding:14px 16px;border:1px solid rgba(80,160,255,.22);border-radius:16px;background:rgba(14,32,66,.4)}
+.wy-f.first{border-color:rgba(47,212,255,.6);box-shadow:0 0 28px rgba(47,212,255,.15)}
+.wy-ic{width:50px;height:50px;border-radius:13px;border:1px solid #2fd4ff;color:#2fd4ff;display:flex;align-items:center;justify-content:center;flex:none;background:rgba(47,212,255,.08)}
+.wy-f h4{margin:0 0 4px;font-size:19px;font-weight:700}.wy-f p{margin:0 0 8px;font-size:14px;color:#9fb6cc;line-height:1.45}
+.wy-tg{display:flex;gap:6px;flex-wrap:wrap}.wy-tg span{font-size:11px;border:1px solid #27406a;color:#bfe8ff;border-radius:999px;padding:3px 9px;background:rgba(47,212,255,.07)}
+.wy-cta{margin-top:40px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;border:1px solid rgba(47,212,255,.45);border-radius:16px;padding:16px 24px;background:linear-gradient(90deg,rgba(47,212,255,.12),rgba(123,97,255,.14))}
+.wy-cta b{font-size:20px}.wy-cta span{color:#9fb6cc;font-size:14px;margin-left:10px}
+.wy-cta a{background:linear-gradient(90deg,#2fd4ff,#3b82f6);color:#04142a;font-weight:800;border-radius:10px;padding:12px 22px;font-size:15px;text-decoration:none}
+[data-theme="light"] .wy-f{background:#fff;border-color:#cfe0ee}[data-theme="light"] .wy-f.first{border-color:#2fa9d0;box-shadow:0 8px 28px rgba(16,48,79,.12)}
+[data-theme="light"] .wy-f h4{color:#10304f}[data-theme="light"] .wy-f p{color:#3b5168}
+[data-theme="light"] .wy-ic{color:#0a7da0;border-color:#2fa9d0;background:rgba(47,169,208,.1)}
+[data-theme="light"] .wy-tg span{color:#0a5f80;border-color:#b9d6e8;background:#eef7fc}
+[data-theme="light"] .wy-cta{background:linear-gradient(90deg,#e6f6fd,#eeeafd);border-color:#9fd3e8}[data-theme="light"] .wy-cta b{color:#10304f}[data-theme="light"] .wy-cta span{color:#3b5168}
+@media (prefers-reduced-motion:reduce){.wy-ring{animation:none}}
 `;
 
 const CT_CSS = `
@@ -669,8 +718,24 @@ export default function Home() {
     {/* Méthode en 3 étapes, illustrations animées */}
     <section id="methode" className="max-w-6xl mx-auto py-24 px-6 border-t border-slate-800/50 relative z-10"><style dangerouslySetInnerHTML={{ __html: METHOD_CSS }} /><p className="section-kicker">{t.method.kicker}</p><h2 className="text-5xl md:text-6xl font-bold mb-6">{t.method.h2a}<span className="gradient-text">{t.method.h2b}</span></h2><p className="text-slate-400 text-lg max-w-2xl mb-16">{t.method.intro}</p>{t.method.steps.map((s, i) => <MethodStep key={s.n} index={i} step={s}>{i === 0 ? <DiagnosticVisual labels={t.method.diagLabels} /> : i === 1 ? <ProtectionVisual /> : <AutonomyVisual board={t.method.board} items={t.method.boardItems} ticker={t.method.ticker} tickerText={t.method.tickerText} />}</MethodStep>)}<a href="#contact" className="cyber-button border border-cyan-500 px-6 py-3 rounded-lg inline-block">{t.method.cta}</a></section>
 
-    {/* Pourquoi nous + panneau Security Overview */}
-    <section id="pourquoi-nous" className="py-24 border-t border-slate-800/50 relative z-10"><div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center"><div className="glass-card rounded-2xl overflow-hidden bg-[#0a1120]"><div className="flex justify-between items-center gap-2 px-6 py-5 border-b border-slate-800/80"><h3 className="font-bold tracking-wider">HCD / <span className="text-cyan-400">SECURITY</span> OVERVIEW</h3></div><div className="relative h-[320px] flex items-center justify-center overflow-hidden"><div className="absolute inset-0 bg-grid-pattern" /><div className="security-ring security-ring-1" /><div className="security-ring security-ring-2" /><div className="security-ring security-ring-3" /><div className="absolute inset-0 flex flex-col justify-around opacity-40 pointer-events-none overflow-hidden">{[1,2,3].map(n => <div key={n} className={n === 2 ? "binary-row animate-binary-scroll-reverse" : "binary-row animate-binary-scroll"}>01010101 10101010 01100110 10011001 11001100 00110011 01010101 10101010 01100110</div>)}</div><div className="absolute w-full h-[30%] animate-scan-vertical bg-gradient-to-b from-transparent via-cyan-400/20 to-transparent border-b border-cyan-400/50" /><div className="relative z-20 animate-logo-pulse"><Shield /></div></div><div className="grid grid-cols-3 px-6 py-6 border-t border-slate-800/80"><div><p className="text-slate-400 text-xs">{t.why.s1}</p><strong>360°</strong></div><div><p className="text-slate-400 text-xs">{t.why.s2}</p><strong>SOC</strong></div><div><p className="text-slate-400 text-xs">{t.why.s3}</p><strong>{t.why.s3v}</strong></div></div></div><div><p className="section-kicker">{t.why.kicker}</p><h2 className="text-5xl md:text-6xl font-bold leading-tight mb-8">{t.why.h2a}<br /><span className="gradient-text">{t.why.h2b}</span></h2><p className="text-slate-400 text-lg mb-10">{t.why.intro}</p><div className="space-y-8">{t.why.features.map((f) => <div className="flex gap-5 items-start" key={f.title}><div className="feature-badge">✧</div><div><h4 className="text-lg font-bold mb-1">{f.title}</h4><p className="text-slate-400 text-sm leading-relaxed">{f.desc}</p></div></div>)}</div></div></div></section>
+    {/* Pourquoi nous + panneau Supervision réseau */}
+    <section id="pourquoi-nous" className="py-24 border-t border-slate-800/50 relative z-10"><style dangerouslySetInnerHTML={{ __html: WHY_CSS }} /><div className="max-w-7xl mx-auto px-6"><div className="grid lg:grid-cols-2 gap-16 items-center">
+      <div className="wy-card">
+        <div className="wy-ct"><span>{t.why.panel} <b>{t.why.panelB}</b></span><small>{t.why.demo}</small></div>
+        <div className="wy-vis">
+          <div className="absolute inset-0 bg-grid-pattern" />
+          <div className="absolute inset-0 flex flex-col justify-around opacity-40 pointer-events-none overflow-hidden">{[1,2,3].map(n => <div key={n} className={n === 2 ? "binary-row animate-binary-scroll-reverse" : "binary-row animate-binary-scroll"}>01010101 10101010 01100110 10011001 11001100 00110011 01010101 10101010 01100110</div>)}</div>
+          <svg className="wy-orb" viewBox="0 0 560 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle className="wy-ring" cx="280" cy="110" r="98" fill="none" stroke="#2fd4ff" strokeOpacity=".3" strokeDasharray="3 8" /><circle cx="280" cy="110" r="80" fill="none" stroke="#3b82f6" strokeOpacity=".4" /><g fontSize="11" fontWeight="700" fill="#e8f4ff" textAnchor="middle"><g transform="translate(280 22)"><circle r="19" fill="#0b2a5c" stroke="#2fd4ff" /><text y="4">CYBER</text></g><g transform="translate(150 188)"><circle r="19" fill="#0b2a5c" stroke="#3b82f6" /><text y="4">CLOUD</text></g><g transform="translate(410 188)"><circle r="19" fill="#0b2a5c" stroke="#7aa2ff" /><text y="4">DATA</text></g></g></svg>
+          <div className="wy-sh"><Shield /></div>
+        </div>
+        <div className="wy-kp">{t.why.kpis.map((k) => <div key={k.l}><small>{k.l}</small><b>{k.v}</b><i style={{ "--w": k.w + "%", "--c": k.c } as React.CSSProperties} /></div>)}</div>
+        <div className="wy-tbw"><table className="wy-tb"><thead><tr><th>{t.why.cols[0]}</th><th>{t.why.cols[1]}</th><th className="r">{t.why.cols[2]}</th><th className="r">{t.why.cols[3]}</th><th>{t.why.cols[4]}</th></tr></thead><tbody>{t.why.hosts.map((h) => <tr key={h.n}><td>{h.n}</td><td>{h.r}</td><td className="r">{h.cpu}</td><td className="r">{h.ram}</td><td><span className={"wy-st " + (h.s === "OK" ? "ok" : h.s === "WARNING" ? "wa" : "cr")}>{h.s}</span></td></tr>)}</tbody></table></div>
+        <div className="wy-row"><div><small>{t.why.s1}</small><b>360°</b></div><div><small>{t.why.s2}</small><b>SOC</b></div><div><small>{t.why.s3}</small><b>{t.why.s3v}</b></div></div>
+      </div>
+      <div><p className="section-kicker">{t.why.kicker}</p><h2 className="text-5xl md:text-6xl font-bold leading-tight mb-8">{t.why.h2a}<br /><span className="gradient-text">{t.why.h2b}</span></h2><p className="text-slate-400 text-lg mb-8">{t.why.introA}<strong className="text-slate-100">{t.why.introB}</strong>{t.why.introC}</p>
+        <div className="space-y-3">{t.why.features.map((f, idx) => <div className={"wy-f" + (idx === 0 ? " first" : "")} key={f.title}><div className="wy-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{idx === 0 ? <path d="M7 18a4.5 4.5 0 1 1 1-8.9A6 6 0 0 1 19.5 11 3.5 3.5 0 0 1 19 18z" /> : idx === 1 ? <><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="3.2" fill="currentColor" /></> : idx === 2 ? <><ellipse cx="12" cy="6" rx="7" ry="3" /><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6" /></> : <path d="M12 3l2.2 6.3L21 12l-6.8 2.7L12 21l-2.2-6.3L3 12l6.8-2.7z" />}</svg></div><div><h4>{f.title}</h4><p>{f.desc}</p><div className="wy-tg">{f.tags.map((g) => <span key={g}>{g}</span>)}</div></div></div>)}</div></div>
+    </div>
+    <div className="wy-cta"><div><b>{t.why.ctaT}</b><span>{t.why.ctaS}</span></div><a href="#contact">{t.why.ctaB}</a></div></div></section>
 
     {/* Portfolio */}
     <section id="portfolio" className="max-w-7xl mx-auto py-24 px-6 border-t border-slate-800/50 relative z-10"><style dangerouslySetInnerHTML={{ __html: PF_CSS }} /><p className="section-kicker">{t.portfolio.kicker}</p><h2 className="text-5xl md:text-6xl font-bold mb-6">{t.portfolio.h2a}<span className="gradient-text">{t.portfolio.h2b}</span></h2><p className="text-slate-400 text-lg max-w-2xl mb-14">{t.portfolio.intro}</p><div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">{t.portfolio.items.map((p) => <article key={p.id} className="glass-card rounded-2xl p-8 min-h-[235px] pf-card"><p className="text-slate-400 font-mono text-xs mb-6">{t.portfolio.domain}{p.id}</p><div className="feature-badge mb-5">{p.icon}</div><h3 className="text-2xl font-bold mb-2">{p.title}</h3><p className="pf-sub">{p.sub}</p><ul className="pf-list">{p.points.map((pt) => <li key={pt}>{pt}</li>)}</ul></article>)}</div></section>
