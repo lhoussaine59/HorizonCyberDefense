@@ -8,7 +8,7 @@ type QuotaReply = { remaining?: number; limit?: number; reset?: number; retryAft
 const MAX_QUESTIONS = 10;
 
 const FR = {
-  nav: { exp: "Expertises", services: "Services", workshops: "Ateliers", blog: "Blog", why: "Pourquoi nous", portfolio: "Portfolio", contact: "Contact", audit: "Diagnostic", toLight: "☼ Mode clair", toDark: "☾ Mode sombre", toLightLabel: "Activer le mode clair", toDarkLabel: "Activer le mode sombre", menuOpen: "Ouvrir le menu", menuClose: "Fermer le menu", navLabel: "Navigation principale", langLabel: "Langue de la navigation" },
+  nav: { exp: "Expertises", services: "Services", workshops: "Ateliers", blog: "Blog", why: "Pourquoi nous", portfolio: "Portfolio", contact: "Contact", audit: "Diagnostic", toLight: "☼ Mode clair", toDark: "☾ Mode sombre", toLightLabel: "Activer le mode clair", toDarkLabel: "Activer le mode sombre", menuOpen: "Ouvrir le menu", menuClose: "Fermer le menu", navLabel: "Navigation principale", footLabel: "Liens du site", langLabel: "Langue de la navigation" },
   hero: { kicker: "Votre partenaire en cybersécurité", l1: "Sécurisez votre activité.", l2: "Anticipez les cybermenaces.", text: "De l’audit à la surveillance continue, nous protégeons vos infrastructures et accompagnons votre transformation numérique.", cta1: "Demander un diagnostic", cta2: "Voir les services", role: "Expert cybersécurité · Cloud & Data · Formateur", sub: "Un interlocuteur unique pour les PME et les collectivités.", trust: ["Diagnostic clair, sans jargon", "Audit, protection et formation", "PME et collectivités", "Ateliers jeunes de 9 à 15 ans"], soon: "à venir", cardTitle: "Expert en cybersécurité, Cloud & Data", tags: ["Cybersécurité", "Cloud", "Data", "Formation"], stats: [["9", "expertises"], ["3", "étapes de méthode"], ["9–15", "ans : ateliers jeunes"]], call: "Appeler", write: "Écrire", yt: "Chaîne", srcBadge: "SOURCE ANSSI", srcTitle: "Panorama de la cybermenace 2025 :", srcItems: ["1 366 incidents traités", "196 incidents de vol de données (130 en 2024)", "3 586 événements de sécurité traités"] },
   exp: { band: ["🛡️ Votre sécurité, |notre priorité.", "Anticipez les menaces, |protégez votre avenir.", "Des infrastructures sécurisées, |une activité protégée.", "Du réseau au cloud, |maîtrisez votre sécurité.", "La cybersécurité au service |de votre croissance.", "Protégez vos données, |préservez votre activité.", "Identifiez les risques, |gardez une longueur d'avance.", "Votre entreprise mérite |une protection adaptée."], bandLabel: "Nos engagements en cybersécurité" },
   services: [
@@ -58,7 +58,7 @@ const FR = {
       { title: "Analyse Intelligente", desc: "Des analyses intelligentes pour mieux comprendre les cybermenaces, identifier les comportements suspects et renforcer votre sécurité informatique.", icon: "▤" },
       { title: "Détection & Réponse", desc: "Anticipez les incidents, réagissez efficacement aux cybermenaces et renforcez la résilience de votre infrastructure informatique.", icon: "ϟ" },
     ] },
-  contact: { h2: "Parlons de votre sécurité", text: "Décrivez-nous vos besoins et nous reviendrons vers vous.", name: "Nom", email: "Email", message: "Message", emailLabel: "E-mail", hook: "Cybersécurité, Cloud & Data : ", hook2: "construisons votre défense ensemble.", intro: "Un projet, une inquiétude, une idée ? Dites-nous où vous en êtes. On vous rappelle au créneau de votre choix, et on trace la première étape.", pillars: [["Cybersécurité", "Audit, détection, réponse aux incidents."], ["Cloud", "Infrastructures hybrides et virtualisées."], ["Data", "Protection, sauvegarde, récupération."]], steps: ["Vous remplissez le formulaire", "On vous rappelle au créneau choisi", "Premier diagnostic pour définir les priorités"], phone: "Téléphone (facultatif)", company: "Entreprise / organisation", phoneCard: "TÉLÉPHONE", emailCard: "E-MAIL", whoLabel: "VOUS ÊTES", who: ["PME", "Collectivité", "Particulier", "Parent (atelier jeunes)"], topicLabel: "SUJET", topics: ["Diagnostic", "Services", "Atelier jeunes", "Autre"], whenLabel: "MEILLEUR MOMENT POUR VOUS RAPPELER", when: ["Matin", "Après-midi", "Fin de journée"], consent: "J'accepte que mes informations soient utilisées pour répondre à ma demande. Elles ne sont pas transmises à des tiers.", submit: "Demander un diagnostic", alert: "Formulaire de démonstration : aucun message n'a été envoyé. Un service d'envoi sécurisé reste à connecter." },
+  contact: { h2: "Parlons de votre sécurité", text: "Décrivez-nous vos besoins et nous reviendrons vers vous.", name: "Nom", email: "Email", message: "Message", emailLabel: "E-mail", hook: "Cybersécurité, Cloud & Data : ", hook2: "construisons votre défense ensemble.", intro: "Un projet, une inquiétude, une idée ? Dites-nous où vous en êtes. On vous rappelle au créneau de votre choix, et on trace la première étape.", pillars: [["Cybersécurité", "Audit, détection, réponse aux incidents."], ["Cloud", "Infrastructures hybrides et virtualisées."], ["Data", "Protection, sauvegarde, récupération."]], steps: ["Vous remplissez le formulaire", "On vous rappelle au créneau choisi", "Premier diagnostic pour définir les priorités"], phone: "Téléphone (facultatif)", company: "Entreprise / organisation", phoneCard: "TÉLÉPHONE", emailCard: "E-MAIL", whoLabel: "VOUS ÊTES", who: ["PME", "Collectivité", "Particulier", "Parent (atelier jeunes)"], topicLabel: "SUJET", topics: ["Diagnostic", "Services", "Atelier jeunes", "Autre"], whenLabel: "MEILLEUR MOMENT POUR VOUS RAPPELER", when: ["Matin", "Après-midi", "Fin de journée"], consent: "J'accepte que mes informations soient utilisées pour répondre à ma demande. Elles ne sont pas transmises à des tiers.", submit: "Demander un diagnostic", sending: "Envoi en cours…", ok: "Merci ! Votre message a bien été envoyé. Nous vous répondons rapidement.", err: "L'envoi a échoué. Réessayez dans un instant.", alert: "Formulaire de démonstration : aucun message n'a été envoyé. Un service d'envoi sécurisé reste à connecter." },
   chat: { dialog: "Discussion HCD AI", subtitle: "Assistant intelligent Horizon Cyber Defense", expand: "Agrandir la fenêtre", reduce: "Réduire la fenêtre", expandT: "Agrandir", reduceT: "Réduire", closeLabel: "Fermer la discussion", closeT: "Fermer", quota: "⚡ Questions IA restantes", unavailable: "Indisponible", exhausted: "Quota épuisé pour le moment. Les réponses prédéfinies restent disponibles.", rolling: "Le quota se renouvelle selon une fenêtre glissante.", analyzing: "✨ HCD AI analyse votre question...", placeholder: "Votre question…", send: "Envoyer", questionLabel: "Votre question", disclaimer: "HCD AI combine réponses prédéfinies et API d'IA externe. Ne communiquez pas de mots de passe ni de données sensibles.", noAnswer: "Aucune réponse reçue.",
     welcome: "Bonjour ! 🛡️ Je suis HCD AI, votre assistant virtuel. Je peux vous renseigner sur la cybersécurité, Microsoft 365, Azure, le SOC/SIEM et les réseaux. Comment puis-je vous aider ?",
     quotaMsg: (m: number) => `🛡️ Votre quota IA est épuisé. Réessayez dans environ ${m} minute(s). Les réponses prédéfinies restent disponibles.`,
@@ -67,7 +67,7 @@ const FR = {
 type Dict = typeof FR;
 
 const EN: Dict = {
-  nav: { exp: "Expertise", services: "Services", workshops: "Workshops", blog: "Blog", why: "Why us", portfolio: "Portfolio", contact: "Contact", audit: "Diagnosis", toLight: "☼ Light mode", toDark: "☾ Dark mode", toLightLabel: "Switch to light mode", toDarkLabel: "Switch to dark mode", menuOpen: "Open menu", menuClose: "Close menu", navLabel: "Main navigation", langLabel: "Navigation language" },
+  nav: { exp: "Expertise", services: "Services", workshops: "Workshops", blog: "Blog", why: "Why us", portfolio: "Portfolio", contact: "Contact", audit: "Diagnosis", toLight: "☼ Light mode", toDark: "☾ Dark mode", toLightLabel: "Switch to light mode", toDarkLabel: "Switch to dark mode", menuOpen: "Open menu", menuClose: "Close menu", navLabel: "Main navigation", footLabel: "Site links", langLabel: "Navigation language" },
   hero: { kicker: "Your cybersecurity partner", l1: "Secure your business.", l2: "Anticipate cyber threats.", text: "From auditing to continuous monitoring, we protect your infrastructure and support your digital transformation.", cta1: "Request a diagnosis", cta2: "See the services", role: "Cybersecurity · Cloud & Data expert · Trainer", sub: "A single point of contact for small businesses and local authorities.", trust: ["Clear diagnosis, no jargon", "Audit, protection and training", "Small businesses and local authorities", "Youth workshops for ages 9 to 15"], soon: "coming soon", cardTitle: "Cybersecurity, Cloud & Data expert", tags: ["Cybersecurity", "Cloud", "Data", "Training"], stats: [["9", "areas of expertise"], ["3", "method steps"], ["9–15", "years old: youth workshops"]], call: "Call", write: "Write", yt: "Channel", srcBadge: "ANSSI SOURCE", srcTitle: "2025 Cyber Threat Overview:", srcItems: ["1,366 incidents handled", "196 data-theft incidents (130 in 2024)", "3,586 security events handled"] },
   exp: { band: ["🛡️ Your security, |our priority.", "Anticipate threats, |protect your future.", "Secure infrastructures, |a protected business.", "From network to cloud, |master your security.", "Cybersecurity serving |your growth.", "Protect your data, |preserve your business.", "Identify risks, |stay one step ahead.", "Your business deserves |tailored protection."], bandLabel: "Our cybersecurity commitments" },
   services: [
@@ -117,7 +117,7 @@ const EN: Dict = {
       { title: "Intelligent Analysis", desc: "Intelligent analysis to better understand cyber threats, identify suspicious behavior and strengthen your IT security.", icon: "▤" },
       { title: "Detection & Response", desc: "Anticipate incidents, respond effectively to cyber threats and strengthen the resilience of your IT infrastructure.", icon: "ϟ" },
     ] },
-  contact: { h2: "Let's talk about your security", text: "Describe your needs and we will get back to you.", name: "Name", email: "Email", message: "Message", emailLabel: "Email", hook: "Cybersecurity, Cloud & Data: ", hook2: "let's build your defence together.", intro: "A project, a concern, an idea? Tell us where you stand. We call you back at the time you choose, and map out the first step.", pillars: [["Cybersecurity", "Audit, detection, incident response."], ["Cloud", "Hybrid and virtualised infrastructure."], ["Data", "Protection, backup, recovery."]], steps: ["You fill in the form", "We call you back at your chosen time", "A first diagnosis to set priorities"], phone: "Phone (optional)", company: "Company / organisation", phoneCard: "PHONE", emailCard: "EMAIL", whoLabel: "YOU ARE", who: ["Small business", "Local authority", "Individual", "Parent (youth workshop)"], topicLabel: "TOPIC", topics: ["Diagnosis", "Services", "Youth workshop", "Other"], whenLabel: "BEST TIME TO CALL YOU BACK", when: ["Morning", "Afternoon", "Late afternoon"], consent: "I agree that my information may be used to answer my request. It is not shared with third parties.", submit: "Request a diagnosis", alert: "Demo form: no message has been sent. A secure sending service remains to be connected." },
+  contact: { h2: "Let's talk about your security", text: "Describe your needs and we will get back to you.", name: "Name", email: "Email", message: "Message", emailLabel: "Email", hook: "Cybersecurity, Cloud & Data: ", hook2: "let's build your defence together.", intro: "A project, a concern, an idea? Tell us where you stand. We call you back at the time you choose, and map out the first step.", pillars: [["Cybersecurity", "Audit, detection, incident response."], ["Cloud", "Hybrid and virtualised infrastructure."], ["Data", "Protection, backup, recovery."]], steps: ["You fill in the form", "We call you back at your chosen time", "A first diagnosis to set priorities"], phone: "Phone (optional)", company: "Company / organisation", phoneCard: "PHONE", emailCard: "EMAIL", whoLabel: "YOU ARE", who: ["Small business", "Local authority", "Individual", "Parent (youth workshop)"], topicLabel: "TOPIC", topics: ["Diagnosis", "Services", "Youth workshop", "Other"], whenLabel: "BEST TIME TO CALL YOU BACK", when: ["Morning", "Afternoon", "Late afternoon"], consent: "I agree that my information may be used to answer my request. It is not shared with third parties.", submit: "Request a diagnosis", sending: "Sending…", ok: "Thank you! Your message has been sent. We will reply shortly.", err: "Sending failed. Please try again in a moment.", alert: "Demo form: no message has been sent. A secure sending service remains to be connected." },
   chat: { dialog: "HCD AI chat", subtitle: "Horizon Cyber Defense intelligent assistant", expand: "Expand window", reduce: "Minimize window", expandT: "Expand", reduceT: "Minimize", closeLabel: "Close chat", closeT: "Close", quota: "⚡ AI questions remaining", unavailable: "Unavailable", exhausted: "Quota exhausted for now. Preset answers remain available.", rolling: "The quota renews on a rolling window.", analyzing: "✨ HCD AI is analyzing your question...", placeholder: "Your question…", send: "Send", questionLabel: "Your question", disclaimer: "HCD AI combines preset answers and an external AI API. Do not share passwords or sensitive data.", noAnswer: "No answer received.",
     welcome: "Hello! 🛡️ I'm HCD AI, your virtual assistant. I can help with cybersecurity, Microsoft 365, Azure, SOC/SIEM and networks. How can I help you?",
     quotaMsg: (m: number) => `🛡️ Your AI quota is used up. Try again in about ${m} minute(s). Preset answers remain available.`,
@@ -240,6 +240,18 @@ const HERO_CSS = `
 @media (max-width:560px){.hp-tr{grid-template-columns:1fr}.hp-top{flex-direction:column;align-items:flex-start}}
 `;
 
+const FOOT_CSS = `
+.hd-chips{display:flex;gap:10px;margin:0 auto;padding:0 16px}
+.hd-chips span{padding:7px 16px;border-radius:999px;background:rgba(16,35,63,.85);border:1px solid rgba(56,189,248,.28);font-size:.82rem;color:#e2e8f0;white-space:nowrap}
+[data-theme="light"] .hd-chips span{background:#eaf2ff;border-color:#bcd3f5;color:#16315c}
+@media (max-width:1000px){.hd-chips{display:none}}
+.ft-wrap{border-top:1px solid rgba(100,116,139,.35);padding:34px 20px 30px;text-align:center;color:#94a3b8}
+.ft-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;font-size:.92rem;margin-bottom:16px}
+.ft-nav a{color:#cbd5e1;text-decoration:none;border-bottom:1px solid transparent;padding:2px 0}
+.ft-nav a:hover,.ft-nav a:focus-visible{color:#5eead4;border-bottom-color:#5eead4}
+.ft-wrap p{font-size:.85rem;margin:0}
+[data-theme="light"] .ft-wrap{color:#475569}[data-theme="light"] .ft-nav a{color:#1e293b}[data-theme="light"] .ft-nav a:hover{color:#0e7490;border-bottom-color:#0e7490}
+`;
 const WHY_CSS = `
 .wy-card{background:linear-gradient(160deg,rgba(14,32,66,.9),rgba(6,16,36,.95));border:1px solid rgba(47,212,255,.5);border-radius:20px;padding:22px;box-shadow:0 0 70px rgba(47,212,255,.14);color:#e8f4ff}
 .wy-ct{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;letter-spacing:.06em;font-size:15px}.wy-ct b{color:#2fd4ff;font-weight:800}.wy-ct small{font-size:11px;color:#8aa6c1;letter-spacing:.04em;font-weight:600}
@@ -303,6 +315,7 @@ const CT_CSS = `
 .ct-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .ct-lab{font-size:12px;letter-spacing:.1em;color:#8aa6c1;margin:6px 0 8px;border:0;padding:0}
 fieldset.ct-set{border:0;margin:0;padding:0;min-width:0}
+.ct-msg{margin:12px 0 0;font-size:15px;min-height:0}.ct-msg.ok{color:#35d68a}.ct-msg.err{color:#ff7485}
 .ct-chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
 .ct-chips label{cursor:pointer}
 .ct-chips input{position:absolute;opacity:0;width:1px;height:1px}
@@ -567,6 +580,27 @@ export default function Home() {
   const quotaRequestRef = useRef(0);
   const chatScrollRef = useRef<HTMLDivElement>(null);
   const t = I18N[language];
+  const [cStatus, setCStatus] = useState<"idle" | "sending" | "ok" | "error">("idle");
+  async function sendContact(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (cStatus === "sending") return;
+    const form = e.currentTarget;
+    const fd = new FormData(form);
+    const v = (k: string) => String(fd.get(k) ?? "");
+    setCStatus("sending");
+    try {
+      const r = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: v("name"), company: v("company"), email: v("email"), phone: v("phone"), who: v("who"), topic: v("topic"), when: v("when"), message: v("message"), consent: fd.get("consent") === "on", website: v("website") }),
+      });
+      if (!r.ok) throw new Error(String(r.status));
+      setCStatus("ok");
+      form.reset();
+    } catch {
+      setCStatus("error");
+    }
+  }
 
   useEffect(() => {
     try {
@@ -686,14 +720,8 @@ export default function Home() {
       <div className="hcd-nav-container">
         <a className="hcd-nav-brand" href="#accueil" onClick={() => setMenuOpen(false)}><Shield small /><span>HORIZON <strong>CYBER DEFENSE</strong></span></a>
         <button type="button" className="hcd-menu-toggle" aria-label={menuOpen ? t.nav.menuClose : t.nav.menuOpen} aria-expanded={menuOpen} onClick={() => setMenuOpen(m => !m)}>{menuOpen ? "✕" : "☰"}</button>
+        <div className="hd-chips" aria-label={t.hero.cardTitle}>{t.hero.tags.map(x => <span key={x}>{x}</span>)}</div>
         <nav aria-label={t.nav.navLabel} className={`hcd-nav-links ${menuOpen ? "hcd-nav-open" : ""}`}>
-          <a href="#expertises" onClick={() => setMenuOpen(false)}>{t.nav.exp}</a>
-          <a href="/services" onClick={() => setMenuOpen(false)}>{t.nav.services}</a>
-          <a href="/ateliers-jeunes" onClick={() => setMenuOpen(false)}>{t.nav.workshops} <em className="hp-soon">{t.hero.soon}</em></a>
-          <a href="/blog" onClick={() => setMenuOpen(false)}>{t.nav.blog}</a>
-          <a href="#pourquoi-nous" onClick={() => setMenuOpen(false)}>{t.nav.why}</a>
-          <a href="#portfolio" onClick={() => setMenuOpen(false)}>{t.nav.portfolio}</a>
-          <a href="#contact" onClick={() => setMenuOpen(false)}>{t.nav.contact}</a>
           <a href="#contact" className="hcd-nav-audit" onClick={() => setMenuOpen(false)}>{t.nav.audit} ↗</a>
           <button type="button" className="hcd-theme-button" onClick={toggleTheme} aria-label={theme === "dark" ? t.nav.toLightLabel : t.nav.toDarkLabel}>{theme === "dark" ? t.nav.toLight : t.nav.toDark}</button>
           <div className="hcd-language-switch" aria-label={t.nav.langLabel}><button type="button" className={language === "FR" ? "active" : ""} onClick={() => changeLanguage("FR")} aria-pressed={language === "FR"}>FR</button><span>/</span><button type="button" className={language === "EN" ? "active" : ""} onClick={() => changeLanguage("EN")} aria-pressed={language === "EN"}>EN</button></div>
@@ -762,17 +790,27 @@ export default function Home() {
       {CONTACT_PHONE && <a className="ct-card" href={`tel:${CONTACT_PHONE.replace(/\s/g, "")}`}><span className="ct-ic" aria-hidden="true">☎</span><span><small>{t.contact.phoneCard}</small><b>{CONTACT_PHONE}</b></span></a>}
       {CONTACT_EMAIL && <a className="ct-card" href={`mailto:${CONTACT_EMAIL}`}><span className="ct-ic" aria-hidden="true">✉</span><span><small>{t.contact.emailCard}</small><b>{CONTACT_EMAIL}</b></span></a>}
     </div>
-    <form className="glass-card rounded-3xl p-8" onSubmit={e => { e.preventDefault(); alert(t.contact.alert); }}>
+    <form className="glass-card rounded-3xl p-8" onSubmit={sendContact}>
       <div className="ct-row"><div><label htmlFor="hcd-name" className="sr-only">{t.contact.name}</label><input required id="hcd-name" name="name" autoComplete="name" placeholder={t.contact.name + " *"} className="hcd-input" /></div><div><label htmlFor="hcd-company" className="sr-only">{t.contact.company}</label><input id="hcd-company" name="company" autoComplete="organization" placeholder={t.contact.company} className="hcd-input" /></div></div>
       <div className="ct-row"><div><label htmlFor="hcd-email" className="sr-only">{t.contact.emailLabel}</label><input required id="hcd-email" name="email" type="email" autoComplete="email" placeholder={t.contact.email + " *"} className="hcd-input" /></div><div><label htmlFor="hcd-phone" className="sr-only">{t.contact.phone}</label><input id="hcd-phone" name="phone" type="tel" autoComplete="tel" placeholder={t.contact.phone} className="hcd-input" /></div></div>
       <fieldset className="ct-set"><legend className="ct-lab">{t.contact.whoLabel}</legend><div className="ct-chips">{t.contact.who.map((w, i) => <label key={w}><input type="radio" name="who" value={w} defaultChecked={i === 0} /><span>{w}</span></label>)}</div></fieldset>
       <fieldset className="ct-set"><legend className="ct-lab">{t.contact.topicLabel}</legend><div className="ct-chips">{t.contact.topics.map((w, i) => <label key={w}><input type="radio" name="topic" value={w} defaultChecked={i === 0} /><span>{w}</span></label>)}</div></fieldset>
       <fieldset className="ct-set"><legend className="ct-lab">{t.contact.whenLabel}</legend><div className="ct-chips">{t.contact.when.map((w, i) => <label key={w}><input type="radio" name="when" value={w} defaultChecked={i === 1} /><span>{w}</span></label>)}</div></fieldset>
       <label htmlFor="hcd-message" className="sr-only">{t.contact.message}</label><textarea required id="hcd-message" name="message" rows={5} placeholder={t.contact.message + " *"} className="hcd-input" />
+      <div aria-hidden="true" style={{ position: "absolute", left: "-9999px", width: 1, height: 1, overflow: "hidden" }}><label>Site web<input type="text" name="website" tabIndex={-1} autoComplete="off" /></label></div>
       <label className="ct-ck"><input required type="checkbox" name="consent" /><span>{t.contact.consent}</span></label>
-      <button className="cyber-button w-full bg-cyan-500 text-black py-4 rounded-xl font-bold" type="submit">{t.contact.submit}</button>
+      <button className="cyber-button w-full bg-cyan-500 text-black py-4 rounded-xl font-bold disabled:opacity-60" type="submit" disabled={cStatus === "sending"}>{cStatus === "sending" ? t.contact.sending : t.contact.submit}</button>
+      <p role="status" aria-live="polite" className={"ct-msg" + (cStatus === "ok" ? " ok" : cStatus === "error" ? " err" : "")}>{cStatus === "ok" ? t.contact.ok : cStatus === "error" ? t.contact.err : ""}</p>
     </form></div></section>
-    <footer className="py-10 border-t border-slate-800 text-center text-slate-400 relative z-10">© 2026 Horizon Cyber Defense</footer>
+    <footer className="ft-wrap relative z-10"><style dangerouslySetInnerHTML={{ __html: FOOT_CSS }} /><nav className="ft-nav" aria-label={t.nav.footLabel}>
+      <a href="#expertises">{t.nav.exp}</a>
+      <a href="/services">{t.nav.services}</a>
+      <a href="/ateliers-jeunes">{t.nav.workshops} <em className="hp-soon">{t.hero.soon}</em></a>
+      <a href="/blog">{t.nav.blog}</a>
+      <a href="#pourquoi-nous">{t.nav.why}</a>
+      <a href="#portfolio">{t.nav.portfolio}</a>
+      <a href="#contact">{t.nav.contact}</a>
+    </nav><p>© 2026 Horizon Cyber Defense</p></footer>
 
     {/* Chatbot intégré à la page : ne pas ajouter un second composant */}
     {chatOpen && <div className={`hcd-chat-backdrop ${chatMinimized ? "hcd-chat-backdrop-minimized" : ""}`}

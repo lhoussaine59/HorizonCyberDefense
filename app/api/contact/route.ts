@@ -1,0 +1,104 @@
+// Formulaire de contact HCD : envoi d'un e-mail via la boite Zimbra OVH (SMTP).
+// Variables a definir dans .env.local et dans Vercel (Settings > Environment Variables) :
+//   SMTP_USER  = adresse complete de la boite qui envoie (ex. contact@horizoncyberdefense.fr)
+//   SMTP_PASS  = mot de passe de cette boite
+//   CONTACT_TO = (facultatif) adresse qui recoit les messages ; par defaut SMTP_USER
+//   SMTP_HOST  = (facultatif) smtp.mail.ovh.net par defaut ; SMTP_PORT = 465 par defaut
+import nodemailer from "nodemailer";
+
+const hits = new Map<string, number[]>();
+
+function limited(ip: string): boolean {
+  const now = Date.now();
+  const recent = (hits.get(ip) ?? []).filter((t) => now - t < 10 * 60 * 1000);
+  if (recent.length >= 5) {
+    hits.set(ip, recent);
+    return true;
+  }
+  recent.push(now);
+  hits.set(ip, recent);
+  return false;
+}
+
+const oneLine = (v: unknown, max: number) =>
+  String(v ?? "").replace(/[\r\n\t]+/g, " ").trim().slice(0, max);
+
+const esc = (s: string) =>
+  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+export async function POST(req: Request) {
+  const user = process.env.SMTP_USER;
+  const pass = process.env.SMTP_PASS;
+  if (!user || !pass) {
+    return Response.json({ error: "not_configured" }, { status: 503 });
+  }
+
+  const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "inconnu";
+  if (limited(ip)) {
+    return Response.json({ error: "rate_limited" }, { status: 429 });
+  }
+
+  let b: Record<string, unknown> = {};
+  try {
+    b = (await req.json()) as Record<string, unknown>;
+  } catch {
+    return Response.json({ error: "invalid" }, { status: 400 });
+  }
+
+  // Piege anti-robots : champ cache qui doit rester vide (on repond OK sans rien envoyer)
+  if (oneLine(b.website, 50)) {
+    return Response.json({ ok: true });
+  }
+
+  const name = oneLine(b.name, 100);
+  const email = oneLine(b.email, 200);
+  const company = oneLine(b.company, 120);
+  const phone = oneLine(b.phone, 40);
+  const who = oneLine(b.who, 60);
+  const topic = oneLine(b.topic, 60);
+  const when = oneLine(b.when, 60);
+  const message = String(b.message ?? "").trim().slice(0, 3000);
+  const consent = b.consent === true || b.consent === "on";
+
+  if (!name || !message || !consent || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+    return Response.json({ error: "invalid" }, { status: 400 });
+  }
+
+  const port = Number(process.env.SMTP_PORT || 465);
+  const transporter = nodemailer.createTransport({
+    host: process.env.SMTP_HOST || "smtp.mail.ovh.net",
+    port,
+    secure: port === 465,
+    auth: { user, pass },
+    connectionTimeout: 10000,
+    socketTimeout: 15000,
+  });
+
+  const lines = [
+    `Nom : ${name}`,
+    `E-mail : ${email}`,
+    `Entreprise : ${company || "-"}`,
+    `Telephone : ${phone || "-"}`,
+    `Profil : ${who || "-"}`,
+    `Sujet : ${topic || "-"}`,
+    `Meilleur moment pour rappeler : ${when || "-"}`,
+    "",
+    message,
+  ];
+
+  try {
+    await transporter.sendMail({
+      from: `"Site HCD" <${user}>`,
+      to: process.env.CONTACT_TO || user,
+      replyTo: email,
+      subject: `[Site HCD] ${topic || "Contact"} - ${name}`,
+      text: lines.join("\n"),
+      html: `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5">${lines
+        .map((l) => esc(l))
+        .join("<br>")}</div>`,
+    });
+  } catch {
+    return Response.json({ error: "send_failed" }, { status: 502 });
+  }
+  return Response.json({ ok: true });
+}
