@@ -6,7 +6,7 @@ import { SiteShell, usePrefs, type Lang } from "./chrome";
 export type PillarId = "cybersecurite" | "cloud" | "data" | "formation";
 const ORDER: PillarId[] = ["cybersecurite", "cloud", "data", "formation"];
 
-type Pillar = { name: string; title: string; kicker: string; h1a: string; h1b: string; lead: string; short: string; items: [string, string][]; ctaTitle: string; ctaText: string };
+type Pillar = { name: string; title: string; kicker: string; h1a: string; h1b: string; lead: string; short: string; items: [string, string, string?][]; ctaTitle: string; ctaText: string };
 type Dict = { cta: string; what: string; others: string; services: string; servicesText: string; contact: string; pillars: Record<PillarId, Pillar> };
 
 const T: Record<Lang, Dict> = {
@@ -19,7 +19,14 @@ const T: Record<Lang, Dict> = {
         h1a: "Protégez votre activité ", h1b: "contre les cyberattaques.",
         lead: "Audit, tests d’intrusion, surveillance continue : nous repérons les failles avant les attaquants et nous vous aidons à les corriger.",
         short: "Audit, pentest, SOC / SIEM…",
-        items: [["🔍", "Audit et diagnostic de sécurité"], ["🎯", "Tests d’intrusion (Pentest)"], ["📡", "SOC / SIEM et surveillance"], ["🛠", "Gestion des vulnérabilités"], ["🌐", "Sécurité réseau et Microsoft 365"], ["🛡", "Protection contre les cyberattaques"]],
+        items: [
+          ["🔍", "Audit et diagnostic de sécurité", "Nous analysons votre infrastructure informatique afin d’identifier les risques et les faiblesses de sécurité. Nous évaluons vos systèmes, réseaux, accès et configurations pour détecter les points sensibles. Chaque diagnostic permet de mieux comprendre votre niveau de protection face aux cybermenaces. Vous recevez des recommandations concrètes et un plan d’action hiérarchisé pour renforcer durablement votre sécurité."],
+          ["🎯", "Tests d’intrusion (Pentest)", "Nous évaluons la résistance de vos systèmes face aux tentatives d’intrusion grâce à des tests de sécurité réalisés dans un cadre autorisé. Ces simulations permettent d’identifier les failles susceptibles d’être exploitées par des attaquants. Nous analysons les vulnérabilités découvertes et leurs conséquences potentielles sur votre activité. Un rapport détaillé vous aide à prioriser les corrections et à améliorer votre niveau de protection."],
+          ["📡", "SOC / SIEM et surveillance", "Nous vous accompagnons dans la surveillance et l’analyse des événements de sécurité de votre infrastructure. La centralisation des journaux permet d’identifier les comportements suspects et les anomalies. Nous contribuons à améliorer la détection des incidents et la compréhension des alertes. Notre approche vise à renforcer votre capacité de réaction et à limiter les conséquences des cyberattaques."],
+          ["🛠", "Gestion des vulnérabilités", "Nous identifions les vulnérabilités présentes dans vos systèmes, applications et équipements réseau. Chaque faiblesse est évaluée selon sa criticité et son impact potentiel sur votre organisation. Nous définissons les actions correctives prioritaires pour réduire votre exposition aux risques. Un suivi régulier contribue à maintenir un environnement informatique plus fiable et sécurisé."],
+          ["🌐", "Sécurité réseau et Microsoft 365", "Nous renforçons la sécurité de vos réseaux et de vos environnements Microsoft 365. Nous analysons les accès, les identités, les configurations et les mécanismes de protection de vos données. Nous vous accompagnons dans la mise en place de mesures adaptées, notamment l’authentification multifacteur et la sécurisation des échanges. Notre objectif est de protéger vos communications, vos collaborateurs et vos ressources professionnelles."],
+          ["🛡", "Protection contre les cyberattaques", "Nous vous accompagnons dans la prévention des cyberattaques et la protection de vos ressources numériques. Nous proposons des mesures adaptées pour réduire les risques liés aux rançongiciels, à l’hameçonnage et aux accès non autorisés. Nous renforçons les dispositifs de sécurité afin de mieux protéger vos systèmes et vos données sensibles. Notre approche associe prévention, sensibilisation et amélioration continue pour renforcer la résilience de votre organisation."],
+        ],
         ctaTitle: "Parlons de votre sécurité", ctaText: "Décrivez-nous votre situation : nous revenons vers vous avec les priorités à traiter.",
       },
       cloud: {
@@ -57,7 +64,14 @@ const T: Record<Lang, Dict> = {
         h1a: "Protect your business ", h1b: "from cyberattacks.",
         lead: "Audits, penetration tests, continuous monitoring: we find weaknesses before attackers do and help you fix them.",
         short: "Audit, pentest, SOC / SIEM…",
-        items: [["🔍", "Security audit and assessment"], ["🎯", "Penetration testing (pentest)"], ["📡", "SOC / SIEM and monitoring"], ["🛠", "Vulnerability management"], ["🌐", "Network and Microsoft 365 security"], ["🛡", "Protection against cyberattacks"]],
+        items: [
+          ["🔍", "Security audit and assessment", "We analyze your IT infrastructure to identify security risks and weaknesses. We assess your systems, networks, access and configurations to find the sensitive points. Each assessment gives you a clearer view of your level of protection against cyber threats. You receive practical recommendations and a prioritized action plan to strengthen your security for the long term."],
+          ["🎯", "Penetration testing (pentest)", "We assess how well your systems resist intrusion attempts through security tests carried out within an authorized framework. These simulations reveal the weaknesses an attacker could exploit. We analyze the vulnerabilities found and their potential impact on your business. A detailed report helps you prioritize fixes and improve your level of protection."],
+          ["📡", "SOC / SIEM and monitoring", "We support you in monitoring and analyzing the security events of your infrastructure. Centralizing logs makes it possible to spot suspicious behavior and anomalies. We help improve incident detection and the understanding of alerts. Our approach aims to strengthen your ability to react and to limit the consequences of cyberattacks."],
+          ["🛠", "Vulnerability management", "We identify the vulnerabilities in your systems, applications and network equipment. Each weakness is rated by its criticality and its potential impact on your organization. We define the priority corrective actions to reduce your exposure to risk. Regular follow-up helps keep your IT environment more reliable and secure."],
+          ["🌐", "Network and Microsoft 365 security", "We strengthen the security of your networks and Microsoft 365 environments. We review access, identities, configurations and the mechanisms that protect your data. We help you put suitable measures in place, including multi-factor authentication and secure exchanges. Our goal is to protect your communications, your people and your business resources."],
+          ["🛡", "Protection against cyberattacks", "We support you in preventing cyberattacks and protecting your digital assets. We propose suitable measures to reduce the risks linked to ransomware, phishing and unauthorized access. We reinforce your security controls to better protect your systems and sensitive data. Our approach combines prevention, awareness and continuous improvement to strengthen your organization’s resilience."],
+        ],
         ctaTitle: "Let’s talk about your security", ctaText: "Tell us about your situation: we will get back to you with the priorities to address.",
       },
       cloud: {
@@ -92,6 +106,7 @@ const EXTRA_CSS = `
 .pl-ch{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px}
 .pl-ch a{padding:7px 16px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--fg);font-size:.82rem;text-decoration:none;font-weight:600}
 .pl-ch a:hover{border-color:var(--acc)}.pl-ch a[aria-current="page"]{background:var(--acc);border-color:var(--acc);color:#04142a}
+.pl-d{color:var(--mut);font-size:.88rem;line-height:1.6;margin:10px 0 0}
 .pl-o{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .pl-o a{display:block;padding:16px;border-radius:12px;border:1px solid var(--line);background:var(--card);text-decoration:none;font-size:.88rem;color:var(--mut)}
 .pl-o a:hover{border-color:var(--acc)}.pl-o b{display:block;color:var(--acc);margin-bottom:2px;font-size:.95rem}
@@ -120,10 +135,11 @@ export default function PillarPage({ id }: { id: PillarId }) {
         <section className="st-sec" aria-labelledby="pl-what">
           <h2 id="pl-what">{d.what}</h2>
           <div className="st-grid">
-            {p.items.map(([ic, label]) => (
+            {p.items.map(([ic, label, desc]) => (
               <article className="st-card" key={label}>
                 <div className="st-ic" aria-hidden="true">{ic}</div>
                 <h3>{label}</h3>
+                {desc && <p className="pl-d">{desc}</p>}
               </article>
             ))}
           </div>
