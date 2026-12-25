@@ -157,7 +157,15 @@ questionInput.addEventListener('input',stopTips);
 /* Voix et micro */
 function setSpeaking(v){speaking=v;orb.classList.toggle('talk',v)}
 function stopSpeaking(){speechSynthesis?.cancel();setSpeaking(false)}
-function sayAnswer(text){if(!('speechSynthesis' in window))return;stopSpeaking();const u=new SpeechSynthesisUtterance(text);u.lang=I.sp;u.rate=.95;u.onstart=()=>setSpeaking(true);u.onend=()=>setSpeaking(false);u.onerror=()=>setSpeaking(false);speechSynthesis.speak(u)}
+/* Voix masculine : choisit la meilleure voix homme disponible (voix « Natural » d'Edge en priorité) */
+let VOICE=null,VOICE_MALE=false;
+const MALE_RE=LANG==='fr'?/henri|remy|r[ée]my|thomas|paul|antoine|nicolas|mathieu|claude|jean|male|homme/i:/guy|davis|ryan|christopher|eric|roger|steffan|brian|andrew|daniel|david|mark|james|george|alex|male/i;
+const FEMALE_RE=/hortense|denise|julie|am[ée]lie|marie|eloise|jenny|aria|zira|female|femme|samantha|sonia|libby|susan|hazel|karen|victoria|audrey|aurelie|catherine|virginie|google/i;
+function pickVoice(){if(!('speechSynthesis' in window))return;const vs=speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith(LANG));if(!vs.length){VOICE=null;return}
+ const score=v=>{const n=v.name;let x=0;if(MALE_RE.test(n))x+=10;if(/natural|neural/i.test(n))x+=6;if(/online/i.test(n))x+=2;if(FEMALE_RE.test(n)&&!MALE_RE.test(n))x-=8;if(v.lang.toLowerCase()===(LANG==='fr'?'fr-fr':'en-us'))x+=1;return x};
+ VOICE=vs.slice().sort((a,b)=>score(b)-score(a))[0];VOICE_MALE=MALE_RE.test(VOICE.name)&&!(FEMALE_RE.test(VOICE.name)&&!MALE_RE.test(VOICE.name))}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function sayAnswer(text){if(!('speechSynthesis' in window))return;stopSpeaking();const u=new SpeechSynthesisUtterance(text);u.lang=I.sp;if(VOICE)u.voice=VOICE;u.rate=VOICE_MALE?.97:.92;u.pitch=VOICE_MALE?.92:.72;u.onstart=()=>setSpeaking(true);u.onend=()=>setSpeaking(false);u.onerror=()=>setSpeaking(false);speechSynthesis.speak(u)}
 document.getElementById('speakButton').onclick=()=>{stopTips();answerBox.textContent=I.sayHello;sayAnswer(I.sayHello)};
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(SR){recognition=new SR();recognition.lang=I.sp;recognition.interimResults=true;recognition.onresult=e=>{let t='';for(const r of e.results)t+=r[0].transcript+' ';questionInput.value=t.trim();if(e.results[e.results.length-1].isFinal){recognition.stop();processQuestion(questionInput.value)}};recognition.onerror=e=>voiceState.textContent=I.micErr+e.error;recognition.onend=()=>{if(!voiceState.textContent.startsWith(I.micErr))voiceState.textContent=I.ready}}
