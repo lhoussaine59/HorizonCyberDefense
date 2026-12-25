@@ -30,6 +30,7 @@ export async function POST(req: Request) {
   const user = process.env.SMTP_USER;
   const pass = process.env.SMTP_PASS;
   if (!user || !pass) {
+    console.error("[contact] SMTP_USER ou SMTP_PASS absent : variables non definies ou pas de redeploiement");
     return Response.json({ error: "not_configured" }, { status: 503 });
   }
 
@@ -97,8 +98,20 @@ export async function POST(req: Request) {
         .map((l) => esc(l))
         .join("<br>")}</div>`,
     });
-  } catch {
-    return Response.json({ error: "send_failed" }, { status: 502 });
+  } catch (e) {
+    // Trace visible dans Vercel > Logs (jamais le mot de passe)
+    const err = e as { code?: string; responseCode?: number; command?: string; message?: string };
+    console.error("[contact] envoi SMTP refuse :", err.code, err.responseCode, err.command, String(err.message || "").slice(0, 200));
+    return Response.json({ error: "send_failed", code: err.code ?? null, smtp: err.responseCode ?? null }, { status: 502 });
   }
   return Response.json({ ok: true });
+}
+
+// Controle rapide : ouvrir /api/contact dans le navigateur
+export async function GET() {
+  return Response.json({
+    route: "ok",
+    smtp_user_defini: Boolean(process.env.SMTP_USER),
+    smtp_pass_defini: Boolean(process.env.SMTP_PASS),
+  });
 }
