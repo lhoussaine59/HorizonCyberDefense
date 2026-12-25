@@ -242,8 +242,9 @@ const HERO_CSS = `
 
 const FOOT_CSS = `
 .hd-chips{display:flex;gap:10px;margin:0 auto;padding:0 16px}
-.hd-chips span{padding:7px 16px;border-radius:999px;background:rgba(16,35,63,.85);border:1px solid rgba(56,189,248,.28);font-size:.82rem;color:#e2e8f0;white-space:nowrap}
-[data-theme="light"] .hd-chips span{background:#eaf2ff;border-color:#bcd3f5;color:#16315c}
+.hd-chips a{padding:7px 16px;border-radius:999px;background:rgba(16,35,63,.85);border:1px solid rgba(56,189,248,.28);font-size:.82rem;color:#e2e8f0;white-space:nowrap;text-decoration:none}
+.hd-chips a:hover,.hd-chips a:focus-visible{border-color:#5eead4;color:#5eead4}
+[data-theme="light"] .hd-chips a{background:#eaf2ff;border-color:#bcd3f5;color:#16315c}
 @media (max-width:1000px){.hd-chips{display:none}}
 .ft-wrap{border-top:1px solid rgba(100,116,139,.35);padding:34px 20px 30px;text-align:center;color:#94a3b8}
 .ft-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;font-size:.92rem;margin-bottom:16px}
@@ -720,7 +721,7 @@ export default function Home() {
       <div className="hcd-nav-container">
         <a className="hcd-nav-brand" href="#accueil" onClick={() => setMenuOpen(false)}><Shield small /><span>HORIZON <strong>CYBER DEFENSE</strong></span></a>
         <button type="button" className="hcd-menu-toggle" aria-label={menuOpen ? t.nav.menuClose : t.nav.menuOpen} aria-expanded={menuOpen} onClick={() => setMenuOpen(m => !m)}>{menuOpen ? "✕" : "☰"}</button>
-        <div className="hd-chips" aria-label={t.hero.cardTitle}>{t.hero.tags.map(x => <span key={x}>{x}</span>)}</div>
+        <div className="hd-chips" aria-label={t.hero.cardTitle}>{t.hero.tags.map((x, i) => <a key={x} href={["/cybersecurite", "/cloud", "/data", "/formation"][i]}>{x}</a>)}</div>
         <nav aria-label={t.nav.navLabel} className={`hcd-nav-links ${menuOpen ? "hcd-nav-open" : ""}`}>
           <a href="#contact" className="hcd-nav-audit" onClick={() => setMenuOpen(false)}>{t.nav.audit} ↗</a>
           <button type="button" className="hcd-theme-button" onClick={toggleTheme} aria-label={theme === "dark" ? t.nav.toLightLabel : t.nav.toDarkLabel}>{theme === "dark" ? t.nav.toLight : t.nav.toDark}</button>
