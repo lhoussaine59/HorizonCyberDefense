@@ -147,6 +147,8 @@ const T: Record<Lang, Dict> = {
 const EXTRA_CSS = `
 .pl-ch{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px}
 .pl-ch a{padding:7px 16px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--fg);font-size:.82rem;text-decoration:none;font-weight:600}
+.pl-ch a.pl-quiz{border:1px dashed #22d3ee;color:#7fefff;background:rgba(34,211,238,.08);box-shadow:0 0 14px rgba(34,211,238,.35)}
+.pl-ch a.pl-quiz:hover{background:rgba(34,211,238,.18)}
 .pl-ch a:hover{border-color:var(--acc)}.pl-ch a[aria-current="page"]{background:var(--acc);border-color:var(--acc);color:#04142a}
 .pl-d{color:var(--mut);font-size:.88rem;line-height:1.6;margin:10px 0 0}
 .pl-o{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
@@ -169,6 +171,7 @@ export default function PillarPage({ id }: { id: PillarId }) {
           <p className="st-kick">{p.kicker}</p>
           <div className="pl-ch">
             {ORDER.map((k) => <a key={k} href={"/" + k} aria-current={k === id ? "page" : undefined}>{d.pillars[k].name}</a>)}
+            {id === "formation" && <a className="pl-quiz" href="/academy">🧠 Quiz</a>}
           </div>
           <h1>{p.h1a}<em>{p.h1b}</em></h1>
           <p className="st-lead">{p.lead}</p>
