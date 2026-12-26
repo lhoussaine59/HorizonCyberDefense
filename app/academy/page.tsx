@@ -478,6 +478,25 @@ const categories: Category[] = [
   },
 ];
 
+const HERO_W = 900;
+const mirror = (d: string) =>
+  d.replace(/(-?\d+),(-?\d+)/g, (_m, x, y) => `${HERO_W - Number(x)},${y}`);
+
+const HERO_FIBERS: { d: string; core: string; pulse: string; delay: number }[] = (() => {
+  const left = [
+    { d: "M-10,14 C150,14 250,40 352,72", core: "#2f8cff", pulse: "#9cc8ff", delay: 0 },
+    { d: "M-10,70 C130,70 240,78 352,78", core: "#22d3ee", pulse: "#b8f7ff", delay: -1.1 },
+    { d: "M-10,128 C150,128 250,108 352,83", core: "#2f8cff", pulse: "#9cc8ff", delay: -2.1 },
+  ];
+  const out: { d: string; core: string; pulse: string; delay: number }[] = [];
+  for (const f of left) {
+    out.push(f);
+    out.push({ ...f, d: mirror(f.d), delay: f.delay - 0.55 });
+  }
+  out.push({ d: "M450,-10 L450,54", core: "#22d3ee", pulse: "#b8f7ff", delay: -0.6 });
+  return out;
+})();
+
 export default function AcademyPage() {
   const [categoryIndex, setCategoryIndex] = useState<number | null>(null);
   const [questionIndex, setQuestionIndex] = useState(0);
@@ -527,7 +546,50 @@ export default function AcademyPage() {
     <main className="academy">
       <div className="academy-container">
         <header className="academy-header">
-          <div className="academy-badge">HCD ACADEMY</div>
+          <div className="academy-hero" aria-hidden="false">
+            <svg
+              className="academy-fibers"
+              width={HERO_W}
+              height={150}
+              viewBox={`0 0 ${HERO_W} 150`}
+              aria-hidden="true"
+              focusable="false"
+            >
+              <defs>
+                <radialGradient id="hcdHalo">
+                  <stop offset="0" stopColor="#22d3ee" stopOpacity="0.5" />
+                  <stop offset="1" stopColor="#22d3ee" stopOpacity="0" />
+                </radialGradient>
+              </defs>
+              <ellipse className="fb-halo" cx="450" cy="76" rx="220" ry="60" fill="url(#hcdHalo)" />
+              {HERO_FIBERS.map((f, i) => (
+                <g key={i}>
+                  <path className="fb-jk" d={f.d} />
+                  <path
+                    className="fb-co"
+                    d={f.d}
+                    style={{ stroke: f.core, filter: `drop-shadow(0 0 4px ${f.core})` }}
+                  />
+                  <path
+                    className="fb-pu"
+                    d={f.d}
+                    pathLength={100}
+                    style={{
+                      stroke: f.pulse,
+                      animationDelay: `${f.delay}s`,
+                      filter: `drop-shadow(0 0 6px ${f.pulse})`,
+                    }}
+                  />
+                </g>
+              ))}
+              <ellipse className="fb-ring" cx="450" cy="76" rx="150" ry="34" />
+              <ellipse className="fb-ring2" cx="450" cy="76" rx="176" ry="43" />
+            </svg>
+            <div className="academy-badge">
+              <i aria-hidden="true" />
+              HCD ACADEMY
+            </div>
+          </div>
 
           <h1>Apprenez la cybersécurité autrement</h1>
 
@@ -745,15 +807,146 @@ export default function AcademyPage() {
           margin-bottom: 55px;
         }
 
+        .academy-hero {
+          position: relative;
+          height: 150px;
+          margin: 0 auto 10px;
+          max-width: 900px;
+          overflow: hidden;
+        }
+
+        .academy-fibers {
+          position: absolute;
+          left: 50%;
+          top: 0;
+          transform: translateX(-50%);
+          pointer-events: none;
+        }
+
+        .fb-jk {
+          fill: none;
+          stroke: #0a2f6b;
+          stroke-width: 7;
+          stroke-linecap: round;
+        }
+
+        .fb-co {
+          fill: none;
+          stroke-width: 2.4;
+          stroke-linecap: round;
+        }
+
+        .fb-pu {
+          fill: none;
+          stroke-width: 3.6;
+          stroke-linecap: round;
+          stroke-dasharray: 8 140;
+          animation: hcdRun 3.2s linear infinite;
+        }
+
+        .fb-halo {
+          transform-box: fill-box;
+          transform-origin: center;
+          animation: hcdBreathe 3.2s ease-in-out infinite;
+        }
+
+        .fb-ring {
+          fill: none;
+          stroke: #22d3ee;
+          stroke-width: 1;
+          opacity: 0.55;
+          transform-box: fill-box;
+          transform-origin: center;
+          animation: hcdBreathe 3.2s ease-in-out infinite;
+        }
+
+        .fb-ring2 {
+          fill: none;
+          stroke: #5eead4;
+          stroke-width: 1.2;
+          stroke-dasharray: 3 11;
+          opacity: 0.6;
+          animation: hcdDash 3.2s linear infinite;
+        }
+
         .academy-badge {
-          display: inline-block;
-          padding: 10px 20px;
-          border: 1px solid #00d9ff;
-          border-radius: 30px;
-          color: #00d9ff;
-          font-size: 13px;
-          letter-spacing: 2px;
-          margin-bottom: 25px;
+          position: absolute;
+          left: 50%;
+          top: 76px;
+          transform: translate(-50%, -50%);
+          display: inline-flex;
+          align-items: center;
+          gap: 11px;
+          padding: 11px 26px;
+          border: 1px solid #22d3ee;
+          border-radius: 34px;
+          color: #7fefff;
+          background: rgba(5, 18, 40, 0.92);
+          font-size: 14px;
+          letter-spacing: 3px;
+          white-space: nowrap;
+          text-shadow: 0 0 10px rgba(34, 211, 238, 0.8);
+          animation: hcdGlow 3.2s ease-in-out infinite;
+        }
+
+        .academy-badge i {
+          width: 7px;
+          height: 7px;
+          border-radius: 50%;
+          background: #22d3ee;
+          box-shadow: 0 0 9px #22d3ee;
+        }
+
+        @keyframes hcdRun {
+          0% {
+            stroke-dashoffset: 8;
+          }
+          85%,
+          100% {
+            stroke-dashoffset: -100;
+          }
+        }
+
+        @keyframes hcdBreathe {
+          0%,
+          100% {
+            opacity: 0.35;
+            transform: scale(0.96);
+          }
+          55% {
+            opacity: 1;
+            transform: scale(1.04);
+          }
+        }
+
+        @keyframes hcdDash {
+          to {
+            stroke-dashoffset: -56;
+          }
+        }
+
+        @keyframes hcdGlow {
+          0%,
+          100% {
+            box-shadow: 0 0 10px rgba(34, 211, 238, 0.25),
+              inset 0 0 8px rgba(34, 211, 238, 0.1);
+          }
+          55% {
+            box-shadow: 0 0 34px rgba(34, 211, 238, 0.8),
+              inset 0 0 16px rgba(34, 211, 238, 0.28);
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .fb-pu {
+            display: none;
+          }
+          .fb-halo,
+          .fb-ring,
+          .fb-ring2,
+          .academy-badge {
+            animation: none;
+          }
         }
 
         .academy-header h1 {
@@ -1034,6 +1227,16 @@ export default function AcademyPage() {
           .quiz-result {
             background: #ffffff;
             border-color: #b9d1ea;
+          }
+
+          .fb-jk {
+            stroke: #8fb4e0;
+          }
+
+          .academy-badge {
+            background: #eaf6ff;
+            color: #006f9c;
+            text-shadow: none;
           }
 
           .academy-header p,
