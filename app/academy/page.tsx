@@ -566,6 +566,26 @@ export default function AcademyPage() {
                 </button>
               </article>
             ))}
+
+            <article className="academy-card academy-locked">
+              <div className="academy-icon">🔒</div>
+
+              <h2>Quiz Membres</h2>
+
+              <p>
+                Niveaux Intermédiaire et Difficile dans les 4 domaines.
+                Réservé aux abonnés du site.
+              </p>
+
+              <div className="academy-card-info">
+                <span>80 questions</span>
+                <span>2 niveaux</span>
+              </div>
+
+              <a className="academy-lock-btn" href="/academy/membres">
+                Accéder à l'espace membres 🔒
+              </a>
+            </article>
           </section>
         )}
 
@@ -788,6 +808,27 @@ export default function AcademyPage() {
           color: #b8c9e6;
           line-height: 1.7;
           flex: 1;
+        }
+
+        .academy-locked {
+          border-style: dashed;
+          border-color: #f5b942;
+        }
+
+        .academy-lock-btn {
+          display: block;
+          text-align: center;
+          text-decoration: none;
+          background: linear-gradient(135deg, #f5b942, #e48a12);
+          padding: 13px 18px;
+          border-radius: 10px;
+          color: #1b1204;
+          font-weight: bold;
+          transition: 0.2s;
+        }
+
+        .academy-lock-btn:hover {
+          filter: brightness(1.12);
         }
 
         .academy-card-info {
