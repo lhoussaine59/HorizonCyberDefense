@@ -1,6 +1,17 @@
 // Les questions ne sortent du serveur que pour un membre connecte.
+// L'ordre des reponses est melange a chaque fois : la bonne reponse change de lettre.
+import { randomInt } from "node:crypto";
 import { memberFromRequest } from "../../../_lib/members";
-import { quizData } from "../../../_lib/quizData";
+import { quizData, type Question } from "../../../_lib/quizData";
+
+function shuffled(q: Question): Question {
+  const order = q.options.map((_, i) => i);
+  for (let i = order.length - 1; i > 0; i--) {
+    const j = randomInt(i + 1);
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  return { ...q, options: order.map((i) => q.options[i]), answer: order.indexOf(q.answer) };
+}
 
 export async function GET(req: Request) {
   if (!memberFromRequest(req)) {
@@ -12,5 +23,5 @@ export async function GET(req: Request) {
   if (!Object.prototype.hasOwnProperty.call(quizData, cat)) return Response.json({ error: "invalid" }, { status: 400 });
   const byLevel = quizData[cat as keyof typeof quizData];
   if (level !== "intermediaire" && level !== "difficile") return Response.json({ error: "invalid" }, { status: 400 });
-  return Response.json({ questions: byLevel[level] }, { headers: { "Cache-Control": "no-store" } });
+  return Response.json({ questions: byLevel[level].map(shuffled) }, { headers: { "Cache-Control": "no-store" } });
 }
