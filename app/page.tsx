@@ -53,7 +53,10 @@ const FR = {
       { n: "02", sub: "Protection adaptée aux PME", points: ["Nous renforçons la sécurité de votre infrastructure informatique.", "Protection de vos réseaux, serveurs et environnements cloud.", "Sécurisation des accès, messageries et données sensibles.", "Mise en place de sauvegardes et de mesures de protection adaptées.", "Vérification et tests pour garantir une configuration fiable."] },
       { n: "03", sub: "Autonomie & Accompagnement", points: ["Nous formons vos collaborateurs aux enjeux de la cybersécurité.", "Identification du phishing, des cyberattaques et des comportements à risque.", "Apprentissage des bons réflexes face aux incidents informatiques.", "Mise à disposition de guides pratiques et de procédures d'urgence.", "Accompagnement et suivi pour une sécurité durable."] },
     ] },
-  ai: { kicker: "✦ VOTRE ALLIÉE CYBER INTELLIGENTE", h2a: "Rencontrez", text: "La nouvelle mascotte de Horizon Cyber Defense. Une présence futuriste à vos côtés pour comprendre les menaces, éclairer vos décisions et garder une longueur d'avance.", btnChat: "Discuter avec HCD 💬", btnMore: "Découvrir HCD →", frameTitle: "Assistant IA HCD",
+  ai: { kicker: "✦ VOTRE ALLIÉE CYBER INTELLIGENTE", h2a: "Rencontrez", text: "La nouvelle mascotte de Horizon Cyber Defense. Une présence futuriste à vos côtés pour comprendre les menaces, éclairer vos décisions et garder une longueur d'avance.", frameTitle: "Assistant IA HCD",
+    howH: "COMMENT ÇA MARCHE", steps: ["Posez votre question, à l'écrit ou à la voix", "HCD AI vous répond en cybersécurité PME", "Pour aller plus loin, demandez un diagnostic"],
+    qH: "EXEMPLES DE QUESTIONS", qs: ["Comment reconnaître un e-mail de phishing ?", "Mes sauvegardes sont-elles sûres ?", "Faut-il activer le MFA sur Microsoft 365 ?", "Que faire en cas de ransomware ?"],
+    humB: "Besoin d'un avis humain ?", humT: "Un expert HCD vous répond.", humL: "Demander un diagnostic →",
     cards: [
       { title: "Protection sur mesure", desc: "Une cybersécurité adaptée à vos besoins pour réduire les risques, renforcer vos défenses et préserver votre activité.", icon: "◇" },
       { title: "Analyse Intelligente", desc: "Des analyses intelligentes pour mieux comprendre les cybermenaces, identifier les comportements suspects et renforcer votre sécurité informatique.", icon: "▤" },
@@ -112,7 +115,10 @@ const EN: Dict = {
       { n: "02", sub: "Protection tailored to SMEs", points: ["We strengthen the security of your IT infrastructure.", "Protection of your networks, servers and cloud environments.", "Securing access, email and sensitive data.", "Setting up backups and suitable protection measures.", "Verification and testing to guarantee a reliable configuration."] },
       { n: "03", sub: "Independence & Support", points: ["We train your employees on cybersecurity challenges.", "Identifying phishing, cyberattacks and risky behavior.", "Learning the right reflexes when facing IT incidents.", "Practical guides and emergency procedures provided.", "Support and follow-up for lasting security."] },
     ] },
-  ai: { kicker: "✦ YOUR INTELLIGENT CYBER ALLY", h2a: "Meet", text: "The new mascot of Horizon Cyber Defense. A futuristic presence by your side to understand threats, inform your decisions and stay ahead.", btnChat: "Chat with HCD 💬", btnMore: "Discover HCD →", frameTitle: "HCD AI Assistant",
+  ai: { kicker: "✦ YOUR INTELLIGENT CYBER ALLY", h2a: "Meet", text: "The new mascot of Horizon Cyber Defense. A futuristic presence by your side to understand threats, inform your decisions and stay ahead.", frameTitle: "HCD AI Assistant",
+    howH: "HOW IT WORKS", steps: ["Ask your question, in writing or by voice", "HCD AI answers on SME cybersecurity", "To go further, request a diagnosis"],
+    qH: "EXAMPLE QUESTIONS", qs: ["How do I spot a phishing email?", "Are my backups safe?", "Should I enable MFA on Microsoft 365?", "What should I do after ransomware?"],
+    humB: "Need a human opinion?", humT: "An HCD expert will answer you.", humL: "Request a diagnosis →",
     cards: [
       { title: "Tailored Protection", desc: "Cybersecurity adapted to your needs to reduce risks, strengthen your defenses and protect your business.", icon: "◇" },
       { title: "Intelligent Analysis", desc: "Intelligent analysis to better understand cyber threats, identify suspicious behavior and strengthen your IT security.", icon: "▤" },
@@ -473,6 +479,50 @@ fieldset.ct-set{border:0;margin:0;padding:0;min-width:0}
 @media (max-width:560px){.ct-row{grid-template-columns:1fr}}
 `;
 
+const AI_CSS = `
+.ai-sec .ai-a{opacity:1}
+.ai-cs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+.ai-c{padding:14px 15px;border:1px solid rgba(80,160,255,.25);border-radius:12px;background:rgba(14,32,66,.5)}
+.ai-ic{color:#2fd4ff;font-size:22px;margin-bottom:8px;line-height:1}
+.ai-c h4{margin:0 0 6px;font-size:14px;font-weight:700;color:#fff}
+.ai-c p{margin:0;font-size:11.5px;line-height:1.45;color:#9fb6cc}
+.ai-h{font:700 10.5px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;color:#5ce7f4;margin:0 0 10px}
+.ai-ss{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ai-ss li{display:flex;gap:9px;align-items:center;font-size:12px;line-height:1.3;color:#cfe3f5}
+.ai-ss i{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid #2fd4ff;color:#fff;font:700 11px Inter,Arial,sans-serif;font-style:normal;display:flex;align-items:center;justify-content:center;box-shadow:0 0 10px rgba(47,212,255,.5)}
+.ai-qs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.ai-qs span{padding:6px 12px;border:1px solid rgba(125,211,252,.3);border-radius:999px;font-size:11.5px;color:#bfe8ff;background:rgba(47,212,255,.07)}
+.ai-dg{background:linear-gradient(90deg,#2fd4ff,rgba(47,212,255,.15) 50%,rgba(59,130,246,.6));padding:1px;clip-path:polygon(0 16px,16px 0,calc(100% - 16px) 0,100% 16px,100% calc(100% - 16px),calc(100% - 16px) 100%,16px 100%,0 calc(100% - 16px))}
+.ai-dgi{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 20px;background:#071329;font-size:13px;color:#cfe3f5;clip-path:polygon(0 15px,15px 0,calc(100% - 15px) 0,100% 15px,100% calc(100% - 15px),calc(100% - 15px) 100%,15px 100%,0 calc(100% - 15px))}
+.ai-dgi b{color:#fff}.ai-dgi a{color:#2fd4ff;font-weight:700;text-decoration:none}.ai-dgi a:hover{text-decoration:underline}
+.ai-pw{position:relative;max-width:480px;width:100%;margin:0 auto}
+.ai-pb{background:linear-gradient(135deg,#2fd4ff,rgba(47,212,255,.15) 40%,rgba(59,130,246,.7));padding:3px;clip-path:polygon(0 16px,16px 0,calc(100% - 16px) 0,100% 16px,100% calc(100% - 16px),calc(100% - 16px) 100%,16px 100%,0 calc(100% - 16px))}
+.ai-pi{position:relative;background:#050f26;overflow:hidden;height:640px;clip-path:polygon(0 14px,14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px))}
+.ai-ifr{display:block;width:100%;height:100%}
+.ai-pw::before,.ai-pw::after{content:"";position:absolute;top:-8px;width:16px;height:16px;border:2px solid #2fd4ff;border-bottom:0;pointer-events:none;z-index:2}
+.ai-pw::before{left:-8px;border-right:0}.ai-pw::after{right:-8px;border-left:0}
+@keyframes ai-up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes ai-pop{from{opacity:0;transform:scale(.5)}70%{transform:scale(1.06)}to{opacity:1;transform:none}}
+@keyframes ai-sw{from{transform:translateX(-120%)}to{transform:translateX(120%)}}
+.ai-sec:not(.ai-in) .ai-a,.ai-sec:not(.ai-in) .ai-c,.ai-sec:not(.ai-in) .ai-ss li,.ai-sec:not(.ai-in) .ai-qs span,.ai-sec:not(.ai-in) .ai-dg,.ai-sec:not(.ai-in) .ai-pw{opacity:0}
+.ai-in .ai-a{animation:ai-up .55s var(--d,0s) both}
+.ai-in .ai-c{animation:ai-up .55s calc(.3s + var(--i)*.15s) both}
+.ai-in .ai-ss li{animation:ai-up .5s calc(1s + var(--i)*.2s) both}
+.ai-in .ai-qs span{animation:ai-pop .4s calc(1.7s + var(--i)*.1s) both}
+.ai-in .ai-dg{animation:ai-up .6s 2.1s both}
+.ai-in .ai-pw{animation:ai-up .7s .2s both}
+.ai-pi::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:0;background:linear-gradient(108deg,transparent 40%,rgba(160,230,255,.18) 50%,transparent 60%)}
+.ai-in .ai-pi::after{animation:ai-sw 1.2s 2.4s ease-in-out both}
+[data-theme="light"] .ai-c{background:rgba(255,255,255,.75);border-color:rgba(37,99,235,.25)}
+[data-theme="light"] .ai-c h4{color:#0b1b3a}[data-theme="light"] .ai-c p{color:#475569}
+[data-theme="light"] .ai-ss li{color:#1e293b}[data-theme="light"] .ai-ss i{color:#0b1b3a}
+[data-theme="light"] .ai-qs span{color:#075985;background:rgba(14,165,233,.1);border-color:rgba(14,116,144,.35)}
+[data-theme="light"] .ai-dgi{background:#f1f7ff;color:#1e293b}[data-theme="light"] .ai-dgi b{color:#0b1b3a}[data-theme="light"] .ai-dgi a{color:#0369a1}
+[data-theme="light"] .ai-h{color:#0369a1}
+@media (max-width:1023px){.ai-pi{height:600px}}
+@media (max-width:640px){.ai-cs,.ai-ss{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.ai-in .ai-a,.ai-in .ai-c,.ai-in .ai-ss li,.ai-in .ai-qs span,.ai-in .ai-dg,.ai-in .ai-pw,.ai-in .ai-pi::after{animation:none!important;opacity:1}}
+`;
 const PF_CSS = `
 .pf-g{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 @media (max-width:1023px){.pf-g{grid-template-columns:repeat(2,1fr)}}
@@ -665,6 +715,16 @@ export default function Home() {
     io.observe(el);
     return () => io.disconnect();
   }, []);
+  const aiRef = useRef<HTMLElement>(null);
+  const [aiSeen, setAiSeen] = useState(false);
+  useEffect(() => {
+    const el = aiRef.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === "undefined") { setAiSeen(true); return; }
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setAiSeen(true); io.disconnect(); } }, { threshold: 0.2 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   async function sendContact(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (cStatus === "sending") return;
@@ -853,7 +913,7 @@ export default function Home() {
     <section id="portfolio" className="max-w-7xl mx-auto py-16 px-6 border-t border-slate-800/50 relative z-10"><style dangerouslySetInnerHTML={{ __html: PF_CSS }} /><p className="section-kicker">{t.portfolio.kicker}</p><h2 className="text-4xl md:text-5xl font-bold mb-4">{t.portfolio.h2a}<span className="gradient-text">{t.portfolio.h2b}</span></h2><p className="text-slate-400 text-base max-w-2xl mb-8">{t.portfolio.intro}</p><PortfolioBoard items={t.portfolio.items} domain={t.portfolio.domain} /></section>
 
     {/* Présentation HCD AI et assistant */}
-    <section id="nexa-ai" className="py-24 border-t border-slate-800/50 relative z-10 overflow-hidden"><div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center"><div><p className="section-kicker">{t.ai.kicker}</p><h2 className="text-5xl sm:text-6xl md:text-7xl font-bold leading-tight mb-8">{t.ai.h2a}<br /><span className="gradient-text">HCD AI</span></h2><p className="text-slate-300 text-lg mb-10 max-w-lg leading-relaxed">{t.ai.text}</p><div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">{t.ai.cards.map((c) => <div className="glass-card p-5 rounded-xl" key={c.title}><div className="text-cyan-400 text-3xl mb-4">{c.icon}</div><h4 className="font-bold mb-2">{c.title}</h4><p className="text-slate-400 text-xs leading-relaxed">{c.desc}</p></div>)}</div><div className="flex gap-4 flex-wrap"><button type="button" onClick={openChat} className="cyber-button bg-gradient-to-r from-[#5ce7f4] to-[#588aff] text-[#070c1b] px-6 py-3 rounded-lg font-bold">{t.ai.btnChat}</button><a href="#contact" className="cyber-button border border-slate-600 px-6 py-3 rounded-lg">{t.ai.btnMore}</a></div></div><div className="hcd-ai-stage"><div className="ai-stage-halo" /><div className="ai-orbit ai-orbit-1" /><div className="ai-orbit ai-orbit-2" /><div className="ai-orbit ai-orbit-3" /><div className="ai-platform" /><div className="hcd-ia-panel" style={{ border: "none", background: "transparent", boxShadow: "none", borderRadius: 0, backdropFilter: "none" }}><iframe key={language} src={`/HCD_IA.html?lang=${language.toLowerCase()}`} title={t.ai.frameTitle} loading="lazy" allow="microphone" className="hcd-ia-iframe" style={{ border: 0, background: "transparent" }} /></div></div></div></section>
+    <section id="nexa-ai" ref={aiRef} className={"ai-sec py-16 border-t border-slate-800/50 relative z-10 overflow-hidden" + (aiSeen ? " ai-in" : "")}><style dangerouslySetInnerHTML={{ __html: AI_CSS }} /><div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-10 items-center"><div className="ai-l"><p className="section-kicker ai-a">{t.ai.kicker}</p><h2 className="text-4xl sm:text-5xl font-bold leading-tight mb-4 ai-a">{t.ai.h2a} <span className="gradient-text">HCD AI</span></h2><p className="text-slate-300 text-base mb-6 max-w-xl leading-relaxed ai-a">{t.ai.text}</p><div className="ai-cs">{t.ai.cards.map((c, i) => <div className="ai-c" style={{ ["--i" as string]: i } as React.CSSProperties} key={c.title}><div className="ai-ic">{c.icon}</div><h4>{c.title}</h4><p>{c.desc}</p></div>)}</div><p className="ai-h ai-a" style={{ ["--d" as string]: ".9s" } as React.CSSProperties}>{t.ai.howH}</p><ol className="ai-ss">{t.ai.steps.map((x, i) => <li key={i} style={{ ["--i" as string]: i } as React.CSSProperties}><i>{i + 1}</i><span>{x}</span></li>)}</ol><p className="ai-h ai-a" style={{ ["--d" as string]: "1.5s" } as React.CSSProperties}>{t.ai.qH}</p><div className="ai-qs">{t.ai.qs.map((x, i) => <span key={i} style={{ ["--i" as string]: i } as React.CSSProperties}>{x}</span>)}</div><div className="ai-dg"><div className="ai-dgi"><span><b>{t.ai.humB}</b> {t.ai.humT}</span><a href="#contact">{t.ai.humL}</a></div></div></div><div className="ai-pw"><div className="ai-pb"><div className="ai-pi"><iframe key={language} src={`/HCD_IA.html?lang=${language.toLowerCase()}`} title={t.ai.frameTitle} loading="lazy" allow="microphone" className="ai-ifr" style={{ border: 0, background: "transparent" }} /></div></div></div></div></section>
 
     {/* Contact : toujours démo, sans faux envoi */}
     <section id="contact" className="ct-sec max-w-7xl mx-auto py-24 px-6 border-t border-slate-800/50 relative z-10"><style dangerouslySetInnerHTML={{ __html: CT_CSS }} />
