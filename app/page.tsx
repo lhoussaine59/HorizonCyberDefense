@@ -221,7 +221,9 @@ const HERO_CSS = `
 #accueil .grid>div:not(.hp-right){position:relative;z-index:3}
 #accueil .hp-right{z-index:1}
 #accueil .grid{padding-bottom:13rem}
-.hp-right .hp-card{max-width:360px;padding:16px}
+.hp-right .hp-card{max-width:500px;padding:16px 18px}
+.hp-right .hp-ch{flex-wrap:nowrap;gap:5px}
+.hp-right .hp-ch a{white-space:nowrap;padding:5px 10px}
 .hp-right .hp-top{gap:14px}
 .hp-right .hp-av{width:96px;height:96px;border-radius:12px}
 .hp-right .hp-av img{height:122px;top:-3px}
@@ -236,7 +238,7 @@ const HERO_CSS = `
 [data-theme="light"] .hp-band{background:rgba(255,255,255,.75);border-top-color:#cfe0ee}
 [data-theme="light"] .hp-band span{color:#4a6178}
 [data-theme="light"] .hp-band b{color:#0a7fb0}
-@media (max-width:1023px){.hp-right{min-height:0;justify-content:center}.hp-band{position:static}.hp-band>div{width:auto;flex:1;padding:2px 6px}.hp-band b{font-size:28px}.hp-band span{font-size:12px}#accueil .grid{padding-bottom:3rem}}
+@media (max-width:1023px){.hp-right .hp-ch{flex-wrap:wrap}.hp-right{min-height:0;justify-content:center}.hp-band{position:static}.hp-band>div{width:auto;flex:1;padding:2px 6px}.hp-band b{font-size:28px}.hp-band span{font-size:12px}#accueil .grid{padding-bottom:3rem}}
 .hp-tr{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;max-width:540px;margin-top:28px;padding:0;list-style:none}
 .hp-tr li{font-size:14px;color:#cfe3f5;padding-left:26px;position:relative}
 .hp-tr li:before{content:"✓";position:absolute;left:0;top:1px;width:18px;height:18px;border-radius:50%;background:#12c98a;color:#fff;font-size:11px;font-weight:700;text-align:center;line-height:18px}
