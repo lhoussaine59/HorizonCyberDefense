@@ -44,7 +44,7 @@ const FR = {
       { id: "05", title: "Récupération de Données & Forensic", sub: "Analyse numérique et restauration", points: ["Diagnostic des supports de stockage défaillants.", "Récupération de fichiers supprimés ou devenus inaccessibles.", "Analyse des systèmes de fichiers et investigation numérique."], icon: "▥" },
       { id: "06", title: "SOC, SIEM & Cyberdéfense", sub: "Microsoft Sentinel | Wireshark | Analyse réseau", points: ["Surveillance et analyse des événements de sécurité.", "Détection des activités suspectes et des cybermenaces.", "Investigation des incidents et analyse des flux réseau."], icon: "〰" },
     ] },
-  method: { kicker: "03 / NOTRE MÉTHODE", h2a: "Trois étapes pour ", h2b: "vous protéger.", intro: "Une démarche simple, concrète et sans jargon : on regarde, on protège, puis on vous rend autonome.", cta: "Demander un diagnostic",
+  method: { short: [["Évaluation de la sécurité de votre infrastructure", "Analyse des réseaux, accès et solutions cloud", "Recommandations concrètes et plan d’action adapté"], ["Protection des réseaux, serveurs et cloud", "Sécurisation des accès, messageries et données", "Sauvegardes et tests pour une configuration fiable"], ["Formation de vos équipes : phishing, bons réflexes", "Guides pratiques et procédures d’urgence", "Accompagnement et suivi pour une sécurité durable"]], mascot: "Mascotte Horizon Cyber Defense", kicker: "03 / NOTRE MÉTHODE", h2a: "Trois étapes pour ", h2b: "vous protéger.", intro: "Une démarche simple, concrète et sans jargon : on regarde, on protège, puis on vous rend autonome.", cta: "Demander un diagnostic",
     diagLabels: ["Mots de passe", "Sauvegardes", "Messagerie", "Réseau"], board: "Cybersécurité", boardItems: ["Reconnaître le phishing", "Fiche d'urgence", "Suivi après l'intervention"],
     ticker: ["HORIZON CYBER DEFENSE", "TESTS D'INTRUSION", "HAMEÇONNAGE", "MACHINES VIRTUELLES", "MATÉRIEL", "RÉSEAU", "INGÉNIERIE CYBER"],
     tickerText: ["Horizon Cyber Defense accompagne les PME et les collectivités : audit, protection et formation.", "Tests d'intrusion : trouver vos failles avant les attaquants.", "Sensibilisation au hameçonnage (phishing) et aux arnaques par e-mail.", "Sécurisation des machines virtuelles Hyper-V et VMware.", "Contrôle du matériel : postes, serveurs, pare-feu et objets connectés.", "Réseau segmenté, supervisé et surveillé en continu.", "Ingénierie de la cybersécurité : concevoir des systèmes sûrs dès le départ."],
@@ -103,7 +103,7 @@ const EN: Dict = {
       { id: "05", title: "Data Recovery & Forensics", sub: "Digital analysis and restoration", points: ["Diagnosis of failing storage media.", "Recovery of deleted or inaccessible files.", "File system analysis and digital investigation."], icon: "▥" },
       { id: "06", title: "SOC, SIEM & Cyber Defense", sub: "Microsoft Sentinel | Wireshark | Network analysis", points: ["Monitoring and analysis of security events.", "Detection of suspicious activity and cyber threats.", "Incident investigation and network flow analysis."], icon: "〰" },
     ] },
-  method: { kicker: "03 / OUR METHOD", h2a: "Three steps to ", h2b: "protect you.", intro: "A simple, practical approach without jargon: we look, we protect, then we make you independent.", cta: "Request a diagnosis",
+  method: { short: [["Assessment of your IT infrastructure security", "Analysis of networks, access and cloud solutions", "Concrete recommendations and a tailored action plan"], ["Protection of networks, servers and cloud", "Securing access, mailboxes and sensitive data", "Backups and testing for a reliable setup"], ["Staff training: phishing and good reflexes", "Practical guides and emergency procedures", "Ongoing support for lasting security"]], mascot: "Horizon Cyber Defense mascot", kicker: "03 / OUR METHOD", h2a: "Three steps to ", h2b: "protect you.", intro: "A simple, practical approach without jargon: we look, we protect, then we make you independent.", cta: "Request a diagnosis",
     diagLabels: ["Passwords", "Backups", "Email", "Network"], board: "Cybersecurity", boardItems: ["Spot phishing", "Emergency sheet", "Follow-up after the work"],
     ticker: ["HORIZON CYBER DEFENSE", "PENETRATION TESTING", "PHISHING", "VIRTUAL MACHINES", "HARDWARE", "NETWORK", "CYBER ENGINEERING"],
     tickerText: ["Horizon Cyber Defense supports SMEs and local authorities: audit, protection and training.", "Penetration testing: find your weaknesses before attackers do.", "Awareness of phishing and email scams.", "Securing Hyper-V and VMware virtual machines.", "Hardware checks: workstations, servers, firewalls and connected devices.", "Segmented, supervised and continuously monitored networks.", "Cybersecurity engineering: designing secure systems from the start."],
@@ -157,53 +157,36 @@ function Shield({ small = false }: { small?: boolean }) {
 
 /* ====== Section « Méthode » : illustrations animées ====== */
 const METHOD_CSS = `
-.mv-step{display:grid;gap:2.5rem;align-items:center;margin-bottom:5rem;opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s ease}
-.mv-step.mv-in{opacity:1;transform:none}
-@media(min-width:768px){.mv-step{grid-template-columns:1fr 1fr;gap:4rem}.mv-step.mv-flip .mv-media{order:2}}
-.mv-media{border-radius:20px;overflow:hidden;border:1px solid rgba(60,200,255,.3);box-shadow:0 18px 60px rgba(0,120,200,.28);transition:transform .5s ease,box-shadow .5s ease;background:#071428}
-.mv-media:hover{transform:translateY(-6px) scale(1.015);box-shadow:0 26px 80px rgba(0,170,255,.38)}
-.mv-media svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
-.mv-num{font-family:Georgia,'Times New Roman',serif;font-size:3.4rem;line-height:1;color:#19c4f0;margin-bottom:.4rem}
-.mv-tag{border-left:3px solid #19c4f0;padding-left:.8rem;color:#7de6ff;font-weight:600;font-size:.92rem;margin-top:1.2rem}
-[data-theme="light"] .mv-tag{color:#0a7da0}
-.mv-card{margin-top:.2rem;padding:1.1rem 1.3rem;border:1px solid rgba(60,200,255,.28);border-radius:16px;background:linear-gradient(135deg,rgba(10,40,80,.55),rgba(8,24,50,.35));box-shadow:0 10px 30px rgba(0,100,180,.15)}
-.mv-card h4{font-size:1.4rem;font-weight:700;color:#7de6ff;margin:0 0 .9rem;line-height:1.25}
-[data-theme="light"] .mv-card h4{color:#0a7da0}
-.mv-card ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
-.mv-card li{position:relative;padding-left:1.5rem;font-size:.9rem;line-height:1.45;color:#b9cde0}
-.mv-card li::before{content:"✓";position:absolute;left:0;top:0;width:1.05rem;height:1.05rem;border-radius:50%;background:#12c98a;color:#fff;font-size:.68rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:.15rem}
-[data-theme="light"] .mv-card li{color:#3b5168}
-@keyframes mvScan{from{transform:translateY(0)}to{transform:translateY(150px)}}
-@keyframes mvBar{0%{transform:scaleX(0)}20%,88%{transform:scaleX(1)}100%{transform:scaleX(0)}}
-@keyframes mvCheck{0%,22%{opacity:0;transform:scale(.3)}30%,88%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.3)}}
-@keyframes mvFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-@keyframes mvPulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.07);opacity:1}}
-@keyframes mvRing{0%{transform:scale(1);opacity:.6}100%{transform:scale(2);opacity:0}}
-@keyframes mvDash{to{stroke-dashoffset:-22}}
-@keyframes mvReveal{0%{transform:scaleX(0)}35%,85%{transform:scaleX(1)}100%{transform:scaleX(0)}}
-@keyframes mvLine{0%,10%{opacity:0;transform:translateX(-8px)}22%,88%{opacity:1;transform:none}100%{opacity:0;transform:translateX(-8px)}}
-@keyframes mvWave{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(12deg)}}
-@keyframes mvHand{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(9deg)}}
-@keyframes mvMarq{from{transform:translateX(0)}to{transform:translateX(calc(var(--w) * -1))}}
-@keyframes mvBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-.mv-fb{transform-box:fill-box;transform-origin:center}
-.mv-scan{animation:mvScan 3.4s ease-in-out infinite alternate}
-.mv-bar{transform-box:fill-box;transform-origin:left center;animation:mvBar 8s ease-in-out infinite;animation-delay:var(--d,0s)}
-.mv-check{transform-box:fill-box;transform-origin:center;opacity:0;animation:mvCheck 8s ease-in-out infinite;animation-delay:var(--d,0s)}
-.mv-float{animation:mvFloat 4s ease-in-out infinite}
-.mv-pulse{transform-box:fill-box;transform-origin:center;animation:mvPulse 2.6s ease-in-out infinite;animation-delay:var(--d,0s)}
-.mv-ring{transform-box:fill-box;transform-origin:center;animation:mvRing 2.4s ease-out infinite;animation-delay:var(--d,0s)}
-.mv-dash{stroke-dasharray:4 7;animation:mvDash 1.1s linear infinite}
-.mv-reveal{transform-box:fill-box;transform-origin:left center;animation:mvReveal 7s ease-in-out infinite}
-.mv-line{animation:mvLine 7s ease-in-out infinite;animation-delay:var(--d,0s)}
-.mv-wave{animation:mvWave 2.2s ease-in-out infinite}
-@keyframes mvFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-.mv-float{animation:mvFloat 3.6s ease-in-out infinite}
-.mv-hand{animation:mvHand 2.4s ease-in-out infinite}
-.mv-marq{animation:mvMarq linear infinite}
-.mv-media:hover .mv-marq{animation-play-state:paused}
-.mv-bob{animation:mvBob 2.4s ease-in-out infinite;animation-delay:var(--d,0s)}
-@media (prefers-reduced-motion:reduce){.mv-step *{animation:none!important}.mv-step{opacity:1;transform:none;transition:none}.mv-check{opacity:1}}
+.mb-cols{display:grid;grid-template-columns:1fr 1fr 1.38fr;margin:0 -15px}
+.mb-col{padding:0 15px;display:flex;flex-direction:column}
+.mb-rn{position:relative;display:flex;align-items:center;justify-content:center;height:46px;margin-bottom:22px}
+.mb-rn::before,.mb-rn::after{content:"";position:absolute;top:50%;height:2px;margin-top:-1px;background:linear-gradient(90deg,#22d3ee,#3b82f6);box-shadow:0 0 10px rgba(34,211,238,.55);opacity:0;transform:scaleX(0)}
+.mb-rn::before{left:-15px;right:50%;transform-origin:right}.mb-rn::after{left:50%;right:-15px;transform-origin:left}
+.mb-col:first-child .mb-rn::before,.mb-col:last-child .mb-rn::after{display:none}
+.mb-nd{position:relative;z-index:1;width:46px;height:46px;border-radius:50%;border:2px solid #22d3ee;background:#071a3a;display:flex;align-items:center;justify-content:center;font:700 15px Georgia,serif;color:#5ce7f4;box-shadow:0 0 18px rgba(34,211,238,.55);opacity:0}
+.mb-c{position:relative;flex:1;padding:22px 24px;border:1px solid rgba(47,212,255,.32);border-radius:16px;background:linear-gradient(160deg,rgba(14,38,80,.7),rgba(6,18,42,.7));box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0}
+.mb-ic{width:42px;height:42px;padding:8px;border:1px solid rgba(47,212,255,.5);border-radius:11px;background:rgba(47,212,255,.08);color:#2fd4ff}.mb-ic svg{display:block;width:100%;height:100%}
+.mb-c h4{margin:14px 0 14px;min-height:48px;font-size:1.18rem;font-weight:700;line-height:1.25;color:#8fe8ff}
+.mb-c ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.mb-c li{display:flex;gap:10px;font-size:.88rem;line-height:1.35;color:#cfe3f5;opacity:0}
+.mb-c li::before{content:"✓";flex:none;width:18px;height:18px;border-radius:50%;background:#12c98a;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.mb-last h4,.mb-last ul{margin-right:148px}
+.mb-rb{position:absolute;right:16px;bottom:16px;width:130px;height:195px;object-fit:cover;border-radius:12px;border:1px solid rgba(47,212,255,.5);box-shadow:0 0 22px rgba(47,212,255,.35);opacity:0}
+.mb-in .mb-nd{animation:mbPop .5s ease-out both;animation-delay:calc(.3s + var(--i) * .3s)}
+.mb-in .mb-rn::before{opacity:1;animation:mbLn .35s ease-out both;animation-delay:calc(var(--i) * .3s)}
+.mb-in .mb-rn::after{opacity:1;animation:mbLn .35s ease-out both;animation-delay:calc(var(--i) * .3s + .3s)}
+.mb-in .mb-c{animation:mbUp .6s ease-out both;animation-delay:calc(.9s + var(--i) * .3s)}
+.mb-in .mb-c li{animation:mbFi .5s ease-out both;animation-delay:calc(1.25s + var(--i) * .3s + var(--j) * .18s)}
+.mb-in .mb-rb{animation:mbPop .6s ease-out both;animation-delay:1.9s}
+@keyframes mbPop{from{opacity:0;transform:scale(.3)}70%{transform:scale(1.1)}to{opacity:1;transform:scale(1)}}
+@keyframes mbLn{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes mbUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes mbFi{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+[data-theme="light"] .mb-c{background:#fff;border-color:#cfe0ee;box-shadow:0 10px 30px rgba(0,80,140,.1)}
+[data-theme="light"] .mb-c h4{color:#0a7da0}[data-theme="light"] .mb-c li{color:#3b5168}[data-theme="light"] .mb-nd{background:#fff;color:#0a7da0}[data-theme="light"] .mb-ic{color:#0a7da0}
+@media (max-width:900px){.mb-cols{grid-template-columns:1fr;margin:0}.mb-col{padding:0 0 18px}.mb-rn::before,.mb-rn::after{display:none}.mb-rn{justify-content:flex-start;margin-bottom:12px}
+.mb-last h4,.mb-last ul{margin-right:0}.mb-rb{position:static;display:block;margin:16px auto 0}}
+@media (prefers-reduced-motion:reduce){.mb-nd,.mb-c,.mb-c li,.mb-rb{opacity:1!important;animation:none!important;transform:none!important}.mb-rn::before,.mb-rn::after{opacity:1;transform:none;animation:none!important}}
 `;
 
 // Coordonnées affichées dans la section Contact : renseignez-les, une carte vide n'est pas affichée.
@@ -487,200 +470,36 @@ const EXP_CSS = `
 [data-theme="light"] .expertise-card .exp-list li{color:#3b5168}
 `;
 
-const hexPts = (cx: number, cy: number, r: number) =>
-  Array.from({ length: 6 }, (_, i) => {
-    const a = (Math.PI / 3) * i + Math.PI / 6;
-    return `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`;
-  }).join(" ");
-const delay = (s: number) => ({ "--d": `${s}s` }) as React.CSSProperties;
-
-function DiagnosticVisual({ labels }: { labels: string[] }) {
-  const rows = [82, 112, 142, 172];
-  return (
-    <svg viewBox="0 0 400 300" role="img" aria-hidden="true">
-      <defs>
-        <linearGradient id="mvd-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#0a1f40" /><stop offset="1" stopColor="#0b3566" /></linearGradient>
-        <filter id="mvd-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
-        <clipPath id="mvd-screen"><rect x="70" y="50" width="260" height="160" rx="10" /></clipPath>
-      </defs>
-      <rect width="400" height="300" fill="url(#mvd-bg)" />
-      {[60, 120, 180, 240, 300, 360].map((x) => <line key={x} x1={x} y1="0" x2={x} y2="300" stroke="#2ab8ff" strokeOpacity=".07" />)}
-      {[50, 100, 150, 200, 250].map((y) => <line key={y} x1="0" y1={y} x2="400" y2={y} stroke="#2ab8ff" strokeOpacity=".07" />)}
-      <path d="M50 214h300l-18 24H68z" fill="#102a52" stroke="#2ab8ff" strokeOpacity=".5" />
-      <rect x="70" y="50" width="260" height="160" rx="10" fill="#071a36" stroke="#1eb4ff" strokeOpacity=".7" strokeWidth="2" />
-      {rows.map((y, i) => (
-        <g key={y}>
-          <text x="90" y={y + 4} fontSize="12" fill="#bfeaff" fontFamily="Arial, Helvetica, sans-serif">{labels[i]}</text>
-          <rect x="196" y={y - 4} width="84" height="8" rx="4" fill="#12335f" />
-          <rect className="mv-bar" style={delay(i * 1.2)} x="196" y={y - 4} width="84" height="8" rx="4" fill="#19d3ff" />
-          <g className="mv-check" style={delay(i * 1.2)}>
-            <circle cx="304" cy={y} r="9" fill="#12c98a" />
-            <path d={`M299.5 ${y}l3.2 3.4 6-6.6`} fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-          </g>
-        </g>
-      ))}
-      <g clipPath="url(#mvd-screen)">
-        <rect className="mv-scan" x="72" y="52" width="256" height="4" fill="#5ce7f4" opacity=".85" filter="url(#mvd-glow)" />
-      </g>
-      <g className="mv-float">
-        <circle className="mv-ring" cx="332" cy="58" r="26" fill="none" stroke="#5ce7f4" strokeWidth="2" />
-        <circle cx="332" cy="58" r="26" fill="#0b2a5c" stroke="#5ce7f4" strokeWidth="2" filter="url(#mvd-glow)" />
-        <g transform="translate(332 58)">
-          <rect x="-10" y="-2" width="20" height="15" rx="3" fill="#fff" />
-          <path d="M-6 -2v-5a6 6 0 0 1 12 0v5" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" />
-          <circle cx="0" cy="5" r="2.2" fill="#0b2a5c" />
-        </g>
-      </g>
-    </svg>
-  );
-}
-
-function ProtectionVisual() {
-  const sats = [
-    { x: 100, y: 90, r: 30, d: 0, icon: "monitor" },
-    { x: 305, y: 92, r: 28, d: 0.6, icon: "backup" },
-    { x: 92, y: 212, r: 30, d: 1.2, icon: "mail" },
-    { x: 306, y: 210, r: 32, d: 1.8, icon: "phone" },
-  ] as const;
-  const icon = (k: string) => {
-    const p = { fill: "none", stroke: "#fff", strokeWidth: 2.4, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
-    if (k === "monitor") return <g {...p}><rect x="-13" y="-11" width="26" height="17" rx="2" /><path d="M-6 12h12M0 6v6" /></g>;
-    if (k === "mail") return <g {...p}><rect x="-13" y="-9" width="26" height="18" rx="2" /><path d="M-13 -7L0 3l13-10" /></g>;
-    if (k === "phone") return <g {...p}><rect x="-8" y="-14" width="16" height="28" rx="3" /><path d="M-2 10h4" /></g>;
-    return <g {...p}><ellipse cx="0" cy="-8" rx="12" ry="4.5" /><path d="M-12 -8v16c0 2.5 5.4 4.5 12 4.5s12-2 12-4.5V-8M-12 0c0 2.5 5.4 4.5 12 4.5s12-2 12-4.5" /></g>;
-  };
-  return (
-    <svg viewBox="0 0 400 300" role="img" aria-hidden="true">
-      <defs>
-        <linearGradient id="mvp-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#0b2347" /><stop offset="1" stopColor="#0a4a7a" /></linearGradient>
-        <radialGradient id="mvp-core" cx=".5" cy=".5" r=".6"><stop offset="0" stopColor="#1fb8ff" stopOpacity=".55" /><stop offset="1" stopColor="#1fb8ff" stopOpacity="0" /></radialGradient>
-        <filter id="mvp-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.5" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
-      </defs>
-      <rect width="400" height="300" fill="url(#mvp-bg)" />
-      <circle cx="200" cy="150" r="120" fill="url(#mvp-core)" />
-      {sats.map((s, i) => (
-        <g key={i}>
-          <line className="mv-dash" x1="200" y1="150" x2={s.x} y2={s.y} stroke="#7df3ff" strokeOpacity=".7" strokeWidth="1.6" />
-          <circle r="3.4" fill="#fff" filter="url(#mvp-glow)">
-            <animateMotion dur={`${2.2 + i * 0.4}s`} repeatCount="indefinite" path={`M${s.x},${s.y} L200,150`} />
-          </circle>
-        </g>
-      ))}
-      {sats.map((s, i) => (
-        <g key={`h${i}`}>
-          <polygon className="mv-pulse" style={delay(s.d)} points={hexPts(s.x, s.y, s.r)} fill="#0b2a5c" fillOpacity=".75" stroke="#e8fbff" strokeWidth="2" />
-          <g transform={`translate(${s.x} ${s.y})`}>{icon(s.icon)}</g>
-        </g>
-      ))}
-      <polygon className="mv-ring" points={hexPts(200, 150, 52)} fill="none" stroke="#5ce7f4" strokeWidth="2" />
-      <polygon className="mv-pulse" points={hexPts(200, 150, 52)} fill="#0b2a5c" fillOpacity=".85" stroke="#fff" strokeWidth="2.6" filter="url(#mvp-glow)" />
-      <g transform="translate(200 150)">
-        <rect x="-17" y="-4" width="34" height="26" rx="5" fill="#fff" />
-        <path d="M-10 -4v-8a10 10 0 0 1 20 0v8" fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round" />
-        <circle cx="0" cy="8" r="4" fill="#0b2a5c" />
-        <rect x="-1.8" y="8" width="3.6" height="9" rx="1.8" fill="#0b2a5c" />
-      </g>
-    </svg>
-  );
-}
-
-function Marquee({ text, y, size, weight, fill, speed, reverse, spacing }: { text: string; y: number; size: number; weight: number; fill: string; speed: number; reverse?: boolean; spacing?: string }) {
-  const ref = useRef<SVGTextElement>(null);
-  const [w, setW] = useState(1200);
-  const [ready, setReady] = useState(false);
-  useEffect(() => {
-    const measure = () => { const l = ref.current?.getComputedTextLength(); if (l && l > 50) { setW(l); setReady(true); } };
-    measure();
-    void document.fonts?.ready.then(measure);
-  }, [text]);
-  const style = { "--w": `${w}px`, animationDuration: `${(w / speed).toFixed(1)}s`, animationDirection: reverse ? "reverse" : "normal", opacity: ready ? 1 : 0 } as React.CSSProperties;
-  const common = { y, fontSize: size, fill, fontWeight: weight, fontFamily: "Arial, Helvetica, sans-serif", letterSpacing: spacing };
-  return (
-    <g className="mv-marq" style={style}>
-      <text ref={ref} x={0} {...common}>{text}</text>
-      <text x={w} {...common}>{text}</text>
-      <text x={w * 2} {...common}>{text}</text>
-    </g>
-  );
-}
-
-function AutonomyVisual({ board, items, ticker, tickerText }: { board: string; items: string[]; ticker: string[]; tickerText: string[] }) {
-  return (
-    <svg viewBox="0 0 400 300" role="img" aria-hidden="true">
-      <defs>
-        <linearGradient id="mva-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#0a1c3a" /><stop offset="1" stopColor="#0d3a63" /></linearGradient>
-        <filter id="mva-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
-        <clipPath id="mva-band1"><rect x="48" y="206" width="334" height="32" /></clipPath>
-        <clipPath id="mva-band2"><rect x="18" y="248" width="364" height="34" /></clipPath>
-        <linearGradient id="mva-fl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#061a33" /><stop offset="1" stopColor="#061a33" stopOpacity="0" /></linearGradient>
-        <linearGradient id="mva-fr" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stopColor="#061a33" /><stop offset="1" stopColor="#061a33" stopOpacity="0" /></linearGradient>
-        <radialGradient id="mva-halo" cx="50%" cy="50%" r="50%"><stop offset="0" stopColor="#5ce7f4" stopOpacity=".28" /><stop offset="1" stopColor="#5ce7f4" stopOpacity="0" /></radialGradient>
-        <filter id="mva-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5" /></filter><mask id="mva-fade" maskUnits="userSpaceOnUse" x="250" y="10" width="130" height="195"><rect x="263" y="26" width="104" height="163" rx="14" fill="#fff" filter="url(#mva-soft)" /></mask><clipPath id="mva-title"><rect className="mv-reveal" x="42" y="34" width="178" height="30" /></clipPath>
-      </defs>
-      <rect width="400" height="300" fill="url(#mva-bg)" />
-      <rect x="342" y="0" width="58" height="192" fill="#7df3ff" opacity=".06" />
-      <rect x="0" y="192" width="400" height="108" fill="#0a2c52" opacity=".7" />
-      <line x1="0" y1="192" x2="400" y2="192" stroke="#5ce7f4" strokeOpacity=".25" />
-      <rect x="26" y="24" width="228" height="154" rx="10" fill="#0a2a52" fillOpacity=".9" stroke="#5ce7f4" strokeOpacity=".8" strokeWidth="2" />
-      <g clipPath="url(#mva-title)">
-        <text x="44" y="57" fontSize="22" fontStyle="italic" fontFamily="Georgia, 'Times New Roman', serif" fill="#9ef3ff">{board}</text>
-      </g>
-      <g transform="translate(228 48)">
-        <g className="mv-pulse">
-          <path d="M0 -14l12 4v9c0 8-5 13-12 16-7-3-12-8-12-16v-9z" fill="#0b2a5c" stroke="#5ce7f4" strokeWidth="2" filter="url(#mva-glow)" />
-          <path d="M-5 0l4 4 7-8" fill="none" stroke="#5ce7f4" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-        </g>
-      </g>
-      {items.map((txt, i) => (
-        <g key={i} transform={`translate(0 ${i * 28})`}>
-          <g className="mv-line" style={delay(1.2 + i * 1.1)}>
-            <circle cx="50" cy="94" r="8" fill="#12c98a" />
-            <path d="M46 94l3 3.2 5.4-6" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-            <text x="66" y="98" fontSize="12.5" fill="#d6f6ff" fontFamily="Arial, Helvetica, sans-serif">{txt}</text>
-          </g>
-        </g>
-      ))}
-
-      {/* Robot gardien HCD */}
-      
-      <g className="mv-float">
-        <image href={ROBOT_SRC} x="256" y="19" width="118" height="177" preserveAspectRatio="xMidYMid meet" mask="url(#mva-fade)" />
-      </g>
-      {/* Bandeaux de texte défilant */}
-      <rect x="16" y="204" width="368" height="36" rx="8" fill="#061a33" stroke="#5ce7f4" strokeOpacity=".5" />
-      <rect x="16" y="246" width="368" height="38" rx="8" fill="#061a33" stroke="#5ce7f4" strokeOpacity=".3" />
-      <g clipPath="url(#mva-band1)">
-        <Marquee text={ticker.join("\u00A0\u00A0◆\u00A0\u00A0") + "\u00A0\u00A0◆\u00A0\u00A0"} y={227} size={15} weight={700} fill="#5ce7f4" speed={55} spacing="1" />
-      </g>
-      <g clipPath="url(#mva-band2)">
-        <Marquee text={tickerText.join("\u00A0\u00A0•\u00A0\u00A0") + "\u00A0\u00A0•\u00A0\u00A0"} y={270} size={13} weight={400} fill="#d6f6ff" speed={42} reverse />
-      </g>
-      <rect x="18" y="248" width="30" height="34" fill="url(#mva-fl)" /><rect x="352" y="248" width="30" height="34" fill="url(#mva-fr)" />
-      <rect x="352" y="206" width="30" height="32" fill="url(#mva-fr)" />
-      <circle className="mv-pulse" cx="34" cy="222" r="5" fill="#ff5a4a" />
-    </svg>
-  );
-}
-
+const MB_ICONS = [
+  <><circle cx="11" cy="11" r="6.5" /><path d="M16 16l5 5" /></>,
+  <><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" /><path d="M8.5 12l2.5 2.5 4.5-5" /></>,
+  <><path d="M3 9l9-4 9 4-9 4z" /><path d="M7 11v4c0 1.5 2.2 3 5 3s5-1.5 5-3v-4" /><path d="M21 9v5" /></>,
+];
 type MethodStepData = { n: string; sub: string; points: string[] };
-function MethodStep({ index, step, children }: { index: number; step: MethodStepData; children: React.ReactNode }) {
+function MethodBoard({ steps, short, mascot }: { steps: MethodStepData[]; short: string[][]; mascot: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const [seen, setSeen] = useState(false);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     if (typeof IntersectionObserver === "undefined") { setSeen(true); return; }
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); io.disconnect(); } }, { threshold: 0.2 });
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); io.disconnect(); } }, { threshold: 0.25 });
     io.observe(el);
     return () => io.disconnect();
   }, []);
   return (
-    <div ref={ref} className={`mv-step ${seen ? "mv-in" : ""} ${index % 2 === 1 ? "mv-flip" : ""}`}>
-      <div className="mv-media">{children}</div>
-      <div>
-        <div className="mv-num">{step.n}</div>
-        <div className="mv-card"><h4>{step.sub}</h4><ul>{step.points.map((pt) => <li key={pt}>{pt}</li>)}</ul></div>
-      </div>
+    <div ref={ref} className={"mb-cols" + (seen ? " mb-in" : "")}>
+      {steps.map((s, i) => (
+        <div className="mb-col" key={s.n} style={{ "--i": i } as React.CSSProperties}>
+          <div className="mb-rn" aria-hidden="true"><b className="mb-nd">{s.n}</b></div>
+          <article className={"mb-c" + (i === steps.length - 1 ? " mb-last" : "")}>
+            <div className="mb-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">{MB_ICONS[i]}</svg></div>
+            <h4>{s.sub}</h4>
+            <ul>{short[i].map((pt, j) => <li key={pt} style={{ "--j": j } as React.CSSProperties}>{pt}</li>)}</ul>
+            {i === steps.length - 1 && <img className="mb-rb" src={ROBOT_SRC} alt={mascot} width={130} height={195} loading="lazy" />}
+          </article>
+        </div>
+      ))}
     </div>
   );
 }
@@ -865,7 +684,7 @@ export default function Home() {
     <section id="expertises" className="max-w-7xl mx-auto pt-16 pb-24 px-6 relative z-10"><style dangerouslySetInnerHTML={{ __html: EXP_CSS }} /><div className="exp-band" role="region" aria-label={t.exp.bandLabel}><div className="exp-track" aria-hidden="true">{[0, 1].map((k) => <div className="exp-group" key={k}>{t.exp.band.map((x) => { const [a, b] = x.split("|"); return <span className="exp-item" key={k + x}>{a}<b>{b}</b><i>◆</i></span>; })}</div>)}</div></div><div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">{t.services.map((s) => <article className="expertise-card" key={s.n}><span className="card-number">{s.n}</span><div className="expertise-icon" aria-hidden="true">{s.icon}</div><h3>{s.title}</h3><p className="exp-lead">{s.lead}</p><ul className="exp-list">{s.points.map((pt) => <li key={pt}>{pt}</li>)}</ul></article>)}</div></section>
 
     {/* Méthode en 3 étapes, illustrations animées */}
-    <section id="methode" className="max-w-6xl mx-auto py-24 px-6 border-t border-slate-800/50 relative z-10"><style dangerouslySetInnerHTML={{ __html: METHOD_CSS }} /><p className="section-kicker">{t.method.kicker}</p><h2 className="text-5xl md:text-6xl font-bold mb-6">{t.method.h2a}<span className="gradient-text">{t.method.h2b}</span></h2><p className="text-slate-400 text-lg max-w-2xl mb-16">{t.method.intro}</p>{t.method.steps.map((s, i) => <MethodStep key={s.n} index={i} step={s}>{i === 0 ? <DiagnosticVisual labels={t.method.diagLabels} /> : i === 1 ? <ProtectionVisual /> : <AutonomyVisual board={t.method.board} items={t.method.boardItems} ticker={t.method.ticker} tickerText={t.method.tickerText} />}</MethodStep>)}<a href="#contact" className="cyber-button border border-cyan-500 px-6 py-3 rounded-lg inline-block">{t.method.cta}</a></section>
+    <section id="methode" className="max-w-6xl mx-auto py-16 px-6 border-t border-slate-800/50 relative z-10"><style dangerouslySetInnerHTML={{ __html: METHOD_CSS }} /><p className="section-kicker">{t.method.kicker}</p><h2 className="text-4xl md:text-5xl font-bold mb-4">{t.method.h2a}<span className="gradient-text">{t.method.h2b}</span></h2><p className="text-slate-400 text-lg max-w-2xl mb-10">{t.method.intro}</p><MethodBoard steps={t.method.steps} short={t.method.short} mascot={t.method.mascot} /><a href="#contact" className="cyber-button border border-cyan-500 px-6 py-3 rounded-lg inline-block mt-10">{t.method.cta}</a></section>
 
     {/* Pourquoi nous + panneau Supervision réseau */}
     <section id="pourquoi-nous" className="py-24 border-t border-slate-800/50 relative z-10"><style dangerouslySetInnerHTML={{ __html: WHY_CSS }} /><div className="max-w-7xl mx-auto px-6"><div className="grid lg:grid-cols-2 gap-16 items-center">
