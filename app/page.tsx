@@ -11,7 +11,7 @@ const MAX_QUESTIONS = 10;
 const FR = {
   nav: { exp: "Expertises", services: "Services", workshops: "Ateliers", blog: "Blog", why: "Pourquoi nous", portfolio: "Portfolio", contact: "Contact", quiz: "Quiz", audit: "Diagnostic", toLight: "☼ Mode clair", toDark: "☾ Mode sombre", toLightLabel: "Activer le mode clair", toDarkLabel: "Activer le mode sombre", menuOpen: "Ouvrir le menu", menuClose: "Fermer le menu", navLabel: "Navigation principale", footLabel: "Liens du site", langLabel: "Langue de la navigation" },
   hero: { evoA: "Site en cours d’évolution", evoB: "De nouvelles fonctionnalités arrivent prochainement.", kicker: "Votre partenaire en cybersécurité", l1: "Sécurisez votre activité.", l2: "Anticipez les cybermenaces.", text: "De l’audit à la surveillance continue, nous protégeons vos infrastructures et accompagnons votre transformation numérique.", cta1: "Demander un diagnostic", cta2: "Voir les services", role: "Expert cybersécurité · Cloud & Data · Formateur", sub: "Un interlocuteur unique pour les PME et les collectivités.", trust: ["Diagnostic clair, sans jargon", "Audit, protection et formation", "PME et collectivités", "Ateliers jeunes de 9 à 15 ans"], soon: "à venir", cardTitle: "Expert en cybersécurité, Cloud & Data", tags: ["Cybersécurité", "Cloud", "Data", "Formation"], stats: [["9", "expertises"], ["3", "étapes de méthode"], ["9–15", "ans : ateliers jeunes"]], call: "Appeler", write: "Écrire", yt: "Chaîne", srcBadge: "SOURCE ANSSI", srcTitle: "Panorama de la cybermenace 2025 :", srcItems: ["1 366 incidents traités", "196 incidents de vol de données (130 en 2024)", "3 586 événements de sécurité traités"] },
-  exp: { band: ["🛡️ Votre sécurité, |notre priorité.", "Anticipez les menaces, |protégez votre avenir.", "Des infrastructures sécurisées, |une activité protégée.", "Du réseau au cloud, |maîtrisez votre sécurité.", "La cybersécurité au service |de votre croissance.", "Protégez vos données, |préservez votre activité.", "Identifiez les risques, |gardez une longueur d'avance.", "Votre entreprise mérite |une protection adaptée."], bandLabel: "Nos engagements en cybersécurité" },
+  exp: { kicker: "02 / NOS EXPERTISES", h2a: "Neuf expertises pour ", h2b: "sécuriser votre activité.", band: ["🛡️ Votre sécurité, |notre priorité.", "Anticipez les menaces, |protégez votre avenir.", "Des infrastructures sécurisées, |une activité protégée.", "Du réseau au cloud, |maîtrisez votre sécurité.", "La cybersécurité au service |de votre croissance.", "Protégez vos données, |préservez votre activité.", "Identifiez les risques, |gardez une longueur d'avance.", "Votre entreprise mérite |une protection adaptée."], bandLabel: "Nos engagements en cybersécurité" },
   services: [
     { n: "01", title: "Protection & Sécurisation", lead: "Protégez votre entreprise et assurez la continuité de votre activité.", points: ["Sécurisez vos réseaux, serveurs et environnements cloud.", "Renforcez la protection de vos accès et données sensibles.", "Déployez des solutions de sécurité adaptées à vos besoins.", "Gardez le contrôle de votre infrastructure informatique."], icon: "◎" },
     { n: "02", title: "Gestion des Vulnérabilités", lead: "Gardez une longueur d’avance sur les cybermenaces.", points: ["Détectez les failles avant qu’elles ne mettent votre activité en danger.", "Protégez vos serveurs, réseaux et applications critiques.", "Bénéficiez de recommandations ciblées et de corrections adaptées.", "Réduisez vos risques et sécurisez l’avenir de votre entreprise."], icon: "◇" },
@@ -70,7 +70,7 @@ type Dict = typeof FR;
 const EN: Dict = {
   nav: { exp: "Expertise", services: "Services", workshops: "Workshops", blog: "Blog", why: "Why us", portfolio: "Portfolio", contact: "Contact", quiz: "Quiz", audit: "Diagnosis", toLight: "☼ Light mode", toDark: "☾ Dark mode", toLightLabel: "Switch to light mode", toDarkLabel: "Switch to dark mode", menuOpen: "Open menu", menuClose: "Close menu", navLabel: "Main navigation", footLabel: "Site links", langLabel: "Navigation language" },
   hero: { evoA: "Site under continuous improvement", evoB: "New features are coming soon.", kicker: "Your cybersecurity partner", l1: "Secure your business.", l2: "Anticipate cyber threats.", text: "From auditing to continuous monitoring, we protect your infrastructure and support your digital transformation.", cta1: "Request a diagnosis", cta2: "See the services", role: "Cybersecurity · Cloud & Data expert · Trainer", sub: "A single point of contact for small businesses and local authorities.", trust: ["Clear diagnosis, no jargon", "Audit, protection and training", "Small businesses and local authorities", "Youth workshops for ages 9 to 15"], soon: "coming soon", cardTitle: "Cybersecurity, Cloud & Data expert", tags: ["Cybersecurity", "Cloud", "Data", "Training"], stats: [["9", "areas of expertise"], ["3", "method steps"], ["9–15", "years old: youth workshops"]], call: "Call", write: "Write", yt: "Channel", srcBadge: "ANSSI SOURCE", srcTitle: "2025 Cyber Threat Overview:", srcItems: ["1,366 incidents handled", "196 data-theft incidents (130 in 2024)", "3,586 security events handled"] },
-  exp: { band: ["🛡️ Your security, |our priority.", "Anticipate threats, |protect your future.", "Secure infrastructures, |a protected business.", "From network to cloud, |master your security.", "Cybersecurity serving |your growth.", "Protect your data, |preserve your business.", "Identify risks, |stay one step ahead.", "Your business deserves |tailored protection."], bandLabel: "Our cybersecurity commitments" },
+  exp: { kicker: "02 / OUR EXPERTISE", h2a: "Nine areas of expertise to ", h2b: "secure your business.", band: ["🛡️ Your security, |our priority.", "Anticipate threats, |protect your future.", "Secure infrastructures, |a protected business.", "From network to cloud, |master your security.", "Cybersecurity serving |your growth.", "Protect your data, |preserve your business.", "Identify risks, |stay one step ahead.", "Your business deserves |tailored protection."], bandLabel: "Our cybersecurity commitments" },
   services: [
     { n: "01", title: "Protection & Security Hardening", lead: "Protect your business and ensure the continuity of your operations.", points: ["Secure your networks, servers and cloud environments.", "Strengthen the protection of your access and sensitive data.", "Deploy security solutions tailored to your needs.", "Stay in control of your IT infrastructure."], icon: "◎" },
     { n: "02", title: "Vulnerability Management", lead: "Stay one step ahead of cyber threats.", points: ["Detect flaws before they put your business at risk.", "Protect your servers, networks and critical applications.", "Benefit from targeted recommendations and suitable fixes.", "Reduce your risks and secure your company's future."], icon: "◇" },
@@ -444,30 +444,34 @@ const PF_CSS = `
 `;
 
 const EXP_CSS = `
-.exp-band{position:relative;margin:0 calc(50% - 50vw) 3rem;width:100vw;overflow:hidden;border-block:1px solid rgba(47,212,255,.35);background:linear-gradient(90deg,rgba(10,30,64,.9),rgba(14,40,84,.75),rgba(10,30,64,.9));padding:1.4rem 0}
-.exp-band::before,.exp-band::after{content:"";position:absolute;top:0;bottom:0;width:10vw;z-index:2;pointer-events:none}
-.exp-band::before{left:0;background:linear-gradient(90deg,#070f24,transparent)}
-.exp-band::after{right:0;background:linear-gradient(-90deg,#070f24,transparent)}
-.exp-track{display:flex;width:max-content;animation:expScroll 70s linear infinite}
-.exp-band:hover .exp-track{animation-play-state:paused}
-.exp-group{display:flex;flex-shrink:0}
-.exp-item{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:clamp(1.1rem,2vw,1.7rem);white-space:nowrap;color:#f1f8ff;display:flex;align-items:center}
-.exp-item b{color:#2fd4ff;font-weight:700;margin-left:.3em}
-.exp-item i{font-style:normal;color:#2fd4ff;font-size:.7em;margin:0 1.4rem}
-@keyframes expScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.exp-track{animation:none}.exp-band{overflow-x:auto}}
-[data-theme="light"] .exp-band{background:linear-gradient(90deg,#eaf4ff,#dcecff,#eaf4ff);border-color:rgba(10,90,160,.3)}
-[data-theme="light"] .exp-band::before{background:linear-gradient(90deg,#f4f9ff,transparent)}
-[data-theme="light"] .exp-band::after{background:linear-gradient(-90deg,#f4f9ff,transparent)}
-[data-theme="light"] .exp-item{color:#10304f}
-[data-theme="light"] .exp-item b,[data-theme="light"] .exp-item i{color:#0a7fb0}
-
-.expertise-card .exp-lead{font-weight:600;color:#d7efff;line-height:1.45;margin:.2rem 0 .9rem}
-.expertise-card .exp-list{list-style:none;margin:0;padding:0;display:grid;gap:.55rem}
-.expertise-card .exp-list li{position:relative;padding-left:1.45rem;font-size:.86rem;line-height:1.45;color:#a9bfd3}
-.expertise-card .exp-list li::before{content:"✓";position:absolute;left:0;top:.12rem;width:1rem;height:1rem;border-radius:50%;background:#12c98a;color:#fff;font-size:.64rem;font-weight:700;display:flex;align-items:center;justify-content:center}
-[data-theme="light"] .expertise-card .exp-lead{color:#10304f}
-[data-theme="light"] .expertise-card .exp-list li{color:#3b5168}
+.ex-g{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:1023px){.ex-g{grid-template-columns:repeat(2,1fr)}}
+.ex-c{perspective:1100px;opacity:0}
+.ex-in .ex-c{animation:exUp .5s ease-out both;animation-delay:calc(var(--i) * .07s)}
+@keyframes exUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.ex-i{display:grid;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.5,0,.2,1);transition-delay:calc(var(--i) * .07s)}
+.ex-fl .ex-i{transform:rotateY(180deg)}
+.ex-f{grid-area:1/1;position:relative;padding:18px 20px;border:1px solid rgba(47,212,255,.32);border-radius:14px;background:linear-gradient(160deg,rgba(14,38,80,.85),rgba(6,18,42,.92));box-shadow:0 8px 24px rgba(0,0,0,.3);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.ex-bk{transform:rotateY(180deg);border-color:rgba(47,212,255,.55);box-shadow:0 0 22px rgba(47,212,255,.18)}
+.ex-nb{position:absolute;right:16px;top:14px;font:600 12px ui-monospace,Menlo,Consolas,monospace;color:#5b86ad}
+.ex-ic{width:40px;height:40px;border:1px solid rgba(47,212,255,.5);border-radius:10px;background:rgba(47,212,255,.08);display:flex;align-items:center;justify-content:center;color:#2fd4ff;font-size:19px}
+.ex-f h3{margin:16px 0 8px;font-size:1.12rem;font-weight:700;color:#fff;line-height:1.2}
+.ex-f p{margin:0;font-size:.85rem;line-height:1.45;color:#9fb6cc}
+.ex-f h4{margin:0 0 10px;padding-right:26px;font-size:.95rem;font-weight:700;color:#8fe8ff;line-height:1.2}
+.ex-f ul{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+.ex-f li{display:flex;gap:8px;font-size:.76rem;line-height:1.3;color:#cfe3f5}
+.ex-f li::before{content:"✓";flex:none;width:14px;height:14px;border-radius:50%;background:#12c98a;color:#fff;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+[data-theme="light"] .ex-f{background:#fff;border-color:#cfe0ee;box-shadow:0 8px 24px rgba(0,80,140,.1)}
+[data-theme="light"] .ex-f h3{color:#10304f}[data-theme="light"] .ex-f h4{color:#0a7da0}[data-theme="light"] .ex-f p,[data-theme="light"] .ex-f li{color:#3b5168}[data-theme="light"] .ex-ic{color:#0a7da0}
+@media (max-width:767px),(prefers-reduced-motion:reduce){
+.ex-c{opacity:1;perspective:none}.ex-in .ex-c{animation:none}
+.ex-i{display:block;transform:none!important;transition:none}
+.ex-f{backface-visibility:visible;-webkit-backface-visibility:visible}
+.ex-bk{transform:none;margin-top:-1px;border-top:0;border-radius:0 0 14px 14px;box-shadow:none;padding-top:0}
+.ex-fr{border-radius:14px 14px 0 0;border-bottom:0}
+.ex-bk .ex-nb,.ex-bk h4{display:none}
+}
+@media (max-width:767px){.ex-g{grid-template-columns:1fr}}
 `;
 
 const MB_ICONS = [
@@ -499,6 +503,40 @@ function MethodBoard({ steps, short, mascot }: { steps: MethodStepData[]; short:
             {i === steps.length - 1 && <img className="mb-rb" src={ROBOT_SRC} alt={mascot} width={130} height={195} loading="lazy" />}
           </article>
         </div>
+      ))}
+    </div>
+  );
+}
+
+type ExpItem = { n: string; title: string; lead: string; points: string[]; icon: string };
+function ExpertiseBoard({ items }: { items: ExpItem[] }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const paused = useRef(false);
+  const [seen, setSeen] = useState(false);
+  const [flip, setFlip] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === "undefined") { setSeen(true); return; }
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); io.disconnect(); } }, { threshold: 0.2 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  useEffect(() => {
+    if (!seen) return;
+    if (window.matchMedia("(max-width:767px), (prefers-reduced-motion: reduce)").matches) return;
+    const id = setInterval(() => { if (!paused.current) setFlip((f) => !f); }, 10000);
+    return () => clearInterval(id);
+  }, [seen]);
+  return (
+    <div ref={ref} className={"ex-g" + (seen ? " ex-in" : "") + (flip ? " ex-fl" : "")} onPointerEnter={() => { paused.current = true; }} onPointerLeave={() => { paused.current = false; }}>
+      {items.map((s, i) => (
+        <article className="ex-c" key={s.n} style={{ "--i": i } as React.CSSProperties}>
+          <div className="ex-i">
+            <div className="ex-f ex-fr"><span className="ex-nb">{s.n}</span><div className="ex-ic" aria-hidden="true">{s.icon}</div><h3>{s.title}</h3><p>{s.lead}</p></div>
+            <div className="ex-f ex-bk"><span className="ex-nb">{s.n}</span><h4>{s.title}</h4><ul>{s.points.map((pt) => <li key={pt}>{pt}</li>)}</ul></div>
+          </div>
+        </article>
       ))}
     </div>
   );
@@ -681,7 +719,7 @@ export default function Home() {
       <div className="hp-src"><div><b>{t.hero.srcBadge}</b><span>{t.hero.srcTitle}</span>{t.hero.srcItems.map(x => <span key={x}>{x}</span>)}</div></div></section>
 
     {/* Expertises */}
-    <section id="expertises" className="max-w-7xl mx-auto pt-16 pb-24 px-6 relative z-10"><style dangerouslySetInnerHTML={{ __html: EXP_CSS }} /><div className="exp-band" role="region" aria-label={t.exp.bandLabel}><div className="exp-track" aria-hidden="true">{[0, 1].map((k) => <div className="exp-group" key={k}>{t.exp.band.map((x) => { const [a, b] = x.split("|"); return <span className="exp-item" key={k + x}>{a}<b>{b}</b><i>◆</i></span>; })}</div>)}</div></div><div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">{t.services.map((s) => <article className="expertise-card" key={s.n}><span className="card-number">{s.n}</span><div className="expertise-icon" aria-hidden="true">{s.icon}</div><h3>{s.title}</h3><p className="exp-lead">{s.lead}</p><ul className="exp-list">{s.points.map((pt) => <li key={pt}>{pt}</li>)}</ul></article>)}</div></section>
+    <section id="expertises" className="max-w-7xl mx-auto pt-16 pb-16 px-6 relative z-10"><style dangerouslySetInnerHTML={{ __html: EXP_CSS }} /><p className="section-kicker">{t.exp.kicker}</p><h2 className="text-4xl md:text-5xl font-bold mb-8">{t.exp.h2a}<span className="gradient-text">{t.exp.h2b}</span></h2><ExpertiseBoard items={t.services} /></section>
 
     {/* Méthode en 3 étapes, illustrations animées */}
     <section id="methode" className="max-w-6xl mx-auto py-16 px-6 border-t border-slate-800/50 relative z-10"><style dangerouslySetInnerHTML={{ __html: METHOD_CSS }} /><p className="section-kicker">{t.method.kicker}</p><h2 className="text-4xl md:text-5xl font-bold mb-4">{t.method.h2a}<span className="gradient-text">{t.method.h2b}</span></h2><p className="text-slate-400 text-lg max-w-2xl mb-10">{t.method.intro}</p><MethodBoard steps={t.method.steps} short={t.method.short} mascot={t.method.mascot} /><a href="#contact" className="cyber-button border border-cyan-500 px-6 py-3 rounded-lg inline-block mt-10">{t.method.cta}</a></section>
