@@ -281,6 +281,13 @@ const FOOT_CSS = `
 .hd-chips a:hover,.hd-chips a:focus-visible{border-color:#5eead4;color:#5eead4}
 [data-theme="light"] .hd-chips a{background:#eaf2ff;border-color:#bcd3f5;color:#16315c}
 @media (max-width:1000px){.hd-chips{display:none}}
+.hcd-navbar .hcd-nav-links{gap:10px!important;align-items:center!important}
+.hcd-navbar .hcd-nav-audit,.hcd-navbar .hcd-theme-button,.hcd-navbar .hcd-language-switch{min-height:0!important;height:auto!important;padding:8px 14px!important;border-radius:10px!important;font-size:.82rem!important;line-height:1.2!important;letter-spacing:0!important;gap:6px!important}
+.hcd-navbar .hcd-nav-audit{padding:8px 16px!important;font-weight:700!important}
+.hcd-navbar .hcd-theme-button{font-weight:600!important}
+.hcd-navbar .hcd-language-switch{padding:7px 12px!important;display:inline-flex!important;align-items:center!important}
+.hcd-navbar .hcd-language-switch button{font-size:.82rem!important;font-weight:600!important;padding:0 2px!important;min-height:0!important;height:auto!important;line-height:1.2!important}
+.hcd-navbar .hcd-language-switch span{font-size:.82rem!important}
 .ft-wrap{border-top:1px solid rgba(100,116,139,.35);padding:34px 20px 30px;text-align:center;color:#94a3b8}
 .ft-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;font-size:.92rem;margin-bottom:16px}
 .ft-nav a{color:#cbd5e1;text-decoration:none;border-bottom:1px solid transparent;padding:2px 0}
