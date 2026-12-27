@@ -59,7 +59,7 @@ const FR = {
       { title: "Analyse Intelligente", desc: "Des analyses intelligentes pour mieux comprendre les cybermenaces, identifier les comportements suspects et renforcer votre sécurité informatique.", icon: "▤" },
       { title: "Détection & Réponse", desc: "Anticipez les incidents, réagissez efficacement aux cybermenaces et renforcez la résilience de votre infrastructure informatique.", icon: "ϟ" },
     ] },
-  contact: { h2: "Parlons de votre sécurité", text: "Décrivez-nous vos besoins et nous reviendrons vers vous.", name: "Nom", email: "Email", message: "Message", emailLabel: "E-mail", hook: "Cybersécurité, Cloud & Data : ", hook2: "construisons votre défense ensemble.", intro: "Un projet, une inquiétude, une idée ? Dites-nous où vous en êtes. On vous rappelle au créneau de votre choix, et on trace la première étape.", pillars: [["Cybersécurité", "Audit, détection, réponse aux incidents."], ["Cloud", "Infrastructures hybrides et virtualisées."], ["Data", "Protection, sauvegarde, récupération."]], steps: ["Vous remplissez le formulaire", "On vous rappelle au créneau choisi", "Premier diagnostic pour définir les priorités"], phone: "Téléphone (facultatif)", company: "Entreprise / organisation", phoneCard: "TÉLÉPHONE", emailCard: "E-MAIL", whoLabel: "VOUS ÊTES", who: ["PME", "Collectivité", "Particulier", "Parent (atelier jeunes)"], topicLabel: "SUJET", topics: ["Diagnostic", "Services", "Atelier jeunes", "Autre"], whenLabel: "MEILLEUR MOMENT POUR VOUS RAPPELER", when: ["Matin", "Après-midi", "Fin de journée"], consent: "J'accepte que mes informations soient utilisées pour répondre à ma demande. Elles ne sont pas transmises à des tiers.", submit: "Demander un diagnostic", sending: "Envoi en cours…", ok: "Merci ! Votre message a bien été envoyé. Nous vous répondons rapidement.", err: "L'envoi a échoué. Réessayez dans un instant.", alert: "Formulaire de démonstration : aucun message n'a été envoyé. Un service d'envoi sécurisé reste à connecter." },
+  contact: { kicker: "04 / CONTACT", sigName: "HORIZON CYBER DEFENSE", sig: "Anticiper les menaces. Protéger les systèmes. Sécuriser l'avenir.", tagline: "« Votre sécurité numérique, notre priorité. »", chips: ["CANAL SÉCURISÉ", "TLS 1.3", "RGPD"], formHead: "HCD // SECURE CONTACT INTERFACE", reply: "RÉPONSE SOUS 24 H", avail: "Interface de contact disponible", concernLabel: "VOTRE PRINCIPALE PRÉOCCUPATION (FACULTATIF)", concerns: ["Cyberattaque / ransomware", "Sécurité Microsoft 365", "Audit de sécurité", "Protection des données", "Sécurité Cloud", "Formation / sensibilisation"], soc: [["🛡", "Cyber Defense", "Protection & résilience"], ["📡", "Network Security", "Surveillance des flux"], ["☁", "Cloud Security", "Sécurité des environnements"], ["🔐", "Data Protection", "Protection des données"], ["🧠", "Threat Intelligence", "Analyse des menaces"]], illus: "ILLUSTRATION", h2: "Parlons de votre sécurité", text: "Décrivez-nous vos besoins et nous reviendrons vers vous.", name: "Nom", email: "Email", message: "Message", emailLabel: "E-mail", hook: "Cybersécurité, Cloud & Data : ", hook2: "construisons votre défense ensemble.", intro: "Un projet, une inquiétude, une idée ? Dites-nous où vous en êtes. On vous rappelle au créneau de votre choix, et on trace la première étape.", pillars: [["Cybersécurité", "Audit, détection, réponse aux incidents."], ["Cloud", "Infrastructures hybrides et virtualisées."], ["Data", "Protection, sauvegarde, récupération."]], steps: ["Vous remplissez le formulaire", "On vous rappelle au créneau choisi", "Premier diagnostic pour définir les priorités"], phone: "Téléphone (facultatif)", company: "Entreprise / organisation", phoneCard: "TÉLÉPHONE", emailCard: "E-MAIL", whoLabel: "VOUS ÊTES", who: ["PME", "Collectivité", "Particulier", "Parent (atelier jeunes)"], topicLabel: "SUJET", topics: ["Diagnostic", "Services", "Atelier jeunes", "Autre"], whenLabel: "MEILLEUR MOMENT POUR VOUS RAPPELER", when: ["Matin", "Après-midi", "Fin de journée"], consent: "J'accepte que mes informations soient utilisées pour répondre à ma demande. Elles ne sont pas transmises à des tiers.", submit: "LANCER MA DEMANDE DE DIAGNOSTIC", sending: "Envoi en cours…", ok: "Merci ! Votre message a bien été envoyé. Nous vous répondons rapidement.", err: "L'envoi a échoué. Réessayez dans un instant.", alert: "Formulaire de démonstration : aucun message n'a été envoyé. Un service d'envoi sécurisé reste à connecter." },
   chat: { dialog: "Discussion HCD AI", subtitle: "Assistant intelligent Horizon Cyber Defense", expand: "Agrandir la fenêtre", reduce: "Réduire la fenêtre", expandT: "Agrandir", reduceT: "Réduire", closeLabel: "Fermer la discussion", closeT: "Fermer", quota: "⚡ Questions IA restantes", unavailable: "Indisponible", exhausted: "Quota épuisé pour le moment. Les réponses prédéfinies restent disponibles.", rolling: "Le quota se renouvelle selon une fenêtre glissante.", analyzing: "✨ HCD AI analyse votre question...", placeholder: "Votre question…", send: "Envoyer", questionLabel: "Votre question", disclaimer: "HCD AI combine réponses prédéfinies et API d'IA externe. Ne communiquez pas de mots de passe ni de données sensibles.", noAnswer: "Aucune réponse reçue.",
     welcome: "Bonjour ! 🛡️ Je suis HCD AI, votre assistant virtuel. Je peux vous renseigner sur la cybersécurité, Microsoft 365, Azure, le SOC/SIEM et les réseaux. Comment puis-je vous aider ?",
     quotaMsg: (m: number) => `🛡️ Votre quota IA est épuisé. Réessayez dans environ ${m} minute(s). Les réponses prédéfinies restent disponibles.`,
@@ -118,7 +118,7 @@ const EN: Dict = {
       { title: "Intelligent Analysis", desc: "Intelligent analysis to better understand cyber threats, identify suspicious behavior and strengthen your IT security.", icon: "▤" },
       { title: "Detection & Response", desc: "Anticipate incidents, respond effectively to cyber threats and strengthen the resilience of your IT infrastructure.", icon: "ϟ" },
     ] },
-  contact: { h2: "Let's talk about your security", text: "Describe your needs and we will get back to you.", name: "Name", email: "Email", message: "Message", emailLabel: "Email", hook: "Cybersecurity, Cloud & Data: ", hook2: "let's build your defence together.", intro: "A project, a concern, an idea? Tell us where you stand. We call you back at the time you choose, and map out the first step.", pillars: [["Cybersecurity", "Audit, detection, incident response."], ["Cloud", "Hybrid and virtualised infrastructure."], ["Data", "Protection, backup, recovery."]], steps: ["You fill in the form", "We call you back at your chosen time", "A first diagnosis to set priorities"], phone: "Phone (optional)", company: "Company / organisation", phoneCard: "PHONE", emailCard: "EMAIL", whoLabel: "YOU ARE", who: ["Small business", "Local authority", "Individual", "Parent (youth workshop)"], topicLabel: "TOPIC", topics: ["Diagnosis", "Services", "Youth workshop", "Other"], whenLabel: "BEST TIME TO CALL YOU BACK", when: ["Morning", "Afternoon", "Late afternoon"], consent: "I agree that my information may be used to answer my request. It is not shared with third parties.", submit: "Request a diagnosis", sending: "Sending…", ok: "Thank you! Your message has been sent. We will reply shortly.", err: "Sending failed. Please try again in a moment.", alert: "Demo form: no message has been sent. A secure sending service remains to be connected." },
+  contact: { kicker: "04 / CONTACT", sigName: "HORIZON CYBER DEFENSE", sig: "Anticipate threats. Protect systems. Secure the future.", tagline: "“Your digital security, our priority.”", chips: ["SECURE CHANNEL", "TLS 1.3", "GDPR"], formHead: "HCD // SECURE CONTACT INTERFACE", reply: "REPLY WITHIN 24 H", avail: "Contact interface available", concernLabel: "YOUR MAIN CONCERN (OPTIONAL)", concerns: ["Cyberattack / ransomware", "Microsoft 365 security", "Security audit", "Data protection", "Cloud security", "Training / awareness"], soc: [["🛡", "Cyber Defense", "Protection & resilience"], ["📡", "Network Security", "Traffic monitoring"], ["☁", "Cloud Security", "Environment security"], ["🔐", "Data Protection", "Data protection"], ["🧠", "Threat Intelligence", "Threat analysis"]], illus: "ILLUSTRATION", h2: "Let's talk about your security", text: "Describe your needs and we will get back to you.", name: "Name", email: "Email", message: "Message", emailLabel: "Email", hook: "Cybersecurity, Cloud & Data: ", hook2: "let's build your defence together.", intro: "A project, a concern, an idea? Tell us where you stand. We call you back at the time you choose, and map out the first step.", pillars: [["Cybersecurity", "Audit, detection, incident response."], ["Cloud", "Hybrid and virtualised infrastructure."], ["Data", "Protection, backup, recovery."]], steps: ["You fill in the form", "We call you back at your chosen time", "A first diagnosis to set priorities"], phone: "Phone (optional)", company: "Company / organisation", phoneCard: "PHONE", emailCard: "EMAIL", whoLabel: "YOU ARE", who: ["Small business", "Local authority", "Individual", "Parent (youth workshop)"], topicLabel: "TOPIC", topics: ["Diagnosis", "Services", "Youth workshop", "Other"], whenLabel: "BEST TIME TO CALL YOU BACK", when: ["Morning", "Afternoon", "Late afternoon"], consent: "I agree that my information may be used to answer my request. It is not shared with third parties.", submit: "LAUNCH MY DIAGNOSIS REQUEST", sending: "Sending…", ok: "Thank you! Your message has been sent. We will reply shortly.", err: "Sending failed. Please try again in a moment.", alert: "Demo form: no message has been sent. A secure sending service remains to be connected." },
   chat: { dialog: "HCD AI chat", subtitle: "Horizon Cyber Defense intelligent assistant", expand: "Expand window", reduce: "Minimize window", expandT: "Expand", reduceT: "Minimize", closeLabel: "Close chat", closeT: "Close", quota: "⚡ AI questions remaining", unavailable: "Unavailable", exhausted: "Quota exhausted for now. Preset answers remain available.", rolling: "The quota renews on a rolling window.", analyzing: "✨ HCD AI is analyzing your question...", placeholder: "Your question…", send: "Send", questionLabel: "Your question", disclaimer: "HCD AI combines preset answers and an external AI API. Do not share passwords or sensitive data.", noAnswer: "No answer received.",
     welcome: "Hello! 🛡️ I'm HCD AI, your virtual assistant. I can help with cybersecurity, Microsoft 365, Azure, SOC/SIEM and networks. How can I help you?",
     quotaMsg: (m: number) => `🛡️ Your AI quota is used up. Try again in about ${m} minute(s). Preset answers remain available.`,
@@ -342,7 +342,77 @@ const WHY_CSS = `
 @media (prefers-reduced-motion:reduce){.wy-ring{animation:none}}
 `;
 
+const CT_RINGS = [{ r: 140, n: 6, d: 30, c: "#00d9ff", rev: false }, { r: 105, n: 5, d: 20, c: "#5eead4", rev: true }, { r: 70, n: 4, d: 14, c: "#f5c451", rev: false }];
+const CT_TERM: [string, string?][] = [["HCD // CYBER DEFENSE CENTER"], ["> Initializing security interface..."], ["> Cyber Defense ........", "READY"], ["> Cloud Security .......", "READY"], ["> Data Protection ......", "READY"], ["> Threat Intelligence ..", "READY"], ["> HORIZON CYBER DEFENSE"], ["> SECURE YOUR DIGITAL FUTURE"]];
+
 const CT_CSS = `
+.ct-sec{overflow:hidden}
+.ct-bg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.ct-g3d{position:absolute;left:0;right:0;bottom:0;height:260px;background:repeating-linear-gradient(90deg,rgba(0,217,255,.10) 0 1px,transparent 1px 70px),repeating-linear-gradient(0deg,rgba(0,217,255,.10) 0 1px,transparent 1px 48px);transform:perspective(500px) rotateX(62deg);transform-origin:bottom;-webkit-mask-image:linear-gradient(0deg,#000,transparent);mask-image:linear-gradient(0deg,#000,transparent)}
+.ct-fib{position:absolute;inset:0;width:100%;height:100%}
+.ct-fp{fill:none;stroke:rgba(0,217,255,.16);stroke-width:1}
+.ct-fl{fill:none;stroke:#00d9ff;stroke-width:2;stroke-linecap:round;stroke-dasharray:6 94;filter:drop-shadow(0 0 4px #00d9ff);animation:ctFl 5s linear infinite}
+@keyframes ctFl{from{stroke-dashoffset:6}to{stroke-dashoffset:-94}}
+.ct-top,.ct-grid{position:relative;z-index:1}
+.ct-top{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-start;margin-bottom:36px}
+.ct-kick{margin:0 0 6px;font-size:12px;letter-spacing:.25em;font-weight:700;color:#00d9ff}
+.ct-h2{margin:0;font-size:clamp(34px,4vw,46px);font-weight:300;line-height:1.1;letter-spacing:-.01em}.ct-h2 b{font-weight:600;color:#22d3ee}
+.ct-sigt{margin:16px 0 0;font-size:12.5px;letter-spacing:.3em;font-weight:700;color:#eaf4ff}
+.ct-sigs{margin:5px 0 0;font-size:14px;color:#9fb6cc}
+.ct-bdg{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.ct-bdg span{display:flex;align-items:center;gap:7px;border:1px solid rgba(0,217,255,.4);background:rgba(8,22,48,.7);border-radius:4px;padding:6px 10px;font-size:10.5px;letter-spacing:.14em;color:#bfe8ff;font-weight:600}
+.ct-bdg i{width:6px;height:6px;border-radius:50%;background:#10b981;box-shadow:0 0 7px #10b981;animation:ctPu 1.6s ease-in-out infinite}
+@keyframes ctPu{50%{opacity:.35}}
+.ct-orb .ct-spin{transform-origin:220px 165px;animation:ctSpin 12s linear infinite}.ct-orb .ct-spin.rev{animation-direction:reverse}
+.ct-orb .ct-sw{transform-origin:220px 165px;animation:ctSpin 3.5s linear infinite}
+.ct-orb .ct-rg{animation:ctRp 3s ease-in-out infinite}@keyframes ctRp{50%{opacity:.35}}
+.ct-orb .ct-fo{fill:none;stroke:#00d9ff;stroke-width:2;stroke-linecap:round;stroke-dasharray:5 11;filter:drop-shadow(0 0 3px #00d9ff);animation:ctFd 1.2s linear infinite}@keyframes ctFd{to{stroke-dashoffset:-16}}
+.ct-orb .ct-th{fill:#ff365a;animation:ctTh 3s ease-in-out infinite}@keyframes ctTh{0%,100%{opacity:.2}30%{opacity:1}}
+.ct-soc{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0 12px}
+.ct-m{position:relative;border:1px solid rgba(0,217,255,.28);background:rgba(6,20,46,.6);border-radius:8px;padding:9px 10px;min-height:74px;transition:border-color .2s,box-shadow .2s,background .2s}
+.ct-m:hover{border-color:#00d9ff;box-shadow:0 0 16px rgba(0,217,255,.45),inset 0 0 12px rgba(0,217,255,.14);background:rgba(0,217,255,.1)}
+.ct-m i{position:absolute;right:8px;top:6px;font-style:normal;font-size:14px}
+.ct-m b{display:block;font-size:11px;color:#eaf4ff;padding-right:16px;line-height:1.25}
+.ct-m span{display:block;font-size:10px;color:#8fb0cf;margin-top:4px;line-height:1.3}
+.ct-tag{margin:14px 0 0;text-align:center;font-style:italic;font-size:14px;color:#bfe8ff}
+.ct-right{display:grid;gap:22px;align-content:start;width:100%;max-width:560px;margin-left:auto}
+.ct-out{position:relative}
+.ct-cn{position:absolute;width:16px;height:16px;border:2px solid #f5c451;z-index:2;pointer-events:none;top:-8px}
+.ct-cn.a{left:-8px;border-right:0;border-bottom:0}.ct-cn.b{right:-8px;border-left:0;border-top-width:2px;border-bottom:0}
+.ct-fw{padding:1px;background:linear-gradient(135deg,#00d9ff,rgba(0,217,255,.15) 40%,rgba(245,196,81,.7));clip-path:polygon(0 18px,18px 0,calc(100% - 18px) 0,100% 18px,100% calc(100% - 18px),calc(100% - 18px) 100%,18px 100%,0 calc(100% - 18px))}
+.ct-form{position:relative;overflow:hidden;padding:24px 28px;background:linear-gradient(160deg,#0a1b3c,#050f26);clip-path:polygon(0 17px,17px 0,calc(100% - 17px) 0,100% 17px,100% calc(100% - 17px),calc(100% - 17px) 100%,17px 100%,0 calc(100% - 17px))}
+.ct-form::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;background:linear-gradient(108deg,transparent 40%,rgba(255,255,255,.05) 45%,rgba(255,226,150,.28) 50%,rgba(255,255,255,.05) 55%,transparent 60%);animation:ctSh 3.5s ease-in-out infinite}
+@keyframes ctSh{0%{transform:translateX(-110%)}38%,100%{transform:translateX(110%)}}
+.ct-ft{display:flex;align-items:center;gap:8px;font:700 10.5px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;color:#00d9ff}.ct-ft em{margin-left:auto;font-style:normal;color:#f5c451;font-size:10px}
+.ct-ok{display:flex;align-items:center;gap:8px;margin:7px 0 15px;font-size:12px;color:#7ee7b0}.ct-ok i{width:7px;height:7px;border-radius:50%;background:#10b981;box-shadow:0 0 8px #10b981;animation:ctPu 1.6s ease-in-out infinite}
+.ct-form .hcd-input{box-sizing:border-box;display:block;width:100%;height:42px;padding:0 14px;margin:0 0 10px;border:1px solid rgba(125,211,252,.22);border-radius:6px;background:rgba(3,10,24,.6);color:#e6f4ff;font-size:13.5px}
+.ct-form textarea.hcd-input{height:auto;padding:12px 14px;margin-top:4px;resize:vertical}
+.ct-form .hcd-input:focus{outline:2px solid #00d9ff;outline-offset:1px}
+.ct-form .ct-chips{margin-bottom:10px}.ct-form .ct-chips span{padding:5px 12px;font-size:12px}
+.ct-form .ct-chips input:checked+span{background:#00d9ff;border-color:#00d9ff;box-shadow:0 0 12px rgba(0,217,255,.5)}
+.ct-form .ct-lab{font-size:10.5px;letter-spacing:.16em;margin:10px 0 7px}
+.ct-form .ct-btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;height:48px;border:0;border-radius:6px;background:linear-gradient(90deg,#00d9ff,#3b82f6);color:#02101c;font-weight:800;font-size:14px;letter-spacing:.04em;cursor:pointer;box-shadow:0 0 26px rgba(0,217,255,.45),inset 0 0 0 1px rgba(255,226,150,.5);transition:box-shadow .2s,transform .2s}
+.ct-form .ct-btn:hover:not(:disabled){box-shadow:0 0 40px rgba(0,217,255,.8),inset 0 0 0 1px rgba(255,226,150,.8);transform:translateY(-1px)}
+.ct-form .ct-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.ct-term{border:1px solid rgba(0,217,255,.3);border-radius:6px;background:rgba(2,8,20,.85);font:12px/19px ui-monospace,Menlo,Consolas,monospace;color:#7fe9d2;overflow:hidden}
+.ct-th2{display:flex;gap:6px;align-items:center;padding:7px 12px;background:rgba(0,217,255,.08);border-bottom:1px solid rgba(0,217,255,.2);font:600 10px system-ui,Arial,sans-serif;letter-spacing:.16em;color:#8fb0cf}
+.ct-th2 u{width:8px;height:8px;border-radius:50%;background:#ff365a;opacity:.8}.ct-th2 u:nth-child(2){background:#f5c451}.ct-th2 u:nth-child(3){background:#10b981}
+.ct-th2 em{margin-left:auto;font-style:normal;color:#f5c451}
+.ct-tp{padding:8px 14px 10px;min-height:168px}
+.ct-tl{opacity:0;animation:ctLn 10s steps(1) infinite both}.ct-tl:first-child{color:#eaf4ff;font-weight:700}.ct-tl b{color:#00d9ff;font-weight:700}
+@keyframes ctLn{0%{opacity:0}1%,88%{opacity:1}100%{opacity:0}}
+.ct-cur{display:inline-block;width:7px;height:13px;margin-left:4px;background:#5eead4;vertical-align:-2px;animation:ctCu 1s steps(1) infinite}@keyframes ctCu{50%{opacity:0}}
+[data-theme="light"] .ct-h2 b{color:#0a7fb0}
+[data-theme="light"] .ct-bg{opacity:.35}
+[data-theme="light"] .ct-sigt{color:#10304f}[data-theme="light"] .ct-sigs,[data-theme="light"] .ct-tag{color:#4a6178}
+[data-theme="light"] .ct-m{background:#fff;border-color:#cfe0ee}[data-theme="light"] .ct-m b{color:#10304f}[data-theme="light"] .ct-m span{color:#4a6178}
+[data-theme="light"] .ct-bdg span{background:#fff;color:#0a4f7a}
+[data-theme="light"] .ct-form{background:#fff}
+[data-theme="light"] .ct-form .hcd-input{background:#f4f9fd;color:#10304f;border-color:#cfe0ee}
+@media (prefers-reduced-motion:reduce){.ct-orb .ct-spin,.ct-orb .ct-sw,.ct-orb .ct-rg,.ct-orb .ct-fo,.ct-orb .ct-th,.ct-fl,.ct-form::after,.ct-bdg i,.ct-ok i,.ct-cur{animation:none}.ct-tl{animation:none;opacity:1}}
+@media (max-width:1023px){.ct-right{max-width:none}}
+@media (max-width:900px){.ct-soc{grid-template-columns:repeat(2,1fr)}}
+
 .ct-hook{font-size:24px;color:#cfe3f5;margin:0 0 8px;line-height:1.3}.ct-hook em{font-style:normal;color:#2fd4ff;font-weight:700}
 .ct-intro{color:#8fa9c4;font-size:16px;line-height:1.55;max-width:560px;margin:0}
 .ct-orb{width:100%;max-width:440px;margin:8px 0 0;display:block}
@@ -643,7 +713,7 @@ export default function Home() {
       const r = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: v("name"), company: v("company"), email: v("email"), phone: v("phone"), who: v("who"), topic: v("topic"), when: v("when"), message: v("message"), consent: fd.get("consent") === "on", website: v("website") }),
+        body: JSON.stringify({ name: v("name"), company: v("company"), email: v("email"), phone: v("phone"), who: v("who"), topic: v("topic"), concern: v("concern"), when: v("when"), message: v("message"), consent: fd.get("consent") === "on", website: v("website") }),
       });
       if (!r.ok) throw new Error(String(r.status));
       setCStatus("ok");
@@ -823,36 +893,56 @@ export default function Home() {
     <section id="nexa-ai" className="py-24 border-t border-slate-800/50 relative z-10 overflow-hidden"><div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center"><div><p className="section-kicker">{t.ai.kicker}</p><h2 className="text-5xl sm:text-6xl md:text-7xl font-bold leading-tight mb-8">{t.ai.h2a}<br /><span className="gradient-text">HCD AI</span></h2><p className="text-slate-300 text-lg mb-10 max-w-lg leading-relaxed">{t.ai.text}</p><div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">{t.ai.cards.map((c) => <div className="glass-card p-5 rounded-xl" key={c.title}><div className="text-cyan-400 text-3xl mb-4">{c.icon}</div><h4 className="font-bold mb-2">{c.title}</h4><p className="text-slate-400 text-xs leading-relaxed">{c.desc}</p></div>)}</div><div className="flex gap-4 flex-wrap"><button type="button" onClick={openChat} className="cyber-button bg-gradient-to-r from-[#5ce7f4] to-[#588aff] text-[#070c1b] px-6 py-3 rounded-lg font-bold">{t.ai.btnChat}</button><a href="#contact" className="cyber-button border border-slate-600 px-6 py-3 rounded-lg">{t.ai.btnMore}</a></div></div><div className="hcd-ai-stage"><div className="ai-stage-halo" /><div className="ai-orbit ai-orbit-1" /><div className="ai-orbit ai-orbit-2" /><div className="ai-orbit ai-orbit-3" /><div className="ai-platform" /><div className="hcd-ia-panel" style={{ border: "none", background: "transparent", boxShadow: "none", borderRadius: 0, backdropFilter: "none" }}><iframe key={language} src={`/HCD_IA.html?lang=${language.toLowerCase()}`} title={t.ai.frameTitle} loading="lazy" allow="microphone" className="hcd-ia-iframe" style={{ border: 0, background: "transparent" }} /></div></div></div></section>
 
     {/* Contact : toujours démo, sans faux envoi */}
-    <section id="contact" className="max-w-7xl mx-auto py-24 px-6 border-t border-slate-800/50 relative z-10"><style dangerouslySetInnerHTML={{ __html: CT_CSS }} /><h2 className="text-4xl md:text-5xl font-bold mb-12">{t.contact.h2}</h2><div className="grid lg:grid-cols-2 gap-12"><div><p className="ct-hook">{t.contact.hook}<em>{t.contact.hook2}</em></p><p className="ct-intro">{t.contact.intro}</p>
-      <svg className="ct-orb" viewBox="0 0 440 330" role="img" aria-hidden="true"><defs><radialGradient id="ct-c" cx="50%" cy="50%" r="50%"><stop offset="0" stopColor="#2fd4ff" stopOpacity=".45" /><stop offset="1" stopColor="#2fd4ff" stopOpacity="0" /></radialGradient></defs>
-        <circle className="glow" cx="220" cy="165" r="150" fill="url(#ct-c)" opacity=".5" />
-        <circle className="ring" cx="220" cy="165" r="140" fill="none" stroke="#2fd4ff" strokeOpacity=".25" strokeDasharray="3 7" />
-        <circle cx="220" cy="165" r="95" fill="none" stroke="#3b82f6" strokeOpacity=".4" />
-        <path d="M220 118l34 11v26c0 24-15 38-34 47-19-9-34-23-34-47v-26z" fill="#0b2a5c" stroke="#2fd4ff" strokeWidth="2.5" />
-        <path d="M205 165l11 11 21-24" fill="none" stroke="#5ce7f4" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M220 47V118M104 236L190 190M336 236L250 190" stroke="#2fd4ff" strokeOpacity=".5" strokeDasharray="4 5" />
+    <section id="contact" className="ct-sec max-w-7xl mx-auto py-24 px-6 border-t border-slate-800/50 relative z-10"><style dangerouslySetInnerHTML={{ __html: CT_CSS }} />
+    <div className="ct-bg" aria-hidden="true"><div className="ct-g3d" /><svg className="ct-fib" viewBox="0 0 1280 900" preserveAspectRatio="xMidYMid slice">
+      <path className="ct-fp" d="M0 860 L200 830 L420 880 L700 840 L1000 890 L1280 830" /><path className="ct-fp" d="M0 800 L240 780 L460 820 L760 790 L1000 830 L1280 790" /><path className="ct-fp" d="M900 20 L1100 6 L1280 40" />
+      <path className="ct-fl" pathLength={100} d="M0 860 L200 830 L420 880 L700 840 L1000 890 L1280 830" /><path className="ct-fl" pathLength={100} style={{ animationDelay: "-2s" }} d="M0 800 L240 780 L460 820 L760 790 L1000 830 L1280 790" /><path className="ct-fl" pathLength={100} style={{ animationDelay: "-3.5s" }} d="M900 20 L1100 6 L1280 40" />
+    </svg></div>
+    <div className="ct-top"><div><p className="ct-kick">{t.contact.kicker}</p><h2 className="ct-h2">{t.contact.h2.slice(0, t.contact.h2.lastIndexOf(" ") + 1)}<b>{t.contact.h2.slice(t.contact.h2.lastIndexOf(" ") + 1)}</b></h2><p className="ct-sigt">{t.contact.sigName}</p><p className="ct-sigs">{t.contact.sig}</p></div>
+      <div className="ct-bdg" aria-hidden="true"><span><i />{t.contact.chips[0]}</span><span>{t.contact.chips[1]}</span><span>{t.contact.chips[2]}</span></div></div>
+    <div className="grid lg:grid-cols-2 gap-12 ct-grid"><div><p className="ct-hook">{t.contact.hook}<em>{t.contact.hook2}</em></p><p className="ct-intro">{t.contact.intro}</p>
+      <svg className="ct-orb" viewBox="0 0 440 330" role="img" aria-hidden="true"><defs><radialGradient id="ct-c" cx="50%" cy="50%" r="50%"><stop offset="0" stopColor="#00d9ff" stopOpacity=".4" /><stop offset="1" stopColor="#00d9ff" stopOpacity="0" /></radialGradient>
+        <linearGradient id="ct-sg" gradientUnits="userSpaceOnUse" x1="220" y1="60" x2="311" y2="112"><stop offset="0" stopColor="#00d9ff" stopOpacity="0" /><stop offset="1" stopColor="#00d9ff" stopOpacity=".6" /></linearGradient>
+        <linearGradient id="ct-sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#0d4f7e" /><stop offset="1" stopColor="#04132c" /></linearGradient></defs>
+        <circle cx="220" cy="165" r="160" fill="url(#ct-c)" />
+        <circle className="ct-rg" cx="220" cy="165" r="70" fill="none" stroke="#00d9ff" strokeOpacity=".45" />
+        <circle className="ct-rg" style={{ animationDelay: "-1s" }} cx="220" cy="165" r="105" fill="none" stroke="#00d9ff" strokeOpacity=".6" />
+        <circle className="ct-rg" style={{ animationDelay: "-2s" }} cx="220" cy="165" r="140" fill="none" stroke="#00d9ff" strokeOpacity=".35" strokeDasharray="2 6" />
+        <path className="ct-fo" d="M220 165 L220 47" /><path className="ct-fo" d="M220 165 L104 236" /><path className="ct-fo" d="M220 165 L336 236" />
+        <g className="ct-sw"><path d="M220 165 L220 60 A105 105 0 0 1 311 112 Z" fill="url(#ct-sg)" /><line x1="220" y1="165" x2="220" y2="60" stroke="#5eead4" strokeWidth="1.5" /></g>
+        {CT_RINGS.map((g) => <g key={g.r} className={"ct-spin" + (g.rev ? " rev" : "")} style={{ animationDuration: g.d + "s" }}>{Array.from({ length: g.n }, (_, k) => <circle key={k} cx={220 + g.r} cy={165} r="2.4" fill={g.c} transform={`rotate(${(k * 360 / g.n).toFixed(1)} 220 165)`} />)}</g>)}
+        <circle className="ct-th" cx="306" cy="108" r="3.5" /><circle className="ct-th" style={{ animationDelay: "-1.5s" }} cx="132" cy="232" r="3.5" />
+        <path d="M220 117 L254 131 V169 C254 193 238 207 220 217 C202 207 186 193 186 169 V131Z" fill="url(#ct-sh)" stroke="#00d9ff" strokeWidth="2.5" />
+        <path d="M220 125 L246 136 V168 C246 186 234 198 220 206Z" fill="rgba(0,217,255,.18)" />
+        <path d="M205 166 L215 177 L236 153" fill="none" stroke="#5eead4" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
         <g fontSize="11" fontWeight="700" fill="#e8f4ff" textAnchor="middle" fontFamily="Arial, sans-serif">
-          <g transform="translate(220 25)"><circle r="22" fill="#0b2a5c" stroke="#2fd4ff" /><text y="4">CYBER</text></g>
-          <g transform="translate(88 250)"><circle r="22" fill="#0b2a5c" stroke="#3b82f6" /><text y="4">CLOUD</text></g>
-          <g transform="translate(352 250)"><circle r="22" fill="#0b2a5c" stroke="#7aa2ff" /><text y="4">DATA</text></g>
+          <g transform="translate(220 25)"><circle r="22" fill="#082a5a" stroke="#00d9ff" /><text y="4">CYBER</text></g>
+          <g transform="translate(88 250)"><circle r="22" fill="#082a5a" stroke="#00d9ff" /><text y="4">CLOUD</text></g>
+          <g transform="translate(352 250)"><circle r="22" fill="#082a5a" stroke="#00d9ff" /><text y="4">DATA</text></g>
         </g></svg>
+      <div className="ct-soc">{t.contact.soc.map(([ic, ti, su]) => <div className="ct-m" key={ti}><i aria-hidden="true">{ic}</i><b>{ti}</b><span>{su}</span></div>)}</div>
       <div className="ct-pills">{t.contact.pillars.map(([a, b]) => <div className="ct-pl" key={a}><b>{a}</b><span>{b}</span></div>)}</div>
+      <p className="ct-tag">{t.contact.tagline}</p>
       <ol className="ct-steps">{t.contact.steps.map((x, i) => <li key={x}><i>{i + 1}</i>{x}</li>)}</ol>
       {CONTACT_PHONE && <a className="ct-card" href={`tel:${CONTACT_PHONE.replace(/\s/g, "")}`}><span className="ct-ic" aria-hidden="true">☎</span><span><small>{t.contact.phoneCard}</small><b>{CONTACT_PHONE}</b></span></a>}
       {CONTACT_EMAIL && <a className="ct-card" href={`mailto:${CONTACT_EMAIL}`}><span className="ct-ic" aria-hidden="true">✉</span><span><small>{t.contact.emailCard}</small><b>{CONTACT_EMAIL}</b></span></a>}
     </div>
-    <form className="glass-card rounded-3xl p-8" onSubmit={sendContact}>
+    <div className="ct-right"><div className="ct-out"><span className="ct-cn a" aria-hidden="true" /><span className="ct-cn b" aria-hidden="true" /><div className="ct-fw"><form className="ct-form" onSubmit={sendContact}>
+      <div className="ct-ft"><span>{t.contact.formHead}</span><em>{t.contact.reply}</em></div><p className="ct-ok"><i aria-hidden="true" />{t.contact.avail}</p>
       <div className="ct-row"><div><label htmlFor="hcd-name" className="sr-only">{t.contact.name}</label><input required id="hcd-name" name="name" autoComplete="name" placeholder={t.contact.name + " *"} className="hcd-input" /></div><div><label htmlFor="hcd-company" className="sr-only">{t.contact.company}</label><input id="hcd-company" name="company" autoComplete="organization" placeholder={t.contact.company} className="hcd-input" /></div></div>
       <div className="ct-row"><div><label htmlFor="hcd-email" className="sr-only">{t.contact.emailLabel}</label><input required id="hcd-email" name="email" type="email" autoComplete="email" placeholder={t.contact.email + " *"} className="hcd-input" /></div><div><label htmlFor="hcd-phone" className="sr-only">{t.contact.phone}</label><input id="hcd-phone" name="phone" type="tel" autoComplete="tel" placeholder={t.contact.phone} className="hcd-input" /></div></div>
       <fieldset className="ct-set"><legend className="ct-lab">{t.contact.whoLabel}</legend><div className="ct-chips">{t.contact.who.map((w, i) => <label key={w}><input type="radio" name="who" value={w} defaultChecked={i === 0} /><span>{w}</span></label>)}</div></fieldset>
       <fieldset className="ct-set"><legend className="ct-lab">{t.contact.topicLabel}</legend><div className="ct-chips">{t.contact.topics.map((w, i) => <label key={w}><input type="radio" name="topic" value={w} defaultChecked={i === 0} /><span>{w}</span></label>)}</div></fieldset>
+      <fieldset className="ct-set"><legend className="ct-lab">{t.contact.concernLabel}</legend><div className="ct-chips">{t.contact.concerns.map((w) => <label key={w}><input type="radio" name="concern" value={w} /><span>{w}</span></label>)}</div></fieldset>
       <fieldset className="ct-set"><legend className="ct-lab">{t.contact.whenLabel}</legend><div className="ct-chips">{t.contact.when.map((w, i) => <label key={w}><input type="radio" name="when" value={w} defaultChecked={i === 1} /><span>{w}</span></label>)}</div></fieldset>
-      <label htmlFor="hcd-message" className="sr-only">{t.contact.message}</label><textarea required id="hcd-message" name="message" rows={5} placeholder={t.contact.message + " *"} className="hcd-input" />
+      <label htmlFor="hcd-message" className="sr-only">{t.contact.message}</label><textarea required id="hcd-message" name="message" rows={4} placeholder={t.contact.message + " *"} className="hcd-input" />
       <div aria-hidden="true" style={{ position: "absolute", left: "-9999px", width: 1, height: 1, overflow: "hidden" }}><label>Site web<input type="text" name="website" tabIndex={-1} autoComplete="off" /></label></div>
       <label className="ct-ck"><input required type="checkbox" name="consent" /><span>{t.contact.consent}</span></label>
-      <button className="cyber-button w-full bg-cyan-500 text-black py-4 rounded-xl font-bold disabled:opacity-60" type="submit" disabled={cStatus === "sending"}>{cStatus === "sending" ? t.contact.sending : t.contact.submit}</button>
+      <button className="cyber-button ct-btn" type="submit" disabled={cStatus === "sending"}>{cStatus === "sending" ? t.contact.sending : <><span aria-hidden="true">🛡</span>{t.contact.submit}<span aria-hidden="true">→</span></>}</button>
       <p role="status" aria-live="polite" className={"ct-msg" + (cStatus === "ok" ? " ok" : cStatus === "error" ? " err" : "")}>{cStatus === "ok" ? t.contact.ok : cStatus === "error" ? t.contact.err : ""}</p>
-    </form></div></section>
+    </form></div></div>
+    <div className="ct-term" aria-hidden="true"><div className="ct-th2"><u /><u /><u />TERMINAL<em>{t.contact.illus}</em></div><div className="ct-tp">{CT_TERM.map(([a, r], i) => <div className="ct-tl" key={i} style={{ animationDelay: i * 0.8 + "s" }}>{a}{r && <b> {r}</b>}{i === CT_TERM.length - 1 && <span className="ct-cur" />}</div>)}</div></div>
+    </div></div></section>
     <footer className="ft-wrap relative z-10"><style dangerouslySetInnerHTML={{ __html: FOOT_CSS }} /><nav className="ft-nav" aria-label={t.nav.footLabel}>
       <a href="#expertises">{t.nav.exp}</a>
       <a href="/services">{t.nav.services}</a>

@@ -57,6 +57,7 @@ export async function POST(req: Request) {
   const phone = oneLine(b.phone, 40);
   const who = oneLine(b.who, 60);
   const topic = oneLine(b.topic, 60);
+  const concern = oneLine(b.concern, 80);
   const when = oneLine(b.when, 60);
   const message = String(b.message ?? "").trim().slice(0, 3000);
   const consent = b.consent === true || b.consent === "on";
@@ -82,6 +83,7 @@ export async function POST(req: Request) {
     `Telephone : ${phone || "-"}`,
     `Profil : ${who || "-"}`,
     `Sujet : ${topic || "-"}`,
+    `Preoccupation : ${concern || "-"}`,
     `Meilleur moment pour rappeler : ${when || "-"}`,
     "",
     message,
@@ -107,11 +109,50 @@ export async function POST(req: Request) {
   return Response.json({ ok: true });
 }
 
-// Controle rapide : ouvrir /api/contact dans le navigateur
-export async function GET() {
-  return Response.json({
-    route: "ok",
-    smtp_user_defini: Boolean(process.env.SMTP_USER),
-    smtp_pass_defini: Boolean(process.env.SMTP_PASS),
+// Controle rapide dans le navigateur :
+//   /api/contact              -> les variables sont-elles definies ?
+//   /api/contact?test=1       -> test de connexion a OVH (aucun mail envoye)
+//   /api/contact?test=send    -> envoie un mail de test a votre boite
+export async function GET(req: Request) {
+  const user = process.env.SMTP_USER;
+  const pass = process.env.SMTP_PASS;
+  const mode = new URL(req.url).searchParams.get("test");
+  const base = { route: "ok", smtp_user_defini: Boolean(user), smtp_pass_defini: Boolean(pass) };
+  if (!mode) return Response.json(base);
+  if (!user || !pass) return Response.json({ ...base, test: "impossible : SMTP_USER ou SMTP_PASS absent (ajoutez-les puis redeployez)" }, { status: 503 });
+
+  const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "inconnu";
+  if (limited("test:" + ip)) return Response.json({ ...base, test: "trop d'essais, attendez 10 minutes" }, { status: 429 });
+
+  const port = Number(process.env.SMTP_PORT || 465);
+  const transporter = nodemailer.createTransport({
+    host: process.env.SMTP_HOST || "smtp.mail.ovh.net",
+    port,
+    secure: port === 465,
+    auth: { user, pass },
+    connectionTimeout: 10000,
+    socketTimeout: 15000,
   });
+  try {
+    await transporter.verify();
+    if (mode === "send") {
+      await transporter.sendMail({
+        from: `"Site HCD" <${user}>`,
+        to: process.env.CONTACT_TO || user,
+        subject: "[Site HCD] Test de messagerie reussi",
+        text: "Si vous lisez ce message, l'envoi depuis Vercel vers votre boite fonctionne.",
+      });
+      return Response.json({ ...base, test: "OK : connexion reussie et mail de test envoye. Regardez votre boite." });
+    }
+    return Response.json({ ...base, test: "OK : connexion a OVH reussie (identifiant et mot de passe acceptes)." });
+  } catch (e) {
+    const err = e as { code?: string; responseCode?: number; message?: string };
+    console.error("[contact] test SMTP :", err.code, err.responseCode, String(err.message || "").slice(0, 200));
+    const hint = err.code === "EAUTH"
+      ? "OVH refuse l'identifiant ou le mot de passe : verifiez SMTP_USER (adresse complete) et SMTP_PASS, puis redeployez."
+      : err.code === "ETIMEDOUT" || err.code === "ECONNECTION" || err.code === "ESOCKET"
+      ? "Connexion impossible a OVH : essayez SMTP_HOST = ssl0.ovh.net."
+      : "Voir les Logs de Vercel pour le detail.";
+    return Response.json({ ...base, test: "ECHEC", code: err.code ?? null, smtp: err.responseCode ?? null, conseil: hint }, { status: 502 });
+  }
 }
