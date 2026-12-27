@@ -1,6 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Orbitron } from "next/font/google";
+
+const orbitron = Orbitron({ subsets: ["latin"], weight: ["900"], display: "swap" });
 
 type Question = {
   question: string;
@@ -596,8 +599,59 @@ const ARENA_PARTICLES = (() => {
   });
 })();
 
+const ARENA_TITLE = "HCD SKILL ARENA";
+
+const TITLE_STRANDS: string[] = (() => {
+  const r = makeRng(7);
+  return Array.from({ length: 46 }, () => {
+    const y = 6 + r() * 60;
+    const a = r() * 7 + 1;
+    const ph = r() * 6;
+    let d = `M0,${y.toFixed(1)}`;
+    for (let x = 0; x <= 760; x += 20) d += ` L${x},${(y + Math.sin(x / 70 + ph) * a).toFixed(1)}`;
+    return d;
+  });
+})();
+
+type TitleLink = { x1: number; x2: number; y: number; delay: number };
+
 export default function AcademyPage() {
   const heroRef = useRef<HTMLDivElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const [links, setLinks] = useState<TitleLink[]>([]);
+
+  useEffect(() => {
+    const h = titleRef.current;
+    if (!h) return;
+    let off = false;
+    const measure = () => {
+      if (off) return;
+      const sp = Array.from(h.children) as HTMLElement[];
+      const r = sp.map((e) => ({
+        l: e.offsetLeft,
+        r: e.offsetLeft + e.offsetWidth,
+        c: e.textContent ?? "",
+      }));
+      const out: TitleLink[] = [];
+      let n = 0;
+      for (let i = 0; i < r.length - 1; i++) {
+        const A = r[i];
+        if (A.c.trim() === "") continue;
+        const B = r[i + 1];
+        const gap = B.c.trim() === "" && r[i + 2] ? r[i + 2] : B;
+        const x1 = A.r + 1;
+        const x2 = gap.l - 1;
+        if (x2 - x1 < 2) continue;
+        const ys = gap !== B ? [36] : [22, 36, 50];
+        for (const y of ys) out.push({ x1, x2, y, delay: -((n++ % 9) * 0.2) });
+      }
+      setLinks(out);
+    };
+    document.fonts.ready.then(measure);
+    return () => {
+      off = true;
+    };
+  }, []);
 
   useEffect(() => {
     const el = heroRef.current;
@@ -755,8 +809,40 @@ export default function AcademyPage() {
                 <span className="ar r3" />
               </div>
               <div className="arena-glass" aria-hidden="true" />
-              <h1 className="arena-title">HCD SKILL ARENA</h1>
-              <span className="arena-sw" aria-hidden="true" />
+              <div className="arena-tw">
+                <svg className="arena-strands" width={760} height={72} viewBox="0 0 760 72" aria-hidden="true" focusable="false">
+                  {TITLE_STRANDS.map((d, i) => (
+                    <path key={i} className="sf" d={d} />
+                  ))}
+                </svg>
+                <svg className="arena-links" width={1} height={72} aria-hidden="true" focusable="false">
+                  {links.map((l, i) => {
+                    const m = (l.x1 + l.x2) / 2;
+                    const d = `M${l.x1},${l.y} C${m},${l.y - 5} ${m},${l.y + 5} ${l.x2},${l.y}`;
+                    return (
+                      <g key={i}>
+                        <path className="lk" d={d} />
+                        <path className="lp" d={d} pathLength={44} style={{ animationDelay: `${l.delay}s` }} />
+                        <circle className="ln" cx={l.x1} cy={l.y} r={1.8} style={{ animationDelay: `${l.delay}s` }} />
+                        <circle className="ln" cx={l.x2} cy={l.y} r={1.8} style={{ animationDelay: `${l.delay}s` }} />
+                      </g>
+                    );
+                  })}
+                </svg>
+                <div className={`arena-tl arena-tg ${orbitron.className}`} aria-hidden="true">
+                  {ARENA_TITLE}
+                </div>
+                <h1 className={`arena-tl arena-title ${orbitron.className}`} ref={titleRef} aria-label={ARENA_TITLE}>
+                  {ARENA_TITLE.split("").map((c, i) => (
+                    <span key={i} aria-hidden="true">
+                      {c === " " ? "\u00a0" : c}
+                    </span>
+                  ))}
+                </h1>
+                <div className={`arena-tl arena-t2 ${orbitron.className}`} aria-hidden="true">
+                  {ARENA_TITLE}
+                </div>
+              </div>
               <svg className="arena-gauge gl" viewBox="0 0 70 70" aria-hidden="true" focusable="false">
                 <circle className="c" cx="35" cy="35" r="30" />
                 <circle className="a" cx="35" cy="35" r="30" />
@@ -772,7 +858,6 @@ export default function AcademyPage() {
               <p className="arena-hud" aria-hidden="true">
                 CYBERSECURITY · CLOUD · DATA · AI
               </p>
-              <div className="arena-vig" aria-hidden="true" />
             </div>
           </div>
 
@@ -1003,10 +1088,9 @@ export default function AcademyPage() {
           max-width: 1000px;
           height: calc(300px * var(--k));
           margin: 0 auto 18px;
-          border-radius: 18px;
           overflow: hidden;
-          border: 1px solid rgba(255, 255, 255, 0.1);
-          background: #040405;
+          -webkit-mask-image: radial-gradient(ellipse 54% 54% at 50% 50%, #000 50%, transparent 100%);
+          mask-image: radial-gradient(ellipse 54% 54% at 50% 50%, #000 50%, transparent 100%);
         }
 
         .arena-scene {
@@ -1018,8 +1102,7 @@ export default function AcademyPage() {
           overflow: hidden;
           transform: translateX(-50%) scale(var(--k));
           transform-origin: top center;
-          background: linear-gradient(90deg, rgba(255, 40, 90, 0.1), rgba(150, 60, 200, 0.05) 50%, rgba(34, 211, 238, 0.1)),
-            radial-gradient(ellipse at 50% 50%, #0c0c10 0, #050507 60%, #020203 100%);
+          background: linear-gradient(90deg, rgba(255, 40, 90, 0.1), rgba(150, 60, 200, 0.05) 50%, rgba(34, 211, 238, 0.1));
         }
 
         .arena-grid {
@@ -1034,13 +1117,6 @@ export default function AcademyPage() {
           mask-image: linear-gradient(to top, #000, transparent);
           transform: perspective(220px) rotateX(40deg);
           transform-origin: bottom;
-        }
-
-        .arena-vig {
-          position: absolute;
-          inset: 0;
-          pointer-events: none;
-          background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.7));
         }
 
         .arena-parts {
@@ -1067,7 +1143,7 @@ export default function AcademyPage() {
 
         .ac-jk {
           fill: none;
-          stroke: #1a1d26;
+          stroke: #0b1a33;
           stroke-width: 4;
           stroke-linejoin: round;
         }
@@ -1181,50 +1257,123 @@ export default function AcademyPage() {
           box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 8px 30px rgba(0, 0, 0, 0.55);
         }
 
-        .academy-header .arena-title {
+        .arena-tw {
           position: absolute;
           left: 50%;
-          top: 97px;
+          top: 93px;
+          height: 72px;
           transform: translateX(-50%);
+        }
+
+        .arena-strands {
+          position: absolute;
+          left: -60px;
+          top: 0;
+          overflow: visible;
+          pointer-events: none;
+          -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+        }
+
+        .arena-links {
+          position: absolute;
+          left: 0;
+          top: 0;
+          overflow: visible;
+          pointer-events: none;
+          z-index: 2;
+        }
+
+        .academy-header .arena-tl {
           margin: 0;
-          white-space: nowrap;
-          font-size: 54px;
+          font-size: 41px;
           font-weight: 900;
-          letter-spacing: 7px;
-          line-height: 1.2;
-          background: linear-gradient(180deg, #ffffff 0%, #d9f4fb 28%, #7f93a3 50%, #eaf7fb 62%, #8fb4c4 85%, #cfeaf3 100%);
+          line-height: 72px;
+          letter-spacing: 9px;
+          white-space: nowrap;
+          text-transform: uppercase;
+        }
+
+        .academy-header .arena-title {
+          position: relative;
+          background: repeating-linear-gradient(100deg, rgba(30, 35, 45, 0.28) 0 1px, transparent 1px 3px),
+            linear-gradient(180deg, #ffffff 0%, #ffffff 22%, #c4cad3 52%, #7d8591 78%, #f2f4f7 100%);
           -webkit-background-clip: text;
           background-clip: text;
           color: transparent;
-          filter: drop-shadow(0 1px 0 #5d7380) drop-shadow(0 2px 0 #404f59)
-            drop-shadow(0 3px 0 #2a343b) drop-shadow(0 4px 0 #161b1f)
-            drop-shadow(-4px 0 8px rgba(255, 50, 110, 0.35))
-            drop-shadow(4px 0 9px rgba(34, 211, 238, 0.6));
+          filter: drop-shadow(0 1px 0 #5f6672) drop-shadow(0 2px 0 #42484f) drop-shadow(0 3px 0 #262a2f);
         }
 
-        .arena-sw {
+        .academy-header .arena-tg {
           position: absolute;
-          left: 210px;
-          top: 98px;
-          width: 580px;
-          height: 64px;
-          overflow: hidden;
+          left: 0;
+          top: 0;
+          color: transparent;
+          -webkit-text-stroke: 1.4px #c4cad3;
+          filter: drop-shadow(0 0 7px #c4cad3) drop-shadow(0 0 18px rgba(196, 202, 211, 0.7));
+          animation: arBreathe 3.6s ease-in-out infinite;
+        }
+
+        .academy-header .arena-t2 {
+          position: absolute;
+          left: 0;
+          top: 0;
+          color: transparent;
+          background: linear-gradient(100deg, transparent 38%, rgba(255, 255, 255, 0.95) 50%, transparent 62%);
+          background-size: 300% 100%;
+          background-position: 130% 0;
+          -webkit-background-clip: text;
+          background-clip: text;
           mix-blend-mode: screen;
           pointer-events: none;
-          -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
-          mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+          animation: arTitleSweep 3.6s ease-in-out infinite;
         }
 
-        .arena-sw::before {
-          content: "";
-          position: absolute;
-          top: 0;
-          bottom: 0;
-          width: 80px;
-          left: -120px;
-          background: linear-gradient(90deg, transparent, rgba(160, 240, 255, 0.8), transparent);
-          transform: skewX(-20deg);
-          animation: arSweep 3.6s ease-in-out infinite;
+        .sf {
+          fill: none;
+          stroke: #c4cad3;
+          stroke-width: 0.5;
+          opacity: 0.3;
+        }
+
+        .lk {
+          fill: none;
+          stroke: #c4cad3;
+          stroke-width: 1.2;
+          filter: drop-shadow(0 0 3px #c4cad3);
+        }
+
+        .lp {
+          fill: none;
+          stroke: #fff;
+          stroke-width: 2.2;
+          stroke-linecap: round;
+          stroke-dasharray: 4 40;
+          filter: drop-shadow(0 0 4px #c4cad3);
+          animation: arLinkRun 1.8s linear infinite;
+        }
+
+        .ln {
+          fill: #ffffff;
+          filter: drop-shadow(0 0 4px #c4cad3);
+          animation: arBlink 1.8s ease-in-out infinite;
+        }
+
+        @keyframes arTitleSweep {
+          0%,
+          12% {
+            background-position: 130% 0;
+          }
+          58%,
+          100% {
+            background-position: -30% 0;
+          }
+        }
+
+        @keyframes arLinkRun {
+          to {
+            stroke-dashoffset: -88;
+          }
         }
 
         .arena-gauge {
@@ -1286,7 +1435,7 @@ export default function AcademyPage() {
           position: absolute;
           left: 0;
           right: 0;
-          bottom: 16px;
+          bottom: 34px;
           max-width: none;
           margin: 0;
           text-align: center;
@@ -1427,11 +1576,14 @@ export default function AcademyPage() {
         @media (prefers-reduced-motion: reduce) {
           .cp,
           .fp,
-          .arena-sw {
+          .lp,
+          .arena-t2 {
             display: none;
           }
           .ar,
           .ac-nd,
+          .ln,
+          .academy-header .arena-tg,
           .arena-core,
           .arena-gauge circle,
           .arena-parts i {
@@ -1725,6 +1877,13 @@ export default function AcademyPage() {
           .quiz-result {
             background: #ffffff;
             border-color: #b9d1ea;
+          }
+
+          .arena-hero {
+            background: #071326;
+            border-radius: 18px;
+            -webkit-mask-image: none;
+            mask-image: none;
           }
 
           .academy-header p.arena-tag {
