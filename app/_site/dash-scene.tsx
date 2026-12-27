@@ -260,7 +260,7 @@ export default function DashScene({ lang }: { lang: Lang }) {
 }
 
 const DX_CSS = `
-.dx-scene{position:absolute;left:50%;top:50%;width:980px;height:800px;margin:-580px 0 0 -390px;perspective:2200px;pointer-events:none;z-index:0}
+.dx-scene{position:absolute;left:50%;top:50%;width:980px;height:800px;margin:-630px 0 0 -390px;perspective:2200px;pointer-events:none;z-index:0}
 .dx-plane{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-38deg) translate(10px,90px) scale(.88)}
 .dx-pn{position:absolute;overflow:hidden;border-radius:8px;color:#e6f4ff;background:linear-gradient(160deg,#10294f,#081733);box-shadow:0 30px 55px rgba(0,0,0,.65),0 0 0 1px rgba(245,196,81,.6),0 0 30px rgba(34,211,238,.28)}
 .dx-pn:before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,#f5c451,#22d3ee,transparent);z-index:2}
