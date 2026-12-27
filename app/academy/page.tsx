@@ -481,67 +481,216 @@ const categories: Category[] = [
   },
 ];
 
-const AR = { cx: 500, rx: 420, ry: 34, base: 215, th: 42, tiers: 3, n: 41 };
 const f1 = (v: number) => v.toFixed(1);
 
 const ARENA = (() => {
-  const { cx, rx, ry, base, th, tiers, n } = AR;
+  const cx = 500;
+  const rx = 420;
+  const ry = 36;
+  const base = 214;
+  const th = 42;
+  const n = 41;
   const dth = ((176 * Math.PI) / 180) / (n - 1);
   const ang = (i: number) => (-88 * Math.PI) / 180 + i * dth;
   const yb = (t: number) => base + ry * Math.cos(t);
   const wave = (t: number) => ((t * 180) / Math.PI + 88) / 176;
+  const rnd = (a: number) => ((a * 9301 + 49297) % 233280) / 233280;
+  const deg = (i: number) => (ang(i) * 180) / Math.PI;
 
+  const tiers: number[] = [];
+  const frac: number[] = [];
+  const attic: boolean[] = [];
+  for (let i = 0; i < n; i++) {
+    const d = deg(i);
+    const r = rnd(i * 7 + 3);
+    if (d < -8) {
+      tiers.push(3);
+      frac.push(0);
+      attic.push(true);
+    } else if (d < 14) {
+      tiers.push(3);
+      frac.push(0);
+      attic.push(false);
+    } else if (d < 48) {
+      tiers.push(2);
+      frac.push(r > 0.3 ? 0.15 + 0.7 * r : 0);
+      attic.push(false);
+    } else if (d < 66) {
+      tiers.push(1);
+      frac.push(0.2 + 0.7 * r);
+      attic.push(false);
+    } else {
+      tiers.push(2);
+      frac.push(0.1 + 0.6 * r);
+      attic.push(false);
+    }
+  }
+  for (let i = 0; i < n; i++) {
+    const d = deg(i);
+    if (d >= -8 && d < 14) {
+      if (rnd(i * 5 + 1) > 0.35) {
+        tiers[i] = 3;
+        frac[i] = 0;
+      } else {
+        tiers[i] = 2;
+        frac[i] = 0.4 + 0.5 * rnd(i * 3);
+      }
+    }
+  }
+  const H = (i: number) => tiers[i] * th + frac[i] * th + (attic[i] ? th * 0.9 : 0);
+
+  const quads: string[] = [];
   const arches: { d: string; delay: number }[] = [];
-  const windows: { x: number; y: number; w: number; h: number; delay: number }[] = [];
-  const lines: { d: string; delay: number; rim: boolean }[] = [];
+  const piers: string[] = [];
+  const torches: { x: number; y: number; delay: number }[] = [];
+  const topPts: string[] = [];
 
-  for (let k = 0; k < tiers; k++) {
-    const pts: string[] = [];
-    for (let i = 0; i < n; i++) {
-      const t = ang(i);
-      const x = cx + rx * Math.sin(t);
+  for (let i = 0; i < n; i++) {
+    const t = ang(i);
+    const tl = t - dth / 2;
+    const tr = t + dth / 2;
+    const xl = cx + rx * Math.sin(tl);
+    const xr = cx + rx * Math.sin(tr);
+    quads.push(
+      `M${f1(xl)},${f1(yb(tl))} L${f1(xr)},${f1(yb(tr))} L${f1(xr)},${f1(yb(tr) - H(i))} L${f1(xl)},${f1(yb(tl) - H(i))} Z`,
+    );
+    topPts.push(`${f1(xl)},${f1(yb(tl) - H(i))}`, `${f1(xr)},${f1(yb(tr) - H(i))}`);
+    const x = cx + rx * Math.sin(t);
+    const p = rx * Math.cos(t) * dth;
+    const w = p * 0.58;
+    const ht = th * 0.66;
+    const r = w / 2;
+    for (let k = 0; k < tiers[i]; k++) {
       const y = yb(t) - k * th;
-      pts.push(`${f1(x)},${f1(y)}`);
-      const w = rx * Math.cos(t) * dth * 0.62;
-      const ht = th * 0.66;
       if (w > 3) {
-        const r = w / 2;
         arches.push({
           d: `M${f1(x - r)},${f1(y - 2)} L${f1(x - r)},${f1(y - ht + r)} A${f1(r)},${f1(r)} 0 0 1 ${f1(x + r)},${f1(y - ht + r)} L${f1(x + r)},${f1(y - 2)} Z`,
           delay: -wave(t) * 3,
         });
       }
     }
-    lines.push({ d: "M" + pts.join(" L"), delay: -k, rim: false });
+    if (frac[i] > 0 && w > 3) {
+      const y = yb(t) - tiers[i] * th;
+      for (const sx of [-1, 1]) {
+        const px = x + sx * (r + p * 0.19);
+        piers.push(`M${f1(px)},${f1(y)} L${f1(px)},${f1(y - frac[i] * th)}`);
+      }
+    }
+    if (attic[i]) {
+      const y = yb(t) - 3 * th;
+      const aw = p * 0.3;
+      if (aw > 2) {
+        arches.push({
+          d: `M${f1(x - aw / 2)},${f1(y - th * 0.78)} h${f1(aw)} v${f1(th * 0.38)} h${f1(-aw)} Z`,
+          delay: -wave(t) * 3 - 0.4,
+        });
+      }
+    }
+    if (i < n - 1) {
+      const tm = t + dth / 2;
+      const xm = cx + rx * Math.sin(tm);
+      const nt = Math.min(tiers[i], tiers[i + 1]);
+      for (let k = 0; k < nt; k++) {
+        const y = yb(tm) - k * th;
+        piers.push(`M${f1(xm)},${f1(y)} L${f1(xm)},${f1(y - th)}`);
+      }
+      if (attic[i] && attic[i + 1]) {
+        const y = yb(tm) - 3 * th;
+        piers.push(`M${f1(xm)},${f1(y)} L${f1(xm)},${f1(y - th * 0.9)}`);
+      }
+    }
+    if (attic[i] && i % 3 === 0 && rnd(i) > 0.2) {
+      torches.push({ x, y: yb(t) - 3 * th - th * 0.9 - 3, delay: -rnd(i) * 2 });
+    }
   }
 
-  const top: string[] = [];
-  const mid: string[] = [];
-  const outline: string[] = [];
-  const topRev: string[] = [];
-  for (let i = 0; i < n; i++) {
-    const t = ang(i);
-    const x = cx + rx * Math.sin(t);
-    const y = yb(t) - tiers * th;
-    mid.push(`${f1(x)},${f1(y)}`);
-    top.push(`${f1(x)},${f1(y - th * 0.9)}`);
-    outline.push(`${f1(x)},${f1(yb(t))}`);
-    const w = rx * Math.cos(t) * dth * 0.34;
-    if (w > 2) windows.push({ x: x - w / 2, y: y - th * 0.78, w, h: th * 0.38, delay: -wave(t) * 3 - 0.4 });
+  const lines: string[] = [];
+  for (let k = 0; k < 3; k++) {
+    let seg: string[] = [];
+    for (let i = 0; i < n; i++) {
+      if (tiers[i] > k) {
+        const t = ang(i);
+        seg.push(`${f1(cx + rx * Math.sin(t - dth / 2))},${f1(yb(t - dth / 2) - (k + 1) * th)}`);
+        seg.push(`${f1(cx + rx * Math.sin(t + dth / 2))},${f1(yb(t + dth / 2) - (k + 1) * th)}`);
+      } else if (seg.length) {
+        lines.push("M" + seg.join(" L"));
+        seg = [];
+      }
+    }
+    if (seg.length) lines.push("M" + seg.join(" L"));
   }
-  for (let i = n - 1; i >= 0; i--) topRev.push(top[i]);
-  lines.push({ d: "M" + top.join(" L"), delay: -2.2, rim: true });
-  lines.push({ d: "M" + mid.join(" L"), delay: 0, rim: false });
+  const baseLine =
+    "M" +
+    Array.from({ length: n }, (_, i) => `${f1(cx + rx * Math.sin(ang(i)))},${f1(yb(ang(i)))}`).join(" L");
+  lines.push(baseLine);
 
-  const fill = "M" + outline.join(" L") + " L" + topRev.join(" L") + " Z";
+  const pulses: { d: string; delay: number }[] = [];
+  for (let k = 0; k < 3; k++) {
+    const pl: string[] = [];
+    for (let i = 0; i < n; i++) {
+      if (tiers[i] > k) pl.push(`${f1(cx + rx * Math.sin(ang(i)))},${f1(yb(ang(i)) - k * th)}`);
+    }
+    if (pl.length > 3) pulses.push({ d: "M" + pl.join(" L"), delay: -k });
+  }
+  const rim = "M" + topPts.join(" L");
+
+  // anneau intérieur (derrière)
+  const ir = 345;
+  const iry = 30;
+  const ib = 207;
+  const ith = 38;
+  const inn = 33;
+  const idth = ((176 * Math.PI) / 180) / (inn - 1);
+  const it = (i: number) => (-88 * Math.PI) / 180 + i * idth;
+  const innerArches: { d: string; delay: number }[] = [];
+  for (let i = 0; i < inn; i++) {
+    const t = it(i);
+    const x = cx + ir * Math.sin(t);
+    const y0 = ib + iry * Math.cos(t);
+    const w = ir * Math.cos(t) * idth * 0.56;
+    const r = w / 2;
+    if (w > 3) {
+      for (let k = 0; k < 3; k++) {
+        const y = y0 - k * ith;
+        innerArches.push({
+          d: `M${f1(x - r)},${f1(y - 2)} L${f1(x - r)},${f1(y - ith * 0.64 + r)} A${f1(r)},${f1(r)} 0 0 1 ${f1(x + r)},${f1(y - ith * 0.64 + r)} L${f1(x + r)},${f1(y - 2)} Z`,
+          delay: -wave(t) * 3 - 0.8,
+        });
+      }
+    }
+  }
+  const ipt = (i: number, k: number) =>
+    `${f1(cx + ir * Math.sin(it(i)))},${f1(ib + iry * Math.cos(it(i)) - k * ith)}`;
+  const innerQ =
+    "M" +
+    Array.from({ length: inn }, (_, i) => ipt(i, 0)).join(" L") +
+    " L" +
+    Array.from({ length: inn }, (_, j) => ipt(inn - 1 - j, 3)).join(" L") +
+    " Z";
+  const innerLines = [1, 2, 3].map(
+    (k) => "M" + Array.from({ length: inn }, (_, i) => ipt(i, k)).join(" L"),
+  );
+
   const rings = [
-    { rx: 402, ry: 31, dy: 0, o: 0.3 },
-    { rx: 366, ry: 27, dy: 6, o: 0.26 },
-    { rx: 330, ry: 23, dy: 12, o: 0.22 },
+    { rx: 402, ry: 33, dy: 0, o: 0.3 },
+    { rx: 366, ry: 28, dy: 6, o: 0.26 },
+    { rx: 330, ry: 24, dy: 12, o: 0.22 },
     { rx: 294, ry: 19, dy: 18, o: 0.18 },
     { rx: 258, ry: 15, dy: 24, o: 0.14 },
   ];
-  return { arches, windows, lines, fill, rings };
+  return {
+    quads: quads.join(" "),
+    arches,
+    piers: piers.join(" "),
+    torches,
+    lines,
+    pulses,
+    rim,
+    innerArches,
+    innerQ,
+    innerLines,
+    rings,
+  };
 })();
 
 const ARENA_BEAMS = [
@@ -594,6 +743,108 @@ export default function AcademyPage() {
       cancelAnimationFrame(raf);
       el.removeEventListener("pointermove", move);
       el.removeEventListener("pointerleave", leave);
+    };
+  }, []);
+
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    const h = titleRef.current;
+    if (!h) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const spans = Array.from(h.children) as HTMLElement[];
+    const TXT = "HCD SKILL ARENA";
+    const SET = "01#<>/\\[]{}$%&*ABCDEF";
+    const SH = "0 0 14px rgba(5,11,28,.95),0 0 4px rgba(5,11,28,.9),";
+    const rnd = (a: number) => ((a * 9301 + 49297) % 233280) / 233280;
+    let raf = 0;
+    let timer = 0;
+    let alive = true;
+
+    const reset = () => {
+      spans.forEach((e, i) => {
+        e.textContent = TXT[i] === " " ? "\u00a0" : TXT[i];
+        e.style.color = "";
+        e.style.textShadow = "";
+        e.style.opacity = "";
+      });
+    };
+
+    const play = () => {
+      if (!alive) return;
+      spans.forEach((e) => {
+        e.style.width = "";
+      });
+      const hr = h.getBoundingClientRect();
+      const widths = spans.map((e) => e.getBoundingClientRect().width);
+      const centers = spans.map((e) => {
+        const r = e.getBoundingClientRect();
+        return ((r.left + r.width / 2 - hr.left) / hr.width) * 1000;
+      });
+      spans.forEach((e, i) => {
+        e.style.width = widths[i] + "px";
+      });
+      const t0 = performance.now();
+      const frame = (k: number) => {
+        spans.forEach((e, i) => {
+          const c = TXT[i];
+          if (c === " ") return;
+          const res = 2 + i * 0.8;
+          let txt = c;
+          let col = "#fff";
+          let sh = "";
+          let op = 1;
+          if (k < res) {
+            txt = SET[Math.floor(rnd(k * 17 + i * 31) * SET.length)];
+            col = "#4fd7ee";
+            sh = SH + "0 0 8px rgba(34,211,238,.8)";
+            op = 0.6 + 0.4 * rnd(k + i);
+          } else {
+            const d = k - res;
+            const fl = d < 2 ? 1 - d / 2 : 0;
+            const sx = ((k - 13) / 9) * 760 - 380 + 500;
+            const inten = k >= 13 && k <= 22 ? Math.max(0, 1 - Math.abs(centers[i] - sx) / 110) : 0;
+            const pulse = k >= 23 ? 0.5 + 0.5 * Math.sin(((k - 23) / 7) * Math.PI * 2) : 0.25;
+            const g = Math.min(1, 0.28 + fl * 0.8 + inten * 0.9 + pulse * 0.25);
+            col = inten > 0.1 ? "#fff" : fl > 0 ? "#c9f9ff" : "#fff";
+            sh =
+              SH +
+              `0 0 ${8 + g * 16}px rgba(125,211,252,${0.35 + g * 0.6}),0 0 ${20 + g * 30}px rgba(34,211,238,${0.2 + g * 0.4}),0 2px 4px rgba(0,0,0,.6)`;
+          }
+          e.textContent = txt;
+          e.style.color = col;
+          e.style.textShadow = sh;
+          e.style.opacity = String(op);
+        });
+      };
+      const step = (now: number) => {
+        if (!alive) return;
+        const k = Math.floor((now - t0) / 100);
+        if (k >= 30) {
+          reset();
+          timer = window.setTimeout(play, 7000);
+          return;
+        }
+        frame(k);
+        raf = requestAnimationFrame(step);
+      };
+      raf = requestAnimationFrame(step);
+    };
+
+    timer = window.setTimeout(() => {
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(play);
+      } else {
+        play();
+      }
+    }, 500);
+    return () => {
+      alive = false;
+      cancelAnimationFrame(raf);
+      clearTimeout(timer);
+      reset();
+      spans.forEach((e) => {
+        e.style.width = "";
+      });
     };
   }, []);
 
@@ -656,9 +907,9 @@ export default function AcademyPage() {
                 focusable="false"
               >
                 <defs>
-                  <linearGradient id="hcdWall" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stopColor="#0a2a55" stopOpacity="0.55" />
-                    <stop offset="1" stopColor="#050b1c" stopOpacity="0.9" />
+                  <linearGradient id="hcdWall" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="0" y2="262">
+                    <stop offset="0" stopColor="#0b2e5c" stopOpacity="0.6" />
+                    <stop offset="1" stopColor="#050b1c" stopOpacity="0.92" />
                   </linearGradient>
                   <linearGradient id="hcdBeam" x1="0" y1="1" x2="0" y2="0">
                     <stop offset="0" stopColor="#7dd3fc" stopOpacity="0.9" />
@@ -674,7 +925,7 @@ export default function AcademyPage() {
                     <stop offset="1" stopColor="#050b1c" stopOpacity="0" />
                   </radialGradient>
                 </defs>
-                <ellipse className="ar-glow" cx="500" cy="63" rx="330" ry="60" fill="url(#hcdOpen)" />
+                <ellipse className="ar-glow" cx="500" cy="58" rx="330" ry="56" fill="url(#hcdOpen)" />
                 <g className="ar-par">
                   {ARENA_BEAMS.map((b, i) => (
                     <rect
@@ -683,7 +934,7 @@ export default function AcademyPage() {
                       x={b.x}
                       y={0}
                       width={b.w}
-                      height={70}
+                      height={64}
                       fill="url(#hcdBeam)"
                       style={{ animationDelay: `${-b.d}s` }}
                     />
@@ -693,7 +944,7 @@ export default function AcademyPage() {
                   <ellipse
                     key={i}
                     cx="500"
-                    cy={63 + r.dy}
+                    cy={58 + r.dy}
                     rx={r.rx}
                     ry={r.ry}
                     fill="none"
@@ -702,26 +953,49 @@ export default function AcademyPage() {
                     opacity={r.o}
                   />
                 ))}
-                <ellipse cx="500" cy="63" rx={AR.rx} ry={AR.ry} fill="none" stroke="#7dd3fc" strokeWidth={1.3} opacity={0.7} />
-                <path d={ARENA.fill} fill="url(#hcdWall)" />
-                {ARENA.lines.map((l, i) => (
-                  <g key={i}>
-                    <path className={l.rim ? "ar-tl ar-rim" : "ar-tl"} d={l.d} />
-                    <path className="ar-tp" d={l.d} pathLength={100} style={{ animationDelay: `${l.delay}s` }} />
-                  </g>
+                <path d={ARENA.innerQ} fill="url(#hcdWall)" opacity={0.8} />
+                {ARENA.innerLines.map((d, i) => (
+                  <path key={i} className="ar-tl ar-in" d={d} />
                 ))}
+                {ARENA.innerArches.map((a, i) => (
+                  <path
+                    key={i}
+                    className="ar-a ar-in"
+                    d={a.d}
+                    style={{ animationDelay: `${a.delay.toFixed(2)}s` }}
+                  />
+                ))}
+                <path className="ar-qd" d={ARENA.quads} />
+                {ARENA.lines.map((d, i) => (
+                  <path key={i} className="ar-tl" d={d} />
+                ))}
+                {ARENA.pulses.map((p, i) => (
+                  <path
+                    key={i}
+                    className="ar-tp"
+                    d={p.d}
+                    pathLength={100}
+                    style={{ animationDelay: `${p.delay}s` }}
+                  />
+                ))}
+                <path className="ar-tl ar-rim" d={ARENA.rim} />
+                <path className="ar-pr" d={ARENA.piers} />
                 {ARENA.arches.map((a, i) => (
-                  <path key={i} className="ar-a" d={a.d} style={{ animationDelay: `${a.delay.toFixed(2)}s` }} />
-                ))}
-                {ARENA.windows.map((w, i) => (
-                  <rect
+                  <path
                     key={i}
                     className="ar-a"
-                    x={w.x}
-                    y={w.y}
-                    width={w.w}
-                    height={w.h}
-                    style={{ animationDelay: `${w.delay.toFixed(2)}s` }}
+                    d={a.d}
+                    style={{ animationDelay: `${a.delay.toFixed(2)}s` }}
+                  />
+                ))}
+                {ARENA.torches.map((t, i) => (
+                  <circle
+                    key={i}
+                    className="ar-tf"
+                    cx={t.x.toFixed(1)}
+                    cy={t.y.toFixed(1)}
+                    r={2.2}
+                    style={{ animationDelay: `${t.delay.toFixed(2)}s` }}
                   />
                 ))}
                 <ellipse cx="500" cy="138" rx="300" ry="46" fill="url(#hcdHalo)" />
@@ -731,8 +1005,18 @@ export default function AcademyPage() {
                   <i key={i} style={{ left: x, top: y, animationDelay: `${-d}s` }} />
                 ))}
               </div>
-              <h1 className={`arena-title ${orbitron.className}`}>HCD SKILL ARENA</h1>
-              <p className="arena-hud">CYBERSECURITY · CLOUD · DATA · AI</p>
+              <h1
+                ref={titleRef}
+                className={`arena-title ${orbitron.className}`}
+                aria-label="HCD SKILL ARENA"
+              >
+                {"HCD SKILL ARENA".split("").map((c, i) => (
+                  <span key={i} aria-hidden="true">
+                    {c === " " ? "\u00a0" : c}
+                  </span>
+                ))}
+              </h1>
+              <p className="arena-hud">CYBERSECURITY · CLOUD · DATA · IA</p>
             </div>
           </div>
 
@@ -1068,20 +1352,78 @@ export default function AcademyPage() {
           animation: arTitleGlow 3s ease-in-out infinite;
         }
 
+        .academy-header .arena-title span {
+          display: inline-block;
+          text-align: center;
+        }
+
         .academy-header p.arena-hud {
           position: absolute;
           left: 0;
           right: 0;
-          top: 172px;
+          top: 170px;
           max-width: none;
           margin: 0;
           text-align: center;
-          font-size: 13px;
-          font-weight: 600;
+          font-size: 17px;
+          font-weight: 900;
           line-height: 1.5;
-          letter-spacing: 6px;
-          color: #d4f3ff;
-          text-shadow: 0 0 8px #050b1c, 0 0 14px #050b1c;
+          letter-spacing: 5px;
+          color: transparent;
+          background-image: linear-gradient(90deg, #3d8bff 0, #7cc4ff 25%, #ffffff 50%, #7cc4ff 75%, #3d8bff 100%);
+          background-size: 640px 100%;
+          background-repeat: repeat-x;
+          -webkit-background-clip: text;
+          background-clip: text;
+          filter: drop-shadow(0 0 3px rgba(5, 11, 28, 1)) drop-shadow(0 0 6px rgba(5, 11, 28, 0.95))
+            drop-shadow(0 0 10px rgba(80, 160, 255, 0.7));
+          animation: arSub 3s linear infinite;
+        }
+
+        @keyframes arSub {
+          from {
+            background-position: 0 0;
+          }
+          to {
+            background-position: 640px 0;
+          }
+        }
+
+        .ar-qd {
+          fill: url(#hcdWall);
+          stroke: #0a1c3a;
+          stroke-width: 0.5;
+        }
+
+        .ar-pr {
+          fill: none;
+          stroke: #7dd3fc;
+          stroke-width: 1.1;
+          opacity: 0.55;
+        }
+
+        .ar-a.ar-in {
+          stroke: #38bdf8;
+        }
+
+        .ar-tl.ar-in {
+          opacity: 0.4;
+        }
+
+        .ar-tf {
+          fill: #ffd58a;
+          filter: drop-shadow(0 0 5px #ffb44a);
+          animation: arTorch 1.5s ease-in-out infinite;
+        }
+
+        @keyframes arTorch {
+          0%,
+          100% {
+            opacity: 0.55;
+          }
+          50% {
+            opacity: 1;
+          }
         }
 
         .academy-header p.arena-tag {
@@ -1201,9 +1543,15 @@ export default function AcademyPage() {
           .ar-a,
           .ar-bm,
           .ar-glow,
+          .ar-tf,
           .ar-parts i,
-          .academy-header .arena-title {
+          .academy-header .arena-title,
+          .academy-header p.arena-hud {
             animation: none;
+          }
+          .academy-header p.arena-hud {
+            background: none;
+            color: #bfe3ff !important;
           }
           .ar-parts i {
             opacity: 0.5;
@@ -1505,6 +1853,10 @@ export default function AcademyPage() {
 
           .academy-header p.arena-tag {
             color: #1f5f86;
+          }
+
+          .academy-header p.arena-hud {
+            color: transparent !important;
           }
 
           .arena-tag b {
