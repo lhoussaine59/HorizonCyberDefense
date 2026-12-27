@@ -220,7 +220,23 @@ const HERO_CSS = `
 .hp-blur{display:inline-block;filter:blur(4.5px);user-select:none}
 #accueil .grid>div:not(.hp-right){position:relative;z-index:3}
 #accueil .hp-right{z-index:1}
-@media (max-width:1023px){.hp-right{min-height:0;justify-content:center}}
+#accueil .grid{padding-bottom:13rem}
+.hp-right .hp-card{max-width:360px;padding:16px}
+.hp-right .hp-top{gap:14px}
+.hp-right .hp-av{width:96px;height:96px;border-radius:12px}
+.hp-right .hp-av img{height:122px;top:-3px}
+.hp-right .hp-nm{font-size:19px}
+.hp-right .hp-ti{font-size:12.5px;margin:3px 0 8px}
+.hp-right .hp-ac{margin-top:14px}
+.hp-band{position:absolute;left:0;right:0;bottom:56px;display:flex;justify-content:center;padding:14px 0;z-index:3;background:linear-gradient(0deg,rgba(5,11,28,.6),rgba(5,11,28,.15));border-top:1px solid rgba(34,211,238,.25)}
+.hp-band>div{width:300px;text-align:center;padding:2px 10px;border-right:1px solid rgba(125,211,252,.2)}
+.hp-band>div:last-child{border-right:0}
+.hp-band b{display:block;font-size:40px;font-weight:300;color:#2fd4ff;line-height:1.1}
+.hp-band span{font-size:14px;color:#c9d6de}
+[data-theme="light"] .hp-band{background:rgba(255,255,255,.75);border-top-color:#cfe0ee}
+[data-theme="light"] .hp-band span{color:#4a6178}
+[data-theme="light"] .hp-band b{color:#0a7fb0}
+@media (max-width:1023px){.hp-right{min-height:0;justify-content:center}.hp-band{position:static}.hp-band>div{width:auto;flex:1;padding:2px 6px}.hp-band b{font-size:28px}.hp-band span{font-size:12px}#accueil .grid{padding-bottom:3rem}}
 .hp-tr{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;max-width:540px;margin-top:28px;padding:0;list-style:none}
 .hp-tr li{font-size:14px;color:#cfe3f5;padding-left:26px;position:relative}
 .hp-tr li:before{content:"✓";position:absolute;left:0;top:1px;width:18px;height:18px;border-radius:50%;background:#12c98a;color:#fff;font-size:11px;font-weight:700;text-align:center;line-height:18px}
@@ -769,8 +785,8 @@ export default function Home() {
     <section id="accueil" className="min-h-screen flex items-center relative z-10"><style dangerouslySetInnerHTML={{ __html: HERO_CSS }} /><div className="max-w-7xl mx-auto w-full px-6 pt-24 pb-32 grid lg:grid-cols-2 gap-12 items-center"><div><p className="hp-evo" role="status"><i aria-hidden="true" />{t.hero.evoA} <span aria-hidden="true">•</span> {t.hero.evoB}</p><p className="hp-k">{t.hero.role}</p><h1 id="hero-title" className="hp-h1 text-4xl md:text-6xl lg:text-7xl font-bold mt-6">{t.hero.l1}<br /><em>{t.hero.l2}</em></h1><p className="text-xl mt-6 text-slate-300">{t.hero.sub}</p><p className="text-slate-400 mt-4 max-w-xl">{t.hero.text}</p><div className="flex gap-4 mt-8 flex-wrap"><a href="#contact" className="cyber-button bg-cyan-500 text-black px-6 py-3 rounded-lg font-bold">{t.hero.cta1}</a><a href="/services" className="cyber-button border border-cyan-500 px-6 py-3 rounded-lg">{t.hero.cta2}</a></div>
       <ul className="hp-tr">{t.hero.trust.map((x, i) => <li key={x}>{x}{i === 3 && <em className="hp-soon">{t.hero.soon}</em>}</li>)}</ul></div>
       <div className="hp-right"><DashScene lang={language} /><div className="hp-card"><div className="hp-top"><div className="hp-av"><img src={ROBOT_SRC} alt="" width={100} height={150} /></div><div><p className="hp-nm">Horizon Cyber Defense</p><p className="hp-ti">{t.hero.cardTitle}</p><div className="hp-ch">{t.hero.tags.map((x, i) => <a key={x} href={["/cybersecurite", "/cloud", "/data", "/formation"][i]}>{x}</a>)}</div></div></div>
-        <div className="hp-st">{t.hero.stats.map(([a, b], i) => <div key={b}><b>{a}</b><span>{i === 2 ? <span className="hp-blur">{b}</span> : b}{i === 2 && <em className="hp-soon">{t.hero.soon}</em>}</span></div>)}</div>
         <div className="hp-ac">{CONTACT_PHONE && <a href={`tel:${CONTACT_PHONE.replace(/\s/g, "")}`}>☎ {t.hero.call}</a>}<a href="#contact">✉ {t.hero.write}</a><span className="hp-dis" aria-disabled="true">▶ {t.hero.yt} <em className="hp-soon">{t.hero.soon}</em></span></div></div></div></div>
+      <div className="hp-band">{t.hero.stats.map(([a, b], i) => <div key={b}><b>{a}</b><span>{i === 2 ? <span className="hp-blur">{b}</span> : b}{i === 2 && <em className="hp-soon">{t.hero.soon}</em>}</span></div>)}</div>
       <div className="hp-src"><div><b>{t.hero.srcBadge}</b><span>{t.hero.srcTitle}</span>{t.hero.srcItems.map(x => <span key={x}>{x}</span>)}</div></div></section>
 
     {/* Expertises */}
