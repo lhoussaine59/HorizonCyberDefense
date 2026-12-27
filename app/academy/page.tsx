@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type Question = {
   question: string;
@@ -478,26 +478,95 @@ const categories: Category[] = [
   },
 ];
 
-const HERO_W = 900;
-const mirror = (d: string) =>
-  d.replace(/(-?\d+),(-?\d+)/g, (_m, x, y) => `${HERO_W - Number(x)},${y}`);
+const ARENA_W = 1000;
 
-const HERO_FIBERS: { d: string; core: string; pulse: string; delay: number }[] = (() => {
-  const left = [
-    { d: "M-10,14 C150,14 250,40 352,72", core: "#2f8cff", pulse: "#9cc8ff", delay: 0 },
-    { d: "M-10,70 C130,70 240,78 352,78", core: "#22d3ee", pulse: "#b8f7ff", delay: -1.1 },
-    { d: "M-10,128 C150,128 250,108 352,83", core: "#2f8cff", pulse: "#9cc8ff", delay: -2.1 },
-  ];
-  const out: { d: string; core: string; pulse: string; delay: number }[] = [];
-  for (const f of left) {
-    out.push(f);
-    out.push({ ...f, d: mirror(f.d), delay: f.delay - 0.55 });
+const mirrorPath = (d: string) =>
+  (d.match(/[MLH]-?[\d.,-]+/g) ?? [])
+    .map((t) => {
+      const c = t[0];
+      const v = t.slice(1);
+      if (c === "H") return `H${ARENA_W - Number(v)}`;
+      const [x, y] = v.split(",");
+      return `${c}${ARENA_W - Number(x)},${y}`;
+    })
+    .join("");
+
+const pathPoints = (d: string): [number, number][] => {
+  const pts: [number, number][] = [];
+  let y = 0;
+  for (const t of d.match(/[MLH]-?[\d.,-]+/g) ?? []) {
+    const v = t.slice(1);
+    if (t[0] === "H") pts.push([Number(v), y]);
+    else {
+      const [px, py] = v.split(",").map(Number);
+      y = py;
+      pts.push([px, py]);
+    }
   }
-  out.push({ d: "M450,-10 L450,54", core: "#22d3ee", pulse: "#b8f7ff", delay: -0.6 });
-  return out;
-})();
+  return pts;
+};
+
+const ARENA_LEFT = [
+  "M-10,28 H190 L240,66 H430",
+  "M-10,70 H90 L130,40 H330",
+  "M-10,270 H190 L240,232 H430",
+  "M-10,230 H90 L130,260 H330",
+];
+
+const ARENA_CIRCUITS = ARENA_LEFT.flatMap((d, i) => {
+  const core = i % 2 ? "#22d3ee" : "#2f8cff";
+  return [
+    { d, core, delay: -i * 0.7 },
+    { d: mirrorPath(d), core, delay: -i * 0.7 - 0.35 },
+  ];
+});
+
+const ARENA_NODES = ARENA_CIRCUITS.flatMap((c) =>
+  pathPoints(c.d).filter(([x]) => x > 0 && x < ARENA_W),
+);
+
+const ARENA_PARTICLES = Array.from({ length: 36 }, (_, i) => ({
+  left: (i * 277) % 980 + 8,
+  top: 40 + ((i * 131) % 230),
+  size: i % 3 === 0 ? 3 : 2,
+  delay: -((i * 37) % 40) / 10,
+  dur: 3 + (i % 3),
+}));
 
 export default function AcademyPage() {
+  const heroRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = heroRef.current;
+    if (!el) return;
+    const mq = window.matchMedia(
+      "(prefers-reduced-motion: reduce), (pointer: coarse)",
+    );
+    if (mq.matches) return;
+    let raf = 0;
+    const move = (e: PointerEvent) => {
+      const r = el.getBoundingClientRect();
+      const x = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      const y = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        el.style.setProperty("--mx", Math.max(-1, Math.min(1, x)).toFixed(3));
+        el.style.setProperty("--my", Math.max(-1, Math.min(1, y)).toFixed(3));
+      });
+    };
+    const leave = () => {
+      el.style.setProperty("--mx", "0");
+      el.style.setProperty("--my", "0");
+    };
+    el.addEventListener("pointermove", move);
+    el.addEventListener("pointerleave", leave);
+    return () => {
+      cancelAnimationFrame(raf);
+      el.removeEventListener("pointermove", move);
+      el.removeEventListener("pointerleave", leave);
+    };
+  }, []);
+
   const [categoryIndex, setCategoryIndex] = useState<number | null>(null);
   const [questionIndex, setQuestionIndex] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
@@ -546,52 +615,97 @@ export default function AcademyPage() {
     <main className="academy">
       <div className="academy-container">
         <header className="academy-header">
-          <div className="academy-hero" aria-hidden="false">
-            <svg
-              className="academy-fibers"
-              width={HERO_W}
-              height={150}
-              viewBox={`0 0 ${HERO_W} 150`}
-              aria-hidden="true"
-              focusable="false"
-            >
-              <defs>
-                <radialGradient id="hcdHalo">
-                  <stop offset="0" stopColor="#22d3ee" stopOpacity="0.5" />
-                  <stop offset="1" stopColor="#22d3ee" stopOpacity="0" />
-                </radialGradient>
-              </defs>
-              <ellipse className="fb-halo" cx="450" cy="76" rx="220" ry="60" fill="url(#hcdHalo)" />
-              {HERO_FIBERS.map((f, i) => (
-                <g key={i}>
-                  <path className="fb-jk" d={f.d} />
-                  <path
-                    className="fb-co"
-                    d={f.d}
-                    style={{ stroke: f.core, filter: `drop-shadow(0 0 4px ${f.core})` }}
-                  />
-                  <path
-                    className="fb-pu"
-                    d={f.d}
-                    pathLength={100}
+          <div className="arena-hero" ref={heroRef}>
+            <div className="arena-scene">
+              <div className="arena-grid" aria-hidden="true" />
+              <div className="arena-parts" aria-hidden="true">
+                {ARENA_PARTICLES.map((p, i) => (
+                  <i
+                    key={i}
                     style={{
-                      stroke: f.pulse,
-                      animationDelay: `${f.delay}s`,
-                      filter: `drop-shadow(0 0 6px ${f.pulse})`,
+                      left: p.left,
+                      top: p.top,
+                      width: p.size,
+                      height: p.size,
+                      animationDelay: `${p.delay}s`,
+                      animationDuration: `${p.dur}s`,
                     }}
                   />
-                </g>
-              ))}
-              <ellipse className="fb-ring" cx="450" cy="76" rx="150" ry="34" />
-              <ellipse className="fb-ring2" cx="450" cy="76" rx="176" ry="43" />
-            </svg>
-            <div className="academy-badge">
-              <i aria-hidden="true" />
-              HCD ACADEMY
+                ))}
+              </div>
+              <svg
+                className="arena-circuits"
+                width={ARENA_W}
+                height={300}
+                viewBox={`0 0 ${ARENA_W} 300`}
+                aria-hidden="true"
+                focusable="false"
+              >
+                {ARENA_CIRCUITS.map((c, i) => (
+                  <g key={i}>
+                    <path className="ac-jk" d={c.d} />
+                    <path
+                      className="ac-co"
+                      d={c.d}
+                      style={{ stroke: c.core, filter: `drop-shadow(0 0 3px ${c.core})` }}
+                    />
+                    <path
+                      className="ac-pu"
+                      d={c.d}
+                      pathLength={100}
+                      style={{ animationDelay: `${c.delay}s` }}
+                    />
+                  </g>
+                ))}
+                {ARENA_NODES.map(([x, y], i) => (
+                  <circle
+                    key={i}
+                    className="ac-nd"
+                    cx={x}
+                    cy={y}
+                    r={3.2}
+                    style={{ animationDelay: `${-((i * 7) % 30) / 10}s` }}
+                  />
+                ))}
+              </svg>
+              <div className="arena-core" aria-hidden="true" />
+              <div className="arena-portal" aria-hidden="true">
+                <span className="ar r1" />
+                <span className="ar r2" />
+                <span className="ar r3" />
+              </div>
+              <i className="ab b1" aria-hidden="true" />
+              <i className="ab b2" aria-hidden="true" />
+              <i className="ab b3" aria-hidden="true" />
+              <i className="ab b4" aria-hidden="true" />
+              <p className="arena-hud top" aria-hidden="true">
+                <i /> SYSTEM ONLINE · ARENA READY
+              </p>
+              <p className="arena-hud bot" aria-hidden="true">
+                4 MODULES · 40 QUESTIONS
+              </p>
+              <svg className="arena-gauge gl" viewBox="0 0 70 70" aria-hidden="true" focusable="false">
+                <circle className="c" cx="35" cy="35" r="30" />
+                <circle className="a" cx="35" cy="35" r="30" />
+                <circle className="b" cx="35" cy="35" r="23" />
+                <text x="35" y="39" textAnchor="middle">CYB</text>
+              </svg>
+              <svg className="arena-gauge gr" viewBox="0 0 70 70" aria-hidden="true" focusable="false">
+                <circle className="c" cx="35" cy="35" r="30" />
+                <circle className="a" cx="35" cy="35" r="30" />
+                <circle className="b" cx="35" cy="35" r="23" />
+                <text x="35" y="39" textAnchor="middle">QUIZ</text>
+              </svg>
+              <h1 className="arena-title">HCD SKILL ARENA</h1>
+              <span className="arena-sw" aria-hidden="true" />
+              <div className="arena-scan" aria-hidden="true" />
             </div>
           </div>
 
-          <h1>Apprenez la cybersécurité autrement</h1>
+          <p className="arena-tag">
+            Testez vos connaissances. <b>Relevez les défis.</b> Développez vos
+            compétences.
+          </p>
 
           <p>
             Découvrez nos quiz interactifs pour développer vos
@@ -807,99 +921,367 @@ export default function AcademyPage() {
           margin-bottom: 55px;
         }
 
-        .academy-hero {
+        .arena-hero {
+          --mx: 0;
+          --my: 0;
+          --k: 1;
           position: relative;
-          height: 150px;
-          margin: 0 auto 10px;
-          max-width: 900px;
+          max-width: 1000px;
+          height: calc(300px * var(--k));
+          margin: 0 auto 18px;
+          border-radius: 18px;
           overflow: hidden;
+          border: 1px solid rgba(34, 211, 238, 0.18);
+          background: radial-gradient(ellipse at 50% 42%, #0b2750 0, #06142b 50%, #030a18 100%);
         }
 
-        .academy-fibers {
+        .arena-scene {
           position: absolute;
           left: 50%;
           top: 0;
-          transform: translateX(-50%);
-          pointer-events: none;
+          width: 1000px;
+          height: 300px;
+          transform: translateX(-50%) scale(var(--k));
+          transform-origin: top center;
         }
 
-        .fb-jk {
+        .arena-grid {
+          position: absolute;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          height: 120px;
+          background: repeating-linear-gradient(90deg, rgba(47, 140, 255, 0.12) 0 1px, transparent 1px 50px),
+            repeating-linear-gradient(0deg, rgba(47, 140, 255, 0.1) 0 1px, transparent 1px 24px);
+          -webkit-mask-image: linear-gradient(to top, #000, transparent);
+          mask-image: linear-gradient(to top, #000, transparent);
+          transform: perspective(220px) rotateX(40deg);
+          transform-origin: bottom;
+        }
+
+        .arena-parts {
+          position: absolute;
+          inset: 0;
+          transform: translate(calc(var(--mx) * -14px), calc(var(--my) * -9px));
+          transition: transform 0.25s ease-out;
+        }
+
+        .arena-parts i {
+          position: absolute;
+          border-radius: 50%;
+          background: #7fe8ff;
+          box-shadow: 0 0 6px #7fe8ff;
+          opacity: 0;
+          animation: arRise 4s linear infinite;
+        }
+
+        .arena-circuits {
+          position: absolute;
+          left: 0;
+          top: 0;
+          -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+        }
+
+        .ac-jk {
           fill: none;
           stroke: #0a2f6b;
-          stroke-width: 7;
+          stroke-width: 6;
+          stroke-linejoin: round;
+        }
+
+        .ac-co {
+          fill: none;
+          stroke-width: 2;
+          stroke-linejoin: round;
+        }
+
+        .ac-pu {
+          fill: none;
+          stroke: #d6fbff;
+          stroke-width: 3.4;
           stroke-linecap: round;
+          stroke-dasharray: 6 120;
+          filter: drop-shadow(0 0 6px #7fefff);
+          animation: arRun 3.6s linear infinite;
         }
 
-        .fb-co {
-          fill: none;
-          stroke-width: 2.4;
-          stroke-linecap: round;
+        .ac-nd {
+          fill: #7fefff;
+          filter: drop-shadow(0 0 5px #22d3ee);
+          animation: arBlink 2.4s ease-in-out infinite;
         }
 
-        .fb-pu {
-          fill: none;
-          stroke-width: 3.6;
-          stroke-linecap: round;
-          stroke-dasharray: 8 140;
-          animation: hcdRun 3.2s linear infinite;
+        .arena-core {
+          position: absolute;
+          left: 200px;
+          top: 55px;
+          width: 600px;
+          height: 140px;
+          background: radial-gradient(ellipse, rgba(34, 211, 238, 0.32), transparent 70%);
+          animation: arBreathe 3.6s ease-in-out infinite;
         }
 
-        .fb-halo {
-          transform-box: fill-box;
-          transform-origin: center;
-          animation: hcdBreathe 3.2s ease-in-out infinite;
+        .arena-portal {
+          position: absolute;
+          left: 290px;
+          top: -85px;
+          width: 420px;
+          height: 420px;
+          perspective: 700px;
+          transform: translate(calc(var(--mx) * 12px), calc(var(--my) * 7px));
+          transition: transform 0.25s ease-out;
         }
 
-        .fb-ring {
-          fill: none;
-          stroke: #22d3ee;
-          stroke-width: 1;
-          opacity: 0.55;
-          transform-box: fill-box;
-          transform-origin: center;
-          animation: hcdBreathe 3.2s ease-in-out infinite;
-        }
-
-        .fb-ring2 {
-          fill: none;
-          stroke: #5eead4;
-          stroke-width: 1.2;
-          stroke-dasharray: 3 11;
-          opacity: 0.6;
-          animation: hcdDash 3.2s linear infinite;
-        }
-
-        .academy-badge {
+        .ar {
           position: absolute;
           left: 50%;
-          top: 76px;
-          transform: translate(-50%, -50%);
-          display: inline-flex;
-          align-items: center;
-          gap: 11px;
-          padding: 11px 26px;
-          border: 1px solid #22d3ee;
-          border-radius: 34px;
-          color: #7fefff;
-          background: rgba(5, 18, 40, 0.92);
-          font-size: 14px;
-          letter-spacing: 3px;
-          white-space: nowrap;
-          text-shadow: 0 0 10px rgba(34, 211, 238, 0.8);
-          animation: hcdGlow 3.2s ease-in-out infinite;
+          top: 50%;
+          border-radius: 50%;
+          transform-style: preserve-3d;
         }
 
-        .academy-badge i {
-          width: 7px;
-          height: 7px;
+        .r1 {
+          width: 400px;
+          height: 400px;
+          margin: -200px;
+          border: 3px solid #22d3ee;
+          box-shadow: 0 0 22px #22d3ee, inset 0 0 22px rgba(34, 211, 238, 0.5);
+          animation: arS1 8s linear infinite;
+        }
+
+        .r2 {
+          width: 340px;
+          height: 340px;
+          margin: -170px;
+          border: 2px dashed #5eead4;
+          opacity: 0.8;
+          animation: arS2 6s linear infinite;
+        }
+
+        .r3 {
+          width: 290px;
+          height: 290px;
+          margin: -145px;
+          border: 6px solid transparent;
+          border-top-color: #2f8cff;
+          border-bottom-color: #2f8cff;
+          filter: drop-shadow(0 0 8px #2f8cff);
+          animation: arS3 5s linear infinite;
+        }
+
+        .ab {
+          position: absolute;
+          width: 26px;
+          height: 26px;
+          border: 2px solid #22d3ee;
+          opacity: 0.8;
+          filter: drop-shadow(0 0 5px #22d3ee);
+        }
+
+        .b1 {
+          left: 22px;
+          top: 16px;
+          border-right: 0;
+          border-bottom: 0;
+        }
+
+        .b2 {
+          right: 22px;
+          top: 16px;
+          border-left: 0;
+          border-bottom: 0;
+        }
+
+        .b3 {
+          left: 22px;
+          bottom: 16px;
+          border-right: 0;
+          border-top: 0;
+        }
+
+        .b4 {
+          right: 22px;
+          bottom: 16px;
+          border-left: 0;
+          border-top: 0;
+        }
+
+        .arena-hud {
+          position: absolute;
+          left: 50%;
+          transform: translateX(-50%);
+          margin: 0 !important;
+          max-width: none !important;
+          white-space: nowrap;
+          font: 10px/1.5 Consolas, monospace;
+          letter-spacing: 2px;
+          color: #5fdcf0 !important;
+          opacity: 0.85;
+        }
+
+        .arena-hud.top {
+          top: 18px;
+        }
+
+        .arena-hud.bot {
+          bottom: 16px;
+        }
+
+        .arena-hud i {
+          display: inline-block;
+          width: 6px;
+          height: 6px;
           border-radius: 50%;
           background: #22d3ee;
-          box-shadow: 0 0 9px #22d3ee;
+          box-shadow: 0 0 6px #22d3ee;
+          margin-right: 6px;
+          animation: arBlink 1.6s infinite;
         }
 
-        @keyframes hcdRun {
+        .arena-gauge {
+          position: absolute;
+          top: 130px;
+          width: 70px;
+          height: 70px;
+          transform: translateY(-50%);
+        }
+
+        .arena-gauge.gl {
+          left: 105px;
+        }
+
+        .arena-gauge.gr {
+          right: 105px;
+        }
+
+        .arena-gauge circle {
+          fill: none;
+          transform-box: fill-box;
+          transform-origin: center;
+        }
+
+        .arena-gauge .a {
+          stroke: #2f8cff;
+          stroke-width: 3;
+          stroke-dasharray: 60 160;
+          animation: arSpin 4s linear infinite;
+        }
+
+        .arena-gauge .b {
+          stroke: #22d3ee;
+          stroke-width: 1.5;
+          stroke-dasharray: 3 6;
+          animation: arSpin 6s linear infinite reverse;
+        }
+
+        .arena-gauge .c {
+          stroke: rgba(34, 211, 238, 0.25);
+          stroke-width: 1;
+        }
+
+        .arena-gauge text {
+          fill: #7fefff;
+          font: bold 11px Consolas, monospace;
+        }
+
+        .academy-header .arena-title {
+          position: absolute;
+          left: 50%;
+          top: 73px;
+          transform: translateX(-50%);
+          margin: 0;
+          white-space: nowrap;
+          font-size: 54px;
+          font-weight: 900;
+          letter-spacing: 7px;
+          line-height: 1.2;
+          background: linear-gradient(180deg, #ffffff 0%, #9ff3ff 45%, #22d3ee 100%);
+          -webkit-background-clip: text;
+          background-clip: text;
+          color: transparent;
+          filter: drop-shadow(0 1px 0 #0b5a8c) drop-shadow(0 2px 0 #0a4a78)
+            drop-shadow(0 3px 0 #073a60) drop-shadow(0 4px 0 #052c4a)
+            drop-shadow(0 0 16px rgba(34, 211, 238, 0.8));
+          animation: arFlick 3.6s steps(1) infinite;
+        }
+
+        .arena-sw {
+          position: absolute;
+          left: 210px;
+          top: 78px;
+          width: 580px;
+          height: 66px;
+          overflow: hidden;
+          mix-blend-mode: screen;
+          pointer-events: none;
+          -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+        }
+
+        .arena-sw::before {
+          content: "";
+          position: absolute;
+          top: 0;
+          bottom: 0;
+          width: 90px;
+          left: -120px;
+          background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+          transform: skewX(-20deg);
+          animation: arSweep 3.6s ease-in-out infinite;
+        }
+
+        .arena-scan {
+          position: absolute;
+          left: 0;
+          right: 0;
+          top: 0;
+          height: 2px;
+          background: linear-gradient(90deg, transparent, rgba(127, 239, 255, 0.75), transparent);
+          box-shadow: 0 0 14px #22d3ee;
+          animation: arScan 3.6s linear infinite;
+        }
+
+        .academy-header p.arena-tag {
+          max-width: 760px;
+          margin: 4px auto 22px;
+          color: #9fd8ff;
+          font-size: clamp(15px, 2.4vw, 18px);
+          letter-spacing: 0.5px;
+        }
+
+        .arena-tag b {
+          color: #7fefff;
+          font-weight: 700;
+        }
+
+        @media (max-width: 1040px) {
+          .arena-hero {
+            --k: 0.85;
+          }
+        }
+
+        @media (max-width: 860px) {
+          .arena-hero {
+            --k: 0.7;
+          }
+        }
+
+        @media (max-width: 660px) {
+          .arena-hero {
+            --k: 0.52;
+          }
+        }
+
+        @media (max-width: 480px) {
+          .arena-hero {
+            --k: 0.38;
+          }
+        }
+
+        @keyframes arRun {
           0% {
-            stroke-dashoffset: 8;
+            stroke-dashoffset: 6;
           }
           85%,
           100% {
@@ -907,45 +1289,137 @@ export default function AcademyPage() {
           }
         }
 
-        @keyframes hcdBreathe {
+        @keyframes arBlink {
           0%,
           100% {
             opacity: 0.35;
-            transform: scale(0.96);
+          }
+          50% {
+            opacity: 1;
+          }
+        }
+
+        @keyframes arBreathe {
+          0%,
+          100% {
+            opacity: 0.55;
           }
           55% {
             opacity: 1;
-            transform: scale(1.04);
           }
         }
 
-        @keyframes hcdDash {
-          to {
-            stroke-dashoffset: -56;
-          }
-        }
-
-        @keyframes hcdGlow {
+        @keyframes arSweep {
           0%,
-          100% {
-            box-shadow: 0 0 10px rgba(34, 211, 238, 0.25),
-              inset 0 0 8px rgba(34, 211, 238, 0.1);
+          15% {
+            left: -120px;
           }
-          55% {
-            box-shadow: 0 0 34px rgba(34, 211, 238, 0.8),
-              inset 0 0 16px rgba(34, 211, 238, 0.28);
+          55%,
+          100% {
+            left: 700px;
+          }
+        }
+
+        @keyframes arFlick {
+          0%,
+          92%,
+          100% {
+            opacity: 1;
+          }
+          94% {
+            opacity: 0.82;
+          }
+          96% {
+            opacity: 1;
+          }
+        }
+
+        @keyframes arRise {
+          from {
+            transform: translateY(0);
+            opacity: 0;
+          }
+          20% {
+            opacity: 0.8;
+          }
+          to {
+            transform: translateY(-70px);
+            opacity: 0;
+          }
+        }
+
+        @keyframes arSpin {
+          to {
+            transform: rotate(360deg);
+          }
+        }
+
+        @keyframes arScan {
+          0% {
+            top: 6%;
+            opacity: 0;
+          }
+          12% {
+            opacity: 0.8;
+          }
+          88% {
+            opacity: 0.8;
+          }
+          100% {
+            top: 94%;
+            opacity: 0;
+          }
+        }
+
+        @keyframes arS1 {
+          from {
+            transform: rotateX(68deg) rotateZ(0);
+          }
+          to {
+            transform: rotateX(68deg) rotateZ(360deg);
+          }
+        }
+
+        @keyframes arS2 {
+          from {
+            transform: rotateX(68deg) rotateZ(360deg);
+          }
+          to {
+            transform: rotateX(68deg) rotateZ(0);
+          }
+        }
+
+        @keyframes arS3 {
+          from {
+            transform: rotateX(76deg) rotateZ(0);
+          }
+          to {
+            transform: rotateX(76deg) rotateZ(360deg);
           }
         }
 
         @media (prefers-reduced-motion: reduce) {
-          .fb-pu {
+          .ac-pu,
+          .arena-scan,
+          .arena-sw {
             display: none;
           }
-          .fb-halo,
-          .fb-ring,
-          .fb-ring2,
-          .academy-badge {
+          .ar,
+          .ac-nd,
+          .arena-core,
+          .arena-gauge circle,
+          .arena-parts i,
+          .academy-header .arena-title,
+          .arena-hud i {
             animation: none;
+          }
+          .arena-parts i {
+            opacity: 0.5;
+          }
+          .arena-portal,
+          .arena-parts {
+            transition: none;
+            transform: none;
           }
         }
 
@@ -1229,17 +1703,15 @@ export default function AcademyPage() {
             border-color: #b9d1ea;
           }
 
-          .fb-jk {
-            stroke: #8fb4e0;
+          .academy-header p.arena-tag {
+            color: #1f5f86;
           }
 
-          .academy-badge {
-            background: #eaf6ff;
+          .arena-tag b {
             color: #006f9c;
-            text-shadow: none;
           }
 
-          .academy-header p,
+          .academy-header p:not(.arena-tag),
           .academy-card p,
           .quiz-result p {
             color: #3f5672;
