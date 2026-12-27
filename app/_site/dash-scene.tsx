@@ -285,7 +285,8 @@ background:linear-gradient(108deg,transparent 38%,rgba(255,255,255,.10) 44%,rgba
 .dx-fl{position:absolute;right:14%;top:12%;width:70px;height:70px;z-index:6;pointer-events:none;opacity:0;animation:dxFls 3s ease-in-out infinite;
 background:radial-gradient(circle,#fff 0,rgba(255,226,150,.8) 8%,transparent 40%),linear-gradient(90deg,transparent 0,rgba(255,255,255,.95) 50%,transparent 100%) center/100% 2px no-repeat,linear-gradient(0deg,transparent 0,rgba(255,255,255,.95) 50%,transparent 100%) center/2px 100% no-repeat}
 @keyframes dxFls{0%,18%{opacity:0;transform:scale(.3) rotate(0)}30%{opacity:1;transform:scale(1) rotate(20deg)}46%,100%{opacity:0;transform:scale(.4) rotate(40deg)}}
-@media (max-width:1199px){.dx-scene{opacity:.55}}
+@media (max-width:1399px){.dx-plane{transform:rotateX(58deg) rotateZ(-38deg) translate(10px,90px) scale(.8)}.dx-scene{margin-left:-420px}}
+@media (max-width:1199px){.dx-scene{opacity:.55;margin-left:-440px}.dx-plane{transform:rotateX(58deg) rotateZ(-38deg) translate(10px,90px) scale(.72)}}
 @media (max-width:1023px){.dx-scene{display:none}}
 @media (prefers-reduced-motion:reduce){.dx-shn,.dx-fl{animation:none}.dx-shn{display:none}.dx-fl{display:none}}
 `;
