@@ -11,7 +11,7 @@ const MAX_QUESTIONS = 10;
 const FR = {
   nav: { exp: "Expertises", services: "Services", workshops: "Ateliers", blog: "Blog", why: "Pourquoi nous", portfolio: "Portfolio", contact: "Contact", quiz: "Quiz", audit: "Diagnostic", toLight: "☼ Mode clair", toDark: "☾ Mode sombre", toLightLabel: "Activer le mode clair", toDarkLabel: "Activer le mode sombre", menuOpen: "Ouvrir le menu", menuClose: "Fermer le menu", navLabel: "Navigation principale", footLabel: "Liens du site", langLabel: "Langue de la navigation" },
   hero: { evoA: "Site en cours d’évolution", evoB: "De nouvelles fonctionnalités arrivent prochainement.", kicker: "Votre partenaire en cybersécurité", l1: "Sécurisez votre activité.", l2: "Anticipez les cybermenaces.", text: "De l’audit à la surveillance continue, nous protégeons vos infrastructures et accompagnons votre transformation numérique.", cta1: "Demander un diagnostic", cta2: "Voir les services", role: "Expert cybersécurité · Cloud & Data · Formateur", sub: "Un interlocuteur unique pour les PME et les collectivités.", trust: ["Diagnostic clair, sans jargon", "Audit, protection et formation", "PME et collectivités", "Ateliers jeunes de 9 à 15 ans"], soon: "à venir", cardTitle: "Expert en cybersécurité, Cloud & Data", tags: ["Cybersécurité", "Cloud", "Data", "Formation"], stats: [["9", "expertises"], ["3", "étapes de méthode"], ["9–15", "ans : ateliers jeunes"]], call: "Appeler", write: "Écrire", yt: "Chaîne", srcBadge: "SOURCE ANSSI", srcTitle: "Panorama de la cybermenace 2025 :", srcItems: ["1 366 incidents traités", "196 incidents de vol de données (130 en 2024)", "3 586 événements de sécurité traités"] },
-  exp: { kicker: "02 / NOS EXPERTISES", h2a: "Neuf expertises pour ", h2b: "sécuriser votre activité.", band: ["🛡️ Votre sécurité, |notre priorité.", "Anticipez les menaces, |protégez votre avenir.", "Des infrastructures sécurisées, |une activité protégée.", "Du réseau au cloud, |maîtrisez votre sécurité.", "La cybersécurité au service |de votre croissance.", "Protégez vos données, |préservez votre activité.", "Identifiez les risques, |gardez une longueur d'avance.", "Votre entreprise mérite |une protection adaptée."], bandLabel: "Nos engagements en cybersécurité" },
+  exp: { kicker: "01 / NOS EXPERTISES", h2a: "Neuf expertises pour ", h2b: "sécuriser votre activité.", band: ["🛡️ Votre sécurité, |notre priorité.", "Anticipez les menaces, |protégez votre avenir.", "Des infrastructures sécurisées, |une activité protégée.", "Du réseau au cloud, |maîtrisez votre sécurité.", "La cybersécurité au service |de votre croissance.", "Protégez vos données, |préservez votre activité.", "Identifiez les risques, |gardez une longueur d'avance.", "Votre entreprise mérite |une protection adaptée."], bandLabel: "Nos engagements en cybersécurité" },
   services: [
     { n: "01", title: "Protection & Sécurisation", lead: "Protégez votre entreprise et assurez la continuité de votre activité.", points: ["Sécurisez vos réseaux, serveurs et environnements cloud.", "Renforcez la protection de vos accès et données sensibles.", "Déployez des solutions de sécurité adaptées à vos besoins.", "Gardez le contrôle de votre infrastructure informatique."], icon: "◎" },
     { n: "02", title: "Gestion des Vulnérabilités", lead: "Gardez une longueur d’avance sur les cybermenaces.", points: ["Détectez les failles avant qu’elles ne mettent votre activité en danger.", "Protégez vos serveurs, réseaux et applications critiques.", "Bénéficiez de recommandations ciblées et de corrections adaptées.", "Réduisez vos risques et sécurisez l’avenir de votre entreprise."], icon: "◇" },
@@ -70,7 +70,7 @@ type Dict = typeof FR;
 const EN: Dict = {
   nav: { exp: "Expertise", services: "Services", workshops: "Workshops", blog: "Blog", why: "Why us", portfolio: "Portfolio", contact: "Contact", quiz: "Quiz", audit: "Diagnosis", toLight: "☼ Light mode", toDark: "☾ Dark mode", toLightLabel: "Switch to light mode", toDarkLabel: "Switch to dark mode", menuOpen: "Open menu", menuClose: "Close menu", navLabel: "Main navigation", footLabel: "Site links", langLabel: "Navigation language" },
   hero: { evoA: "Site under continuous improvement", evoB: "New features are coming soon.", kicker: "Your cybersecurity partner", l1: "Secure your business.", l2: "Anticipate cyber threats.", text: "From auditing to continuous monitoring, we protect your infrastructure and support your digital transformation.", cta1: "Request a diagnosis", cta2: "See the services", role: "Cybersecurity · Cloud & Data expert · Trainer", sub: "A single point of contact for small businesses and local authorities.", trust: ["Clear diagnosis, no jargon", "Audit, protection and training", "Small businesses and local authorities", "Youth workshops for ages 9 to 15"], soon: "coming soon", cardTitle: "Cybersecurity, Cloud & Data expert", tags: ["Cybersecurity", "Cloud", "Data", "Training"], stats: [["9", "areas of expertise"], ["3", "method steps"], ["9–15", "years old: youth workshops"]], call: "Call", write: "Write", yt: "Channel", srcBadge: "ANSSI SOURCE", srcTitle: "2025 Cyber Threat Overview:", srcItems: ["1,366 incidents handled", "196 data-theft incidents (130 in 2024)", "3,586 security events handled"] },
-  exp: { kicker: "02 / OUR EXPERTISE", h2a: "Nine areas of expertise to ", h2b: "secure your business.", band: ["🛡️ Your security, |our priority.", "Anticipate threats, |protect your future.", "Secure infrastructures, |a protected business.", "From network to cloud, |master your security.", "Cybersecurity serving |your growth.", "Protect your data, |preserve your business.", "Identify risks, |stay one step ahead.", "Your business deserves |tailored protection."], bandLabel: "Our cybersecurity commitments" },
+  exp: { kicker: "01 / OUR EXPERTISE", h2a: "Nine areas of expertise to ", h2b: "secure your business.", band: ["🛡️ Your security, |our priority.", "Anticipate threats, |protect your future.", "Secure infrastructures, |a protected business.", "From network to cloud, |master your security.", "Cybersecurity serving |your growth.", "Protect your data, |preserve your business.", "Identify risks, |stay one step ahead.", "Your business deserves |tailored protection."], bandLabel: "Our cybersecurity commitments" },
   services: [
     { n: "01", title: "Protection & Security Hardening", lead: "Protect your business and ensure the continuity of your operations.", points: ["Secure your networks, servers and cloud environments.", "Strengthen the protection of your access and sensitive data.", "Deploy security solutions tailored to your needs.", "Stay in control of your IT infrastructure."], icon: "◎" },
     { n: "02", title: "Vulnerability Management", lead: "Stay one step ahead of cyber threats.", points: ["Detect flaws before they put your business at risk.", "Protect your servers, networks and critical applications.", "Benefit from targeted recommendations and suitable fixes.", "Reduce your risks and secure your company's future."], icon: "◇" },
@@ -323,6 +323,45 @@ const WHY_CSS = `
 [data-theme="light"] .wy-tg span{color:#0a5f80;border-color:#b9d6e8;background:#eef7fc}
 [data-theme="light"] .wy-cta{background:linear-gradient(90deg,#e6f6fd,#eeeafd);border-color:#9fd3e8}[data-theme="light"] .wy-cta b{color:#10304f}[data-theme="light"] .wy-cta span{color:#3b5168}
 @media (prefers-reduced-motion:reduce){.wy-ring{animation:none}}
+
+.wy-out{position:relative}
+.wy-out::before,.wy-out::after{content:"";position:absolute;top:-7px;width:16px;height:16px;border-top:2px solid #2fd4ff;z-index:2;pointer-events:none}
+.wy-out::before{left:-7px;border-left:2px solid #2fd4ff}.wy-out::after{right:-7px;border-right:2px solid #2fd4ff}
+.wy-card{padding:1px;border:0;border-radius:0;box-shadow:none;background:linear-gradient(135deg,#2fd4ff,rgba(47,212,255,.15) 40%,rgba(59,130,246,.7));clip-path:polygon(0 18px,18px 0,calc(100% - 18px) 0,100% 18px,100% calc(100% - 18px),calc(100% - 18px) 100%,18px 100%,0 calc(100% - 18px))}
+.wy-cin{position:relative;overflow:hidden;padding:16px 20px;background:linear-gradient(160deg,rgba(14,32,66,.97),rgba(6,16,36,.98));clip-path:polygon(0 17px,17px 0,calc(100% - 17px) 0,100% 17px,100% calc(100% - 17px),calc(100% - 17px) 100%,17px 100%,0 calc(100% - 17px))}
+.wy-cin::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;background:linear-gradient(108deg,transparent 40%,rgba(160,230,255,.18) 50%,transparent 60%);transform:translateX(-120%)}
+.wy-ct{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;letter-spacing:.12em}
+.wy-vis{height:132px;margin:8px 0}
+.wy-vis .wy-sh{width:116px;height:116px}
+.wy-kp{gap:8px;margin-bottom:8px}.wy-kp div{padding:6px 9px;border:1px solid rgba(47,212,255,.22)}
+.wy-kp small{font-size:10px}.wy-kp b{font-size:16px;line-height:22px}
+.wy-tb{font-size:11.5px;margin-bottom:8px}.wy-tb th{padding:5px 8px;font-size:10px;letter-spacing:.08em}.wy-tb td{padding:4px 8px}
+.wy-st{line-height:17px;font-size:10px}
+.wy-row{gap:8px}.wy-row div{padding:6px 10px}.wy-row small{font-size:10px}.wy-row b{font-size:15px}
+.wy-fg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.wy-f{display:grid;grid-template-columns:34px 1fr;column-gap:10px;align-items:center;align-content:start;padding:12px 14px;border-radius:12px}
+.wy-f>div:last-child{display:contents}
+.wy-ic{width:34px;height:34px;border-radius:9px}.wy-ic svg{width:18px;height:18px}
+.wy-f h4{margin:0;font-size:14px;line-height:1.2}
+.wy-f p{grid-column:1/-1;margin:8px 0;font-size:12px;line-height:1.4}
+.wy-tg{grid-column:1/-1}.wy-tg span{font-size:10px;padding:2px 8px}
+.wy-cta{margin-top:24px;padding:12px 22px;border-radius:12px}.wy-cta b{font-size:17px}.wy-cta span{font-size:13px}.wy-cta a{padding:9px 20px;font-size:14px}
+.wy-sec:not(.wy-in) .wy-out,.wy-sec:not(.wy-in) .wy-f,.wy-sec:not(.wy-in) .wy-cta{opacity:0}
+.wy-in .wy-out{animation:wyUp .6s ease-out both}
+.wy-in .wy-kp i:after{transform-origin:left;animation:wyBar .7s ease-out both;animation-delay:.6s}
+.wy-in .wy-tb tbody tr{animation:wySl .4s ease-out both}
+.wy-in .wy-tb tbody tr:nth-child(1){animation-delay:.8s}.wy-in .wy-tb tbody tr:nth-child(2){animation-delay:.92s}.wy-in .wy-tb tbody tr:nth-child(3){animation-delay:1.04s}.wy-in .wy-tb tbody tr:nth-child(4){animation-delay:1.16s}.wy-in .wy-tb tbody tr:nth-child(5){animation-delay:1.28s}
+.wy-in .wy-cin::after{animation:wySw 1.2s ease-in-out 1.9s both}
+.wy-in .wy-f{animation:wyUp .55s ease-out both}
+.wy-in .wy-f:nth-child(1){animation-delay:.4s}.wy-in .wy-f:nth-child(2){animation-delay:.58s}.wy-in .wy-f:nth-child(3){animation-delay:.76s}.wy-in .wy-f:nth-child(4){animation-delay:.94s}
+.wy-in .wy-cta{animation:wyUp .6s ease-out 1.5s both}
+@keyframes wyUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes wyBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes wySl{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+@keyframes wySw{from{transform:translateX(-120%)}to{transform:translateX(120%)}}
+[data-theme="light"] .wy-cin{background:linear-gradient(160deg,rgba(14,32,66,.97),rgba(6,16,36,.98))}
+@media (max-width:639px){.wy-fg{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.wy-sec .wy-out,.wy-sec .wy-f,.wy-sec .wy-cta{opacity:1!important}.wy-in .wy-out,.wy-in .wy-f,.wy-in .wy-cta,.wy-in .wy-kp i:after,.wy-in .wy-tb tbody tr,.wy-in .wy-cin::after{animation:none!important}}
 `;
 
 const CT_RINGS = [{ r: 140, n: 6, d: 30, c: "#00d9ff", rev: false }, { r: 105, n: 5, d: 20, c: "#5eead4", rev: true }, { r: 70, n: 4, d: 14, c: "#f5c451", rev: false }];
@@ -559,6 +598,16 @@ export default function Home() {
   const chatScrollRef = useRef<HTMLDivElement>(null);
   const t = I18N[language];
   const [cStatus, setCStatus] = useState<"idle" | "sending" | "ok" | "error">("idle");
+  const whyRef = useRef<HTMLElement>(null);
+  const [whySeen, setWhySeen] = useState(false);
+  useEffect(() => {
+    const el = whyRef.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === "undefined") { setWhySeen(true); return; }
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setWhySeen(true); io.disconnect(); } }, { threshold: 0.2 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   async function sendContact(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (cStatus === "sending") return;
@@ -725,8 +774,8 @@ export default function Home() {
     <section id="methode" className="max-w-6xl mx-auto py-16 px-6 border-t border-slate-800/50 relative z-10"><style dangerouslySetInnerHTML={{ __html: METHOD_CSS }} /><p className="section-kicker">{t.method.kicker}</p><h2 className="text-4xl md:text-5xl font-bold mb-4">{t.method.h2a}<span className="gradient-text">{t.method.h2b}</span></h2><p className="text-slate-400 text-lg max-w-2xl mb-10">{t.method.intro}</p><MethodBoard steps={t.method.steps} short={t.method.short} mascot={t.method.mascot} /><a href="#contact" className="cyber-button border border-cyan-500 px-6 py-3 rounded-lg inline-block mt-10">{t.method.cta}</a></section>
 
     {/* Pourquoi nous + panneau Supervision réseau */}
-    <section id="pourquoi-nous" className="py-24 border-t border-slate-800/50 relative z-10"><style dangerouslySetInnerHTML={{ __html: WHY_CSS }} /><div className="max-w-7xl mx-auto px-6"><div className="grid lg:grid-cols-2 gap-16 items-center">
-      <div className="wy-card">
+    <section id="pourquoi-nous" ref={whyRef} className={"wy-sec py-16 border-t border-slate-800/50 relative z-10" + (whySeen ? " wy-in" : "")}><style dangerouslySetInnerHTML={{ __html: WHY_CSS }} /><div className="max-w-7xl mx-auto px-6"><div className="grid lg:grid-cols-2 gap-10 items-center">
+      <div className="wy-out"><div className="wy-card"><div className="wy-cin">
         <div className="wy-ct"><span>{t.why.panel} <b>{t.why.panelB}</b></span><small>{t.why.demo}</small></div>
         <div className="wy-vis">
           <div className="absolute inset-0 bg-grid-pattern" />
@@ -737,9 +786,9 @@ export default function Home() {
         <div className="wy-kp">{t.why.kpis.map((k) => <div key={k.l}><small>{k.l}</small><b>{k.v}</b><i style={{ "--w": k.w + "%", "--c": k.c } as React.CSSProperties} /></div>)}</div>
         <div className="wy-tbw"><table className="wy-tb"><thead><tr><th>{t.why.cols[0]}</th><th>{t.why.cols[1]}</th><th className="r">{t.why.cols[2]}</th><th className="r">{t.why.cols[3]}</th><th>{t.why.cols[4]}</th></tr></thead><tbody>{t.why.hosts.map((h) => <tr key={h.n}><td>{h.n}</td><td>{h.r}</td><td className="r">{h.cpu}</td><td className="r">{h.ram}</td><td><span className={"wy-st " + (h.s === "OK" ? "ok" : h.s === "WARNING" ? "wa" : "cr")}>{h.s}</span></td></tr>)}</tbody></table></div>
         <div className="wy-row"><div><small>{t.why.s1}</small><b>360°</b></div><div><small>{t.why.s2}</small><b>SOC</b></div><div><small>{t.why.s3}</small><b>{t.why.s3v}</b></div></div>
-      </div>
-      <div><p className="section-kicker">{t.why.kicker}</p><h2 className="text-5xl md:text-6xl font-bold leading-tight mb-8">{t.why.h2a}<br /><span className="gradient-text">{t.why.h2b}</span></h2><p className="text-slate-400 text-lg mb-8">{t.why.introA}<strong className="text-slate-100">{t.why.introB}</strong>{t.why.introC}</p>
-        <div className="space-y-3">{t.why.features.map((f, idx) => <div className={"wy-f" + (idx === 0 ? " first" : "")} key={f.title}><div className="wy-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{idx === 0 ? <path d="M7 18a4.5 4.5 0 1 1 1-8.9A6 6 0 0 1 19.5 11 3.5 3.5 0 0 1 19 18z" /> : idx === 1 ? <><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="3.2" fill="currentColor" /></> : idx === 2 ? <><ellipse cx="12" cy="6" rx="7" ry="3" /><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6" /></> : <path d="M12 3l2.2 6.3L21 12l-6.8 2.7L12 21l-2.2-6.3L3 12l6.8-2.7z" />}</svg></div><div><h4>{f.title}</h4><p>{f.desc}</p><div className="wy-tg">{f.tags.map((g) => <span key={g}>{g}</span>)}</div></div></div>)}</div></div>
+      </div></div></div>
+      <div><p className="section-kicker">{t.why.kicker}</p><h2 className="text-4xl md:text-5xl font-bold leading-tight mb-4">{t.why.h2a}<br /><span className="gradient-text">{t.why.h2b}</span></h2><p className="text-slate-400 text-base mb-5">{t.why.introA}<strong className="text-slate-100">{t.why.introB}</strong>{t.why.introC}</p>
+        <div className="wy-fg">{t.why.features.map((f, idx) => <div className={"wy-f" + (idx === 0 ? " first" : "")} key={f.title}><div className="wy-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{idx === 0 ? <path d="M7 18a4.5 4.5 0 1 1 1-8.9A6 6 0 0 1 19.5 11 3.5 3.5 0 0 1 19 18z" /> : idx === 1 ? <><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="3.2" fill="currentColor" /></> : idx === 2 ? <><ellipse cx="12" cy="6" rx="7" ry="3" /><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6" /></> : <path d="M12 3l2.2 6.3L21 12l-6.8 2.7L12 21l-2.2-6.3L3 12l6.8-2.7z" />}</svg></div><div><h4>{f.title}</h4><p>{f.desc}</p><div className="wy-tg">{f.tags.map((g) => <span key={g}>{g}</span>)}</div></div></div>)}</div></div>
     </div>
     <div className="wy-cta"><div><b>{t.why.ctaT}</b><span>{t.why.ctaS}</span></div><a href="#contact">{t.why.ctaB}</a></div></div></section>
 
