@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Orbitron } from "next/font/google";
 
-const orbitron = Orbitron({ subsets: ["latin"], weight: ["900"], display: "swap" });
+const orbitron = Orbitron({ subsets: ["latin"], weight: ["800"], display: "swap" });
 
 type Question = {
   question: string;
@@ -481,178 +481,91 @@ const categories: Category[] = [
   },
 ];
 
-const ARENA_W = 1000;
-const ARENA_H = 300;
+const AR = { cx: 500, rx: 420, ry: 34, base: 215, th: 42, tiers: 3, n: 41 };
+const f1 = (v: number) => v.toFixed(1);
 
-const makeRng = (seed: number) => () => {
-  seed = (seed + 0x6d2b79f5) | 0;
-  let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-};
+const ARENA = (() => {
+  const { cx, rx, ry, base, th, tiers, n } = AR;
+  const dth = ((176 * Math.PI) / 180) / (n - 1);
+  const ang = (i: number) => (-88 * Math.PI) / 180 + i * dth;
+  const yb = (t: number) => base + ry * Math.cos(t);
+  const wave = (t: number) => ((t * 180) / Math.PI + 88) / 176;
 
-const mirrorPath = (d: string) =>
-  (d.match(/[MLH]-?[\d.,-]+/g) ?? [])
-    .map((t) => {
-      const c = t[0];
-      const v = t.slice(1);
-      if (c === "H") return `H${ARENA_W - Number(v)}`;
-      const [x, y] = v.split(",");
-      return `${c}${ARENA_W - Number(x)},${y}`;
-    })
-    .join("");
+  const arches: { d: string; delay: number }[] = [];
+  const windows: { x: number; y: number; w: number; h: number; delay: number }[] = [];
+  const lines: { d: string; delay: number; rim: boolean }[] = [];
 
-const pathPoints = (d: string): [number, number][] => {
-  const pts: [number, number][] = [];
-  let y = 0;
-  for (const t of d.match(/[MLH]-?[\d.,-]+/g) ?? []) {
-    const v = t.slice(1);
-    if (t[0] === "H") pts.push([Number(v), y]);
-    else {
-      const [px, py] = v.split(",").map(Number);
-      y = py;
-      pts.push([px, py]);
+  for (let k = 0; k < tiers; k++) {
+    const pts: string[] = [];
+    for (let i = 0; i < n; i++) {
+      const t = ang(i);
+      const x = cx + rx * Math.sin(t);
+      const y = yb(t) - k * th;
+      pts.push(`${f1(x)},${f1(y)}`);
+      const w = rx * Math.cos(t) * dth * 0.62;
+      const ht = th * 0.66;
+      if (w > 3) {
+        const r = w / 2;
+        arches.push({
+          d: `M${f1(x - r)},${f1(y - 2)} L${f1(x - r)},${f1(y - ht + r)} A${f1(r)},${f1(r)} 0 0 1 ${f1(x + r)},${f1(y - ht + r)} L${f1(x + r)},${f1(y - 2)} Z`,
+          delay: -wave(t) * 3,
+        });
+      }
     }
+    lines.push({ d: "M" + pts.join(" L"), delay: -k, rim: false });
   }
-  return pts;
-};
 
-const RED = ["#ff1f4b", "#ff2d78", "#e11d8f", "#ff5a36"];
-const CYAN = ["#22d3ee", "#2dd4bf", "#5eead4", "#38bdf8"];
-
-type Fiber = { d: string; c: string; w: number; o: number; pulse: boolean; delay: number; dur: number };
-
-const ARENA_FIBERS: Fiber[] = (() => {
-  const r = makeRng(5);
-  const out: Fiber[] = [];
-  const strand = (left: boolean): string => {
-    const y0 = -10 + r() * (ARENA_H + 20);
-    const ey = 150 + (r() * 60 - 30);
-    const t = y0 - 150;
-    const x1 = 120 + r() * 100;
-    const x2 = 230 + r() * 70;
-    const x3 = 330 + r() * 50;
-    const yc = y0 + (r() * 80 - 40);
-    const f = (n: number) => n.toFixed(1);
-    return left
-      ? `M-10,${f(y0)} C${f(x1)},${f(yc)} ${f(x2)},${f(ey + t * 0.2)} ${f(x3)},${f(ey)}`
-      : `M${ARENA_W + 10},${f(y0)} C${f(ARENA_W - x1)},${f(yc)} ${f(ARENA_W - x2)},${f(ey + t * 0.2)} ${f(ARENA_W - x3)},${f(ey)}`;
-  };
-  for (const left of [true, false]) {
-    const pal = left ? RED : CYAN;
-    for (let i = 0; i < 34; i++) {
-      out.push({
-        d: strand(left),
-        c: pal[Math.floor(r() * pal.length)],
-        w: [0.5, 0.7, 0.9][Math.floor(r() * 3)],
-        o: Number((0.18 + r() * 0.24).toFixed(2)),
-        pulse: false,
-        delay: 0,
-        dur: 0,
-      });
-    }
-    for (let i = 0; i < 10; i++) {
-      out.push({
-        d: strand(left),
-        c: pal[Math.floor(r() * pal.length)],
-        w: 2,
-        o: 1,
-        pulse: true,
-        delay: -Number((r() * 3.6).toFixed(2)),
-        dur: [3.2, 3.6, 4.2][Math.floor(r() * 3)],
-      });
-    }
+  const top: string[] = [];
+  const mid: string[] = [];
+  const outline: string[] = [];
+  const topRev: string[] = [];
+  for (let i = 0; i < n; i++) {
+    const t = ang(i);
+    const x = cx + rx * Math.sin(t);
+    const y = yb(t) - tiers * th;
+    mid.push(`${f1(x)},${f1(y)}`);
+    top.push(`${f1(x)},${f1(y - th * 0.9)}`);
+    outline.push(`${f1(x)},${f1(yb(t))}`);
+    const w = rx * Math.cos(t) * dth * 0.34;
+    if (w > 2) windows.push({ x: x - w / 2, y: y - th * 0.78, w, h: th * 0.38, delay: -wave(t) * 3 - 0.4 });
   }
-  return out;
+  for (let i = n - 1; i >= 0; i--) topRev.push(top[i]);
+  lines.push({ d: "M" + top.join(" L"), delay: -2.2, rim: true });
+  lines.push({ d: "M" + mid.join(" L"), delay: 0, rim: false });
+
+  const fill = "M" + outline.join(" L") + " L" + topRev.join(" L") + " Z";
+  const rings = [
+    { rx: 402, ry: 31, dy: 0, o: 0.3 },
+    { rx: 366, ry: 27, dy: 6, o: 0.26 },
+    { rx: 330, ry: 23, dy: 12, o: 0.22 },
+    { rx: 294, ry: 19, dy: 18, o: 0.18 },
+    { rx: 258, ry: 15, dy: 24, o: 0.14 },
+  ];
+  return { arches, windows, lines, fill, rings };
 })();
 
-const ARENA_LEFT = [
-  "M-10,28 H190 L240,66 H430",
-  "M-10,70 H90 L130,40 H330",
-  "M-10,270 H190 L240,232 H430",
-  "M-10,230 H90 L130,260 H330",
+const ARENA_BEAMS = [
+  { x: 380, w: 3, d: 0 },
+  { x: 430, w: 5, d: 0.6 },
+  { x: 478, w: 7, d: 1.2 },
+  { x: 517, w: 5, d: 1.8 },
+  { x: 570, w: 4, d: 2.4 },
+  { x: 615, w: 3, d: 0.9 },
 ];
 
-const ARENA_CIRCUITS = ARENA_LEFT.flatMap((d, i) => [
-  { d, core: i % 2 === 0 ? "#ff3d6e" : "#e11d8f", delay: -i * 0.7 },
-  { d: mirrorPath(d), core: i % 2 === 0 ? "#22d3ee" : "#5eead4", delay: -i * 0.7 - 0.35 },
-]);
-
-const ARENA_NODES = ARENA_CIRCUITS.flatMap((c) =>
-  pathPoints(c.d)
-    .filter(([x]) => x > 0 && x < ARENA_W)
-    .map(([x, y], i) => ({ x, y, c: c.core, delay: -((i * 7 + Math.round(x)) % 30) / 10 })),
-);
-
-const ARENA_PARTICLES = (() => {
-  const r = makeRng(9);
-  return Array.from({ length: 44 }, () => {
-    const left = 10 + Math.floor(r() * 980);
-    return {
-      left,
-      top: 30 + Math.floor(r() * 240),
-      size: r() > 0.66 ? 3 : 2,
-      color: left < 420 ? "#ff5d7d" : left > 580 ? "#5eead4" : "#d9a8ff",
-      delay: -Number((r() * 4).toFixed(2)),
-      dur: [3, 4, 5][Math.floor(r() * 3)],
-    };
-  });
-})();
-
-const ARENA_TITLE = "HCD SKILL ARENA";
-
-const TITLE_STRANDS: string[] = (() => {
-  const r = makeRng(7);
-  return Array.from({ length: 46 }, () => {
-    const y = 6 + r() * 60;
-    const a = r() * 7 + 1;
-    const ph = r() * 6;
-    let d = `M0,${y.toFixed(1)}`;
-    for (let x = 0; x <= 760; x += 20) d += ` L${x},${(y + Math.sin(x / 70 + ph) * a).toFixed(1)}`;
-    return d;
-  });
-})();
-
-type TitleLink = { x1: number; x2: number; y: number; delay: number };
+const ARENA_PARTS = [
+  [430, 70, 0],
+  [470, 60, 0.7],
+  [520, 66, 1.4],
+  [560, 72, 2.1],
+  [500, 54, 2.7],
+  [455, 62, 1.1],
+  [545, 58, 0.3],
+  [410, 76, 1.9],
+];
 
 export default function AcademyPage() {
   const heroRef = useRef<HTMLDivElement>(null);
-  const titleRef = useRef<HTMLHeadingElement>(null);
-  const [links, setLinks] = useState<TitleLink[]>([]);
-
-  useEffect(() => {
-    const h = titleRef.current;
-    if (!h) return;
-    let off = false;
-    const measure = () => {
-      if (off) return;
-      const sp = Array.from(h.children) as HTMLElement[];
-      const r = sp.map((e) => ({
-        l: e.offsetLeft,
-        r: e.offsetLeft + e.offsetWidth,
-        c: e.textContent ?? "",
-      }));
-      const out: TitleLink[] = [];
-      let n = 0;
-      for (let i = 0; i < r.length - 1; i++) {
-        const A = r[i];
-        if (A.c.trim() === "") continue;
-        const B = r[i + 1];
-        const gap = B.c.trim() === "" && r[i + 2] ? r[i + 2] : B;
-        const x1 = A.r + 1;
-        const x2 = gap.l - 1;
-        if (x2 - x1 < 2) continue;
-        const ys = gap !== B ? [36] : [22, 36, 50];
-        for (const y of ys) out.push({ x1, x2, y, delay: -((n++ % 9) * 0.2) });
-      }
-      setLinks(out);
-    };
-    document.fonts.ready.then(measure);
-    return () => {
-      off = true;
-    };
-  }, []);
-
   useEffect(() => {
     const el = heroRef.current;
     if (!el) return;
@@ -734,130 +647,92 @@ export default function AcademyPage() {
         <header className="academy-header">
           <div className="arena-hero" ref={heroRef}>
             <div className="arena-scene">
-              <div className="arena-grid" aria-hidden="true" />
-              <div className="arena-parts" aria-hidden="true">
-                {ARENA_PARTICLES.map((p, i) => (
-                  <i
-                    key={i}
-                    style={{
-                      left: p.left,
-                      top: p.top,
-                      width: p.size,
-                      height: p.size,
-                      background: p.color,
-                      boxShadow: `0 0 6px ${p.color}`,
-                      animationDelay: `${p.delay}s`,
-                      animationDuration: `${p.dur}s`,
-                    }}
-                  />
-                ))}
-              </div>
               <svg
-                className="arena-circuits"
-                width={ARENA_W}
-                height={ARENA_H}
-                viewBox={`0 0 ${ARENA_W} ${ARENA_H}`}
+                className="arena-svg"
+                width={1000}
+                height={300}
+                viewBox="0 0 1000 300"
                 aria-hidden="true"
                 focusable="false"
               >
-                {ARENA_FIBERS.map((f, i) =>
-                  f.pulse ? (
-                    <path
+                <defs>
+                  <linearGradient id="hcdWall" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stopColor="#0a2a55" stopOpacity="0.55" />
+                    <stop offset="1" stopColor="#050b1c" stopOpacity="0.9" />
+                  </linearGradient>
+                  <linearGradient id="hcdBeam" x1="0" y1="1" x2="0" y2="0">
+                    <stop offset="0" stopColor="#7dd3fc" stopOpacity="0.9" />
+                    <stop offset="1" stopColor="#22d3ee" stopOpacity="0" />
+                  </linearGradient>
+                  <radialGradient id="hcdOpen">
+                    <stop offset="0" stopColor="#bdf3ff" stopOpacity="0.9" />
+                    <stop offset="0.4" stopColor="#22d3ee" stopOpacity="0.4" />
+                    <stop offset="1" stopColor="#22d3ee" stopOpacity="0" />
+                  </radialGradient>
+                  <radialGradient id="hcdHalo">
+                    <stop offset="0" stopColor="#050b1c" stopOpacity="0.6" />
+                    <stop offset="1" stopColor="#050b1c" stopOpacity="0" />
+                  </radialGradient>
+                </defs>
+                <ellipse className="ar-glow" cx="500" cy="63" rx="330" ry="60" fill="url(#hcdOpen)" />
+                <g className="ar-par">
+                  {ARENA_BEAMS.map((b, i) => (
+                    <rect
                       key={i}
-                      className="fp"
-                      d={f.d}
-                      pathLength={100}
-                      style={{ stroke: f.c, color: f.c, animationDelay: `${f.delay}s`, animationDuration: `${f.dur}s` }}
+                      className="ar-bm"
+                      x={b.x}
+                      y={0}
+                      width={b.w}
+                      height={70}
+                      fill="url(#hcdBeam)"
+                      style={{ animationDelay: `${-b.d}s` }}
                     />
-                  ) : (
-                    <path key={i} d={f.d} stroke={f.c} strokeWidth={f.w} opacity={f.o} fill="none" />
-                  ),
-                )}
-                {ARENA_CIRCUITS.map((c, i) => (
-                  <g key={`c${i}`}>
-                    <path className="ac-jk" d={c.d} />
-                    <path
-                      className="ac-co"
-                      d={c.d}
-                      style={{ stroke: c.core, filter: `drop-shadow(0 0 2px ${c.core})` }}
-                    />
-                    <path
-                      className="cp"
-                      d={c.d}
-                      pathLength={100}
-                      style={{ animationDelay: `${c.delay}s` }}
-                    />
-                  </g>
-                ))}
-                {ARENA_NODES.map((n, i) => (
-                  <circle
-                    key={`n${i}`}
-                    className="ac-nd"
-                    cx={n.x}
-                    cy={n.y}
-                    r={2.6}
-                    fill={n.c}
-                    style={{ animationDelay: `${n.delay}s` }}
+                  ))}
+                </g>
+                {ARENA.rings.map((r, i) => (
+                  <ellipse
+                    key={i}
+                    cx="500"
+                    cy={63 + r.dy}
+                    rx={r.rx}
+                    ry={r.ry}
+                    fill="none"
+                    stroke="#22d3ee"
+                    strokeWidth={1}
+                    opacity={r.o}
                   />
                 ))}
+                <ellipse cx="500" cy="63" rx={AR.rx} ry={AR.ry} fill="none" stroke="#7dd3fc" strokeWidth={1.3} opacity={0.7} />
+                <path d={ARENA.fill} fill="url(#hcdWall)" />
+                {ARENA.lines.map((l, i) => (
+                  <g key={i}>
+                    <path className={l.rim ? "ar-tl ar-rim" : "ar-tl"} d={l.d} />
+                    <path className="ar-tp" d={l.d} pathLength={100} style={{ animationDelay: `${l.delay}s` }} />
+                  </g>
+                ))}
+                {ARENA.arches.map((a, i) => (
+                  <path key={i} className="ar-a" d={a.d} style={{ animationDelay: `${a.delay.toFixed(2)}s` }} />
+                ))}
+                {ARENA.windows.map((w, i) => (
+                  <rect
+                    key={i}
+                    className="ar-a"
+                    x={w.x}
+                    y={w.y}
+                    width={w.w}
+                    height={w.h}
+                    style={{ animationDelay: `${w.delay.toFixed(2)}s` }}
+                  />
+                ))}
+                <ellipse cx="500" cy="138" rx="300" ry="46" fill="url(#hcdHalo)" />
               </svg>
-              <div className="arena-core" aria-hidden="true" />
-              <div className="arena-portal" aria-hidden="true">
-                <span className="ar r1b" />
-                <span className="ar r1" />
-                <span className="ar r2" />
-                <span className="ar r3" />
+              <div className="ar-parts" aria-hidden="true">
+                {ARENA_PARTS.map(([x, y, d], i) => (
+                  <i key={i} style={{ left: x, top: y, animationDelay: `${-d}s` }} />
+                ))}
               </div>
-              <div className="arena-glass" aria-hidden="true" />
-              <div className="arena-tw">
-                <svg className="arena-strands" width={760} height={72} viewBox="0 0 760 72" aria-hidden="true" focusable="false">
-                  {TITLE_STRANDS.map((d, i) => (
-                    <path key={i} className="sf" d={d} />
-                  ))}
-                </svg>
-                <svg className="arena-links" width={1} height={72} aria-hidden="true" focusable="false">
-                  {links.map((l, i) => {
-                    const m = (l.x1 + l.x2) / 2;
-                    const d = `M${l.x1},${l.y} C${m},${l.y - 5} ${m},${l.y + 5} ${l.x2},${l.y}`;
-                    return (
-                      <g key={i}>
-                        <path className="lk" d={d} />
-                        <path className="lp" d={d} pathLength={44} style={{ animationDelay: `${l.delay}s` }} />
-                        <circle className="ln" cx={l.x1} cy={l.y} r={1.8} style={{ animationDelay: `${l.delay}s` }} />
-                        <circle className="ln" cx={l.x2} cy={l.y} r={1.8} style={{ animationDelay: `${l.delay}s` }} />
-                      </g>
-                    );
-                  })}
-                </svg>
-                <div className={`arena-tl arena-tg ${orbitron.className}`} aria-hidden="true">
-                  {ARENA_TITLE}
-                </div>
-                <h1 className={`arena-tl arena-title ${orbitron.className}`} ref={titleRef} aria-label={ARENA_TITLE}>
-                  {ARENA_TITLE.split("").map((c, i) => (
-                    <span key={i} aria-hidden="true">
-                      {c === " " ? "\u00a0" : c}
-                    </span>
-                  ))}
-                </h1>
-                <div className={`arena-tl arena-t2 ${orbitron.className}`} aria-hidden="true">
-                  {ARENA_TITLE}
-                </div>
-              </div>
-              <svg className="arena-gauge gl" viewBox="0 0 70 70" aria-hidden="true" focusable="false">
-                <circle className="c" cx="35" cy="35" r="30" />
-                <circle className="a" cx="35" cy="35" r="30" />
-                <circle className="b" cx="35" cy="35" r="23" />
-                <text x="35" y="39" textAnchor="middle">CYB</text>
-              </svg>
-              <svg className="arena-gauge gr" viewBox="0 0 70 70" aria-hidden="true" focusable="false">
-                <circle className="c" cx="35" cy="35" r="30" />
-                <circle className="a" cx="35" cy="35" r="30" />
-                <circle className="b" cx="35" cy="35" r="23" />
-                <text x="35" y="39" textAnchor="middle">QUIZ</text>
-              </svg>
-              <p className="arena-hud" aria-hidden="true">
-                CYBERSECURITY · CLOUD · DATA · AI
-              </p>
+              <h1 className={`arena-title ${orbitron.className}`}>HCD SKILL ARENA</h1>
+              <p className="arena-hud">CYBERSECURITY · CLOUD · DATA · AI</p>
             </div>
           </div>
 
@@ -1089,8 +964,8 @@ export default function AcademyPage() {
           height: calc(300px * var(--k));
           margin: 0 auto 18px;
           overflow: hidden;
-          -webkit-mask-image: radial-gradient(ellipse 54% 54% at 50% 50%, #000 50%, transparent 100%);
-          mask-image: radial-gradient(ellipse 54% 54% at 50% 50%, #000 50%, transparent 100%);
+          -webkit-mask-image: radial-gradient(ellipse 58% 62% at 50% 50%, #000 60%, transparent 100%);
+          mask-image: radial-gradient(ellipse 58% 62% at 50% 50%, #000 60%, transparent 100%);
         }
 
         .arena-scene {
@@ -1099,350 +974,114 @@ export default function AcademyPage() {
           top: 0;
           width: 1000px;
           height: 300px;
-          overflow: hidden;
           transform: translateX(-50%) scale(var(--k));
           transform-origin: top center;
-          background: linear-gradient(90deg, rgba(255, 40, 90, 0.1), rgba(150, 60, 200, 0.05) 50%, rgba(34, 211, 238, 0.1));
         }
 
-        .arena-grid {
-          position: absolute;
-          left: 0;
-          right: 0;
-          bottom: 0;
-          height: 110px;
-          background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 50px),
-            repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 24px);
-          -webkit-mask-image: linear-gradient(to top, #000, transparent);
-          mask-image: linear-gradient(to top, #000, transparent);
-          transform: perspective(220px) rotateX(40deg);
-          transform-origin: bottom;
-        }
-
-        .arena-parts {
-          position: absolute;
-          inset: 0;
-          transform: translate(calc(var(--mx) * -14px), calc(var(--my) * -9px));
-          transition: transform 0.25s ease-out;
-        }
-
-        .arena-parts i {
-          position: absolute;
-          border-radius: 50%;
-          opacity: 0;
-          animation: arRise 4s linear infinite;
-        }
-
-        .arena-circuits {
+        .arena-svg {
           position: absolute;
           left: 0;
           top: 0;
-          -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-          mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+          transform: translate(calc(var(--mx) * 6px), calc(var(--my) * 4px));
+          transition: transform 0.25s ease-out;
         }
 
-        .ac-jk {
-          fill: none;
-          stroke: #0b1a33;
-          stroke-width: 4;
-          stroke-linejoin: round;
+        .ar-par {
+          transform: translate(calc(var(--mx) * -10px), calc(var(--my) * -6px));
+          transition: transform 0.25s ease-out;
         }
 
-        .ac-co {
+        .ar-glow {
+          animation: arGl 3s ease-in-out infinite;
+        }
+
+        .ar-bm {
+          opacity: 0.5;
+          animation: arBr 3s ease-in-out infinite;
+        }
+
+        .ar-a {
+          fill: rgba(34, 211, 238, 0.1);
+          stroke: #5ee7ff;
+          stroke-width: 0.9;
+          opacity: 0.5;
+          animation: arLit 3s ease-in-out infinite;
+        }
+
+        .ar-tl {
           fill: none;
+          stroke: #38bdf8;
           stroke-width: 1.2;
-          stroke-linejoin: round;
+          opacity: 0.8;
         }
 
-        .cp {
+        .ar-rim {
+          stroke: #bdf3ff;
+          stroke-width: 1.5;
+          opacity: 0.95;
+        }
+
+        .ar-tp {
           fill: none;
           stroke: #fff;
           stroke-width: 2.4;
           stroke-linecap: round;
-          stroke-dasharray: 5 120;
-          filter: drop-shadow(0 0 5px #fff);
-          animation: arRun 3.6s linear infinite;
+          stroke-dasharray: 3 97;
+          filter: drop-shadow(0 0 5px #7dd3fc);
+          animation: arRun 3s linear infinite;
         }
 
-        .fp {
-          fill: none;
-          stroke-width: 2;
-          stroke-linecap: round;
-          stroke-dasharray: 4 130;
-          filter: drop-shadow(0 0 4px currentColor);
-          animation: arRun 3.6s linear infinite;
-        }
-
-        .ac-nd {
-          animation: arBlink 2.4s ease-in-out infinite;
-        }
-
-        .arena-core {
+        .ar-parts {
           position: absolute;
-          left: 290px;
-          top: 55px;
-          width: 420px;
-          height: 190px;
-          background: radial-gradient(ellipse at 40% 50%, rgba(255, 40, 110, 0.22), transparent 55%),
-            radial-gradient(ellipse at 62% 50%, rgba(34, 211, 238, 0.32), transparent 58%);
-          animation: arBreathe 3.6s ease-in-out infinite;
-        }
-
-        .arena-portal {
-          position: absolute;
-          left: 290px;
-          top: -85px;
-          width: 420px;
-          height: 420px;
-          perspective: 700px;
-          transform: translate(calc(var(--mx) * 12px), calc(var(--my) * 7px));
+          inset: 0;
+          transform: translate(calc(var(--mx) * -14px), calc(var(--my) * -9px));
           transition: transform 0.25s ease-out;
+          pointer-events: none;
         }
 
-        .ar {
+        .ar-parts i {
           position: absolute;
-          left: 50%;
-          top: 50%;
+          width: 2px;
+          height: 2px;
           border-radius: 50%;
-          transform-style: preserve-3d;
-        }
-
-        .r1 {
-          width: 400px;
-          height: 400px;
-          margin: -200px;
-          background: conic-gradient(#22d3ee, #5eead4, #22d3ee, #2f8cff, #c026d3 8%, #22d3ee 16%, #22d3ee);
-          -webkit-mask: radial-gradient(circle, transparent 68.2%, #000 69.4%);
-          mask: radial-gradient(circle, transparent 68.2%, #000 69.4%);
-          animation: arS1 9s linear infinite;
-          filter: drop-shadow(0 0 9px rgba(34, 211, 238, 0.8));
-        }
-
-        .r1b {
-          width: 400px;
-          height: 400px;
-          margin: -200px;
-          box-shadow: inset 0 0 40px rgba(34, 211, 238, 0.25);
-          animation: arS1 9s linear infinite;
-        }
-
-        .r2 {
-          width: 350px;
-          height: 350px;
-          margin: -175px;
-          border: 1px dashed rgba(94, 234, 212, 0.7);
-          animation: arS2 7s linear infinite;
-        }
-
-        .r3 {
-          width: 300px;
-          height: 300px;
-          margin: -150px;
-          background: conic-gradient(transparent 0 60%, #ff3d9a 70%, #c026d3 80%, transparent 90%);
-          -webkit-mask: radial-gradient(circle, transparent 62%, #000 63%, #000 66%, transparent 67%);
-          mask: radial-gradient(circle, transparent 62%, #000 63%, #000 66%, transparent 67%);
-          animation: arS3 5s linear infinite;
-          filter: drop-shadow(0 0 8px rgba(224, 40, 160, 0.8));
-        }
-
-        .arena-glass {
-          position: absolute;
-          left: 190px;
-          top: 84px;
-          width: 620px;
-          height: 94px;
-          border-radius: 20px;
-          background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.015));
-          border: 1px solid rgba(255, 255, 255, 0.12);
-          box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 8px 30px rgba(0, 0, 0, 0.55);
-        }
-
-        .arena-tw {
-          position: absolute;
-          left: 50%;
-          top: 93px;
-          height: 72px;
-          transform: translateX(-50%);
-        }
-
-        .arena-strands {
-          position: absolute;
-          left: -60px;
-          top: 0;
-          overflow: visible;
-          pointer-events: none;
-          -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
-          mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
-        }
-
-        .arena-links {
-          position: absolute;
-          left: 0;
-          top: 0;
-          overflow: visible;
-          pointer-events: none;
-          z-index: 2;
-        }
-
-        .academy-header .arena-tl {
-          margin: 0;
-          font-size: 41px;
-          font-weight: 900;
-          line-height: 72px;
-          letter-spacing: 9px;
-          white-space: nowrap;
-          text-transform: uppercase;
+          background: #bdf3ff;
+          box-shadow: 0 0 6px #22d3ee;
+          opacity: 0;
+          animation: arRise 3s linear infinite;
         }
 
         .academy-header .arena-title {
-          position: relative;
-          background: repeating-linear-gradient(100deg, rgba(30, 35, 45, 0.28) 0 1px, transparent 1px 3px),
-            linear-gradient(180deg, #ffffff 0%, #ffffff 22%, #c4cad3 52%, #7d8591 78%, #f2f4f7 100%);
-          -webkit-background-clip: text;
-          background-clip: text;
-          color: transparent;
-          filter: drop-shadow(0 1px 0 #5f6672) drop-shadow(0 2px 0 #42484f) drop-shadow(0 3px 0 #262a2f);
-        }
-
-        .academy-header .arena-tg {
           position: absolute;
           left: 0;
-          top: 0;
-          color: transparent;
-          -webkit-text-stroke: 1.4px #c4cad3;
-          filter: drop-shadow(0 0 7px #c4cad3) drop-shadow(0 0 18px rgba(196, 202, 211, 0.7));
-          animation: arBreathe 3.6s ease-in-out infinite;
-        }
-
-        .academy-header .arena-t2 {
-          position: absolute;
-          left: 0;
-          top: 0;
-          color: transparent;
-          background: linear-gradient(100deg, transparent 38%, rgba(255, 255, 255, 0.95) 50%, transparent 62%);
-          background-size: 300% 100%;
-          background-position: 130% 0;
-          -webkit-background-clip: text;
-          background-clip: text;
-          mix-blend-mode: screen;
-          pointer-events: none;
-          animation: arTitleSweep 3.6s ease-in-out infinite;
-        }
-
-        .sf {
-          fill: none;
-          stroke: #c4cad3;
-          stroke-width: 0.5;
-          opacity: 0.3;
-        }
-
-        .lk {
-          fill: none;
-          stroke: #c4cad3;
-          stroke-width: 1.2;
-          filter: drop-shadow(0 0 3px #c4cad3);
-        }
-
-        .lp {
-          fill: none;
-          stroke: #fff;
-          stroke-width: 2.2;
-          stroke-linecap: round;
-          stroke-dasharray: 4 40;
-          filter: drop-shadow(0 0 4px #c4cad3);
-          animation: arLinkRun 1.8s linear infinite;
-        }
-
-        .ln {
-          fill: #ffffff;
-          filter: drop-shadow(0 0 4px #c4cad3);
-          animation: arBlink 1.8s ease-in-out infinite;
-        }
-
-        @keyframes arTitleSweep {
-          0%,
-          12% {
-            background-position: 130% 0;
-          }
-          58%,
-          100% {
-            background-position: -30% 0;
-          }
-        }
-
-        @keyframes arLinkRun {
-          to {
-            stroke-dashoffset: -88;
-          }
-        }
-
-        .arena-gauge {
-          position: absolute;
-          top: 150px;
-          width: 70px;
-          height: 70px;
-          transform: translateY(-50%);
-        }
-
-        .arena-gauge.gl {
-          left: 105px;
-          color: #ff3d6e;
-        }
-
-        .arena-gauge.gr {
-          right: 105px;
-          color: #22d3ee;
-        }
-
-        .arena-gauge circle {
-          fill: none;
-          stroke: currentColor;
-          transform-box: fill-box;
-          transform-origin: center;
-        }
-
-        .arena-gauge .a {
-          stroke-width: 3;
-          stroke-dasharray: 60 160;
-          animation: arSpin 4s linear infinite;
-        }
-
-        .arena-gauge .b {
-          stroke-width: 1.5;
-          stroke-dasharray: 3 6;
-          animation: arSpin 6s linear infinite reverse;
-        }
-
-        .arena-gauge .c {
-          stroke-width: 1;
-          opacity: 0.28;
-        }
-
-        .arena-gauge text {
-          font: bold 11px Consolas, monospace;
-          stroke: none;
-        }
-
-        .arena-gauge.gl text {
-          fill: #ffb3c4;
-        }
-
-        .arena-gauge.gr text {
-          fill: #9ff3ff;
+          right: 0;
+          top: 106px;
+          margin: 0;
+          text-align: center;
+          font-size: 46px;
+          font-weight: 800;
+          line-height: 60px;
+          letter-spacing: 7px;
+          white-space: nowrap;
+          color: #fff;
+          text-shadow: 0 0 14px rgba(5, 11, 28, 0.95), 0 0 4px rgba(5, 11, 28, 0.9),
+            0 0 22px rgba(125, 211, 252, 0.7), 0 2px 4px rgba(0, 0, 0, 0.6);
+          animation: arTitleGlow 3s ease-in-out infinite;
         }
 
         .academy-header p.arena-hud {
           position: absolute;
           left: 0;
           right: 0;
-          bottom: 34px;
+          top: 172px;
           max-width: none;
           margin: 0;
           text-align: center;
-          font: 10px/1.5 Consolas, monospace;
-          letter-spacing: 3px;
-          color: #a9b6c0;
-          opacity: 0.85;
+          font-size: 13px;
+          font-weight: 600;
+          line-height: 1.5;
+          letter-spacing: 6px;
+          color: #d4f3ff;
+          text-shadow: 0 0 8px #050b1c, 0 0 14px #050b1c;
         }
 
         .academy-header p.arena-tag {
@@ -1485,115 +1124,93 @@ export default function AcademyPage() {
           }
         }
 
-        @keyframes arRun {
-          0% {
-            stroke-dashoffset: 5;
-          }
-          85%,
+        @keyframes arLit {
+          0%,
           100% {
+            opacity: 0.42;
+            fill: rgba(34, 211, 238, 0.06);
+          }
+          12% {
+            opacity: 1;
+            fill: rgba(125, 240, 255, 0.38);
+          }
+          30% {
+            opacity: 0.5;
+          }
+        }
+
+        @keyframes arRun {
+          from {
+            stroke-dashoffset: 3;
+          }
+          to {
             stroke-dashoffset: -100;
           }
         }
 
-        @keyframes arBlink {
+        @keyframes arBr {
           0%,
           100% {
-            opacity: 0.35;
+            opacity: 0.25;
+          }
+          50% {
+            opacity: 0.75;
+          }
+        }
+
+        @keyframes arGl {
+          0%,
+          100% {
+            opacity: 0.55;
           }
           50% {
             opacity: 1;
           }
         }
 
-        @keyframes arBreathe {
-          0%,
-          100% {
-            opacity: 0.55;
-          }
-          55% {
-            opacity: 1;
-          }
-        }
-
-        @keyframes arSweep {
-          0%,
-          15% {
-            left: -120px;
-          }
-          55%,
-          100% {
-            left: 700px;
-          }
-        }
-
         @keyframes arRise {
-          from {
+          0% {
             transform: translateY(0);
             opacity: 0;
           }
           20% {
-            opacity: 0.8;
+            opacity: 0.9;
           }
-          to {
-            transform: translateY(-70px);
+          100% {
+            transform: translateY(-44px);
             opacity: 0;
           }
         }
 
-        @keyframes arSpin {
-          to {
-            transform: rotate(360deg);
+        @keyframes arTitleGlow {
+          0%,
+          100% {
+            text-shadow: 0 0 14px rgba(5, 11, 28, 0.95), 0 0 4px rgba(5, 11, 28, 0.9),
+              0 0 16px rgba(125, 211, 252, 0.5), 0 2px 4px rgba(0, 0, 0, 0.6);
           }
-        }
-
-        @keyframes arS1 {
-          from {
-            transform: rotateX(68deg) rotateZ(0);
-          }
-          to {
-            transform: rotateX(68deg) rotateZ(360deg);
-          }
-        }
-
-        @keyframes arS2 {
-          from {
-            transform: rotateX(68deg) rotateZ(360deg);
-          }
-          to {
-            transform: rotateX(68deg) rotateZ(0);
-          }
-        }
-
-        @keyframes arS3 {
-          from {
-            transform: rotateX(76deg) rotateZ(0);
-          }
-          to {
-            transform: rotateX(76deg) rotateZ(360deg);
+          50% {
+            text-shadow: 0 0 14px rgba(5, 11, 28, 0.95), 0 0 4px rgba(5, 11, 28, 0.9),
+              0 0 28px rgba(125, 211, 252, 0.95), 0 2px 4px rgba(0, 0, 0, 0.6);
           }
         }
 
         @media (prefers-reduced-motion: reduce) {
-          .cp,
-          .fp,
-          .lp,
-          .arena-t2 {
+          .ar-tp {
             display: none;
           }
-          .ar,
-          .ac-nd,
-          .ln,
-          .academy-header .arena-tg,
-          .arena-core,
-          .arena-gauge circle,
-          .arena-parts i {
+          .ar-a,
+          .ar-bm,
+          .ar-glow,
+          .ar-parts i,
+          .academy-header .arena-title {
             animation: none;
           }
-          .arena-parts i {
+          .ar-parts i {
             opacity: 0.5;
           }
-          .arena-portal,
-          .arena-parts {
+          .arena-svg,
+          .ar-par,
+          .ar-parts {
             transition: none;
             transform: none;
           }
