@@ -682,7 +682,7 @@ export default function AcademyPage() {
                 <i /> SYSTEM ONLINE · ARENA READY
               </p>
               <p className="arena-hud bot" aria-hidden="true">
-                4 MODULES · 40 QUESTIONS
+                CYBERSECURITY · CLOUD · DATA · AI
               </p>
               <svg className="arena-gauge gl" viewBox="0 0 70 70" aria-hidden="true" focusable="false">
                 <circle className="c" cx="35" cy="35" r="30" />
