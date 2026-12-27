@@ -474,12 +474,35 @@ fieldset.ct-set{border:0;margin:0;padding:0;min-width:0}
 `;
 
 const PF_CSS = `
-.pf-card .pf-sub{color:#2fd4ff;font-weight:600;font-size:.9rem;line-height:1.4;margin:0 0 1rem}
-.pf-card .pf-list{list-style:none;margin:0;padding:0;display:grid;gap:.55rem}
-.pf-card .pf-list li{position:relative;padding-left:1.45rem;font-size:.86rem;line-height:1.45;color:#a9bfd3}
-.pf-card .pf-list li::before{content:"✓";position:absolute;left:0;top:.12rem;width:1rem;height:1rem;border-radius:50%;background:#12c98a;color:#fff;font-size:.64rem;font-weight:700;display:flex;align-items:center;justify-content:center}
-[data-theme="light"] .pf-card .pf-sub{color:#0a7fb0}
-[data-theme="light"] .pf-card .pf-list li{color:#3b5168}
+.pf-g{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media (max-width:1023px){.pf-g{grid-template-columns:repeat(2,1fr)}}
+.pf-c{perspective:1100px;opacity:0;min-height:240px}
+.pf-in .pf-c{animation:pfUp .5s ease-out both;animation-delay:calc(var(--i) * .08s)}
+@keyframes pfUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.pf-i{display:grid;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.5,0,.2,1);transition-delay:calc(var(--i) * .08s)}
+.pf-fl .pf-i{transform:rotateY(180deg)}
+.pf-f{grid-area:1/1;position:relative;padding:22px 24px;border:1px solid rgba(47,212,255,.3);border-radius:16px;background:linear-gradient(160deg,rgba(14,32,66,.9),rgba(6,16,36,.95));box-shadow:0 10px 30px rgba(0,0,0,.35);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.pf-bk{transform:rotateY(180deg);border-color:rgba(47,212,255,.55);box-shadow:0 0 24px rgba(47,212,255,.18)}
+.pf-dm{font:600 10px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;color:#8aa6c1}
+.pf-ic{width:44px;height:44px;margin-top:18px;border:1px solid rgba(47,212,255,.5);border-radius:11px;background:rgba(47,212,255,.08);display:flex;align-items:center;justify-content:center;color:#2fd4ff;font-size:20px}
+.pf-fr h3{margin:18px 0 8px;font-size:1.3rem;font-weight:700;color:#fff;line-height:1.2}
+.pf-sub{margin:0;font-size:.9rem;font-weight:600;color:#2fd4ff;line-height:1.4}
+.pf-bk h4{margin:12px 0 4px;font-size:1.05rem;font-weight:700;color:#fff;line-height:1.2}
+.pf-bk .pf-sub{font-size:.76rem;margin-bottom:12px}
+.pf-list{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.pf-list li{display:flex;gap:9px;font-size:.78rem;line-height:1.35;color:#cfe3f5}
+.pf-list li::before{content:"✓";flex:none;width:15px;height:15px;border-radius:50%;background:#12c98a;color:#fff;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+[data-theme="light"] .pf-f{background:#fff;border-color:#cfe0ee;box-shadow:0 10px 30px rgba(0,80,140,.1)}
+[data-theme="light"] .pf-fr h3,[data-theme="light"] .pf-bk h4{color:#10304f}[data-theme="light"] .pf-sub{color:#0a7fb0}[data-theme="light"] .pf-list li{color:#3b5168}[data-theme="light"] .pf-ic{color:#0a7da0}
+@media (max-width:767px),(prefers-reduced-motion:reduce){
+.pf-c{opacity:1;perspective:none;min-height:0}.pf-in .pf-c{animation:none}
+.pf-i{display:block;transform:none!important;transition:none}
+.pf-f{backface-visibility:visible;-webkit-backface-visibility:visible}
+.pf-bk{transform:none;margin-top:-1px;border-top:0;border-radius:0 0 16px 16px;box-shadow:none;padding-top:0}
+.pf-fr{border-radius:16px 16px 0 0;border-bottom:0}
+.pf-bk .pf-dm,.pf-bk h4,.pf-bk .pf-sub{display:none}
+}
+@media (max-width:767px){.pf-g{grid-template-columns:1fr}}
 `;
 
 const EXP_CSS = `
@@ -574,6 +597,40 @@ function ExpertiseBoard({ items }: { items: ExpItem[] }) {
           <div className="ex-i">
             <div className="ex-f ex-fr"><span className="ex-nb">{s.n}</span><div className="ex-ic" aria-hidden="true">{s.icon}</div><h3>{s.title}</h3><p>{s.lead}</p></div>
             <div className="ex-f ex-bk"><span className="ex-nb">{s.n}</span><h4>{s.title}</h4><ul>{s.points.map((pt) => <li key={pt}>{pt}</li>)}</ul></div>
+          </div>
+        </article>
+      ))}
+    </div>
+  );
+}
+
+type PfItem = { id: string; title: string; sub: string; points: string[]; icon: string };
+function PortfolioBoard({ items, domain }: { items: PfItem[]; domain: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const paused = useRef(false);
+  const [seen, setSeen] = useState(false);
+  const [flip, setFlip] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === "undefined") { setSeen(true); return; }
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); io.disconnect(); } }, { threshold: 0.2 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  useEffect(() => {
+    if (!seen) return;
+    if (window.matchMedia("(max-width:767px), (prefers-reduced-motion: reduce)").matches) return;
+    const id = setInterval(() => { if (!paused.current) setFlip((f) => !f); }, 10000);
+    return () => clearInterval(id);
+  }, [seen]);
+  return (
+    <div ref={ref} className={"pf-g" + (seen ? " pf-in" : "") + (flip ? " pf-fl" : "")} onPointerEnter={() => { paused.current = true; }} onPointerLeave={() => { paused.current = false; }}>
+      {items.map((p, i) => (
+        <article className="pf-c" key={p.id} style={{ "--i": i } as React.CSSProperties}>
+          <div className="pf-i">
+            <div className="pf-f pf-fr"><span className="pf-dm">{domain}{p.id}</span><div className="pf-ic" aria-hidden="true">{p.icon}</div><h3>{p.title}</h3><p className="pf-sub">{p.sub}</p></div>
+            <div className="pf-f pf-bk"><span className="pf-dm">{domain}{p.id}</span><h4>{p.title}</h4><p className="pf-sub">{p.sub}</p><ul className="pf-list">{p.points.map((pt) => <li key={pt}>{pt}</li>)}</ul></div>
           </div>
         </article>
       ))}
@@ -793,7 +850,7 @@ export default function Home() {
     <div className="wy-cta"><div><b>{t.why.ctaT}</b><span>{t.why.ctaS}</span></div><a href="#contact">{t.why.ctaB}</a></div></div></section>
 
     {/* Portfolio */}
-    <section id="portfolio" className="max-w-7xl mx-auto py-24 px-6 border-t border-slate-800/50 relative z-10"><style dangerouslySetInnerHTML={{ __html: PF_CSS }} /><p className="section-kicker">{t.portfolio.kicker}</p><h2 className="text-5xl md:text-6xl font-bold mb-6">{t.portfolio.h2a}<span className="gradient-text">{t.portfolio.h2b}</span></h2><p className="text-slate-400 text-lg max-w-2xl mb-14">{t.portfolio.intro}</p><div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">{t.portfolio.items.map((p) => <article key={p.id} className="glass-card rounded-2xl p-8 min-h-[235px] pf-card"><p className="text-slate-400 font-mono text-xs mb-6">{t.portfolio.domain}{p.id}</p><div className="feature-badge mb-5">{p.icon}</div><h3 className="text-2xl font-bold mb-2">{p.title}</h3><p className="pf-sub">{p.sub}</p><ul className="pf-list">{p.points.map((pt) => <li key={pt}>{pt}</li>)}</ul></article>)}</div></section>
+    <section id="portfolio" className="max-w-7xl mx-auto py-16 px-6 border-t border-slate-800/50 relative z-10"><style dangerouslySetInnerHTML={{ __html: PF_CSS }} /><p className="section-kicker">{t.portfolio.kicker}</p><h2 className="text-4xl md:text-5xl font-bold mb-4">{t.portfolio.h2a}<span className="gradient-text">{t.portfolio.h2b}</span></h2><p className="text-slate-400 text-base max-w-2xl mb-8">{t.portfolio.intro}</p><PortfolioBoard items={t.portfolio.items} domain={t.portfolio.domain} /></section>
 
     {/* Présentation HCD AI et assistant */}
     <section id="nexa-ai" className="py-24 border-t border-slate-800/50 relative z-10 overflow-hidden"><div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center"><div><p className="section-kicker">{t.ai.kicker}</p><h2 className="text-5xl sm:text-6xl md:text-7xl font-bold leading-tight mb-8">{t.ai.h2a}<br /><span className="gradient-text">HCD AI</span></h2><p className="text-slate-300 text-lg mb-10 max-w-lg leading-relaxed">{t.ai.text}</p><div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">{t.ai.cards.map((c) => <div className="glass-card p-5 rounded-xl" key={c.title}><div className="text-cyan-400 text-3xl mb-4">{c.icon}</div><h4 className="font-bold mb-2">{c.title}</h4><p className="text-slate-400 text-xs leading-relaxed">{c.desc}</p></div>)}</div><div className="flex gap-4 flex-wrap"><button type="button" onClick={openChat} className="cyber-button bg-gradient-to-r from-[#5ce7f4] to-[#588aff] text-[#070c1b] px-6 py-3 rounded-lg font-bold">{t.ai.btnChat}</button><a href="#contact" className="cyber-button border border-slate-600 px-6 py-3 rounded-lg">{t.ai.btnMore}</a></div></div><div className="hcd-ai-stage"><div className="ai-stage-halo" /><div className="ai-orbit ai-orbit-1" /><div className="ai-orbit ai-orbit-2" /><div className="ai-orbit ai-orbit-3" /><div className="ai-platform" /><div className="hcd-ia-panel" style={{ border: "none", background: "transparent", boxShadow: "none", borderRadius: 0, backdropFilter: "none" }}><iframe key={language} src={`/HCD_IA.html?lang=${language.toLowerCase()}`} title={t.ai.frameTitle} loading="lazy" allow="microphone" className="hcd-ia-iframe" style={{ border: 0, background: "transparent" }} /></div></div></div></section>
