@@ -32,8 +32,8 @@ export function usePrefs() {
 }
 
 const NAV = {
-  FR: { home: "Accueil", services: "Services", ateliers: "Ateliers", blog: "Blog", contact: "Contact", light: "☼ Mode clair", dark: "☾ Mode sombre", aria: "Navigation principale", rights: "Tous droits réservés." },
-  EN: { home: "Home", services: "Services", ateliers: "Workshops", blog: "Blog", contact: "Contact", light: "☼ Light mode", dark: "☾ Dark mode", aria: "Main navigation", rights: "All rights reserved." },
+  FR: { home: "Accueil", services: "Services", ateliers: "Ateliers", blog: "Blog", contact: "Contact", light: "☼ Mode clair", dark: "☾ Mode sombre", aria: "Navigation principale", rights: "Tous droits réservés.", privacy: "Confidentialité", legal: "Mentions légales", cookies: "Cookies" },
+  EN: { home: "Home", services: "Services", ateliers: "Workshops", blog: "Blog", contact: "Contact", light: "☼ Light mode", dark: "☾ Dark mode", aria: "Main navigation", rights: "All rights reserved.", privacy: "Privacy", legal: "Legal notice", cookies: "Cookies" },
 } as const;
 
 export const SITE_CSS = `
@@ -106,7 +106,7 @@ export function SiteShell({ active, lang, theme, onLang, onTheme, children }: Pr
           </div>
         </header>
         {children}
-        <footer className="st-foot"><span>© Horizon Cyber Defense. {n.rights}</span><span><a href="/">{n.home}</a> · <a href="/services">{n.services}</a> · <a href="/blog">{n.blog}</a></span></footer>
+        <footer className="st-foot"><span>© Horizon Cyber Defense. {n.rights}</span><span><a href="/">{n.home}</a> · <a href="/services">{n.services}</a> · <a href="/blog">{n.blog}</a> · <a href="/informations-juridiques#legal">{n.legal}</a> · <a href="/informations-juridiques#privacy">{n.privacy}</a> · <a href="/informations-juridiques#cookies">{n.cookies}</a></span></footer>
       </div>
     </div>
   );
