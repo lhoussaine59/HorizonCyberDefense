@@ -732,11 +732,11 @@ const AR_PATHS: Record<string, string> = {
   ai: '<rect x="5" y="7" width="14" height="11" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9.5 15.5h5M3 12h2M19 12h2"/>',
   lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
 };
-const AR_DOMAINS: { k: string; t: string; c: string; d: string; cat?: number; soon?: boolean }[] = [
-  { k: "shield", t: "Cybersécurité", c: "#7dd3fc", cat: 0, d: "Menaces, vulnérabilités, cryptographie, sécurité informatique" },
-  { k: "cloud", t: "Cloud Computing", c: "#a5b4fc", cat: 1, d: "Azure, AWS, cloud hybride, Azure Arc" },
-  { k: "db", t: "Data & Big Data", c: "#5ce7f4", cat: 2, d: "SQL, NoSQL, bases de données, protection des données" },
-  { k: "edu", t: "Sensibilisation Cyber", c: "#fcd34d", cat: 3, d: "Phishing, mots de passe, ingénierie sociale" },
+const AR_DOMAINS: { k: string; t: string; c: string; d: string; h?: string; cat?: number; soon?: boolean }[] = [
+  { k: "shield", t: "Cybersécurité", c: "#7dd3fc", cat: 0, h: "Teste-toi : 10 questions gratuites", d: "Menaces, vulnérabilités, cryptographie, sécurité informatique" },
+  { k: "cloud", t: "Cloud Computing", c: "#a5b4fc", cat: 1, h: "10 questions gratuites, réponses expliquées", d: "Azure, AWS, cloud hybride, Azure Arc" },
+  { k: "db", t: "Data & Big Data", c: "#5ce7f4", cat: 2, h: "10 questions gratuites, vois ton niveau", d: "SQL, NoSQL, bases de données, protection des données" },
+  { k: "edu", t: "Sensibilisation Cyber", c: "#fcd34d", cat: 3, h: "Idéal pour débuter : 10 questions", d: "Phishing, mots de passe, ingénierie sociale" },
   { k: "soc", t: "SOC / SIEM", c: "#86efac", soon: true, d: "Analyse des logs, détection, réponse aux incidents" },
   { k: "srv", t: "Systèmes & Réseaux", c: "#f9a8d4", soon: true, d: "Windows Server, Linux, TCP/IP, DNS, Active Directory" },
   { k: "cpu", t: "Matériels & Logiciels", c: "#fdba74", soon: true, d: "Hardware, dépannage, maintenance, systèmes d'exploitation" },
@@ -1104,52 +1104,6 @@ export default function AcademyPage() {
           </p>
         </header>
 
-        {category === null && soon === null && (
-          <section className="academy-grid">
-            {categories.map((item, index) => (
-              <article className="academy-card" key={item.title}>
-                <div className="academy-icon">{item.icon}</div>
-
-                <h2>{item.title}</h2>
-
-                <p>{item.description}</p>
-
-                <div className="academy-card-info">
-                  <span>{item.questions.length} questions</span>
-                  <span>Débutant</span>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => startQuiz(index)}
-                >
-                  Commencer le quiz →
-                </button>
-              </article>
-            ))}
-
-            <article className="academy-card academy-locked">
-              <div className="academy-icon">🔒</div>
-
-              <h2>Quiz Membres</h2>
-
-              <p>
-                Niveaux Intermédiaire et Difficile dans les 4 domaines.
-                Réservé aux abonnés du site.
-              </p>
-
-              <div className="academy-card-info">
-                <span>80 questions</span>
-                <span>2 niveaux</span>
-              </div>
-
-              <a className="academy-lock-btn" href="/academy/membres">
-                Accéder à l'espace membres 🔒
-              </a>
-            </article>
-          </section>
-        )}
-
         {category === null && soon !== null && (
           <section className="ar-cs" aria-live="polite">
             <div className="ar-band" />
@@ -1167,6 +1121,7 @@ export default function AcademyPage() {
         {category === null && soon === null && (
           <section ref={arRef} className={"ar-info" + (arSeen ? " ar-in" : "")} aria-label="Domaines et fonctionnement">
             <h2 className="ar-h">LES DOMAINES</h2>
+            <p className="ar-pitch">Choisis un domaine, réponds à 10 questions et mesure ton niveau. Chaque réponse est expliquée : tu progresses à chaque question.</p>
             {AR_GROUPS.map((g, gi) => (
               <div className="ar-g" key={g.n}>
                 <div className="ar-gt" style={{ color: g.c }}>
@@ -1202,6 +1157,7 @@ export default function AcademyPage() {
                         <span className="ar-face ar-back" style={{ ["--cc" as string]: d.c } as React.CSSProperties}>
                           <small>CONTENU DES QUIZ</small>
                           <p>{d.d}</p>
+                          {d.h && <span className="ar-hook">{d.h}</span>}
                           {d.soon ? <u className="ar-wip">En construction</u> : <u>Commencer →</u>}
                         </span>
                       </span>
@@ -1210,6 +1166,30 @@ export default function AcademyPage() {
                 </div>
               </div>
             ))}
+            <div className="ar-g">
+              <div className="ar-gt" style={{ color: "#fbbf24" }}>
+                <span style={{ background: "#fbbf24" }} />
+                ESPACE MEMBRES
+                <i style={{ background: "linear-gradient(90deg,#fbbf2466,transparent)" }} />
+              </div>
+              <div className={"ar-gs" + (arFlip ? " ar-fl" : "")}>
+                <a className="ar-d ar-c ar-mem" style={{ ["--i" as string]: 12 } as React.CSSProperties} href="/academy/membres">
+                  <span className="ar-turn">
+                    <span className="ar-face ar-front">
+                      <ArIco k="lock" c="#fbbf24" />
+                      <b>Quiz Membres</b>
+                      <u>Accéder à l'espace membres →</u>
+                    </span>
+                    <span className="ar-face ar-back" style={{ ["--cc" as string]: "#fbbf24" } as React.CSSProperties}>
+                      <small>CONTENU DES QUIZ</small>
+                      <p>80 questions, niveaux Intermédiaire et Difficile dans les 4 domaines</p>
+                      <span className="ar-hook">Prêt pour le niveau supérieur ?</span>
+                      <u>Accéder →</u>
+                    </span>
+                  </span>
+                </a>
+              </div>
+            </div>
             <h2 className="ar-h">COMMENT ÇA MARCHE</h2>
             <div className="ar-ss">
               {AR_STEPS.map((x, i) => (
@@ -1330,7 +1310,19 @@ export default function AcademyPage() {
                 : "Chaque erreur est une occasion d'apprendre. Continuez !"}
             </p>
 
+            <p className="ar-next">
+              Prochain défi : <b>{categories[(categoryIndex! + 1) % categories.length].title}</b>.
+              Enchaînez les 4 domaines pour mesurer votre niveau global.
+            </p>
+
             <div className="result-actions">
+              <button
+                type="button"
+                onClick={() => startQuiz((categoryIndex! + 1) % categories.length)}
+              >
+                Quiz suivant : {categories[(categoryIndex! + 1) % categories.length].title} →
+              </button>
+
               <button
                 type="button"
                 onClick={() => startQuiz(categoryIndex!)}
@@ -1586,13 +1578,41 @@ export default function AcademyPage() {
         }
         @media (max-width: 560px) {
           .ar-d.ar-c {
-            height: 118px;
+            height: 150px;
           }
         }
         @media (prefers-reduced-motion: reduce) {
           .ar-turn {
             transition: none;
           }
+        }
+        .ar-pitch {
+          margin: -6px 0 20px;
+          color: #9fb6cc;
+          font-size: 14px;
+          line-height: 1.5;
+        }
+        .ar-hook {
+          font-size: 11px;
+          font-weight: 700;
+          color: #fff;
+        }
+        .ar-d.ar-c.ar-mem {
+          text-decoration: none;
+          color: inherit;
+        }
+        .ar-mem .ar-face {
+          border-color: rgba(251, 191, 36, 0.55);
+        }
+        .ar-mem u {
+          color: #fbbf24;
+        }
+        .ar-next {
+          color: #9fb6cc;
+          font-size: 14px;
+        }
+        .ar-next b {
+          color: #2fd4ff;
         }
         .ar-ss {
           display: grid;
