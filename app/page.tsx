@@ -295,13 +295,15 @@ const FOOT_CSS = `
 .hcd-navbar .hcd-language-switch{padding:7px 12px!important;display:inline-flex!important;align-items:center!important}
 .hcd-navbar .hcd-language-switch button{font-size:.82rem!important;font-weight:600!important;padding:0 2px!important;min-height:0!important;height:auto!important;line-height:1.2!important}
 .hcd-navbar .hcd-language-switch span{font-size:.82rem!important}
-.hcd-navbar .hcd-nav-audit,.hcd-navbar .hcd-theme-button,.hcd-navbar .hcd-language-switch button{border-radius:999px!important;padding:8px 18px!important;border:1px solid rgba(56,189,248,.28)!important;background:rgba(16,35,63,.85)!important;background-image:none!important;color:#e6f4ff!important;font-weight:600!important;font-size:.85rem!important;box-shadow:none!important;transition:border-color .2s,box-shadow .2s!important}
+.hcd-navbar .hcd-nav-chat,.hcd-navbar .hcd-nav-audit,.hcd-navbar .hcd-theme-button,.hcd-navbar .hcd-language-switch button{border-radius:999px!important;padding:8px 18px!important;border:1px solid rgba(56,189,248,.28)!important;background:rgba(16,35,63,.85)!important;background-image:none!important;color:#e6f4ff!important;font-weight:600!important;font-size:.85rem!important;box-shadow:none!important;transition:border-color .2s,box-shadow .2s!important}
+.hcd-navbar .hcd-nav-chat{display:inline-flex!important;align-items:center!important;gap:7px!important;text-decoration:none!important}
+.ft-nav a.ft-chat{display:inline-flex;align-items:center;gap:6px}
 .hcd-navbar .hcd-nav-audit{color:#2fd4ff!important;border-color:rgba(47,212,255,.7)!important}
 .hcd-navbar .hcd-language-switch{padding:0!important;border:0!important;background:none!important;box-shadow:none!important;gap:8px!important}
 .hcd-navbar .hcd-language-switch span{display:none!important}
 .hcd-navbar .hcd-language-switch button.active{color:#2fd4ff!important;border-color:#2fd4ff!important;box-shadow:0 0 12px rgba(47,212,255,.35)!important}
-.hcd-navbar .hcd-nav-audit:hover,.hcd-navbar .hcd-theme-button:hover,.hcd-navbar .hcd-language-switch button:hover{border-color:#2fd4ff!important;box-shadow:0 0 12px rgba(47,212,255,.3)!important}
-[data-theme="light"] .hcd-navbar .hcd-nav-audit,[data-theme="light"] .hcd-navbar .hcd-theme-button,[data-theme="light"] .hcd-navbar .hcd-language-switch button{background:#eaf2ff!important;color:#16315c!important;border-color:#bcd3f5!important}
+.hcd-navbar .hcd-nav-chat:hover,.hcd-navbar .hcd-nav-audit:hover,.hcd-navbar .hcd-theme-button:hover,.hcd-navbar .hcd-language-switch button:hover{border-color:#2fd4ff!important;box-shadow:0 0 12px rgba(47,212,255,.3)!important}
+[data-theme="light"] .hcd-navbar .hcd-nav-chat,[data-theme="light"] .hcd-navbar .hcd-nav-audit,[data-theme="light"] .hcd-navbar .hcd-theme-button,[data-theme="light"] .hcd-navbar .hcd-language-switch button{background:#eaf2ff!important;color:#16315c!important;border-color:#bcd3f5!important}
 [data-theme="light"] .hcd-navbar .hcd-nav-audit,[data-theme="light"] .hcd-navbar .hcd-language-switch button.active{color:#0a6aa8!important;border-color:#0a6aa8!important;box-shadow:0 0 10px rgba(10,106,168,.25)!important}
 .ft-wrap{border-top:1px solid rgba(100,116,139,.35);padding:34px 20px 30px;text-align:center;color:#94a3b8}
 .ft-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;font-size:.92rem;margin-bottom:16px}
@@ -700,6 +702,16 @@ function PortfolioBoard({ items, domain }: { items: PfItem[]; domain: string }) 
   );
 }
 
+function ChatSvg({ size = 17 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="url(#hcdChatH)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flex: "none" }}>
+      <defs><linearGradient id="hcdChatH" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#5ce7f4" /><stop offset="1" stopColor="#588aff" /></linearGradient></defs>
+      <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.5-4.6A8 8 0 1 1 21 12z" />
+      <circle cx="8.5" cy="12" r=".9" fill="#5ce7f4" stroke="none" /><circle cx="12" cy="12" r=".9" fill="#5ce7f4" stroke="none" /><circle cx="15.5" cy="12" r=".9" fill="#5ce7f4" stroke="none" />
+    </svg>
+  );
+}
+
 export default function Home() {
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   const [language, setLanguage] = useState<Lang>("FR");
@@ -881,6 +893,7 @@ export default function Home() {
         <button type="button" className="hcd-menu-toggle" aria-label={menuOpen ? t.nav.menuClose : t.nav.menuOpen} aria-expanded={menuOpen} onClick={() => setMenuOpen(m => !m)}>{menuOpen ? "✕" : "☰"}</button>
         <div className="hd-chips" aria-label={t.hero.cardTitle}>{t.hero.tags.map((x, i) => <a key={x} href={["/cybersecurite", "/cloud", "/data", "/formation"][i]}>{x}</a>)}</div>
         <nav aria-label={t.nav.navLabel} className={`hcd-nav-links ${menuOpen ? "hcd-nav-open" : ""}`}>
+          <a href="/echanger" className="hcd-nav-chat"><ChatSvg size={17} />{t.nav.exchange}</a>
           <a href="#contact" className="hcd-nav-audit" onClick={() => setMenuOpen(false)}>{t.nav.audit} ↗</a>
           <button type="button" className="hcd-theme-button" onClick={toggleTheme} aria-label={theme === "dark" ? t.nav.toLightLabel : t.nav.toDarkLabel}>{theme === "dark" ? t.nav.toLight : t.nav.toDark}</button>
           <div className="hcd-language-switch" aria-label={t.nav.langLabel}><button type="button" className={language === "FR" ? "active" : ""} onClick={() => changeLanguage("FR")} aria-pressed={language === "FR"}>FR</button><span>/</span><button type="button" className={language === "EN" ? "active" : ""} onClick={() => changeLanguage("EN")} aria-pressed={language === "EN"}>EN</button></div>
@@ -986,7 +999,7 @@ export default function Home() {
       <a href="/services">{t.nav.services}</a>
       <a href="/ateliers-jeunes">{t.nav.workshops} <em className="hp-soon">{t.hero.soon}</em></a>
       <a href="/blog">{t.nav.blog}</a>
-      <a href="/echanger">{t.nav.exchange}</a>
+      <a href="/echanger" className="ft-chat"><ChatSvg size={14} />{t.nav.exchange}</a>
       <a href="#pourquoi-nous">{t.nav.why}</a>
       <a href="#portfolio">{t.nav.portfolio}</a>
       <a href="#contact">{t.nav.contact}</a>
