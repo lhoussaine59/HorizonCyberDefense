@@ -15,7 +15,7 @@ export function ChatIcon({ size = 18 }: { size?: number }) {
 
 export type Lang = "FR" | "EN";
 export type Theme = "dark" | "light";
-export type NavKey = "services" | "ateliers" | "blog" | "echanger" | "";
+export type NavKey = "services" | "ateliers" | "blog" | "echanger" | "assistance" | "";
 
 /** Langue et thème partagés avec la page d'accueil (mêmes clés de stockage). */
 export function usePrefs() {
@@ -43,8 +43,8 @@ export function usePrefs() {
 }
 
 const NAV = {
-  FR: { home: "Accueil", services: "Services", ateliers: "Ateliers", blog: "Blog", echanger: "Échanger", contact: "Contact", light: "☼ Mode clair", dark: "☾ Mode sombre", aria: "Navigation principale", rights: "Tous droits réservés.", privacy: "Confidentialité", legal: "Mentions légales", cookies: "Cookies" },
-  EN: { home: "Home", services: "Services", ateliers: "Workshops", blog: "Blog", echanger: "Chat", contact: "Contact", light: "☼ Light mode", dark: "☾ Dark mode", aria: "Main navigation", rights: "All rights reserved.", privacy: "Privacy", legal: "Legal notice", cookies: "Cookies" },
+  FR: { home: "Accueil", services: "Services", ateliers: "Ateliers", blog: "Blog", assistance: "Assistance", echanger: "Échanger", contact: "Contact", light: "☼ Mode clair", dark: "☾ Mode sombre", aria: "Navigation principale", rights: "Tous droits réservés.", privacy: "Confidentialité", legal: "Mentions légales", cookies: "Cookies" },
+  EN: { home: "Home", services: "Services", ateliers: "Workshops", blog: "Blog", assistance: "Support", echanger: "Chat", contact: "Contact", light: "☼ Light mode", dark: "☾ Dark mode", aria: "Main navigation", rights: "All rights reserved.", privacy: "Privacy", legal: "Legal notice", cookies: "Cookies" },
 } as const;
 
 export const SITE_CSS = `
@@ -112,6 +112,7 @@ export function SiteShell({ active, lang, theme, onLang, onTheme, children }: Pr
             {link("services", "/services", n.services)}
             {link("ateliers", "/ateliers-jeunes", n.ateliers)}
             {link("blog", "/blog", n.blog)}
+            {link("assistance", "/assistance", n.assistance)}
             <a href="/echanger" className="st-chat" aria-current={active === "echanger" ? "page" : undefined}><ChatIcon size={17} />{n.echanger}</a>
             {link("", "/#contact", n.contact)}
           </nav>
