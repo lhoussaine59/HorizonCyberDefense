@@ -725,16 +725,31 @@ const AR_PATHS: Record<string, string> = {
   book: '<path d="M2 5c3-1 7-1 10 1 3-2 7-2 10-1v14c-3-1-7-1-10 1-3-2-7-2-10-1z"/><path d="M12 6v14"/>',
   cpu: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>',
   cone: '<path d="M9 3h6l4 17H5z"/><path d="M7.5 10h9M6.3 15h11.4"/><path d="M3 20h18"/>',
+  code: '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',
+  bug: '<path d="M12 8a4 4 0 0 1 4 4v3a4 4 0 0 1-8 0v-3a4 4 0 0 1 4-4z"/><path d="M9 5l1.5 2M15 5l-1.5 2M4 13h4M16 13h4M5 19l3-2M19 19l-3-2"/>',
+  box: '<path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/>',
+  id: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="M5.5 16c.6-1.8 2-2.6 3.5-2.6s2.9.8 3.5 2.6M15 10h3M15 14h3"/>',
+  ai: '<rect x="5" y="7" width="14" height="11" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9.5 15.5h5M3 12h2M19 12h2"/>',
   lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
 };
-const AR_DOMAINS: { k: string; t: string; c: string; soon?: boolean }[] = [
-  { k: "shield", t: "Cybersécurité", c: "#7dd3fc" },
-  { k: "cloud", t: "Cloud", c: "#a5b4fc" },
-  { k: "db", t: "Data", c: "#5ce7f4" },
-  { k: "edu", t: "Sensibilisation", c: "#fcd34d" },
-  { k: "soc", t: "SOC / SIEM", c: "#86efac", soon: true },
-  { k: "srv", t: "Systèmes & Réseaux", c: "#f9a8d4", soon: true },
-  { k: "cpu", t: "Matériels & Logiciels", c: "#fdba74", soon: true },
+const AR_DOMAINS: { k: string; t: string; c: string; d: string; cat?: number; soon?: boolean }[] = [
+  { k: "shield", t: "Cybersécurité", c: "#7dd3fc", cat: 0, d: "Menaces, vulnérabilités, cryptographie, sécurité informatique" },
+  { k: "cloud", t: "Cloud Computing", c: "#a5b4fc", cat: 1, d: "Azure, AWS, cloud hybride, Azure Arc" },
+  { k: "db", t: "Data & Big Data", c: "#5ce7f4", cat: 2, d: "SQL, NoSQL, bases de données, protection des données" },
+  { k: "edu", t: "Sensibilisation Cyber", c: "#fcd34d", cat: 3, d: "Phishing, mots de passe, ingénierie sociale" },
+  { k: "soc", t: "SOC / SIEM", c: "#86efac", soon: true, d: "Analyse des logs, détection, réponse aux incidents" },
+  { k: "srv", t: "Systèmes & Réseaux", c: "#f9a8d4", soon: true, d: "Windows Server, Linux, TCP/IP, DNS, Active Directory" },
+  { k: "cpu", t: "Matériels & Logiciels", c: "#fdba74", soon: true, d: "Hardware, dépannage, maintenance, systèmes d'exploitation" },
+  { k: "code", t: "Développement & Programmation", c: "#93c5fd", soon: true, d: "Python, JavaScript, TypeScript, HTML, CSS, React" },
+  { k: "bug", t: "Pentest & Ethical Hacking", c: "#fca5a5", soon: true, d: "OWASP, reconnaissance, tests d'intrusion autorisés" },
+  { k: "box", t: "Virtualisation & Conteneurs", c: "#7dd3fc", soon: true, d: "VMware, Hyper-V, Proxmox, Docker, Kubernetes" },
+  { k: "id", t: "Microsoft 365 & Identités", c: "#c4b5fd", soon: true, d: "Entra ID, MFA, Intune, Defender, gestion des accès" },
+  { k: "ai", t: "IA & Automatisation", c: "#5eead4", soon: true, d: "Intelligence artificielle, PowerShell, Python, automatisation" },
+];
+const AR_GROUPS: { n: string; c: string; from: number }[] = [
+  { n: "FONDAMENTAUX", c: "#2fd4ff", from: 0 },
+  { n: "EXPERTISE TECHNIQUE", c: "#a78bfa", from: 4 },
+  { n: "SPÉCIALISATIONS AVANCÉES", c: "#34d399", from: 8 },
 ];
 const AR_STEPS: { k: string; t: string; d: string }[] = [
   { k: "grid", t: "Choisis ton domaine", d: "Cybersécurité, Cloud, Data ou Sensibilisation." },
@@ -894,6 +909,13 @@ export default function AcademyPage() {
 
   const [categoryIndex, setCategoryIndex] = useState<number | null>(null);
   const [soon, setSoon] = useState<string | null>(null);
+  const [arFlip, setArFlip] = useState(false);
+  useEffect(() => {
+    if (!arSeen) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setInterval(() => setArFlip((v) => !v), 4500);
+    return () => window.clearInterval(id);
+  }, [arSeen]);
   const [questionIndex, setQuestionIndex] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
   const [score, setScore] = useState(0);
@@ -1145,35 +1167,49 @@ export default function AcademyPage() {
         {category === null && soon === null && (
           <section ref={arRef} className={"ar-info" + (arSeen ? " ar-in" : "")} aria-label="Domaines et fonctionnement">
             <h2 className="ar-h">LES DOMAINES</h2>
-            <div className="ar-ds">
-              {AR_DOMAINS.map((d, i) => {
-                const ci = categories.findIndex((c) => c.title === d.t);
-                return (
-                  <button
-                    type="button"
-                    className={"ar-d" + (d.soon ? " ar-soon" : "")}
-                    style={{ ["--i" as string]: i } as React.CSSProperties}
-                    key={d.t}
-                    onClick={() => {
-                      if (d.soon || ci < 0) setSoon(d.t);
-                      else startQuiz(ci);
-                      window.scrollTo({ top: 0, behavior: "smooth" });
-                    }}
-                  >
-                    <ArIco k={d.k} c={d.c} />
-                    <b>{d.t}</b>
-                    {d.soon ? (
-                      <em>
-                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fb923c" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" dangerouslySetInnerHTML={{ __html: AR_PATHS.cone }} />
-                        EN CONSTRUCTION
-                      </em>
-                    ) : (
-                      <u>Commencer →</u>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
+            {AR_GROUPS.map((g, gi) => (
+              <div className="ar-g" key={g.n}>
+                <div className="ar-gt" style={{ color: g.c }}>
+                  <span style={{ background: g.c }} />
+                  {g.n}
+                  <i style={{ background: "linear-gradient(90deg," + g.c + "66,transparent)" }} />
+                </div>
+                <div className={"ar-gs" + (arFlip ? " ar-fl" : "")}>
+                  {AR_DOMAINS.slice(g.from, g.from + 4).map((d, i) => (
+                    <button
+                      type="button"
+                      className={"ar-d ar-c" + (d.soon ? " ar-soon" : "")}
+                      style={{ ["--i" as string]: gi * 4 + i } as React.CSSProperties}
+                      key={d.t}
+                      onClick={() => {
+                        if (d.soon || d.cat === undefined) setSoon(d.t);
+                        else startQuiz(d.cat);
+                        window.scrollTo({ top: 0, behavior: "smooth" });
+                      }}
+                    >
+                      <span className="ar-turn">
+                        <span className="ar-face ar-front">
+                          {d.soon && (
+                            <em>
+                              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fb923c" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" dangerouslySetInnerHTML={{ __html: AR_PATHS.cone }} />
+                              EN CONSTRUCTION
+                            </em>
+                          )}
+                          <ArIco k={d.k} c={d.c} />
+                          <b>{d.t}</b>
+                          {!d.soon && <u>Commencer →</u>}
+                        </span>
+                        <span className="ar-face ar-back" style={{ ["--cc" as string]: d.c } as React.CSSProperties}>
+                          <small>CONTENU DES QUIZ</small>
+                          <p>{d.d}</p>
+                          {d.soon ? <u className="ar-wip">En construction</u> : <u>Commencer →</u>}
+                        </span>
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ))}
             <h2 className="ar-h">COMMENT ÇA MARCHE</h2>
             <div className="ar-ss">
               {AR_STEPS.map((x, i) => (
@@ -1445,6 +1481,118 @@ export default function AcademyPage() {
         }
         .ar-ds .ar-soon .ar-ico {
           margin-top: 6px;
+        }
+        .ar-g {
+          margin-bottom: 16px;
+        }
+        .ar-gt {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          font-size: 11px;
+          font-weight: 700;
+          letter-spacing: 0.2em;
+          margin-bottom: 10px;
+        }
+        .ar-gt span {
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+        }
+        .ar-gt i {
+          flex: 1;
+          height: 1px;
+        }
+        .ar-gs {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 14px;
+        }
+        .ar-d.ar-c {
+          display: block;
+          height: 108px;
+          padding: 0;
+          border: 0;
+          background: none;
+          perspective: 900px;
+          text-align: center;
+        }
+        .ar-d.ar-c:hover {
+          box-shadow: none;
+        }
+        .ar-turn {
+          position: relative;
+          display: block;
+          width: 100%;
+          height: 100%;
+          transform-style: preserve-3d;
+          transition: transform 0.8s cubic-bezier(0.4, 0.2, 0.2, 1);
+        }
+        .ar-fl .ar-turn,
+        .ar-d.ar-c:hover .ar-turn,
+        .ar-d.ar-c:focus-visible .ar-turn {
+          transform: rotateY(180deg);
+        }
+        .ar-face {
+          position: absolute;
+          inset: 0;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+          padding: 12px 10px;
+          border: 1px solid rgba(80, 160, 255, 0.25);
+          border-radius: 16px;
+          background: rgba(14, 32, 66, 0.85);
+          backface-visibility: hidden;
+          -webkit-backface-visibility: hidden;
+          font-size: 13.5px;
+          line-height: 1.2;
+        }
+        .ar-back {
+          transform: rotateY(180deg);
+          gap: 5px;
+          border-color: var(--cc);
+        }
+        .ar-back small {
+          font-size: 8.5px;
+          letter-spacing: 0.18em;
+          color: var(--cc);
+        }
+        .ar-back p {
+          margin: 0;
+          font-size: 12px;
+          color: #cfe3f5;
+          line-height: 1.35;
+        }
+        .ar-wip {
+          color: #fb923c !important;
+        }
+        .ar-d.ar-soon .ar-face {
+          border: 1px dashed rgba(251, 146, 60, 0.55);
+          background: repeating-linear-gradient(135deg, rgba(251, 146, 60, 0.08) 0 10px, #0d1c3c 10px 20px);
+        }
+        .ar-d.ar-soon .ar-front {
+          padding-top: 22px;
+        }
+        .ar-front .ar-ico {
+          flex: none;
+        }
+        @media (max-width: 900px) {
+          .ar-gs {
+            grid-template-columns: repeat(2, 1fr);
+          }
+        }
+        @media (max-width: 560px) {
+          .ar-d.ar-c {
+            height: 118px;
+          }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .ar-turn {
+            transition: none;
+          }
         }
         .ar-ss {
           display: grid;
