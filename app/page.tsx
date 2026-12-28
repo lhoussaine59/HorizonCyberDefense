@@ -9,7 +9,7 @@ type QuotaReply = { remaining?: number; limit?: number; reset?: number; retryAft
 const MAX_QUESTIONS = 10;
 
 const FR = {
-  nav: { privacy: "Confidentialité", legal: "Mentions légales", cookies: "Cookies", exp: "Expertises", services: "Services", workshops: "Ateliers", blog: "Blog", why: "Pourquoi nous", portfolio: "Portfolio", contact: "Contact", quiz: "Quiz", audit: "Diagnostic", toLight: "☼ Mode clair", toDark: "☾ Mode sombre", toLightLabel: "Activer le mode clair", toDarkLabel: "Activer le mode sombre", menuOpen: "Ouvrir le menu", menuClose: "Fermer le menu", navLabel: "Navigation principale", footLabel: "Liens du site", langLabel: "Langue de la navigation" },
+  nav: { rights: "Tous droits réservés", privacy: "Confidentialité", legal: "Mentions légales", cookies: "Cookies", exp: "Expertises", services: "Services", workshops: "Ateliers", blog: "Blog", why: "Pourquoi nous", portfolio: "Portfolio", contact: "Contact", quiz: "Quiz", audit: "Diagnostic", toLight: "☼ Mode clair", toDark: "☾ Mode sombre", toLightLabel: "Activer le mode clair", toDarkLabel: "Activer le mode sombre", menuOpen: "Ouvrir le menu", menuClose: "Fermer le menu", navLabel: "Navigation principale", footLabel: "Liens du site", langLabel: "Langue de la navigation" },
   hero: { evoA: "Site en cours d’évolution", evoB: "De nouvelles fonctionnalités arrivent prochainement.", kicker: "Votre partenaire en cybersécurité", l1: "Sécurisez votre activité.", l2: "Anticipez les cybermenaces.", text: "De l’audit à la surveillance continue, nous protégeons vos infrastructures et accompagnons votre transformation numérique.", cta1: "Demander un diagnostic", cta2: "Voir les services", role: "Expert cybersécurité · Cloud & Data · Formateur", sub: "Un interlocuteur unique pour les PME et les collectivités.", trust: ["Diagnostic clair, sans jargon", "Audit, protection et formation", "PME et collectivités", "Ateliers jeunes de 9 à 15 ans"], soon: "à venir", cardTitle: "Expert en cybersécurité, Cloud & Data", tags: ["Cybersécurité", "Cloud", "Data", "Formation"], stats: [["9", "expertises"], ["3", "étapes de méthode"], ["9–15", "ans : ateliers jeunes"]], call: "Appeler", write: "Écrire", yt: "Chaîne", srcBadge: "SOURCE ANSSI", srcTitle: "Panorama de la cybermenace 2025 :", srcItems: ["1 366 incidents traités", "196 incidents de vol de données (130 en 2024)", "3 586 événements de sécurité traités"] },
   exp: { kicker: "01 / NOS EXPERTISES", h2a: "Neuf expertises pour ", h2b: "sécuriser votre activité.", band: ["🛡️ Votre sécurité, |notre priorité.", "Anticipez les menaces, |protégez votre avenir.", "Des infrastructures sécurisées, |une activité protégée.", "Du réseau au cloud, |maîtrisez votre sécurité.", "La cybersécurité au service |de votre croissance.", "Protégez vos données, |préservez votre activité.", "Identifiez les risques, |gardez une longueur d'avance.", "Votre entreprise mérite |une protection adaptée."], bandLabel: "Nos engagements en cybersécurité" },
   services: [
@@ -69,7 +69,7 @@ const FR = {
 type Dict = typeof FR;
 
 const EN: Dict = {
-  nav: { privacy: "Privacy", legal: "Legal notice", cookies: "Cookies", exp: "Expertise", services: "Services", workshops: "Workshops", blog: "Blog", why: "Why us", portfolio: "Portfolio", contact: "Contact", quiz: "Quiz", audit: "Diagnosis", toLight: "☼ Light mode", toDark: "☾ Dark mode", toLightLabel: "Switch to light mode", toDarkLabel: "Switch to dark mode", menuOpen: "Open menu", menuClose: "Close menu", navLabel: "Main navigation", footLabel: "Site links", langLabel: "Navigation language" },
+  nav: { rights: "All rights reserved", privacy: "Privacy", legal: "Legal notice", cookies: "Cookies", exp: "Expertise", services: "Services", workshops: "Workshops", blog: "Blog", why: "Why us", portfolio: "Portfolio", contact: "Contact", quiz: "Quiz", audit: "Diagnosis", toLight: "☼ Light mode", toDark: "☾ Dark mode", toLightLabel: "Switch to light mode", toDarkLabel: "Switch to dark mode", menuOpen: "Open menu", menuClose: "Close menu", navLabel: "Main navigation", footLabel: "Site links", langLabel: "Navigation language" },
   hero: { evoA: "Site under continuous improvement", evoB: "New features are coming soon.", kicker: "Your cybersecurity partner", l1: "Secure your business.", l2: "Anticipate cyber threats.", text: "From auditing to continuous monitoring, we protect your infrastructure and support your digital transformation.", cta1: "Request a diagnosis", cta2: "See the services", role: "Cybersecurity · Cloud & Data expert · Trainer", sub: "A single point of contact for small businesses and local authorities.", trust: ["Clear diagnosis, no jargon", "Audit, protection and training", "Small businesses and local authorities", "Youth workshops for ages 9 to 15"], soon: "coming soon", cardTitle: "Cybersecurity, Cloud & Data expert", tags: ["Cybersecurity", "Cloud", "Data", "Training"], stats: [["9", "areas of expertise"], ["3", "method steps"], ["9–15", "years old: youth workshops"]], call: "Call", write: "Write", yt: "Channel", srcBadge: "ANSSI SOURCE", srcTitle: "2025 Cyber Threat Overview:", srcItems: ["1,366 incidents handled", "196 data-theft incidents (130 in 2024)", "3,586 security events handled"] },
   exp: { kicker: "01 / OUR EXPERTISE", h2a: "Nine areas of expertise to ", h2b: "secure your business.", band: ["🛡️ Your security, |our priority.", "Anticipate threats, |protect your future.", "Secure infrastructures, |a protected business.", "From network to cloud, |master your security.", "Cybersecurity serving |your growth.", "Protect your data, |preserve your business.", "Identify risks, |stay one step ahead.", "Your business deserves |tailored protection."], bandLabel: "Our cybersecurity commitments" },
   services: [
@@ -253,6 +253,8 @@ const HERO_CSS = `
 `;
 
 const FOOT_CSS = `
+.ft-legal{font-size:11px!important;color:#7f93ad!important;margin:14px 0 0!important}.ft-legal a{color:#7f93ad;text-decoration:none}.ft-legal a:hover{text-decoration:underline}.ft-legal span{margin:0 8px;opacity:.7}
+[data-theme="light"] .ft-legal,[data-theme="light"] .ft-legal a{color:#64748b!important}
 .hp-evo{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 18px;border-radius:18px;border:1px solid rgba(251,146,60,.35);background:rgba(251,146,60,.08);color:#fde2c4;font-size:.85rem;margin:0 0 18px}
 .hp-evo i{width:9px;height:9px;border-radius:50%;background:#fb923c;box-shadow:0 0 10px #fb923c;animation:evoPulse 2.2s ease-in-out infinite}
 .hp-evo span{color:#fb923c;opacity:.8}
@@ -971,14 +973,11 @@ export default function Home() {
       <a href="/services">{t.nav.services}</a>
       <a href="/ateliers-jeunes">{t.nav.workshops} <em className="hp-soon">{t.hero.soon}</em></a>
       <a href="/blog">{t.nav.blog}</a>
-      <a href="/informations-juridiques#legal">{t.nav.legal}</a>
-      <a href="/informations-juridiques#privacy">{t.nav.privacy}</a>
-      <a href="/informations-juridiques#cookies">{t.nav.cookies}</a>
       <a href="#pourquoi-nous">{t.nav.why}</a>
       <a href="#portfolio">{t.nav.portfolio}</a>
       <a href="#contact">{t.nav.contact}</a>
       <a href="/academy">{t.nav.quiz}</a>
-    </nav><p>© 2026 Horizon Cyber Defense</p></footer>
+    </nav><p className="ft-legal"><a href="/informations-juridiques#legal">{t.nav.legal}</a><span>·</span><a href="/informations-juridiques#privacy">{t.nav.privacy}</a><span>·</span><a href="/informations-juridiques#cookies">{t.nav.cookies}</a><span>•</span>© 2026 Horizon Cyber Defense — {t.nav.rights}</p></footer>
 
     {/* Chatbot intégré à la page : ne pas ajouter un second composant */}
     {chatOpen && <div className={`hcd-chat-backdrop ${chatMinimized ? "hcd-chat-backdrop-minimized" : ""}`}

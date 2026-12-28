@@ -73,6 +73,7 @@ export const SITE_CSS = `
 .st-num{font:700 .8rem monospace;color:var(--acc);margin-bottom:8px}
 .st-cta{margin:40px 0;padding:34px;border:1px solid var(--line);border-radius:16px;background:var(--card);text-align:center}
 .st-cta h2{margin:0 0 8px;font-family:Georgia,serif}.st-cta p{color:var(--mut);margin:0 0 18px}
+.st-leg{font-size:.7rem;opacity:.85}.st-leg a{color:inherit;text-decoration:none}.st-leg a:hover{text-decoration:underline}.st-leg i{font-style:normal;margin:0 7px;opacity:.7}
 .st-foot{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--mut);font-size:.8rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media (max-width:900px){.st-grid,.st-steps{grid-template-columns:1fr 1fr}}
 @media (max-width:620px){.st-grid,.st-steps{grid-template-columns:1fr}.st-wrap{padding:0 18px}}
@@ -106,7 +107,7 @@ export function SiteShell({ active, lang, theme, onLang, onTheme, children }: Pr
           </div>
         </header>
         {children}
-        <footer className="st-foot"><span>© Horizon Cyber Defense. {n.rights}</span><span><a href="/">{n.home}</a> · <a href="/services">{n.services}</a> · <a href="/blog">{n.blog}</a> · <a href="/informations-juridiques#legal">{n.legal}</a> · <a href="/informations-juridiques#privacy">{n.privacy}</a> · <a href="/informations-juridiques#cookies">{n.cookies}</a></span></footer>
+        <footer className="st-foot"><span className="st-leg"><a href="/informations-juridiques#legal">{n.legal}</a><i>·</i><a href="/informations-juridiques#privacy">{n.privacy}</a><i>·</i><a href="/informations-juridiques#cookies">{n.cookies}</a><i>•</i>© Horizon Cyber Defense. {n.rights}</span><span><a href="/">{n.home}</a> · <a href="/services">{n.services}</a> · <a href="/blog">{n.blog}</a></span></footer>
       </div>
     </div>
   );
