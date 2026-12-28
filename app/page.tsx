@@ -291,6 +291,14 @@ const FOOT_CSS = `
 .hcd-navbar .hcd-language-switch{padding:7px 12px!important;display:inline-flex!important;align-items:center!important}
 .hcd-navbar .hcd-language-switch button{font-size:.82rem!important;font-weight:600!important;padding:0 2px!important;min-height:0!important;height:auto!important;line-height:1.2!important}
 .hcd-navbar .hcd-language-switch span{font-size:.82rem!important}
+.hcd-navbar .hcd-nav-audit,.hcd-navbar .hcd-theme-button,.hcd-navbar .hcd-language-switch button{border-radius:999px!important;padding:8px 18px!important;border:1px solid rgba(56,189,248,.28)!important;background:rgba(16,35,63,.85)!important;background-image:none!important;color:#e6f4ff!important;font-weight:600!important;font-size:.85rem!important;box-shadow:none!important;transition:border-color .2s,box-shadow .2s!important}
+.hcd-navbar .hcd-nav-audit{color:#2fd4ff!important;border-color:rgba(47,212,255,.7)!important}
+.hcd-navbar .hcd-language-switch{padding:0!important;border:0!important;background:none!important;box-shadow:none!important;gap:8px!important}
+.hcd-navbar .hcd-language-switch span{display:none!important}
+.hcd-navbar .hcd-language-switch button.active{color:#2fd4ff!important;border-color:#2fd4ff!important;box-shadow:0 0 12px rgba(47,212,255,.35)!important}
+.hcd-navbar .hcd-nav-audit:hover,.hcd-navbar .hcd-theme-button:hover,.hcd-navbar .hcd-language-switch button:hover{border-color:#2fd4ff!important;box-shadow:0 0 12px rgba(47,212,255,.3)!important}
+[data-theme="light"] .hcd-navbar .hcd-nav-audit,[data-theme="light"] .hcd-navbar .hcd-theme-button,[data-theme="light"] .hcd-navbar .hcd-language-switch button{background:#eaf2ff!important;color:#16315c!important;border-color:#bcd3f5!important}
+[data-theme="light"] .hcd-navbar .hcd-nav-audit,[data-theme="light"] .hcd-navbar .hcd-language-switch button.active{color:#0a6aa8!important;border-color:#0a6aa8!important;box-shadow:0 0 10px rgba(10,106,168,.25)!important}
 .ft-wrap{border-top:1px solid rgba(100,116,139,.35);padding:34px 20px 30px;text-align:center;color:#94a3b8}
 .ft-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;font-size:.92rem;margin-bottom:16px}
 .ft-nav a{color:#cbd5e1;text-decoration:none;border-bottom:1px solid transparent;padding:2px 0}

@@ -51,8 +51,9 @@ export const SITE_CSS = `
 .st-nav a{text-decoration:none;color:var(--mut);padding:4px 2px;border-bottom:2px solid transparent}
 .st-nav a:hover{color:var(--fg)}.st-nav a[aria-current="page"]{color:var(--acc);border-bottom-color:var(--acc)}
 .st-tools{display:flex;gap:8px;align-items:center}
-.st-tools button{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:8px;padding:6px 11px;font-size:.78rem;cursor:pointer;font-weight:600}
-.st-tools button[aria-pressed="true"]{background:var(--acc);color:#04142a;border-color:var(--acc)}
+.st-tools button{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:7px 16px;font-size:.82rem;cursor:pointer;font-weight:600;transition:border-color .2s,box-shadow .2s}
+.st-tools button:hover{border-color:var(--acc);box-shadow:0 0 12px color-mix(in srgb,var(--acc) 30%,transparent)}
+.st-tools button[aria-pressed="true"]{color:var(--acc);border-color:var(--acc);box-shadow:0 0 12px color-mix(in srgb,var(--acc) 38%,transparent)}
 .st a:focus-visible,.st button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .st-kick{font-size:.7rem;letter-spacing:.18em;font-weight:700;color:var(--acc);margin:0 0 12px}
 .st-hero{padding:56px 0 34px}
