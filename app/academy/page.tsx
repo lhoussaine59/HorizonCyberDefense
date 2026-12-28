@@ -724,6 +724,7 @@ const AR_PATHS: Record<string, string> = {
   list: '<path d="M9 6h12M9 12h12M9 18h12"/><path d="M3 6l1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2"/>',
   book: '<path d="M2 5c3-1 7-1 10 1 3-2 7-2 10-1v14c-3-1-7-1-10 1-3-2-7-2-10-1z"/><path d="M12 6v14"/>',
   cpu: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>',
+  cone: '<path d="M9 3h6l4 17H5z"/><path d="M7.5 10h9M6.3 15h11.4"/><path d="M3 20h18"/>',
   lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
 };
 const AR_DOMAINS: { k: string; t: string; c: string; soon?: boolean }[] = [
@@ -892,6 +893,7 @@ export default function AcademyPage() {
   }, []);
 
   const [categoryIndex, setCategoryIndex] = useState<number | null>(null);
+  const [soon, setSoon] = useState<string | null>(null);
   const [questionIndex, setQuestionIndex] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
   const [score, setScore] = useState(0);
@@ -1080,7 +1082,7 @@ export default function AcademyPage() {
           </p>
         </header>
 
-        {category === null && (
+        {category === null && soon === null && (
           <section className="academy-grid">
             {categories.map((item, index) => (
               <article className="academy-card" key={item.title}>
@@ -1126,17 +1128,51 @@ export default function AcademyPage() {
           </section>
         )}
 
-        {category === null && (
+        {category === null && soon !== null && (
+          <section className="ar-cs" aria-live="polite">
+            <div className="ar-band" />
+            <p className="ar-csk">HCD SKILL ARENA · {soon.toUpperCase()}</p>
+            <ArIco k="cone" c="#fb923c" />
+            <h2>EN CONSTRUCTION</h2>
+            <p>Ce quiz est en cours de préparation. Le site évolue : revenez bientôt, il arrive très vite.</p>
+            <button type="button" className="ar-back" onClick={() => setSoon(null)}>
+              ← Retour au Skill Arena
+            </button>
+            <div className="ar-band" />
+          </section>
+        )}
+
+        {category === null && soon === null && (
           <section ref={arRef} className={"ar-info" + (arSeen ? " ar-in" : "")} aria-label="Domaines et fonctionnement">
             <h2 className="ar-h">LES DOMAINES</h2>
             <div className="ar-ds">
-              {AR_DOMAINS.map((d, i) => (
-                <div className={"ar-d" + (d.soon ? " ar-soon" : "")} style={{ ["--i" as string]: i } as React.CSSProperties} key={d.t}>
-                  <ArIco k={d.k} c={d.c} />
-                  <b>{d.t}</b>
-                  {d.soon && <em>BIENTÔT</em>}
-                </div>
-              ))}
+              {AR_DOMAINS.map((d, i) => {
+                const ci = categories.findIndex((c) => c.title === d.t);
+                return (
+                  <button
+                    type="button"
+                    className={"ar-d" + (d.soon ? " ar-soon" : "")}
+                    style={{ ["--i" as string]: i } as React.CSSProperties}
+                    key={d.t}
+                    onClick={() => {
+                      if (d.soon || ci < 0) setSoon(d.t);
+                      else startQuiz(ci);
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    }}
+                  >
+                    <ArIco k={d.k} c={d.c} />
+                    <b>{d.t}</b>
+                    {d.soon ? (
+                      <em>
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fb923c" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" dangerouslySetInnerHTML={{ __html: AR_PATHS.cone }} />
+                        EN CONSTRUCTION
+                      </em>
+                    ) : (
+                      <u>Commencer →</u>
+                    )}
+                  </button>
+                );
+              })}
             </div>
             <h2 className="ar-h">COMMENT ÇA MARCHE</h2>
             <div className="ar-ss">
@@ -1326,21 +1362,89 @@ export default function AcademyPage() {
           border-color: #00d9ff;
           box-shadow: 0 8px 26px #00d9ff22;
         }
+        button.ar-d {
+          font: inherit;
+          cursor: pointer;
+        }
+        .ar-d u {
+          text-decoration: none;
+          font-size: 11px;
+          color: #2fd4ff;
+        }
         .ar-soon {
-          opacity: 0.6;
-          border-style: dashed;
+          border: 1px dashed rgba(251, 146, 60, 0.55);
+          background: repeating-linear-gradient(135deg, rgba(251, 146, 60, 0.07) 0 10px, rgba(14, 32, 66, 0.45) 10px 20px);
+        }
+        .ar-cs {
+          max-width: 760px;
+          margin: 10px auto 40px;
+          text-align: center;
+          border: 1px solid rgba(251, 146, 60, 0.4);
+          border-radius: 18px;
+          background: rgba(14, 32, 66, 0.5);
+          overflow: hidden;
+          padding-bottom: 28px;
+        }
+        .ar-cs .ar-ico {
+          width: 54px;
+          height: 54px;
+        }
+        .ar-band {
+          height: 14px;
+          background: repeating-linear-gradient(135deg, #fb923c 0 16px, #10203d 16px 32px);
+        }
+        .ar-cs .ar-band:last-child {
+          margin: 28px 0 -28px;
+        }
+        .ar-csk {
+          margin: 22px 0 12px;
+          font-size: 11px;
+          letter-spacing: 0.2em;
+          color: #fb923c;
+        }
+        .ar-cs h2 {
+          margin: 14px 0 8px;
+          letter-spacing: 0.2em;
+          color: #fff;
+        }
+        .ar-cs p:not(.ar-csk) {
+          margin: 6px 40px;
+          color: #9fb6cc;
+          font-size: 14px;
+        }
+        .ar-back {
+          margin-top: 20px;
+          padding: 11px 22px;
+          border: 1px solid #2fd4ff;
+          border-radius: 9px;
+          background: transparent;
+          color: #2fd4ff;
+          font-weight: 700;
+          cursor: pointer;
+        }
+        .ar-back:hover {
+          background: #2fd4ff22;
         }
         .ar-d em {
           position: absolute;
-          top: 8px;
-          right: 9px;
+          top: 7px;
+          left: 50%;
+          transform: translateX(-50%);
+          white-space: nowrap;
+          display: flex;
+          align-items: center;
+          gap: 3px;
+          background: #0b1630;
           font-style: normal;
-          font-size: 8.5px;
+          font-size: 7.5px;
           letter-spacing: 0.1em;
           color: #fb923c;
           border: 1px solid #fb923c;
           border-radius: 6px;
           padding: 1px 5px;
+        }
+        .ar-ds .ar-soon .ar-ico {
+          margin-top: 6px;
         }
         .ar-ss {
           display: grid;
