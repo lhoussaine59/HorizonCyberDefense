@@ -241,6 +241,10 @@ const HERO_CSS = `
 .hp-ac{display:flex;gap:10px;margin-top:16px}
 .hp-ac a,.hp-ac span.hp-dis{flex:1;text-align:center;border:1px solid #2fd4ff;color:#2fd4ff;border-radius:10px;padding:10px 6px;font-size:13px;font-weight:600;text-decoration:none}
 .hp-ac span.hp-dis{border-style:dashed;opacity:.75;color:#bfe8ff}
+.hp-ac a.hp-dis{border:1px dashed rgba(251,146,60,.6);color:#e6f4ff;background:repeating-linear-gradient(135deg,rgba(251,146,60,.08) 0 10px,transparent 10px 20px)}
+.hp-ac a.hp-dis:hover{border-color:#fb923c;box-shadow:0 0 12px rgba(251,146,60,.3)}
+.hp-soon.hp-wip{display:inline-flex;align-items:center;gap:4px;color:#fb923c;border-color:#fb923c}
+[data-theme="light"] .hp-ac a.hp-dis{color:#16315c}
 .hp-src{position:absolute;left:0;right:0;bottom:0;background:rgba(5,12,28,.92);border-top:1px solid rgba(80,160,255,.3)}
 .hp-src>div{max-width:80rem;margin:0 auto;padding:12px 24px;display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center;font-size:13px;color:#cfe3f5}
 .hp-src b{color:#04142a;background:#2fd4ff;border-radius:5px;padding:3px 8px;font-size:11px;letter-spacing:.08em}.hp-src i{color:#2fd4ff;font-style:normal}
@@ -891,7 +895,7 @@ export default function Home() {
     <section id="accueil" className="min-h-screen flex items-center relative z-10"><style dangerouslySetInnerHTML={{ __html: HERO_CSS }} /><div className="max-w-7xl mx-auto w-full px-6 pt-24 pb-32 grid lg:grid-cols-2 gap-12 items-center"><div><p className="hp-evo" role="status"><i aria-hidden="true" />{t.hero.evoA} <span aria-hidden="true">•</span> {t.hero.evoB}</p><p className="hp-k">{t.hero.role}</p><h1 id="hero-title" className="hp-h1 text-4xl md:text-6xl lg:text-7xl font-bold mt-6">{t.hero.l1}<br /><em>{t.hero.l2}</em></h1><p className="text-xl mt-6 text-slate-300">{t.hero.sub}</p><p className="text-slate-400 mt-4 max-w-xl">{t.hero.text}</p><div className="flex gap-4 mt-8 flex-wrap"><a href="/services" className="cyber-button border border-cyan-500 px-6 py-3 rounded-lg">{t.hero.cta2}</a></div>
       <ul className="hp-tr">{t.hero.trust.map((x, i) => <li key={x}>{x}{i === 3 && <em className="hp-soon">{t.hero.soon}</em>}</li>)}</ul></div>
       <div className="hp-right"><DashScene lang={language} /><div className="hp-card"><div className="hp-top"><div className="hp-av"><img src={ROBOT_SRC} alt="" width={100} height={150} /></div><div><p className="hp-nm">Horizon Cyber Defense</p><p className="hp-ti">{t.hero.cardTitle}</p><div className="hp-ch">{t.hero.tags.map((x, i) => <a key={x} href={["/cybersecurite", "/cloud", "/data", "/formation"][i]}>{x}</a>)}</div></div></div>
-        <div className="hp-ac">{CONTACT_PHONE && <a href={`tel:${CONTACT_PHONE.replace(/\s/g, "")}`}>☎ {t.hero.call}</a>}<a href="#contact">✉ {t.hero.write}</a><span className="hp-dis" aria-disabled="true">▶ {t.hero.yt} <em className="hp-soon">{t.hero.soon}</em></span></div></div></div></div>
+        <div className="hp-ac">{CONTACT_PHONE && <a href={`tel:${CONTACT_PHONE.replace(/\s/g, "")}`}>☎ {t.hero.call}</a>}<a href="#contact">✉ {t.hero.write}</a><a href="/chaine" className="hp-dis">▶ {t.hero.yt} <em className="hp-soon hp-wip"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 3h6l4 17H5z" /><path d="M7.5 10h9M6.3 15h11.4" /><path d="M3 20h18" /></svg> {language === "FR" ? "EN TRAVAUX" : "UNDER CONSTRUCTION"}</em></a></div></div></div></div>
       <div className="hp-band">{t.hero.stats.map(([a, b], i) => <div key={b}><b>{a}</b><span>{i === 2 ? <span className="hp-blur">{b}</span> : b}{i === 2 && <em className="hp-soon">{t.hero.soon}</em>}</span></div>)}</div>
       <div className="hp-src"><div><b>{t.hero.srcBadge}</b><span>{t.hero.srcTitle}</span>{t.hero.srcItems.map(x => <span key={x}>{x}</span>)}</div></div></section>
 
