@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-import { SiteShell, usePrefs, type Lang } from "../_site/chrome";
+import { SiteShell, ChatIcon, usePrefs, type Lang } from "../_site/chrome";
 
 // Identifiant PUBLIC du site chez le service de chat (Crisp : Parametres > Installation).
 // A definir dans Vercel : NEXT_PUBLIC_CRISP_WEBSITE_ID. Ce n'est pas un secret.
@@ -27,7 +27,8 @@ const CSS = `
 .ex-btn:hover{box-shadow:0 0 14px rgba(251,191,36,.35)}.ex-btn:disabled{opacity:.6;cursor:wait}
 .ex-msg{margin-top:12px;font-size:.88rem}.ex-ok{color:#34d399}.ex-err{color:#f87171}
 .ex-badge{display:inline-block;font-size:.72rem;color:#34d399;border:1px solid #34d399;border-radius:999px;padding:2px 10px;margin-bottom:6px}
-.ex-open{margin-top:12px;padding:11px 22px;border-radius:999px;border:1px solid var(--acc);background:transparent;color:var(--acc);font-weight:700;cursor:pointer}
+.ex-big{width:64px;height:64px;border-radius:50%;border:1px solid rgba(47,212,255,.5);display:flex;align-items:center;justify-content:center;box-shadow:0 0 18px rgba(47,212,255,.3);background:var(--card);margin-bottom:10px}
+.ex-open{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:11px 22px;border-radius:999px;border:1px solid var(--acc);background:transparent;color:var(--acc);font-weight:700;cursor:pointer}
 .ex-wip{margin-top:10px;padding:14px 16px;border:1px dashed rgba(251,146,60,.55);border-radius:12px;background:repeating-linear-gradient(135deg,rgba(251,146,60,.07) 0 10px,transparent 10px 20px);font-size:.9rem;color:var(--mut)}
 .ex-wip b{display:block;color:#fb923c;letter-spacing:.12em;font-size:.76rem;margin-bottom:3px}
 @media(max-width:760px){.ex-two{grid-template-columns:1fr}}
@@ -137,11 +138,12 @@ export default function EchangerPage() {
             {auth === "load" && <p>{t.load}</p>}
             {auth === "yes" && (
               <>
+                <div className="ex-big"><ChatIcon size={34} /></div>
                 <span className="ex-badge">● {t.okT}</span>
                 {CRISP_ID ? (
                   <>
                     <p>{t.okX}</p>
-                    <button type="button" className="ex-open" onClick={openChat}>{t.open}</button>
+                    <button type="button" className="ex-open" onClick={openChat}><ChatIcon size={16} />{t.open}</button>
                   </>
                 ) : (
                   <div className="ex-wip"><b>{t.wipT}</b>{t.wipX}</div>

@@ -3,6 +3,16 @@
 import { useEffect, useState, type ReactNode } from "react";
 import FiberProgress from "./fiber";
 
+export function ChatIcon({ size = 18 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="url(#hcdChatG)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flex: "none" }}>
+      <defs><linearGradient id="hcdChatG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#5ce7f4" /><stop offset="1" stopColor="#588aff" /></linearGradient></defs>
+      <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.5-4.6A8 8 0 1 1 21 12z" />
+      <circle cx="8.5" cy="12" r=".9" fill="#5ce7f4" stroke="none" /><circle cx="12" cy="12" r=".9" fill="#5ce7f4" stroke="none" /><circle cx="15.5" cy="12" r=".9" fill="#5ce7f4" stroke="none" />
+    </svg>
+  );
+}
+
 export type Lang = "FR" | "EN";
 export type Theme = "dark" | "light";
 export type NavKey = "services" | "ateliers" | "blog" | "echanger" | "";
@@ -50,6 +60,7 @@ export const SITE_CSS = `
 .st-nav{display:flex;align-items:center;gap:6px 20px;flex-wrap:wrap;font-size:.88rem}
 .st-nav a{text-decoration:none;color:var(--mut);padding:4px 2px;border-bottom:2px solid transparent}
 .st-nav a:hover{color:var(--fg)}.st-nav a[aria-current="page"]{color:var(--acc);border-bottom-color:var(--acc)}
+.st-nav a.st-chat{display:inline-flex;align-items:center;gap:6px}
 .st-tools{display:flex;gap:8px;align-items:center}
 .st-tools button{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:7px 16px;font-size:.82rem;cursor:pointer;font-weight:600;transition:border-color .2s,box-shadow .2s}
 .st-tools button:hover{border-color:var(--acc);box-shadow:0 0 12px color-mix(in srgb,var(--acc) 30%,transparent)}
@@ -101,7 +112,7 @@ export function SiteShell({ active, lang, theme, onLang, onTheme, children }: Pr
             {link("services", "/services", n.services)}
             {link("ateliers", "/ateliers-jeunes", n.ateliers)}
             {link("blog", "/blog", n.blog)}
-            {link("echanger", "/echanger", n.echanger)}
+            <a href="/echanger" className="st-chat" aria-current={active === "echanger" ? "page" : undefined}><ChatIcon size={17} />{n.echanger}</a>
             {link("", "/#contact", n.contact)}
           </nav>
           <div className="st-tools">
