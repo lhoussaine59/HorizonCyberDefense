@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
+import FiberProgress from "./fiber";
 
 export type Lang = "FR" | "EN";
 export type Theme = "dark" | "light";
@@ -90,6 +91,7 @@ export function SiteShell({ active, lang, theme, onLang, onTheme, children }: Pr
   return (
     <div className="st" data-theme={theme}>
       <style dangerouslySetInnerHTML={{ __html: SITE_CSS }} />
+      <FiberProgress />
       <div className="st-wrap">
         <header className="st-head">
           <a className="st-brand" href="/">HORIZON <span>CYBER DEFENSE</span></a>

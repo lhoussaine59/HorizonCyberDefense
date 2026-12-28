@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Orbitron } from "next/font/google";
+import FiberProgress from "../_site/fiber";
 
 const orbitron = Orbitron({ subsets: ["latin"], weight: ["800"], display: "swap" });
 
@@ -961,6 +962,7 @@ export default function AcademyPage() {
 
   return (
     <main className="academy">
+      <FiberProgress />
       <div className="academy-container">
         <header className="academy-header">
           <div className="arena-hero" ref={heroRef}>

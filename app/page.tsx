@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import DashScene from "./_site/dash-scene";
+import FiberProgress from "./_site/fiber";
 
 type Lang = "FR" | "EN";
 type ChatMessage = { role: "user" | "bot"; text: string; local?: boolean };
@@ -860,7 +861,7 @@ export default function Home() {
     }
   }
 
-  return <main className="hcd-futuristic-bg hcd-site relative min-h-screen overflow-hidden" data-theme={theme}>
+  return <main className="hcd-futuristic-bg hcd-site relative min-h-screen overflow-hidden" data-theme={theme}><FiberProgress />
     {/* Barre de navigation */}
     <header className="hcd-navbar">
       <div className="hcd-nav-container">
