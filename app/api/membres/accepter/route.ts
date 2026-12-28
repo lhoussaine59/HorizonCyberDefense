@@ -18,7 +18,7 @@ export async function GET(req: Request) {
   if (!check(email, token)) return bad();
   return htmlPage(
     "Accepter cet abonné ?",
-    `<p>Vous allez donner accès au quiz membres à :</p><p><b>${esc(email)}</b></p><form method="post"><input type="hidden" name="e" value="${esc(email)}"><input type="hidden" name="t" value="${esc(token)}"><button type="submit">Oui, accepter</button></form>`,
+    `<p>Vous allez donner accès au quiz membres et au chat à :</p><p><b>${esc(email)}</b></p><form method="post"><input type="hidden" name="e" value="${esc(email)}"><input type="hidden" name="t" value="${esc(token)}"><button type="submit">Oui, accepter</button></form>`,
   );
 }
 
@@ -37,12 +37,13 @@ export async function POST(req: Request) {
   const days = accessDays();
   const exp = Math.floor(Date.now() / 1000) + days * 86400;
   const link = `${siteUrl()}/api/membres/acces?e=${encodeURIComponent(email)}&x=${exp}&t=${accessToken(email, exp)}`;
+  const linkChat = link + "&go=echanger";
   try {
     await sendMail({
       to: email,
-      subject: "Votre acces au quiz membres HCD Academy est accepte",
-      text: `Bonjour,\n\nVotre demande est acceptee. Cliquez sur ce lien personnel pour ouvrir le quiz membres :\n${link}\n\nCe lien est valable ${days} jours. Ne le partagez pas.\n\nHorizon Cyber Defense`,
-      html: `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6"><p>Bonjour,</p><p>Votre demande est accept&eacute;e. Cliquez sur le bouton pour ouvrir le quiz membres :</p><p><a href="${esc(link)}" style="background:#087afa;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:bold">Ouvrir le quiz membres</a></p><p style="color:#666">Ce lien personnel est valable ${days} jours. Ne le partagez pas.</p><p>Horizon Cyber Defense</p></div>`,
+      subject: "Votre acces HCD (chat et quiz membres) est accepte",
+      text: `Bonjour,\n\nVotre demande est acceptee. Votre acces comprend le quiz membres et le chat.\nOuvrir le chat :\n${linkChat}\n\nOuvrir le quiz membres :\n${link}\n\nCe lien est valable ${days} jours. Ne le partagez pas.\n\nHorizon Cyber Defense`,
+      html: `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6"><p>Bonjour,</p><p>Votre demande est accept&eacute;e. Votre acc&egrave;s comprend le chat et le quiz membres :</p><p><a href="${esc(linkChat)}" style="background:#087afa;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:bold">Ouvrir le chat</a> &nbsp; <a href="${esc(link)}" style="background:#0b2a4a;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:bold">Ouvrir le quiz</a></p><p style="color:#666">Ce lien personnel est valable ${days} jours. Ne le partagez pas.</p><p>Horizon Cyber Defense</p></div>`,
     });
   } catch (e) {
     const err = e as { code?: string; responseCode?: number; message?: string };

@@ -18,11 +18,12 @@ export async function GET(req: Request) {
     return htmlPage("Lien invalide ou expiré", `<p>Ce lien n'est plus valable. Refaites une demande d'accès depuis la page du quiz membres.</p><a class="b" href="/academy/membres">Retour</a>`, 400);
   }
 
+  const go = u.searchParams.get("go") === "echanger" ? "/echanger" : "/academy/membres";
   const maxAge = Math.min(exp - now, 400 * 86400);
   return new Response(null, {
     status: 302,
     headers: {
-      Location: "/academy/membres",
+      Location: go,
       "Set-Cookie": `${COOKIE}=${cookieValue(email, exp)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAge}`,
       "Cache-Control": "no-store",
     },
