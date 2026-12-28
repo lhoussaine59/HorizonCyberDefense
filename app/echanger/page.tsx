@@ -4,8 +4,8 @@ import { useEffect, useState, type FormEvent } from "react";
 import { SiteShell, ChatIcon, usePrefs, type Lang } from "../_site/chrome";
 
 // Identifiant PUBLIC du site chez le service de chat (Crisp : Parametres > Installation).
-// A definir dans Vercel : NEXT_PUBLIC_CRISP_WEBSITE_ID. Ce n'est pas un secret.
-const CRISP_ID = process.env.NEXT_PUBLIC_CRISP_WEBSITE_ID || "";
+// Valeur par defaut ci-dessous ; modifiable via NEXT_PUBLIC_CRISP_WEBSITE_ID dans Vercel. Ce n'est pas un secret.
+const CRISP_ID = process.env.NEXT_PUBLIC_CRISP_WEBSITE_ID || "cb5187ca-15e3-4ca5-bdde-9971992a4d4a";
 
 declare global {
   interface Window {
