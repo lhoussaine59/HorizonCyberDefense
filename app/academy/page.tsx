@@ -713,7 +713,50 @@ const ARENA_PARTS = [
   [410, 76, 1.9],
 ];
 
+const AR_PATHS: Record<string, string> = {
+  shield: '<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/>',
+  cloud: '<path d="M7 18a4 4 0 0 1-.5-7.97A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/>',
+  db: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',
+  edu: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/>',
+  soc: '<path d="M3 12h4l3-8 4 16 3-8h4"/>',
+  srv: '<rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01"/>',
+  grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  list: '<path d="M9 6h12M9 12h12M9 18h12"/><path d="M3 6l1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2"/>',
+  book: '<path d="M2 5c3-1 7-1 10 1 3-2 7-2 10-1v14c-3-1-7-1-10 1-3-2-7-2-10-1z"/><path d="M12 6v14"/>',
+  cpu: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>',
+  lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+};
+const AR_DOMAINS: { k: string; t: string; c: string; soon?: boolean }[] = [
+  { k: "shield", t: "Cybersécurité", c: "#7dd3fc" },
+  { k: "cloud", t: "Cloud", c: "#a5b4fc" },
+  { k: "db", t: "Data", c: "#5ce7f4" },
+  { k: "edu", t: "Sensibilisation", c: "#fcd34d" },
+  { k: "soc", t: "SOC / SIEM", c: "#86efac", soon: true },
+  { k: "srv", t: "Systèmes & Réseaux", c: "#f9a8d4", soon: true },
+  { k: "cpu", t: "Matériels & Logiciels", c: "#fdba74", soon: true },
+];
+const AR_STEPS: { k: string; t: string; d: string }[] = [
+  { k: "grid", t: "Choisis ton domaine", d: "Cybersécurité, Cloud, Data ou Sensibilisation." },
+  { k: "list", t: "Réponds aux questions", d: "Une seule bonne réponse à chaque fois, à ton rythme." },
+  { k: "book", t: "Lis les explications", d: "Chaque réponse est expliquée pour progresser." },
+  { k: "lock", t: "Passe au niveau supérieur", d: "Quiz Membres : niveaux Intermédiaire et Difficile." },
+];
+function ArIco({ k, c }: { k: string; c?: string }) {
+  return (
+    <svg className="ar-ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke={c || "#2fd4ff"} strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" dangerouslySetInnerHTML={{ __html: AR_PATHS[k] }} />
+  );
+}
+
 export default function AcademyPage() {
+  const arDone = useRef(false);
+  const [arSeen, setArSeen] = useState(false);
+  const arRef = (el: HTMLElement | null) => {
+    if (!el || arDone.current) return;
+    arDone.current = true;
+    if (typeof IntersectionObserver === "undefined") { setArSeen(true); return; }
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setArSeen(true); io.disconnect(); } }, { threshold: 0.15 });
+    io.observe(el);
+  };
   const heroRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = heroRef.current;
@@ -1083,6 +1126,32 @@ export default function AcademyPage() {
           </section>
         )}
 
+        {category === null && (
+          <section ref={arRef} className={"ar-info" + (arSeen ? " ar-in" : "")} aria-label="Domaines et fonctionnement">
+            <h2 className="ar-h">LES DOMAINES</h2>
+            <div className="ar-ds">
+              {AR_DOMAINS.map((d, i) => (
+                <div className={"ar-d" + (d.soon ? " ar-soon" : "")} style={{ ["--i" as string]: i } as React.CSSProperties} key={d.t}>
+                  <ArIco k={d.k} c={d.c} />
+                  <b>{d.t}</b>
+                  {d.soon && <em>BIENTÔT</em>}
+                </div>
+              ))}
+            </div>
+            <h2 className="ar-h">COMMENT ÇA MARCHE</h2>
+            <div className="ar-ss">
+              {AR_STEPS.map((x, i) => (
+                <div className="ar-s" style={{ ["--i" as string]: i } as React.CSSProperties} key={x.t}>
+                  <ArIco k={x.k} />
+                  <i>{i + 1}</i>
+                  <h3>{x.t}</h3>
+                  <p>{x.d}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
         {category && !finished && question && (
           <section className="quiz-panel">
             <div className="quiz-top">
@@ -1221,6 +1290,136 @@ export default function AcademyPage() {
       </div>
 
       <style jsx>{`
+        .ar-info {
+          margin-top: 54px;
+        }
+        .ar-h {
+          font-size: 20px;
+          letter-spacing: 0.24em;
+          text-align: center;
+          margin: 0 0 22px;
+          color: #fff;
+          font-weight: 800;
+        }
+        .ar-ds {
+          display: grid;
+          grid-template-columns: repeat(7, 1fr);
+          gap: 14px;
+          margin-bottom: 40px;
+        }
+        .ar-d {
+          position: relative;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 10px;
+          padding: 20px 8px 16px;
+          border: 1px solid rgba(80, 160, 255, 0.22);
+          border-radius: 16px;
+          background: rgba(14, 32, 66, 0.45);
+          font-size: 13px;
+          color: #e6f4ff;
+          transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+        }
+        .ar-d:hover {
+          transform: translateY(-4px);
+          border-color: #00d9ff;
+          box-shadow: 0 8px 26px #00d9ff22;
+        }
+        .ar-soon {
+          opacity: 0.6;
+          border-style: dashed;
+        }
+        .ar-d em {
+          position: absolute;
+          top: 8px;
+          right: 9px;
+          font-style: normal;
+          font-size: 8.5px;
+          letter-spacing: 0.1em;
+          color: #fb923c;
+          border: 1px solid #fb923c;
+          border-radius: 6px;
+          padding: 1px 5px;
+        }
+        .ar-ss {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 16px;
+        }
+        .ar-s {
+          position: relative;
+          padding: 20px 20px 18px;
+          border: 1px solid rgba(80, 160, 255, 0.22);
+          border-radius: 16px;
+          background: rgba(14, 32, 66, 0.45);
+        }
+        .ar-s i {
+          position: absolute;
+          right: 16px;
+          top: 8px;
+          font-style: normal;
+          font-size: 34px;
+          font-weight: 900;
+          color: rgba(125, 211, 252, 0.12);
+        }
+        .ar-s h3 {
+          margin: 14px 0 6px;
+          font-size: 13px;
+          letter-spacing: 0.04em;
+          text-transform: uppercase;
+          color: #fff;
+        }
+        .ar-s p {
+          margin: 0;
+          font-size: 12px;
+          line-height: 1.5;
+          color: #9fb6cc;
+        }
+        .ar-info:not(.ar-in) .ar-d,
+        .ar-info:not(.ar-in) .ar-s {
+          opacity: 0;
+        }
+        .ar-in .ar-d {
+          animation: arUp 0.5s calc(var(--i) * 0.08s) both;
+        }
+        .ar-in .ar-s {
+          animation: arUp 0.55s calc(0.5s + var(--i) * 0.12s) both;
+        }
+        @keyframes arUp {
+          from {
+            opacity: 0;
+            transform: translateY(14px);
+          }
+          to {
+            opacity: 1;
+            transform: none;
+          }
+        }
+        @media (max-width: 900px) {
+          .ar-ds {
+            grid-template-columns: repeat(3, 1fr);
+          }
+          .ar-ss {
+            grid-template-columns: repeat(2, 1fr);
+          }
+        }
+        @media (max-width: 560px) {
+          .ar-ds {
+            grid-template-columns: repeat(2, 1fr);
+          }
+          .ar-ss {
+            grid-template-columns: 1fr;
+          }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .ar-in .ar-d,
+          .ar-in .ar-s {
+            animation: none;
+            opacity: 1;
+          }
+        }
+
         .academy {
           min-height: 100vh;
           background: linear-gradient(135deg, #050b1c, #091a35);
