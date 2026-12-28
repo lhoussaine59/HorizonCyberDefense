@@ -189,11 +189,6 @@ export default function BlogPage() {
             );
           })}
         </div>
-        <section className="st-cta">
-          <h2>{t.ctaTitle}</h2>
-          <p>{t.ctaText}</p>
-          <a className="st-btn" href="/#contact">{t.cta}</a>
-        </section>
       </main>
     </SiteShell>
   );

@@ -68,7 +68,6 @@ export default function ServicesPage() {
           <p className="st-kick">{t.kicker}</p>
           <h1>{t.h1a}<em>{t.h1b}</em></h1>
           <p className="st-lead">{t.lead}</p>
-          <a className="st-btn" href="/#contact">{t.cta}</a>
         </section>
         <section className="st-sec" aria-labelledby="svc-h">
           <h2 id="svc-h">{t.all}</h2>
@@ -95,11 +94,6 @@ export default function ServicesPage() {
               </article>
             ))}
           </div>
-        </section>
-        <section className="st-cta">
-          <h2>{t.ctaTitle}</h2>
-          <p>{t.ctaText}</p>
-          <a className="st-btn" href="/#contact">{t.cta}</a>
         </section>
       </main>
     </SiteShell>

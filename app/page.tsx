@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import DashScene from "./_site/dash-scene";
@@ -712,6 +712,9 @@ export default function Home() {
     io.observe(el);
     return () => io.disconnect();
   }, []);
+  useEffect(() => {
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => { /* installation facultative */ });
+  }, []);
   const aiRef = useRef<HTMLElement>(null);
   const [aiSeen, setAiSeen] = useState(false);
   useEffect(() => {
@@ -874,7 +877,7 @@ export default function Home() {
     <div className="hcd-cyber-background" aria-hidden="true"><div className="hcd-grid" /><div className="hcd-glow hcd-glow-1" /><div className="hcd-glow hcd-glow-2" /><div className="hcd-glow hcd-glow-3" /><div className="hcd-beam hcd-beam-1" /><div className="hcd-beam hcd-beam-2" /><div className="hcd-particles" /><div className="hcd-scanline" /><div className="hcd-neural-network"><div className="neural-layer neural-layer-1" /><div className="neural-layer neural-layer-2" /><div className="neural-layer neural-layer-3" /><div className="neural-energy" /></div></div>
 
     {/* Accueil */}
-    <section id="accueil" className="min-h-screen flex items-center relative z-10"><style dangerouslySetInnerHTML={{ __html: HERO_CSS }} /><div className="max-w-7xl mx-auto w-full px-6 pt-24 pb-32 grid lg:grid-cols-2 gap-12 items-center"><div><p className="hp-evo" role="status"><i aria-hidden="true" />{t.hero.evoA} <span aria-hidden="true">•</span> {t.hero.evoB}</p><p className="hp-k">{t.hero.role}</p><h1 id="hero-title" className="hp-h1 text-4xl md:text-6xl lg:text-7xl font-bold mt-6">{t.hero.l1}<br /><em>{t.hero.l2}</em></h1><p className="text-xl mt-6 text-slate-300">{t.hero.sub}</p><p className="text-slate-400 mt-4 max-w-xl">{t.hero.text}</p><div className="flex gap-4 mt-8 flex-wrap"><a href="#contact" className="cyber-button bg-cyan-500 text-black px-6 py-3 rounded-lg font-bold">{t.hero.cta1}</a><a href="/services" className="cyber-button border border-cyan-500 px-6 py-3 rounded-lg">{t.hero.cta2}</a></div>
+    <section id="accueil" className="min-h-screen flex items-center relative z-10"><style dangerouslySetInnerHTML={{ __html: HERO_CSS }} /><div className="max-w-7xl mx-auto w-full px-6 pt-24 pb-32 grid lg:grid-cols-2 gap-12 items-center"><div><p className="hp-evo" role="status"><i aria-hidden="true" />{t.hero.evoA} <span aria-hidden="true">•</span> {t.hero.evoB}</p><p className="hp-k">{t.hero.role}</p><h1 id="hero-title" className="hp-h1 text-4xl md:text-6xl lg:text-7xl font-bold mt-6">{t.hero.l1}<br /><em>{t.hero.l2}</em></h1><p className="text-xl mt-6 text-slate-300">{t.hero.sub}</p><p className="text-slate-400 mt-4 max-w-xl">{t.hero.text}</p><div className="flex gap-4 mt-8 flex-wrap"><a href="/services" className="cyber-button border border-cyan-500 px-6 py-3 rounded-lg">{t.hero.cta2}</a></div>
       <ul className="hp-tr">{t.hero.trust.map((x, i) => <li key={x}>{x}{i === 3 && <em className="hp-soon">{t.hero.soon}</em>}</li>)}</ul></div>
       <div className="hp-right"><DashScene lang={language} /><div className="hp-card"><div className="hp-top"><div className="hp-av"><img src={ROBOT_SRC} alt="" width={100} height={150} /></div><div><p className="hp-nm">Horizon Cyber Defense</p><p className="hp-ti">{t.hero.cardTitle}</p><div className="hp-ch">{t.hero.tags.map((x, i) => <a key={x} href={["/cybersecurite", "/cloud", "/data", "/formation"][i]}>{x}</a>)}</div></div></div>
         <div className="hp-ac">{CONTACT_PHONE && <a href={`tel:${CONTACT_PHONE.replace(/\s/g, "")}`}>☎ {t.hero.call}</a>}<a href="#contact">✉ {t.hero.write}</a><span className="hp-dis" aria-disabled="true">▶ {t.hero.yt} <em className="hp-soon">{t.hero.soon}</em></span></div></div></div></div>
@@ -885,7 +888,7 @@ export default function Home() {
     <section id="expertises" className="max-w-7xl mx-auto pt-16 pb-16 px-6 relative z-10"><style dangerouslySetInnerHTML={{ __html: EXP_CSS }} /><p className="section-kicker">{t.exp.kicker}</p><h2 className="text-4xl md:text-5xl font-bold mb-8">{t.exp.h2a}<span className="gradient-text">{t.exp.h2b}</span></h2><ExpertiseBoard items={t.services} /></section>
 
     {/* Méthode en 3 étapes, illustrations animées */}
-    <section id="methode" className="max-w-6xl mx-auto py-16 px-6 border-t border-slate-800/50 relative z-10"><style dangerouslySetInnerHTML={{ __html: METHOD_CSS }} /><p className="section-kicker">{t.method.kicker}</p><h2 className="text-4xl md:text-5xl font-bold mb-4">{t.method.h2a}<span className="gradient-text">{t.method.h2b}</span></h2><p className="text-slate-400 text-lg max-w-2xl mb-10">{t.method.intro}</p><MethodBoard steps={t.method.steps} short={t.method.short} mascot={t.method.mascot} /><a href="#contact" className="cyber-button border border-cyan-500 px-6 py-3 rounded-lg inline-block mt-10">{t.method.cta}</a></section>
+    <section id="methode" className="max-w-6xl mx-auto py-16 px-6 border-t border-slate-800/50 relative z-10"><style dangerouslySetInnerHTML={{ __html: METHOD_CSS }} /><p className="section-kicker">{t.method.kicker}</p><h2 className="text-4xl md:text-5xl font-bold mb-4">{t.method.h2a}<span className="gradient-text">{t.method.h2b}</span></h2><p className="text-slate-400 text-lg max-w-2xl mb-10">{t.method.intro}</p><MethodBoard steps={t.method.steps} short={t.method.short} mascot={t.method.mascot} /></section>
 
     {/* Pourquoi nous + panneau Supervision réseau */}
     <section id="pourquoi-nous" ref={whyRef} className={"wy-sec py-16 border-t border-slate-800/50 relative z-10" + (whySeen ? " wy-in" : "")}><style dangerouslySetInnerHTML={{ __html: WHY_CSS }} /><div className="max-w-7xl mx-auto px-6"><div className="grid lg:grid-cols-2 gap-10 items-center">
@@ -904,7 +907,7 @@ export default function Home() {
       <div><p className="section-kicker">{t.why.kicker}</p><h2 className="text-4xl md:text-5xl font-bold leading-tight mb-4">{t.why.h2a}<br /><span className="gradient-text">{t.why.h2b}</span></h2><p className="text-slate-400 text-base mb-5">{t.why.introA}<strong className="text-slate-100">{t.why.introB}</strong>{t.why.introC}</p>
         <div className="wy-fg">{t.why.features.map((f, idx) => <div className={"wy-f" + (idx === 0 ? " first" : "")} key={f.title}><div className="wy-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{idx === 0 ? <path d="M7 18a4.5 4.5 0 1 1 1-8.9A6 6 0 0 1 19.5 11 3.5 3.5 0 0 1 19 18z" /> : idx === 1 ? <><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="3.2" fill="currentColor" /></> : idx === 2 ? <><ellipse cx="12" cy="6" rx="7" ry="3" /><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6" /></> : <path d="M12 3l2.2 6.3L21 12l-6.8 2.7L12 21l-2.2-6.3L3 12l6.8-2.7z" />}</svg></div><div><h4>{f.title}</h4><p>{f.desc}</p><div className="wy-tg">{f.tags.map((g) => <span key={g}>{g}</span>)}</div></div></div>)}</div></div>
     </div>
-    <div className="wy-cta"><div><b>{t.why.ctaT}</b><span>{t.why.ctaS}</span></div><a href="#contact">{t.why.ctaB}</a></div></div></section>
+    </div></section>
 
     {/* Portfolio */}
     <section id="portfolio" className="max-w-7xl mx-auto py-16 px-6 border-t border-slate-800/50 relative z-10"><style dangerouslySetInnerHTML={{ __html: PF_CSS }} /><p className="section-kicker">{t.portfolio.kicker}</p><h2 className="text-4xl md:text-5xl font-bold mb-4">{t.portfolio.h2a}<span className="gradient-text">{t.portfolio.h2b}</span></h2><p className="text-slate-400 text-base max-w-2xl mb-8">{t.portfolio.intro}</p><PortfolioBoard items={t.portfolio.items} domain={t.portfolio.domain} /></section>

@@ -175,7 +175,6 @@ export default function PillarPage({ id }: { id: PillarId }) {
           </div>
           <h1>{p.h1a}<em>{p.h1b}</em></h1>
           <p className="st-lead">{p.lead}</p>
-          <a className="st-btn" href="/#contact">{d.cta}</a>
         </section>
         <section className="st-sec" aria-labelledby="pl-what">
           <h2 id="pl-what">{d.what}</h2>
