@@ -5,7 +5,7 @@ import FiberProgress from "./fiber";
 
 export type Lang = "FR" | "EN";
 export type Theme = "dark" | "light";
-export type NavKey = "services" | "ateliers" | "blog" | "";
+export type NavKey = "services" | "ateliers" | "blog" | "echanger" | "";
 
 /** Langue et thème partagés avec la page d'accueil (mêmes clés de stockage). */
 export function usePrefs() {
@@ -33,8 +33,8 @@ export function usePrefs() {
 }
 
 const NAV = {
-  FR: { home: "Accueil", services: "Services", ateliers: "Ateliers", blog: "Blog", contact: "Contact", light: "☼ Mode clair", dark: "☾ Mode sombre", aria: "Navigation principale", rights: "Tous droits réservés.", privacy: "Confidentialité", legal: "Mentions légales", cookies: "Cookies" },
-  EN: { home: "Home", services: "Services", ateliers: "Workshops", blog: "Blog", contact: "Contact", light: "☼ Light mode", dark: "☾ Dark mode", aria: "Main navigation", rights: "All rights reserved.", privacy: "Privacy", legal: "Legal notice", cookies: "Cookies" },
+  FR: { home: "Accueil", services: "Services", ateliers: "Ateliers", blog: "Blog", echanger: "Échanger", contact: "Contact", light: "☼ Mode clair", dark: "☾ Mode sombre", aria: "Navigation principale", rights: "Tous droits réservés.", privacy: "Confidentialité", legal: "Mentions légales", cookies: "Cookies" },
+  EN: { home: "Home", services: "Services", ateliers: "Workshops", blog: "Blog", echanger: "Chat", contact: "Contact", light: "☼ Light mode", dark: "☾ Dark mode", aria: "Main navigation", rights: "All rights reserved.", privacy: "Privacy", legal: "Legal notice", cookies: "Cookies" },
 } as const;
 
 export const SITE_CSS = `
@@ -101,6 +101,7 @@ export function SiteShell({ active, lang, theme, onLang, onTheme, children }: Pr
             {link("services", "/services", n.services)}
             {link("ateliers", "/ateliers-jeunes", n.ateliers)}
             {link("blog", "/blog", n.blog)}
+            {link("echanger", "/echanger", n.echanger)}
             {link("", "/#contact", n.contact)}
           </nav>
           <div className="st-tools">

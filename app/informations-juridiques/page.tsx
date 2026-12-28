@@ -116,6 +116,7 @@ function Privacy() {
       <Card h="5. Destinataires et transferts">
         <p>Vos données ne sont ni vendues ni louées. Elles sont accessibles aux personnes autorisées de HCD et à nos prestataires techniques, uniquement pour fournir le service : Vercel (hébergement), OVHcloud (messagerie et domaine) et OpenAI (assistant IA).</p>
         <p>Vercel et OpenAI peuvent traiter des données hors de l'Union européenne, notamment aux États-Unis. Ces transferts reposent sur les mécanismes du chapitre V du RGPD (clauses contractuelles types ou cadre de protection des données UE-États-Unis).</p>
+        <p>Chat d'échange (adhérents et clients) : lorsqu'il est activé, il est fourni par le prestataire Crisp. Il n'est chargé qu'après validation de votre accès, et les messages que vous y écrivez sont traités par ce prestataire pour permettre l'échange. N'y saisissez ni mot de passe ni donnée bancaire.</p>
       </Card>
       <Card h="6. Vos droits">
         <p>Vous disposez des droits d'accès (art. 15), de rectification (art. 16), d'effacement (art. 17), de limitation (art. 18), de portabilité (art. 20) et d'opposition (art. 21). Vous pouvez retirer votre consentement à tout moment lorsqu'il fonde un traitement.</p>
@@ -147,6 +148,7 @@ function Cookies() {
         <ul className="st-list">
           <li><b>hcd_member</b> (cookie, espace membres) : maintient votre session de membre. Sécurisé, inaccessible aux scripts, 12 mois au plus. Strictement nécessaire.</li>
           <li><b>hcd-lang</b> et <b>hcd-theme</b> (stockage local) : mémorisent votre langue et votre thème. Strictement nécessaires au confort d'utilisation.</li>
+          <li><b>Chat d'échange</b> (adhérents et clients, lorsqu'il est activé) : le service de chat peut utiliser des traceurs nécessaires à son fonctionnement, par exemple pour retrouver votre conversation. Il n'est chargé qu'après validation de votre accès adhérent.</li>
           <li><b>Application installable</b> : un petit programme technique rend le site installable sur votre téléphone ; il ne stocke aucune donnée personnelle.</li>
         </ul>
       </Card>
