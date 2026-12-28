@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { SiteShell, usePrefs, type Lang } from "../_site/chrome";
 
 const CSS = `
@@ -15,9 +15,32 @@ const CSS = `
 .aj-table th,.aj-table td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line)}
 .aj-table th{color:var(--mut);font-weight:600;width:38%}
 .aj-small{font-size:.78rem;color:var(--mut);margin:10px 0 0}
+.aj-blur{filter:blur(6px);user-select:none;pointer-events:none;display:inline-block}
+.aj-bub{position:fixed;right:24px;bottom:24px;z-index:60;width:min(340px,calc(100% - 32px));display:flex;gap:12px;padding:14px 34px 14px 14px;border:1px solid rgba(251,146,60,.6);border-radius:16px 16px 4px 16px;background:linear-gradient(135deg,#0d1c3c,#101f40);color:#cfe3f5;box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 18px rgba(251,146,60,.2);animation:ajBub .6s ease both}
+.aj-bub b{display:block;font-size:.75rem;letter-spacing:.14em;color:#fb923c;margin-bottom:4px}
+.aj-bub span{font-size:.84rem;line-height:1.45}
+.aj-bub button{position:absolute;top:6px;right:8px;border:0;background:none;color:#7a8aa8;font-size:1.1rem;cursor:pointer;line-height:1}
+.aj-bub button:hover{color:#fff}
+@keyframes ajBub{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.aj-bub{animation:none}}
 .aj-age{font-weight:800;color:var(--acc);font-size:1.05rem;margin:0 0 4px}
 @media(max-width:760px){.aj-trio{grid-template-columns:1fr}.aj-trio div{border-right:0;border-bottom:1px solid var(--line)}.aj-trio div:last-child{border-bottom:0}.aj-two{grid-template-columns:1fr}}
 `;
+
+/** Mettre false pour afficher de nouveau les âges, la durée, le nombre de participants et le tarif. */
+const HIDE = true;
+const mask = (v: string) => v.replace(/\d/g, "0");
+function Bl({ v }: { v: string }) {
+  return HIDE ? <span className="aj-blur" aria-hidden="true">{mask(v)}</span> : <>{v}</>;
+}
+function Lead({ s }: { s: string }) {
+  const parts = s.split(/(\d+ (?:à|to) \d+)/);
+  return <>{parts.map((p, i) => (i % 2 ? <Bl key={i} v={p} /> : p))}</>;
+}
+const WIP = {
+  FR: { t: "PAGE EN COURS DE TRAVAUX", x: "Les âges, tarifs et modalités seront confirmés très bientôt. Merci de votre patience !", c: "Fermer" },
+  EN: { t: "PAGE UNDER CONSTRUCTION", x: "Ages, prices and details will be confirmed very soon. Thank you for your patience!", c: "Close" },
+};
 
 type Item = { icon: string; title: string; text: string };
 const T: Record<Lang, { title: string; soon: string; kicker: string; h1a: string; h1b: string; lead: string; lead2: string; discover: string; book: string; trio: [string, string][]; wsTitle: string; ws: Item[]; pedaTitle: string; ages: [string, string][]; peda: string; trainerTitle: string; trainer: string; infoTitle: string; info: [string, string][]; note: string; ctaTitle: string; ctaText: string }> = {
@@ -78,6 +101,7 @@ const T: Record<Lang, { title: string; soon: string; kicker: string; h1a: string
 export default function AteliersJeunesPage() {
   const { lang, theme, setLang, toggleTheme } = usePrefs();
   const t = T[lang];
+  const [wip, setWip] = useState(true);
   useEffect(() => { document.title = t.title; }, [t.title]);
   return (
     <SiteShell active="ateliers" lang={lang} theme={theme} onLang={setLang} onTheme={toggleTheme}>
@@ -87,7 +111,7 @@ export default function AteliersJeunesPage() {
           <p className="st-kick">HORIZON CYBER DEFENSE · {t.kicker} · {t.soon.toUpperCase()}</p>
           <h1>{t.h1a}<em>{t.h1b}</em></h1>
           <p className="st-lead" style={{ marginBottom: 8, color: "var(--fg)", fontWeight: 600 }}>{t.lead}</p>
-          <p className="st-lead">{t.lead2}</p>
+          <p className="st-lead"><Lead s={t.lead2} /></p>
           <div className="aj-btns">
             <a className="st-btn" href="/#contact">{t.book}</a>
             <a className="st-btn o" href="#programme">{t.discover}</a>
@@ -111,14 +135,14 @@ export default function AteliersJeunesPage() {
         <section className="st-sec aj-two">
           <div className="st-card">
             <h2 style={{ fontSize: "1.15rem" }}>{t.pedaTitle}</h2>
-            {t.ages.map(([a, b]) => <div key={a} style={{ marginBottom: 12 }}><p className="aj-age">{a}</p><p style={{ margin: 0, color: "var(--mut)", fontSize: ".9rem" }}>{b}</p></div>)}
+            {t.ages.map(([a, b]) => <div key={a} style={{ marginBottom: 12 }}><p className="aj-age"><Bl v={a} /></p><p style={{ margin: 0, color: "var(--mut)", fontSize: ".9rem" }}>{b}</p></div>)}
             <p style={{ margin: "14px 0 0", fontSize: ".9rem" }}>{t.peda}</p>
           </div>
           <div className="st-card">
             <h2 style={{ fontSize: "1.15rem" }}>{t.trainerTitle}</h2>
             <p style={{ margin: 0, color: "var(--mut)", fontSize: ".92rem" }}>{t.trainer}</p>
             <h2 style={{ fontSize: "1.15rem", marginTop: 22 }}>{t.infoTitle}</h2>
-            <table className="aj-table"><tbody>{t.info.map(([k, v]) => <tr key={k}><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody></table>
+            <table className="aj-table"><tbody>{t.info.map(([k, v], i) => <tr key={k}><th scope="row">{k}</th><td>{[0, 1, 2, 4].includes(i) ? <Bl v={v} /> : v}</td></tr>)}</tbody></table>
             <p className="aj-small">{t.note}</p>
           </div>
         </section>
@@ -128,6 +152,13 @@ export default function AteliersJeunesPage() {
           <a className="st-btn" href="/#contact">{t.book}</a>
         </section>
       </main>
+      {wip && (
+        <aside className="aj-bub" role="status">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fb923c" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flex: "none" }}><path d="M9 3h6l4 17H5z" /><path d="M7.5 10h9M6.3 15h11.4" /><path d="M3 20h18" /></svg>
+          <div><b>{WIP[lang].t}</b><span>{WIP[lang].x}</span></div>
+          <button type="button" aria-label={WIP[lang].c} onClick={() => setWip(false)}>×</button>
+        </aside>
+      )}
     </SiteShell>
   );
 }
