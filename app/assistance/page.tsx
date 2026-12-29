@@ -42,13 +42,14 @@ const CSS = `
 .as-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
 .as-pill{display:inline-block;border-radius:999px;border:1px solid var(--line);background:var(--card);padding:9px 18px;font-size:.85rem;font-weight:700;text-decoration:none;color:var(--fg)}
 .as-inv{margin-top:6px;border:1px dashed var(--acc);border-radius:12px;padding:10px 12px;font-size:.86rem;color:var(--mut);line-height:1.5}.as-inv b{color:var(--acc);display:block;margin-bottom:2px}
+.as-row{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:5px 0;font-size:.84rem}.as-row:first-of-type{border-top:0}
 .as-warn{margin-top:12px;font-size:.82rem;color:#fbbf24;border:1px dashed rgba(251,191,36,.5);border-radius:12px;padding:9px 12px}
 @media(max-width:820px){.as-two{grid-template-columns:1fr}.as-steps{grid-template-columns:1fr}.as-sec{flex-direction:column;align-items:flex-start}.as-sec ul{grid-template-columns:1fr}.as-bg{opacity:.35}}
 @media(prefers-reduced-motion:reduce){.as-ln,.as-dot,.as-led,.as-step,.as-sec{animation:none}.as-dot{display:none}}
 `;
 
 type Step = { title: string; text: string };
-const T: Record<Lang, { title: string; kicker: string; h1a: string; h1b: string; h1c: string; lead: string; chips: string[]; steps: Step[]; sA: string; sAt: string; sC: string; sCt: string; locked: string; unlocked: string; openChat: string; reqSess: string; reqAcc: string; invT: string; warn: string; load: string; secT: string; sec: string[]; cta: string; srv: string; pc: string }> = {
+const T: Record<Lang, { title: string; kicker: string; h1a: string; h1b: string; h1c: string; lead: string; chips: string[]; steps: Step[]; sA: string; sAt: string; sC: string; sCt: string; locked: string; unlocked: string; openChat: string; reqSess: string; reqAcc: string; invT: string; intT: string; due: string; paid: string; warn: string; load: string; secT: string; sec: string[]; cta: string; srv: string; pc: string }> = {
   FR: {
     title: "Assistance à distance | Horizon Cyber Defense",
     kicker: "ASSISTANCE À DISTANCE",
@@ -63,7 +64,7 @@ const T: Record<Lang, { title: string; kicker: string; h1a: string; h1b: string;
     secT: "Mes engagements de sécurité",
     sec: ["Accord écrit avant chaque intervention", "Vous êtes présent et pouvez couper à tout moment", "Aucun mot de passe conservé", "Accès fermé et révoqué en fin de session", "Outil protégé par double authentification", "Compte rendu détaillé après chaque intervention"],
     cta: "Demander une assistance", srv: "SERVEUR", pc: "POSTE CLIENT",
-    sA: "SESSION ADHÉRENT", sAt: "Mon espace d'assistance", sC: "SESSION CLIENT", sCt: "Mon intervention", locked: "🔒 Réservé", unlocked: "● Accès validé", openChat: "Ouvrir le chat adhérent", reqSess: "Demander une session", reqAcc: "Faire une demande d'accès", invT: "Mes factures", warn: "Contenu masqué tant que votre accès n'est pas validé. Ne donnez jamais un code à quelqu'un qui vous a contacté sans que vous l'ayez demandé.", load: "Vérification…",
+    sA: "SESSION ADHÉRENT", sAt: "Mon espace d'assistance", sC: "SESSION CLIENT", sCt: "Mon intervention", locked: "🔒 Réservé", unlocked: "● Accès validé", openChat: "Ouvrir le chat adhérent", reqSess: "Demander une session", reqAcc: "Faire une demande d'accès", invT: "Mes factures", intT: "Mes interventions", due: "à régler", paid: "payée", warn: "Contenu masqué tant que votre accès n'est pas validé. Ne donnez jamais un code à quelqu'un qui vous a contacté sans que vous l'ayez demandé.", load: "Vérification…",
   },
   EN: {
     title: "Remote assistance | Horizon Cyber Defense",
@@ -79,7 +80,7 @@ const T: Record<Lang, { title: string; kicker: string; h1a: string; h1b: string;
     secT: "My security commitments",
     sec: ["Written agreement before each intervention", "You are present and can stop at any time", "No password is kept", "Access closed and revoked at the end of the session", "Tool protected by two-factor authentication", "Detailed report after each intervention"],
     cta: "Request assistance", srv: "SERVER", pc: "CLIENT PC",
-    sA: "MEMBER SESSION", sAt: "My support space", sC: "CLIENT SESSION", sCt: "My intervention", locked: "🔒 Restricted", unlocked: "● Access approved", openChat: "Open member chat", reqSess: "Request a session", reqAcc: "Request access", invT: "My invoices", warn: "Content hidden until your access is approved. Never give a code to someone who contacted you without you asking.", load: "Checking…",
+    sA: "MEMBER SESSION", sAt: "My support space", sC: "CLIENT SESSION", sCt: "My intervention", locked: "🔒 Restricted", unlocked: "● Access approved", openChat: "Open member chat", reqSess: "Request a session", reqAcc: "Request access", invT: "My invoices", intT: "My interventions", due: "due", paid: "paid", warn: "Content hidden until your access is approved. Never give a code to someone who contacted you without you asking.", load: "Checking…",
   },
 };
 
@@ -87,7 +88,7 @@ export default function AssistancePage() {
   const { lang, theme, setLang, toggleTheme } = usePrefs();
   const t = T[lang];
   useEffect(() => { document.title = t.title; }, [t.title]);
-  type Sess = { role: "adherent" | "client"; adherent: string[] | null; client: string[] | null; invoices: string | null };
+  type Sess = { role: "adherent" | "client"; adherent: string[] | null; client: string[] | null; invoices: string | null; interventions: { done_on: string; duration_min: number | null; subject: string }[] | null; invoiceList: { number: string; issued_on: string; amount_cents: number; status: string }[] | null };
   const [sess, setSess] = useState<Sess | null>(null);
   const [chk, setChk] = useState(true);
   useEffect(() => {
@@ -158,7 +159,14 @@ export default function AssistancePage() {
             <div className={sess?.client ? "" : "as-bl"} aria-hidden={sess?.client ? undefined : true}>
               {(sess?.client ?? dummy).map((x, i) => <div className="as-li" key={i}><b>{i + 1}</b><span>{x}</span></div>)}
             </div>
-            {sess?.invoices && <div className="as-inv"><b>{t.invT}</b>{sess.invoices}</div>}
+            {sess?.interventions && sess.interventions.length > 0 && (
+              <div className="as-inv"><b>{t.intT}</b>{sess.interventions.map((x, i) => <div className="as-row" key={i}><span>{x.done_on}</span><span>{x.subject}{x.duration_min ? " · " + x.duration_min + " min" : ""}</span></div>)}</div>
+            )}
+            {sess?.client && (sess.invoiceList && sess.invoiceList.length > 0 ? (
+              <div className="as-inv"><b>{t.invT}</b>{sess.invoiceList.map((x) => <div className="as-row" key={x.number}><span>{x.number} · {x.issued_on}</span><span>{(x.amount_cents / 100).toLocaleString(lang === "FR" ? "fr-FR" : "en-GB", { style: "currency", currency: "EUR" })} · {x.status === "paid" ? t.paid : t.due}</span></div>)}</div>
+            ) : sess.invoices ? (
+              <div className="as-inv"><b>{t.invT}</b>{sess.invoices}</div>
+            ) : null)}
             <div className="as-acts">
               {sess?.client ? <a className="st-btn" href="/#contact">{t.reqSess}</a> : <a className="as-pill" href="/echanger">{chk ? t.load : t.reqAcc}</a>}
             </div>

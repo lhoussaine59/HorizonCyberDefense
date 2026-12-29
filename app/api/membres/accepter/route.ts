@@ -1,4 +1,5 @@
 // Etape 2 : vous ouvrez le lien recu par e-mail, vous choisissez le statut (adherent ou client), puis vous confirmez.
+import { recordAccepted } from "../../../_lib/db";
 import { accessDays, accessToken, approveToken, cleanEmail, cleanRole, esc, htmlPage, same, sendMail, siteUrl, validEmail, type Role } from "../../../_lib/members";
 
 function check(email: string, token: string): boolean {
@@ -41,6 +42,7 @@ export async function POST(req: Request) {
 
   const days = accessDays();
   const exp = Math.floor(Date.now() / 1000) + days * 86400;
+  await recordAccepted(role, email, exp);
   const link = `${siteUrl()}/api/membres/acces?e=${encodeURIComponent(email)}&x=${exp}&t=${accessToken(email, exp, role)}${role === "client" ? "&r=client" : ""}`;
   const linkChat = link + "&go=echanger";
   const linkAssist = link + "&go=assistance";
