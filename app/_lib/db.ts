@@ -10,7 +10,11 @@ const conns: Partial<Record<Role, Sql>> = {};
 const ready: Partial<Record<Role, Promise<void>>> = {};
 
 function urlFor(role: Role): string {
-  return (role === "client" ? process.env.CLIENTS_DATABASE_URL : process.env.MEMBERS_DATABASE_URL) || "";
+  const e = process.env;
+  const v = role === "client"
+    ? e.CLIENTS_DATABASE_URL || e.HCD_CLIENTS_DATABASE_URL || e.HCD_CLIENTS_POSTGRES_URL || e.CLIENTS_POSTGRES_URL
+    : e.MEMBERS_DATABASE_URL || e.HCD_MEMBERS_DATABASE_URL || e.HCD_MEMBERS_POSTGRES_URL || e.MEMBERS_POSTGRES_URL;
+  return v || "";
 }
 
 export const dbConfigured = (role: Role) => Boolean(urlFor(role));
