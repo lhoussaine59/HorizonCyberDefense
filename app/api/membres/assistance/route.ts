@@ -1,5 +1,4 @@
 // Contenu des sessions d'assistance : envoye uniquement si le cookie de l'abonne est valide (jamais present dans le code public du site).
-import { clientData, isActive } from "../../../_lib/db";
 import { memberInfoFromRequest } from "../../../_lib/members";
 
 const FR = {
@@ -40,17 +39,14 @@ const EN = {
 export async function GET(req: Request) {
   const m = memberInfoFromRequest(req);
   const headers = { "Cache-Control": "no-store" };
-  if (!m || !(await isActive(m.role, m.email))) return Response.json({ error: "forbidden" }, { status: 403, headers });
+  if (!m) return Response.json({ error: "forbidden" }, { status: 403, headers });
   const lang = new URL(req.url).searchParams.get("lang") === "EN" ? EN : FR;
-  const data = m.role === "client" ? await clientData(m.email) : null;
   return Response.json(
     {
       role: m.role,
       adherent: m.role === "adherent" ? lang.adherent.steps : null,
       client: m.role === "client" ? lang.client.steps : null,
       invoices: m.role === "client" ? lang.client.invoices : null,
-      interventions: data ? data.interventions : null,
-      invoiceList: data ? data.invoices : null,
     },
     { headers },
   );
