@@ -1,5 +1,5 @@
-// Etape 2 : vous ouvrez le lien recu par e-mail, puis vous confirmez. L'abonne recoit alors son lien d'acces.
-import { accessDays, accessToken, approveToken, cleanEmail, esc, htmlPage, same, sendMail, siteUrl, validEmail } from "../../../_lib/members";
+// Etape 2 : vous ouvrez le lien recu par e-mail, vous choisissez le statut (adherent ou client), puis vous confirmez.
+import { accessDays, accessToken, approveToken, cleanEmail, cleanRole, esc, htmlPage, same, sendMail, siteUrl, validEmail, type Role } from "../../../_lib/members";
 
 function check(email: string, token: string): boolean {
   try {
@@ -16,19 +16,24 @@ export async function GET(req: Request) {
   const email = cleanEmail(u.searchParams.get("e"));
   const token = u.searchParams.get("t") || "";
   if (!check(email, token)) return bad();
+  const wanted: Role = cleanRole(u.searchParams.get("r"));
+  const hidden = `<input type="hidden" name="e" value="${esc(email)}"><input type="hidden" name="t" value="${esc(token)}">`;
+  const label = wanted === "client" ? "client" : "adhérent";
   return htmlPage(
     "Accepter cet abonné ?",
-    `<p>Vous allez donner accès au quiz membres et au chat à :</p><p><b>${esc(email)}</b></p><form method="post"><input type="hidden" name="e" value="${esc(email)}"><input type="hidden" name="t" value="${esc(token)}"><button type="submit">Oui, accepter</button></form>`,
+    `<p><b>${esc(email)}</b></p><p>Statut demandé : <b>${label}</b> (à vérifier). Choisissez le statut à accorder :</p><form method="post">${hidden}<button type="submit" name="role" value="adherent">Accepter comme adhérent</button> <button type="submit" name="role" value="client">Accepter comme client</button></form><p style="font-size:13px;opacity:.8">Un client voit l'espace Mes factures. Pour refuser, fermez cette page.</p>`,
   );
 }
 
 export async function POST(req: Request) {
   let email = "";
   let token = "";
+  let role: Role = "adherent";
   try {
     const fd = await req.formData();
     email = cleanEmail(fd.get("e"));
     token = String(fd.get("t") ?? "");
+    role = cleanRole(fd.get("role"));
   } catch {
     return bad();
   }
@@ -36,19 +41,24 @@ export async function POST(req: Request) {
 
   const days = accessDays();
   const exp = Math.floor(Date.now() / 1000) + days * 86400;
-  const link = `${siteUrl()}/api/membres/acces?e=${encodeURIComponent(email)}&x=${exp}&t=${accessToken(email, exp)}`;
+  const link = `${siteUrl()}/api/membres/acces?e=${encodeURIComponent(email)}&x=${exp}&t=${accessToken(email, exp, role)}${role === "client" ? "&r=client" : ""}`;
   const linkChat = link + "&go=echanger";
+  const linkAssist = link + "&go=assistance";
+  const isClient = role === "client";
+  const intro = isClient ? "Votre espace client HCD est ouvert : assistance à distance, chat et factures." : "Votre accès adhérent HCD est ouvert : chat, assistance et quiz membres.";
+  const introTxt = isClient ? "Votre espace client HCD est ouvert : assistance a distance, chat et factures." : "Votre acces adherent HCD est ouvert : chat, assistance et quiz membres.";
+  const btn = (href: string, text: string, dark = false) => `<a href="${esc(href)}" style="background:${dark ? "#0b2a4a" : "#087afa"};color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:bold;display:inline-block;margin:4px 6px 4px 0">${text}</a>`;
   try {
     await sendMail({
       to: email,
-      subject: "Votre acces HCD (chat et quiz membres) est accepte",
-      text: `Bonjour,\n\nVotre demande est acceptee. Votre acces comprend le quiz membres et le chat.\nOuvrir le chat :\n${linkChat}\n\nOuvrir le quiz membres :\n${link}\n\nCe lien est valable ${days} jours. Ne le partagez pas.\n\nHorizon Cyber Defense`,
-      html: `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6"><p>Bonjour,</p><p>Votre demande est accept&eacute;e. Votre acc&egrave;s comprend le chat et le quiz membres :</p><p><a href="${esc(linkChat)}" style="background:#087afa;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:bold">Ouvrir le chat</a> &nbsp; <a href="${esc(link)}" style="background:#0b2a4a;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:bold">Ouvrir le quiz</a></p><p style="color:#666">Ce lien personnel est valable ${days} jours. Ne le partagez pas.</p><p>Horizon Cyber Defense</p></div>`,
+      subject: isClient ? "Votre espace client HCD est ouvert" : "Votre acces adherent HCD est accepte",
+      text: `Bonjour,\n\n${introTxt}\n\nOuvrir l'assistance :\n${linkAssist}\n\nOuvrir le chat :\n${linkChat}\n\n${isClient ? "" : "Ouvrir le quiz membres :\n" + link + "\n\n"}Ces liens sont personnels et valables ${days} jours. Ne les partagez pas.\n\nHorizon Cyber Defense`,
+      html: `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6"><p>Bonjour,</p><p>${intro}</p><p>${btn(linkAssist, "Ouvrir l'assistance")}${btn(linkChat, "Ouvrir le chat", true)}${isClient ? "" : btn(link, "Quiz membres", true)}</p><p style="color:#666">Ces liens personnels sont valables ${days} jours. Ne les partagez pas.</p><p>Horizon Cyber Defense</p></div>`,
     });
   } catch (e) {
     const err = e as { code?: string; responseCode?: number; message?: string };
     console.error("[membres] envoi acceptation refuse :", err.code, err.responseCode, String(err.message || "").slice(0, 200));
     return htmlPage("Échec de l'envoi", "<p>L'e-mail n'a pas pu être envoyé. Réessayez dans un instant.</p>", 502);
   }
-  return htmlPage("Accès accordé", `<p>Un e-mail avec son lien d'accès a été envoyé à <b>${esc(email)}</b>.</p>`);
+  return htmlPage("Accès accordé", `<p>Un e-mail avec son lien d'accès (${isClient ? "client" : "adhérent"}) a été envoyé à <b>${esc(email)}</b>.</p>`);
 }

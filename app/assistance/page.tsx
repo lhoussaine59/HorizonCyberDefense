@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { SiteShell, usePrefs, type Lang } from "../_site/chrome";
 
 const P1 = "M170 470 C 420 470 520 330 760 330";
@@ -31,12 +31,24 @@ const CSS = `
 .as-sec ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 26px;font-size:.9rem}
 .as-sec li:before{content:"\\2713  ";color:var(--acc);font-weight:800}
 .as-sec .st-btn{white-space:nowrap;flex:none}
-@media(max-width:820px){.as-steps{grid-template-columns:1fr}.as-sec{flex-direction:column;align-items:flex-start}.as-sec ul{grid-template-columns:1fr}.as-bg{opacity:.35}}
+.as-two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.as-card{background:color-mix(in srgb,var(--card) 82%,transparent);border:1px solid var(--line);border-radius:16px;padding:18px 20px;animation:asIn .6s ease .3s both}
+.as-card h3{margin:0 0 2px;font-size:1.05rem}.as-ch{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
+.as-lk{border-radius:999px;border:1px solid rgba(251,191,36,.5);color:#fbbf24;padding:5px 12px;font-size:.78rem;font-weight:700;white-space:nowrap}
+.as-ok{border-radius:999px;border:1px solid var(--acc);color:var(--acc);padding:5px 12px;font-size:.78rem;font-weight:700;white-space:nowrap}
+.as-li{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:.88rem;color:var(--mut);line-height:1.45}
+.as-li b{flex:none;width:24px;height:24px;border-radius:999px;background:linear-gradient(135deg,#00c6ff,#0072ff);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.78rem}
+.as-bl{filter:blur(5px);user-select:none;pointer-events:none;opacity:.7}
+.as-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.as-pill{display:inline-block;border-radius:999px;border:1px solid var(--line);background:var(--card);padding:9px 18px;font-size:.85rem;font-weight:700;text-decoration:none;color:var(--fg)}
+.as-inv{margin-top:6px;border:1px dashed var(--acc);border-radius:12px;padding:10px 12px;font-size:.86rem;color:var(--mut);line-height:1.5}.as-inv b{color:var(--acc);display:block;margin-bottom:2px}
+.as-warn{margin-top:12px;font-size:.82rem;color:#fbbf24;border:1px dashed rgba(251,191,36,.5);border-radius:12px;padding:9px 12px}
+@media(max-width:820px){.as-two{grid-template-columns:1fr}.as-steps{grid-template-columns:1fr}.as-sec{flex-direction:column;align-items:flex-start}.as-sec ul{grid-template-columns:1fr}.as-bg{opacity:.35}}
 @media(prefers-reduced-motion:reduce){.as-ln,.as-dot,.as-led,.as-step,.as-sec{animation:none}.as-dot{display:none}}
 `;
 
 type Step = { title: string; text: string };
-const T: Record<Lang, { title: string; kicker: string; h1a: string; h1b: string; h1c: string; lead: string; chips: string[]; steps: Step[]; secT: string; sec: string[]; cta: string; srv: string; pc: string }> = {
+const T: Record<Lang, { title: string; kicker: string; h1a: string; h1b: string; h1c: string; lead: string; chips: string[]; steps: Step[]; sA: string; sAt: string; sC: string; sCt: string; locked: string; unlocked: string; openChat: string; reqSess: string; reqAcc: string; invT: string; warn: string; load: string; secT: string; sec: string[]; cta: string; srv: string; pc: string }> = {
   FR: {
     title: "Assistance à distance | Horizon Cyber Defense",
     kicker: "ASSISTANCE À DISTANCE",
@@ -51,6 +63,7 @@ const T: Record<Lang, { title: string; kicker: string; h1a: string; h1b: string;
     secT: "Mes engagements de sécurité",
     sec: ["Accord écrit avant chaque intervention", "Vous êtes présent et pouvez couper à tout moment", "Aucun mot de passe conservé", "Accès fermé et révoqué en fin de session", "Outil protégé par double authentification", "Compte rendu détaillé après chaque intervention"],
     cta: "Demander une assistance", srv: "SERVEUR", pc: "POSTE CLIENT",
+    sA: "SESSION ADHÉRENT", sAt: "Mon espace d'assistance", sC: "SESSION CLIENT", sCt: "Mon intervention", locked: "🔒 Réservé", unlocked: "● Accès validé", openChat: "Ouvrir le chat adhérent", reqSess: "Demander une session", reqAcc: "Faire une demande d'accès", invT: "Mes factures", warn: "Contenu masqué tant que votre accès n'est pas validé. Ne donnez jamais un code à quelqu'un qui vous a contacté sans que vous l'ayez demandé.", load: "Vérification…",
   },
   EN: {
     title: "Remote assistance | Horizon Cyber Defense",
@@ -66,6 +79,7 @@ const T: Record<Lang, { title: string; kicker: string; h1a: string; h1b: string;
     secT: "My security commitments",
     sec: ["Written agreement before each intervention", "You are present and can stop at any time", "No password is kept", "Access closed and revoked at the end of the session", "Tool protected by two-factor authentication", "Detailed report after each intervention"],
     cta: "Request assistance", srv: "SERVER", pc: "CLIENT PC",
+    sA: "MEMBER SESSION", sAt: "My support space", sC: "CLIENT SESSION", sCt: "My intervention", locked: "🔒 Restricted", unlocked: "● Access approved", openChat: "Open member chat", reqSess: "Request a session", reqAcc: "Request access", invT: "My invoices", warn: "Content hidden until your access is approved. Never give a code to someone who contacted you without you asking.", load: "Checking…",
   },
 };
 
@@ -73,6 +87,19 @@ export default function AssistancePage() {
   const { lang, theme, setLang, toggleTheme } = usePrefs();
   const t = T[lang];
   useEffect(() => { document.title = t.title; }, [t.title]);
+  type Sess = { role: "adherent" | "client"; adherent: string[] | null; client: string[] | null; invoices: string | null };
+  const [sess, setSess] = useState<Sess | null>(null);
+  const [chk, setChk] = useState(true);
+  useEffect(() => {
+    let alive = true;
+    setChk(true);
+    fetch("/api/membres/assistance?lang=" + lang, { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { if (alive) { setSess(d); setChk(false); } })
+      .catch(() => { if (alive) { setSess(null); setChk(false); } });
+    return () => { alive = false; };
+  }, [lang]);
+  const dummy = ["••• •••• ••••• ••• •••••• •• ••••••", "•• •••• •••• ••• ••• •• •••••• ••••", "•••••• •• ••• •••• •• •• •••••••"];
   return (
     <SiteShell active="assistance" lang={lang} theme={theme} onLang={setLang} onTheme={toggleTheme}>
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
@@ -116,6 +143,28 @@ export default function AssistancePage() {
             </article>
           ))}
         </div>
+        <div className="as-two">
+          <article className="as-card">
+            <div className="as-ch"><div><p className="st-kick" style={{ margin: "0 0 4px" }}>{t.sA}</p><h3>{t.sAt}</h3></div><span className={sess?.adherent ? "as-ok" : "as-lk"}>{sess?.adherent ? t.unlocked : t.locked}</span></div>
+            <div className={sess?.adherent ? "" : "as-bl"} aria-hidden={sess?.adherent ? undefined : true}>
+              {(sess?.adherent ?? dummy).map((x, i) => <div className="as-li" key={i}><b>{i + 1}</b><span>{x}</span></div>)}
+            </div>
+            <div className="as-acts">
+              {sess?.adherent ? <a className="st-btn" href="/echanger">{t.openChat}</a> : <a className="as-pill" href="/echanger">{chk ? t.load : t.reqAcc}</a>}
+            </div>
+          </article>
+          <article className="as-card">
+            <div className="as-ch"><div><p className="st-kick" style={{ margin: "0 0 4px" }}>{t.sC}</p><h3>{t.sCt}</h3></div><span className={sess?.client ? "as-ok" : "as-lk"}>{sess?.client ? t.unlocked : t.locked}</span></div>
+            <div className={sess?.client ? "" : "as-bl"} aria-hidden={sess?.client ? undefined : true}>
+              {(sess?.client ?? dummy).map((x, i) => <div className="as-li" key={i}><b>{i + 1}</b><span>{x}</span></div>)}
+            </div>
+            {sess?.invoices && <div className="as-inv"><b>{t.invT}</b>{sess.invoices}</div>}
+            <div className="as-acts">
+              {sess?.client ? <a className="st-btn" href="/#contact">{t.reqSess}</a> : <a className="as-pill" href="/echanger">{chk ? t.load : t.reqAcc}</a>}
+            </div>
+          </article>
+        </div>
+        {!sess && <p className="as-warn">⚠ {t.warn}</p>}
         <div className="as-sec">
           <div style={{ flex: 1 }}>
             <h3>{t.secT}</h3>

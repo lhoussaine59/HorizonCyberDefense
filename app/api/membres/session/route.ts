@@ -1,5 +1,6 @@
-import { memberFromRequest } from "../../../_lib/members";
+import { memberInfoFromRequest } from "../../../_lib/members";
 
 export async function GET(req: Request) {
-  return Response.json({ member: memberFromRequest(req) !== null }, { headers: { "Cache-Control": "no-store" } });
+  const m = memberInfoFromRequest(req);
+  return Response.json({ member: m !== null, role: m ? m.role : null }, { headers: { "Cache-Control": "no-store" } });
 }

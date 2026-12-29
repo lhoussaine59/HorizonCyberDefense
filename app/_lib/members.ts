@@ -47,30 +47,42 @@ export function revoked(email: string): boolean {
 
 /** Jeton du lien "Accepter" envoye au proprietaire. */
 export const approveToken = (email: string) => sign("approve|" + email);
-/** Jeton du lien d'acces envoye a l'abonne (valable jusqu'a exp, en secondes). */
-export const accessToken = (email: string, exp: number) => sign("access|" + email + "|" + exp);
+export type Role = "adherent" | "client";
+export const cleanRole = (v: unknown): Role => (String(v ?? "").trim().toLowerCase() === "client" ? "client" : "adherent");
 
-export function cookieValue(email: string, exp: number): string {
-  return `${Buffer.from(email).toString("base64url")}.${exp}.${sign("cookie|" + email + "|" + exp)}`;
+/** Jeton du lien d'acces envoye a l'abonne (valable jusqu'a exp, en secondes). Le statut client est signe ; adherent = format historique. */
+export const accessToken = (email: string, exp: number, role: Role = "adherent") =>
+  sign("access|" + email + "|" + exp + (role === "client" ? "|client" : ""));
+
+export function cookieValue(email: string, exp: number, role: Role = "adherent"): string {
+  const base = `${Buffer.from(email).toString("base64url")}.${exp}.${sign("cookie|" + email + "|" + exp + (role === "client" ? "|client" : ""))}`;
+  return role === "client" ? base + ".c" : base;
 }
 
-/** Retourne l'adresse de l'abonne si le cookie est valide, sinon null. */
-export function memberFromRequest(req: Request): string | null {
+/** Retourne l'adresse et le statut de l'abonne si le cookie est valide, sinon null. */
+export function memberInfoFromRequest(req: Request): { email: string; role: Role } | null {
   try {
     const raw = req.headers.get("cookie") || "";
     const found = raw.split(/;\s*/).find((c) => c.startsWith(COOKIE + "="));
     if (!found) return null;
     const parts = found.slice(COOKIE.length + 1).split(".");
-    if (parts.length !== 3) return null;
+    if (parts.length !== 3 && parts.length !== 4) return null;
+    const role: Role = parts.length === 4 ? "client" : "adherent";
+    if (parts.length === 4 && parts[3] !== "c") return null;
     const email = Buffer.from(parts[0], "base64url").toString("utf8");
     const exp = Number(parts[1]);
     if (!validEmail(email) || !Number.isFinite(exp) || exp * 1000 < Date.now()) return null;
-    if (!same(sign("cookie|" + email + "|" + exp), parts[2])) return null;
+    if (!same(sign("cookie|" + email + "|" + exp + (role === "client" ? "|client" : "")), parts[2])) return null;
     if (revoked(email)) return null;
-    return email;
+    return { email, role };
   } catch {
     return null;
   }
+}
+
+/** Retourne l'adresse de l'abonne (adherent ou client) si le cookie est valide, sinon null. */
+export function memberFromRequest(req: Request): string | null {
+  return memberInfoFromRequest(req)?.email ?? null;
 }
 
 const hits = new Map<string, number[]>();

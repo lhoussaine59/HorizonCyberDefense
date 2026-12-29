@@ -20,6 +20,7 @@ const CSS = `
 .ex-card h2{font-size:1.15rem;margin:8px 0 10px}
 .ex-card p,.ex-card li{color:var(--mut);font-size:.92rem;line-height:1.55}
 .ex-card ul{margin:0;padding-left:18px}.ex-card li{margin:7px 0}.ex-card li b{color:var(--fg)}
+.ex-sel{width:100%;box-sizing:border-box;margin-top:5px;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit}
 .ex-form label{display:block;font-size:.85rem;color:var(--mut);margin-top:10px}
 .ex-form input[type=text],.ex-form input[type=email]{width:100%;box-sizing:border-box;margin-top:5px;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit}
 .ex-form .ex-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
@@ -37,7 +38,7 @@ const CSS = `
 type Tx = {
   title: string; kicker: string; h1a: string; h1b: string; lead: string;
   reqT: string; reqX: string; name: string; email: string; send: string; sending: string; ok: string; err: string; rate: string; ask: string;
-  okT: string; okX: string; open: string; wipT: string; wipX: string; load: string;
+  okT: string; okTc: string; typeL: string; typeA: string; typeC: string; okX: string; open: string; wipT: string; wipX: string; load: string;
   secT: string; sec: string[][];
 };
 const T: Record<Lang, Tx> = {
@@ -49,7 +50,7 @@ const T: Record<Lang, Tx> = {
     reqT: "Demander l'accès", reqX: "Indiquez votre nom et votre e-mail. Vous recevrez une réponse par e-mail après validation.",
     name: "Nom", email: "E-mail", send: "Envoyer ma demande", sending: "Envoi…",
     ok: "Demande envoyée. Nous vous répondons après validation.", err: "Envoi impossible pour le moment. Réessayez plus tard ou écrivez-nous via la page contact.", rate: "Trop de demandes. Réessayez dans quelques minutes.", ask: "",
-    okT: "Accès adhérent validé", okX: "Le chat s'ouvre en bas à droite de l'écran. Écrivez-nous votre message.", open: "Ouvrir le chat",
+    okT: "Accès adhérent validé", okTc: "Accès client validé", typeL: "Je suis", typeA: "Adhérent", typeC: "Client", okX: "Le chat s'ouvre en bas à droite de l'écran. Écrivez-nous votre message.", open: "Ouvrir le chat",
     wipT: "CHAT EN COURS DE PRÉPARATION", wipX: "Votre accès est validé. Le chat sera activé très bientôt : merci de votre patience.", load: "Vérification de votre accès…",
     secT: "🛡️ Pour votre sécurité",
     sec: [["Accès validé à la main", " : chaque demande est vérifiée avant l'ouverture du chat."], ["Pas de robots", " : filtre anti-spam et limite du nombre de demandes."], ["Chargé après validation", " : le service de chat n'est chargé qu'une fois votre accès validé."], ["Aucune donnée sensible", " : nous ne vous demanderons jamais de mot de passe ni de données bancaires."]],
@@ -62,7 +63,7 @@ const T: Record<Lang, Tx> = {
     reqT: "Request access", reqX: "Enter your name and e-mail. You will receive an answer by e-mail after review.",
     name: "Name", email: "E-mail", send: "Send my request", sending: "Sending…",
     ok: "Request sent. We will reply after review.", err: "Unable to send right now. Please try again later or write to us via the contact page.", rate: "Too many requests. Please try again in a few minutes.", ask: "",
-    okT: "Member access approved", okX: "The chat opens at the bottom right of your screen. Write us your message.", open: "Open chat",
+    okT: "Member access approved", okTc: "Client access approved", typeL: "I am a", typeA: "Member", typeC: "Client", okX: "The chat opens at the bottom right of your screen. Write us your message.", open: "Open chat",
     wipT: "CHAT BEING PREPARED", wipX: "Your access is approved. The chat will be enabled very soon: thank you for your patience.", load: "Checking your access…",
     secT: "🛡️ For your security",
     sec: [["Manually approved access", ": every request is reviewed before the chat opens."], ["No bots", ": spam filter and limit on the number of requests."], ["Loaded after approval", ": the chat service is only loaded once your access is approved."], ["No sensitive data", ": we will never ask for a password or banking details."]],
@@ -73,6 +74,7 @@ export default function EchangerPage() {
   const { lang, theme, setLang, toggleTheme } = usePrefs();
   const t = T[lang];
   const [auth, setAuth] = useState<"load" | "yes" | "no">("load");
+  const [role, setRole] = useState<"adherent" | "client">("adherent");
   const [req, setReq] = useState<"idle" | "sending" | "ok" | "err" | "rate">("idle");
 
   useEffect(() => { document.title = t.title; }, [t.title]);
@@ -81,7 +83,7 @@ export default function EchangerPage() {
     let alive = true;
     fetch("/api/membres/session", { cache: "no-store" })
       .then((r) => r.json())
-      .then((d) => { if (alive) setAuth(d && d.member ? "yes" : "no"); })
+      .then((d) => { if (alive) { setAuth(d && d.member ? "yes" : "no"); if (d && d.role === "client") setRole("client"); } })
       .catch(() => { if (alive) setAuth("no"); });
     return () => { alive = false; };
   }, []);
@@ -111,7 +113,7 @@ export default function EchangerPage() {
       const res = await fetch("/api/membres/demande", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: fd.get("name"), email: fd.get("email"), website: fd.get("website") }),
+        body: JSON.stringify({ name: fd.get("name"), email: fd.get("email"), website: fd.get("website"), type: fd.get("type") }),
       });
       if (res.status === 429) { setReq("rate"); return; }
       if (!res.ok) throw new Error("send");
@@ -139,7 +141,7 @@ export default function EchangerPage() {
             {auth === "yes" && (
               <>
                 <div className="ex-big"><ChatIcon size={34} /></div>
-                <span className="ex-badge">● {t.okT}</span>
+                <span className="ex-badge">● {role === "client" ? t.okTc : t.okT}</span>
                 {CRISP_ID ? (
                   <>
                     <p>{t.okX}</p>
@@ -157,6 +159,7 @@ export default function EchangerPage() {
                 <p>{t.reqX}</p>
                 <label>{t.name}<input type="text" name="name" required maxLength={100} autoComplete="name" /></label>
                 <label>{t.email}<input type="email" name="email" required maxLength={200} autoComplete="email" /></label>
+                <label>{t.typeL}<select name="type" defaultValue="adherent" className="ex-sel"><option value="adherent">{t.typeA}</option><option value="client">{t.typeC}</option></select></label>
                 <div className="ex-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabIndex={-1} autoComplete="off" /></label></div>
                 <button type="submit" className="ex-btn" disabled={req === "sending"}>{req === "sending" ? t.sending : t.send}</button>
                 {req === "ok" && <p className="ex-msg ex-ok" role="status">{t.ok}</p>}
