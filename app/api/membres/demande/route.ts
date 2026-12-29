@@ -1,4 +1,5 @@
 // Etape 1 : un visiteur demande l'acces membre. Vous recevez un e-mail avec un bouton "Accepter".
+import { recordRequest } from "../../../_lib/db";
 import { approveToken, cleanEmail, cleanRole, clientIp, configured, esc, limited, oneLine, ownerAddress, sendMail, siteUrl, validEmail } from "../../../_lib/members";
 
 export async function POST(req: Request) {
@@ -23,6 +24,7 @@ export async function POST(req: Request) {
   if (!name || !validEmail(email)) return Response.json({ error: "invalid" }, { status: 400 });
 
   const wanted = cleanRole(b.type);
+  await recordRequest(wanted, email, name);
   const wantedLabel = wanted === "client" ? "Client" : "Adherent";
   const link = `${siteUrl()}/api/membres/accepter?e=${encodeURIComponent(email)}&t=${approveToken(email)}&r=${wanted}`;
   try {

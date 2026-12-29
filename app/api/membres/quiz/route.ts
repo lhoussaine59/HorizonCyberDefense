@@ -1,7 +1,8 @@
 // Les questions ne sortent du serveur que pour un membre connecte.
 // L'ordre des reponses est melange a chaque fois : la bonne reponse change de lettre.
 import { randomInt } from "node:crypto";
-import { memberFromRequest } from "../../../_lib/members";
+import { isActive } from "../../../_lib/db";
+import { memberInfoFromRequest } from "../../../_lib/members";
 import { quizData, type Question } from "../../../_lib/quizData";
 
 function shuffled(q: Question): Question {
@@ -14,7 +15,8 @@ function shuffled(q: Question): Question {
 }
 
 export async function GET(req: Request) {
-  if (!memberFromRequest(req)) {
+  const m = memberInfoFromRequest(req);
+  if (!m || !(await isActive(m.role, m.email))) {
     return Response.json({ error: "members_only" }, { status: 401, headers: { "Cache-Control": "no-store" } });
   }
   const u = new URL(req.url);
