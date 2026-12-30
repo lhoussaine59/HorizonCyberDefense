@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import DashScene from "./_site/dash-scene";
 import FiberProgress from "./_site/fiber";
+import HcdContact from "./_site/contact";
 import HcdVeille from "./_site/veille";
 import HcdBubble from "./_site/bulle";
 import HcdSupervision from "./_site/supervision";
@@ -932,37 +933,7 @@ export default function Home() {
     <section id="nexa-ai" ref={aiRef} hidden aria-hidden="true"></section>
 
     {/* Contact : toujours démo, sans faux envoi */}
-    <section id="contact" className="ct-sec max-w-7xl mx-auto py-24 px-6 border-t border-slate-800/50 relative z-10"><style dangerouslySetInnerHTML={{ __html: CT_CSS }} />
-    <div className="ct-bg" aria-hidden="true"><div className="ct-g3d" /><svg className="ct-fib" viewBox="0 0 1280 900" preserveAspectRatio="xMidYMid slice">
-      <path className="ct-fp" d="M0 860 L200 830 L420 880 L700 840 L1000 890 L1280 830" /><path className="ct-fp" d="M0 800 L240 780 L460 820 L760 790 L1000 830 L1280 790" /><path className="ct-fp" d="M900 20 L1100 6 L1280 40" />
-      <path className="ct-fl" pathLength={100} d="M0 860 L200 830 L420 880 L700 840 L1000 890 L1280 830" /><path className="ct-fl" pathLength={100} style={{ animationDelay: "-2s" }} d="M0 800 L240 780 L460 820 L760 790 L1000 830 L1280 790" /><path className="ct-fl" pathLength={100} style={{ animationDelay: "-3.5s" }} d="M900 20 L1100 6 L1280 40" />
-    </svg></div>
-    <div className="ct-top"><div><p className="ct-kick">{t.contact.kicker}</p><h2 className="ct-h2">{t.contact.h2.slice(0, t.contact.h2.lastIndexOf(" ") + 1)}<b>{t.contact.h2.slice(t.contact.h2.lastIndexOf(" ") + 1)}</b></h2><p className="ct-sigt">{t.contact.sigName}</p><p className="ct-sigs">{t.contact.sig}</p></div>
-      <div className="ct-bdg" aria-hidden="true"><span><i />{t.contact.chips[0]}</span><span>{t.contact.chips[1]}</span><span>{t.contact.chips[2]}</span></div></div>
-    <div className="grid lg:grid-cols-2 gap-12 ct-grid"><div><p className="ct-hook">{t.contact.hook}<em>{t.contact.hook2}</em></p><p className="ct-intro">{t.contact.intro}</p>
-      <div style={{ marginBottom: 18 }}><div className="ct-term" aria-hidden="true"><div className="ct-th2"><u /><u /><u />TERMINAL<em>{t.contact.illus}</em></div><div className="ct-tp">{CT_TERM.map(([a, r], i) => <div className="ct-tl" key={i} style={{ animationDelay: i * 0.8 + "s" }}>{a}{r && <b> {r}</b>}{i === CT_TERM.length - 1 && <span className="ct-cur" />}</div>)}</div></div></div>
-      <div className="ct-soc">{t.contact.soc.map(([ic, ti, su]) => <div className="ct-m" key={ti}><i aria-hidden="true">{ic}</i><b>{ti}</b><span>{su}</span></div>)}</div>
-      <div className="ct-pills">{t.contact.pillars.map(([a, b]) => <div className="ct-pl" key={a}><b>{a}</b><span>{b}</span></div>)}</div>
-      <p className="ct-tag">{t.contact.tagline}</p>
-      <ol className="ct-steps">{t.contact.steps.map((x, i) => <li key={x}><i>{i + 1}</i>{x}</li>)}</ol>
-      {CONTACT_PHONE && <a className="ct-card" href={`tel:${CONTACT_PHONE.replace(/\s/g, "")}`}><span className="ct-ic" aria-hidden="true">☎</span><span><small>{t.contact.phoneCard}</small><b>{CONTACT_PHONE}</b></span></a>}
-      {CONTACT_EMAIL && <a className="ct-card" href={`mailto:${CONTACT_EMAIL}`}><span className="ct-ic" aria-hidden="true">✉</span><span><small>{t.contact.emailCard}</small><b>{CONTACT_EMAIL}</b></span></a>}
-    </div>
-    <div className="ct-right"><div className="ct-out"><span className="ct-cn a" aria-hidden="true" /><span className="ct-cn b" aria-hidden="true" /><div className="ct-fw"><form className="ct-form" onSubmit={sendContact}>
-      <div className="ct-ft"><span>{t.contact.formHead}</span><em>{t.contact.reply}</em></div><p className="ct-ok"><i aria-hidden="true" />{t.contact.avail}</p>
-      <div className="ct-row"><div><label htmlFor="hcd-name" className="sr-only">{t.contact.name}</label><input required id="hcd-name" name="name" autoComplete="name" placeholder={t.contact.name + " *"} className="hcd-input" /></div><div><label htmlFor="hcd-company" className="sr-only">{t.contact.company}</label><input id="hcd-company" name="company" autoComplete="organization" placeholder={t.contact.company} className="hcd-input" /></div></div>
-      <div className="ct-row"><div><label htmlFor="hcd-email" className="sr-only">{t.contact.emailLabel}</label><input required id="hcd-email" name="email" type="email" autoComplete="email" placeholder={t.contact.email + " *"} className="hcd-input" /></div><div><label htmlFor="hcd-phone" className="sr-only">{t.contact.phone}</label><input id="hcd-phone" name="phone" type="tel" autoComplete="tel" placeholder={t.contact.phone} className="hcd-input" /></div></div>
-      <fieldset className="ct-set"><legend className="ct-lab">{t.contact.whoLabel}</legend><div className="ct-chips">{t.contact.who.map((w, i) => <label key={w}><input type="radio" name="who" value={w} defaultChecked={i === 0} /><span>{w}</span></label>)}</div></fieldset>
-      <fieldset className="ct-set"><legend className="ct-lab">{t.contact.topicLabel}</legend><div className="ct-chips">{t.contact.topics.map((w, i) => <label key={w}><input type="radio" name="topic" value={w} defaultChecked={i === 0} /><span>{w}</span></label>)}</div></fieldset>
-      <fieldset className="ct-set"><legend className="ct-lab">{t.contact.concernLabel}</legend><div className="ct-chips">{t.contact.concerns.map((w) => <label key={w}><input type="radio" name="concern" value={w} /><span>{w}</span></label>)}</div></fieldset>
-      <fieldset className="ct-set"><legend className="ct-lab">{t.contact.whenLabel}</legend><div className="ct-chips">{t.contact.when.map((w, i) => <label key={w}><input type="radio" name="when" value={w} defaultChecked={i === 1} /><span>{w}</span></label>)}</div></fieldset>
-      <label htmlFor="hcd-message" className="sr-only">{t.contact.message}</label><textarea required id="hcd-message" name="message" rows={4} placeholder={t.contact.message + " *"} className="hcd-input" />
-      <div aria-hidden="true" style={{ position: "absolute", left: "-9999px", width: 1, height: 1, overflow: "hidden" }}><label>Site web<input type="text" name="website" tabIndex={-1} autoComplete="off" /></label></div>
-      <label className="ct-ck"><input required type="checkbox" name="consent" /><span>{t.contact.consent}</span></label>
-      <button className="cyber-button ct-btn" type="submit" disabled={cStatus === "sending"}>{cStatus === "sending" ? t.contact.sending : <><span aria-hidden="true">🛡</span>{t.contact.submit}<span aria-hidden="true">→</span></>}</button>
-      <p role="status" aria-live="polite" className={"ct-msg" + (cStatus === "ok" ? " ok" : cStatus === "error" ? " err" : "")}>{cStatus === "ok" ? t.contact.ok : cStatus === "error" ? t.contact.err : ""}</p>
-    </form></div></div>
-    </div></div></section>
+    <section id="contact" className="relative z-10 border-t border-slate-800/50"><HcdContact lang={language} phone={CONTACT_PHONE} email={CONTACT_EMAIL} /></section>
     <footer className="ft-wrap relative z-10"><style dangerouslySetInnerHTML={{ __html: FOOT_CSS }} /><nav className="ft-nav" aria-label={t.nav.footLabel}>
       <a href="#expertises">{t.nav.exp}</a>
       <a href="/services">{t.nav.services}</a>
