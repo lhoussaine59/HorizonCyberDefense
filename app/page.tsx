@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState, type FormEvent } from "react"
 import DashScene from "./_site/dash-scene";
 import FiberProgress from "./_site/fiber";
 import HcdBubble from "./_site/bulle";
+import HcdSupervision from "./_site/supervision";
 
 type Lang = "FR" | "EN";
 type ChatMessage = { role: "user" | "bot"; text: string; local?: boolean };
@@ -920,23 +921,7 @@ export default function Home() {
     <section id="methode" className="max-w-6xl mx-auto py-16 px-6 border-t border-slate-800/50 relative z-10"><style dangerouslySetInnerHTML={{ __html: METHOD_CSS }} /><p className="section-kicker">{t.method.kicker}</p><h2 className="text-4xl md:text-5xl font-bold mb-4">{t.method.h2a}<span className="gradient-text">{t.method.h2b}</span></h2><p className="text-slate-400 text-lg max-w-2xl mb-10">{t.method.intro}</p><MethodBoard steps={t.method.steps} short={t.method.short} mascot={t.method.mascot} /></section>
 
     {/* Pourquoi nous + panneau Supervision réseau */}
-    <section id="pourquoi-nous" ref={whyRef} className={"wy-sec py-16 border-t border-slate-800/50 relative z-10" + (whySeen ? " wy-in" : "")}><style dangerouslySetInnerHTML={{ __html: WHY_CSS }} /><div className="max-w-7xl mx-auto px-6"><div className="grid lg:grid-cols-2 gap-10 items-center">
-      <div className="wy-out"><div className="wy-card"><div className="wy-cin">
-        <div className="wy-ct"><span>{t.why.panel} <b>{t.why.panelB}</b></span><small>{t.why.demo}</small></div>
-        <div className="wy-vis">
-          <div className="absolute inset-0 bg-grid-pattern" />
-          <div className="absolute inset-0 flex flex-col justify-around opacity-40 pointer-events-none overflow-hidden">{[1,2,3].map(n => <div key={n} className={n === 2 ? "binary-row animate-binary-scroll-reverse" : "binary-row animate-binary-scroll"}>01010101 10101010 01100110 10011001 11001100 00110011 01010101 10101010 01100110</div>)}</div>
-          <svg className="wy-orb" viewBox="0 0 560 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle className="wy-ring" cx="280" cy="110" r="98" fill="none" stroke="#2fd4ff" strokeOpacity=".3" strokeDasharray="3 8" /><circle cx="280" cy="110" r="80" fill="none" stroke="#3b82f6" strokeOpacity=".4" /><g fontSize="11" fontWeight="700" fill="#e8f4ff" textAnchor="middle"><g transform="translate(280 22)"><circle r="19" fill="#0b2a5c" stroke="#2fd4ff" /><text y="4">CYBER</text></g><g transform="translate(150 188)"><circle r="19" fill="#0b2a5c" stroke="#3b82f6" /><text y="4">CLOUD</text></g><g transform="translate(410 188)"><circle r="19" fill="#0b2a5c" stroke="#7aa2ff" /><text y="4">DATA</text></g></g></svg>
-          <div className="wy-sh"><Shield /></div>
-        </div>
-        <div className="wy-kp">{t.why.kpis.map((k) => <div key={k.l}><small>{k.l}</small><b>{k.v}</b><i style={{ "--w": k.w + "%", "--c": k.c } as React.CSSProperties} /></div>)}</div>
-        <div className="wy-tbw"><table className="wy-tb"><thead><tr><th>{t.why.cols[0]}</th><th>{t.why.cols[1]}</th><th className="r">{t.why.cols[2]}</th><th className="r">{t.why.cols[3]}</th><th>{t.why.cols[4]}</th></tr></thead><tbody>{t.why.hosts.map((h) => <tr key={h.n}><td>{h.n}</td><td>{h.r}</td><td className="r">{h.cpu}</td><td className="r">{h.ram}</td><td><span className={"wy-st " + (h.s === "OK" ? "ok" : h.s === "WARNING" ? "wa" : "cr")}>{h.s}</span></td></tr>)}</tbody></table></div>
-        <div className="wy-row"><div><small>{t.why.s1}</small><b>360°</b></div><div><small>{t.why.s2}</small><b>SOC</b></div><div><small>{t.why.s3}</small><b>{t.why.s3v}</b></div></div>
-      </div></div></div>
-      <div><p className="section-kicker">{t.why.kicker}</p><h2 className="text-4xl md:text-5xl font-bold leading-tight mb-4">{t.why.h2a}<br /><span className="gradient-text">{t.why.h2b}</span></h2><p className="text-slate-400 text-base mb-5">{t.why.introA}<strong className="text-slate-100">{t.why.introB}</strong>{t.why.introC}</p>
-        <div className="wy-fg">{t.why.features.map((f, idx) => <div className={"wy-f" + (idx === 0 ? " first" : "")} key={f.title}><div className="wy-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{idx === 0 ? <path d="M7 18a4.5 4.5 0 1 1 1-8.9A6 6 0 0 1 19.5 11 3.5 3.5 0 0 1 19 18z" /> : idx === 1 ? <><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="3.2" fill="currentColor" /></> : idx === 2 ? <><ellipse cx="12" cy="6" rx="7" ry="3" /><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6" /></> : <path d="M12 3l2.2 6.3L21 12l-6.8 2.7L12 21l-2.2-6.3L3 12l6.8-2.7z" />}</svg></div><div><h4>{f.title}</h4><p>{f.desc}</p><div className="wy-tg">{f.tags.map((g) => <span key={g}>{g}</span>)}</div></div></div>)}</div></div>
-    </div>
-    </div></section>
+    <section id="pourquoi-nous" ref={whyRef} className="relative z-10 border-t border-slate-800/50"><HcdSupervision lang={language} /></section>
 
     {/* Portfolio */}
     <section id="portfolio" className="max-w-7xl mx-auto py-16 px-6 border-t border-slate-800/50 relative z-10"><style dangerouslySetInnerHTML={{ __html: PF_CSS }} /><p className="section-kicker">{t.portfolio.kicker}</p><h2 className="text-4xl md:text-5xl font-bold mb-4">{t.portfolio.h2a}<span className="gradient-text">{t.portfolio.h2b}</span></h2><p className="text-slate-400 text-base max-w-2xl mb-8">{t.portfolio.intro}</p><PortfolioBoard items={t.portfolio.items} domain={t.portfolio.domain} /></section>
