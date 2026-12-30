@@ -938,32 +938,13 @@ export default function Home() {
     <div className="ct-top"><div><p className="ct-kick">{t.contact.kicker}</p><h2 className="ct-h2">{t.contact.h2.slice(0, t.contact.h2.lastIndexOf(" ") + 1)}<b>{t.contact.h2.slice(t.contact.h2.lastIndexOf(" ") + 1)}</b></h2><p className="ct-sigt">{t.contact.sigName}</p><p className="ct-sigs">{t.contact.sig}</p></div>
       <div className="ct-bdg" aria-hidden="true"><span><i />{t.contact.chips[0]}</span><span>{t.contact.chips[1]}</span><span>{t.contact.chips[2]}</span></div></div>
     <div className="grid lg:grid-cols-2 gap-12 ct-grid"><div><p className="ct-hook">{t.contact.hook}<em>{t.contact.hook2}</em></p><p className="ct-intro">{t.contact.intro}</p>
-      <svg className="ct-orb" viewBox="0 0 440 330" role="img" aria-hidden="true"><defs><radialGradient id="ct-c" cx="50%" cy="50%" r="50%"><stop offset="0" stopColor="#00d9ff" stopOpacity=".4" /><stop offset="1" stopColor="#00d9ff" stopOpacity="0" /></radialGradient>
-        <linearGradient id="ct-sg" gradientUnits="userSpaceOnUse" x1="220" y1="60" x2="311" y2="112"><stop offset="0" stopColor="#00d9ff" stopOpacity="0" /><stop offset="1" stopColor="#00d9ff" stopOpacity=".6" /></linearGradient>
-        <linearGradient id="ct-sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#0d4f7e" /><stop offset="1" stopColor="#04132c" /></linearGradient></defs>
-        <circle cx="220" cy="165" r="160" fill="url(#ct-c)" />
-        <circle className="ct-rg" cx="220" cy="165" r="70" fill="none" stroke="#00d9ff" strokeOpacity=".45" />
-        <circle className="ct-rg" style={{ animationDelay: "-1s" }} cx="220" cy="165" r="105" fill="none" stroke="#00d9ff" strokeOpacity=".6" />
-        <circle className="ct-rg" style={{ animationDelay: "-2s" }} cx="220" cy="165" r="140" fill="none" stroke="#00d9ff" strokeOpacity=".35" strokeDasharray="2 6" />
-        <path className="ct-fo" d="M220 165 L220 47" /><path className="ct-fo" d="M220 165 L104 236" /><path className="ct-fo" d="M220 165 L336 236" />
-        <g className="ct-sw"><path d="M220 165 L220 60 A105 105 0 0 1 311 112 Z" fill="url(#ct-sg)" /><line x1="220" y1="165" x2="220" y2="60" stroke="#5eead4" strokeWidth="1.5" /></g>
-        {CT_RINGS.map((g) => <g key={g.r} className={"ct-spin" + (g.rev ? " rev" : "")} style={{ animationDuration: g.d + "s" }}>{Array.from({ length: g.n }, (_, k) => <circle key={k} cx={220 + g.r} cy={165} r="2.4" fill={g.c} transform={`rotate(${(k * 360 / g.n).toFixed(1)} 220 165)`} />)}</g>)}
-        <circle className="ct-th" cx="306" cy="108" r="3.5" /><circle className="ct-th" style={{ animationDelay: "-1.5s" }} cx="132" cy="232" r="3.5" />
-        <path d="M220 117 L254 131 V169 C254 193 238 207 220 217 C202 207 186 193 186 169 V131Z" fill="url(#ct-sh)" stroke="#00d9ff" strokeWidth="2.5" />
-        <path d="M220 125 L246 136 V168 C246 186 234 198 220 206Z" fill="rgba(0,217,255,.18)" />
-        <path d="M205 166 L215 177 L236 153" fill="none" stroke="#5eead4" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
-        <g fontSize="11" fontWeight="700" fill="#e8f4ff" textAnchor="middle" fontFamily="Arial, sans-serif">
-          <g transform="translate(220 25)"><circle r="22" fill="#082a5a" stroke="#00d9ff" /><text y="4">CYBER</text></g>
-          <g transform="translate(88 250)"><circle r="22" fill="#082a5a" stroke="#00d9ff" /><text y="4">CLOUD</text></g>
-          <g transform="translate(352 250)"><circle r="22" fill="#082a5a" stroke="#00d9ff" /><text y="4">DATA</text></g>
-        </g></svg>
+      <div style={{ marginBottom: 18 }}><div className="ct-term" aria-hidden="true"><div className="ct-th2"><u /><u /><u />TERMINAL<em>{t.contact.illus}</em></div><div className="ct-tp">{CT_TERM.map(([a, r], i) => <div className="ct-tl" key={i} style={{ animationDelay: i * 0.8 + "s" }}>{a}{r && <b> {r}</b>}{i === CT_TERM.length - 1 && <span className="ct-cur" />}</div>)}</div></div></div>
       <div className="ct-soc">{t.contact.soc.map(([ic, ti, su]) => <div className="ct-m" key={ti}><i aria-hidden="true">{ic}</i><b>{ti}</b><span>{su}</span></div>)}</div>
       <div className="ct-pills">{t.contact.pillars.map(([a, b]) => <div className="ct-pl" key={a}><b>{a}</b><span>{b}</span></div>)}</div>
       <p className="ct-tag">{t.contact.tagline}</p>
       <ol className="ct-steps">{t.contact.steps.map((x, i) => <li key={x}><i>{i + 1}</i>{x}</li>)}</ol>
       {CONTACT_PHONE && <a className="ct-card" href={`tel:${CONTACT_PHONE.replace(/\s/g, "")}`}><span className="ct-ic" aria-hidden="true">☎</span><span><small>{t.contact.phoneCard}</small><b>{CONTACT_PHONE}</b></span></a>}
       {CONTACT_EMAIL && <a className="ct-card" href={`mailto:${CONTACT_EMAIL}`}><span className="ct-ic" aria-hidden="true">✉</span><span><small>{t.contact.emailCard}</small><b>{CONTACT_EMAIL}</b></span></a>}
-<div style={{ marginTop: 18 }}><div className="ct-term" aria-hidden="true"><div className="ct-th2"><u /><u /><u />TERMINAL<em>{t.contact.illus}</em></div><div className="ct-tp">{CT_TERM.map(([a, r], i) => <div className="ct-tl" key={i} style={{ animationDelay: i * 0.8 + "s" }}>{a}{r && <b> {r}</b>}{i === CT_TERM.length - 1 && <span className="ct-cur" />}</div>)}</div></div></div>
     </div>
     <div className="ct-right"><div className="ct-out"><span className="ct-cn a" aria-hidden="true" /><span className="ct-cn b" aria-hidden="true" /><div className="ct-fw"><form className="ct-form" onSubmit={sendContact}>
       <div className="ct-ft"><span>{t.contact.formHead}</span><em>{t.contact.reply}</em></div><p className="ct-ok"><i aria-hidden="true" />{t.contact.avail}</p>
