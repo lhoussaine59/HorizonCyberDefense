@@ -162,7 +162,7 @@ export default function HcdBubble({ lang }: { lang: Lang }) {
   const submit = (e: FormEvent) => { e.preventDefault(); void ask(q, false); };
   const toggle = () => { setOpen(true); setTip(false); setRun((n) => n + 1); try { sessionStorage.setItem("hcd-bulle-tip", "1"); } catch { /* */ } setTimeout(() => inRef.current?.focus(), 80); };
 
-  if (path.startsWith("/echanger") || path.startsWith("/admin")) return null;
+  if (path.startsWith("/echanger") || path.startsWith("/admin") || path.startsWith("/hcd-ai")) return null;
   const started = msgs.length > 0;
 
   return (
