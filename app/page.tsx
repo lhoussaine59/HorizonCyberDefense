@@ -963,6 +963,7 @@ export default function Home() {
       <ol className="ct-steps">{t.contact.steps.map((x, i) => <li key={x}><i>{i + 1}</i>{x}</li>)}</ol>
       {CONTACT_PHONE && <a className="ct-card" href={`tel:${CONTACT_PHONE.replace(/\s/g, "")}`}><span className="ct-ic" aria-hidden="true">☎</span><span><small>{t.contact.phoneCard}</small><b>{CONTACT_PHONE}</b></span></a>}
       {CONTACT_EMAIL && <a className="ct-card" href={`mailto:${CONTACT_EMAIL}`}><span className="ct-ic" aria-hidden="true">✉</span><span><small>{t.contact.emailCard}</small><b>{CONTACT_EMAIL}</b></span></a>}
+<div style={{ marginTop: 18 }}><div className="ct-term" aria-hidden="true"><div className="ct-th2"><u /><u /><u />TERMINAL<em>{t.contact.illus}</em></div><div className="ct-tp">{CT_TERM.map(([a, r], i) => <div className="ct-tl" key={i} style={{ animationDelay: i * 0.8 + "s" }}>{a}{r && <b> {r}</b>}{i === CT_TERM.length - 1 && <span className="ct-cur" />}</div>)}</div></div></div>
     </div>
     <div className="ct-right"><div className="ct-out"><span className="ct-cn a" aria-hidden="true" /><span className="ct-cn b" aria-hidden="true" /><div className="ct-fw"><form className="ct-form" onSubmit={sendContact}>
       <div className="ct-ft"><span>{t.contact.formHead}</span><em>{t.contact.reply}</em></div><p className="ct-ok"><i aria-hidden="true" />{t.contact.avail}</p>
@@ -978,7 +979,6 @@ export default function Home() {
       <button className="cyber-button ct-btn" type="submit" disabled={cStatus === "sending"}>{cStatus === "sending" ? t.contact.sending : <><span aria-hidden="true">🛡</span>{t.contact.submit}<span aria-hidden="true">→</span></>}</button>
       <p role="status" aria-live="polite" className={"ct-msg" + (cStatus === "ok" ? " ok" : cStatus === "error" ? " err" : "")}>{cStatus === "ok" ? t.contact.ok : cStatus === "error" ? t.contact.err : ""}</p>
     </form></div></div>
-    <div className="ct-term" aria-hidden="true"><div className="ct-th2"><u /><u /><u />TERMINAL<em>{t.contact.illus}</em></div><div className="ct-tp">{CT_TERM.map(([a, r], i) => <div className="ct-tl" key={i} style={{ animationDelay: i * 0.8 + "s" }}>{a}{r && <b> {r}</b>}{i === CT_TERM.length - 1 && <span className="ct-cur" />}</div>)}</div></div>
     </div></div></section>
     <footer className="ft-wrap relative z-10"><style dangerouslySetInnerHTML={{ __html: FOOT_CSS }} /><nav className="ft-nav" aria-label={t.nav.footLabel}>
       <a href="#expertises">{t.nav.exp}</a>
