@@ -42,7 +42,7 @@ const CSS = `
 .as-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
 .as-pill{display:inline-block;border-radius:999px;border:1px solid var(--line);background:var(--card);padding:9px 18px;font-size:.85rem;font-weight:700;text-decoration:none;color:var(--fg)}
 .as-inv{margin-top:6px;border:1px dashed var(--acc);border-radius:12px;padding:10px 12px;font-size:.86rem;color:var(--mut);line-height:1.5}.as-inv b{color:var(--acc);display:block;margin-bottom:2px}
-.as-row{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:5px 0;font-size:.84rem}.as-row:first-of-type{border-top:0}
+.as-row{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:5px 0;font-size:.84rem}.as-row:first-of-type{border-top:0}.as-row a{color:var(--acc);text-decoration:underline}
 .as-warn{margin-top:12px;font-size:.82rem;color:#fbbf24;border:1px dashed rgba(251,191,36,.5);border-radius:12px;padding:9px 12px}
 @media(max-width:820px){.as-two{grid-template-columns:1fr}.as-steps{grid-template-columns:1fr}.as-sec{flex-direction:column;align-items:flex-start}.as-sec ul{grid-template-columns:1fr}.as-bg{opacity:.35}}
 @media(prefers-reduced-motion:reduce){.as-ln,.as-dot,.as-led,.as-step,.as-sec{animation:none}.as-dot{display:none}}
@@ -163,7 +163,7 @@ export default function AssistancePage() {
               <div className="as-inv"><b>{t.intT}</b>{sess.interventions.map((x, i) => <div className="as-row" key={i}><span>{x.done_on}</span><span>{x.subject}{x.duration_min ? " · " + x.duration_min + " min" : ""}</span></div>)}</div>
             )}
             {sess?.client && (sess.invoiceList && sess.invoiceList.length > 0 ? (
-              <div className="as-inv"><b>{t.invT}</b>{sess.invoiceList.map((x) => <div className="as-row" key={x.number}><span>{x.number} · {x.issued_on}</span><span>{(x.amount_cents / 100).toLocaleString(lang === "FR" ? "fr-FR" : "en-GB", { style: "currency", currency: "EUR" })} · {x.status === "paid" ? t.paid : t.due}</span></div>)}</div>
+              <div className="as-inv"><b>{t.invT}</b>{sess.invoiceList.map((x) => <div className="as-row" key={x.number}><span><a href={"/api/factures/pdf?n=" + encodeURIComponent(x.number)} target="_blank" rel="noopener">{x.number}</a> · {x.issued_on}</span><span>{(x.amount_cents / 100).toLocaleString(lang === "FR" ? "fr-FR" : "en-GB", { style: "currency", currency: "EUR" })} · {x.status === "paid" ? t.paid : t.due}</span></div>)}</div>
             ) : sess.invoices ? (
               <div className="as-inv"><b>{t.invT}</b>{sess.invoices}</div>
             ) : null)}

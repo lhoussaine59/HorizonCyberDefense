@@ -130,3 +130,22 @@ button,a.b{display:inline-block;margin-top:18px;border:0;border-radius:10px;back
 </style></head><body><main><h1>${esc(title)}</h1>${body}</main></body></html>`;
   return new Response(html, { status, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
 }
+
+/* ---------- Acces administration (proprietaire seul) ---------- */
+export const ADMIN_COOKIE = "hcd_admin";
+export const adminLinkToken = (exp: number) => sign("admin-link|" + exp);
+export const adminCookieValue = (exp: number) => `${exp}.${sign("admin-cookie|" + exp)}`;
+
+export function isAdminRequest(req: Request): boolean {
+  try {
+    const raw = req.headers.get("cookie") || "";
+    const found = raw.split(/;\s*/).find((c) => c.startsWith(ADMIN_COOKIE + "="));
+    if (!found) return false;
+    const [expS, sig] = found.slice(ADMIN_COOKIE.length + 1).split(".");
+    const exp = Number(expS);
+    if (!sig || !Number.isFinite(exp) || exp * 1000 < Date.now()) return false;
+    return same(sign("admin-cookie|" + exp), sig);
+  } catch {
+    return false;
+  }
+}
