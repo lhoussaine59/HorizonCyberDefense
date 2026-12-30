@@ -945,6 +945,7 @@ export default function Home() {
       <a href="#contact">{t.nav.contact}</a>
       <a href="/academy">{t.nav.quiz}</a>
       <a href="/assistance">{t.nav.assistance}</a>
+<a href="/devis">{language === "EN" ? "Quote & booking" : "Devis & RDV"}</a>
     </nav><p className="ft-legal"><a href="/informations-juridiques#legal">{t.nav.legal}</a><span>·</span><a href="/informations-juridiques#privacy">{t.nav.privacy}</a><span>·</span><a href="/informations-juridiques#cookies">{t.nav.cookies}</a><span>•</span>© 2026 Horizon Cyber Defense — {t.nav.rights}</p></footer>
 
     {/* Chatbot intégré à la page : ne pas ajouter un second composant */}
