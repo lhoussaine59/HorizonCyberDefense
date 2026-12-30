@@ -203,7 +203,7 @@ export default function HcdBubble({ lang }: { lang: Lang }) {
           </div>
           {!started && (
             <>
-              <a className="hb-btn f" href="/#contact" onClick={() => setOpen(false)}>{t.quote}</a>
+              <a className="hb-btn f" href="/devis" onClick={() => setOpen(false)}>{t.quote}</a>
               <a className="hb-btn" href="/assistance">{t.remote}</a>
               <a className="hb-btn" href="/hcd-ai">{t.about}</a>
             </>
