@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import FiberProgress from "./fiber";
+import HcdBubble from "./bulle";
 
 export function ChatIcon({ size = 18 }: { size?: number }) {
   return (
@@ -104,6 +105,7 @@ export function SiteShell({ active, lang, theme, onLang, onTheme, children }: Pr
     <div className="st" data-theme={theme}>
       <style dangerouslySetInnerHTML={{ __html: SITE_CSS }} />
       <FiberProgress />
+      <HcdBubble lang={lang} />
       <div className="st-wrap">
         <header className="st-head">
           <a className="st-brand" href="/">HORIZON <span>CYBER DEFENSE</span></a>
