@@ -83,7 +83,7 @@ function Dash({ v, lang }: { v: Vals; lang: Lang }) {
 const rnd = (a: number, b: number) => Math.round(a + Math.random() * (b - a));
 
 const CSS = `
-.wh{position:relative;overflow:hidden;background:radial-gradient(ellipse 700px 420px at 50% 100%,rgba(92,60,200,.5),transparent 70%),radial-gradient(ellipse 600px 300px at 50% 0%,rgba(47,60,200,.3),transparent 70%),#030b1c;color:#e6f4ff;padding:56px 20px 64px}
+.wh{position:relative;background:transparent;color:#e6f4ff;padding:56px 20px 64px}
 .wh-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(47,212,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(47,212,255,.07) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse at center,#000 40%,transparent 95%);mask-image:radial-gradient(ellipse at center,#000 40%,transparent 95%);pointer-events:none}
 .wh-in{position:relative;max-width:1200px;margin:0 auto;text-align:center}
 .wh-k{letter-spacing:.3em;font-weight:800;font-size:12px;color:#2fd4ff;font-family:Consolas,monospace}
@@ -182,7 +182,6 @@ export default function HcdSupervision({ lang }: { lang: Lang }) {
   return (
     <div className="wh">
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
-      <div className="wh-grid" />
       <div className="wh-in">
         <div className="wh-k">{t.kick}</div>
         <h2>{t.h1a}<b>{t.h1b}</b></h2>
