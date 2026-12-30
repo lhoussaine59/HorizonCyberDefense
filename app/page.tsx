@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import DashScene from "./_site/dash-scene";
 import FiberProgress from "./_site/fiber";
+import HcdVeille from "./_site/veille";
 import HcdBubble from "./_site/bulle";
 import HcdSupervision from "./_site/supervision";
 
@@ -915,7 +916,8 @@ export default function Home() {
       <div className="hp-src"><div><b>{t.hero.srcBadge}</b><span>{t.hero.srcTitle}</span>{t.hero.srcItems.map(x => <span key={x}>{x}</span>)}</div></div></section>
 
     {/* Expertises */}
-    <section id="expertises" className="max-w-7xl mx-auto pt-16 pb-16 px-6 relative z-10"><style dangerouslySetInnerHTML={{ __html: EXP_CSS }} /><p className="section-kicker">{t.exp.kicker}</p><h2 className="text-4xl md:text-5xl font-bold mb-8">{t.exp.h2a}<span className="gradient-text">{t.exp.h2b}</span></h2><ExpertiseBoard items={t.services} /></section>
+    <HcdVeille lang={language} />
+<section id="expertises" className="max-w-7xl mx-auto pt-16 pb-16 px-6 relative z-10"><style dangerouslySetInnerHTML={{ __html: EXP_CSS }} /><p className="section-kicker">{t.exp.kicker}</p><h2 className="text-4xl md:text-5xl font-bold mb-8">{t.exp.h2a}<span className="gradient-text">{t.exp.h2b}</span></h2><ExpertiseBoard items={t.services} /></section>
 
     {/* Méthode en 3 étapes, illustrations animées */}
     <section id="methode" className="max-w-6xl mx-auto py-16 px-6 border-t border-slate-800/50 relative z-10"><style dangerouslySetInnerHTML={{ __html: METHOD_CSS }} /><p className="section-kicker">{t.method.kicker}</p><h2 className="text-4xl md:text-5xl font-bold mb-4">{t.method.h2a}<span className="gradient-text">{t.method.h2b}</span></h2><p className="text-slate-400 text-lg max-w-2xl mb-10">{t.method.intro}</p><MethodBoard steps={t.method.steps} short={t.method.short} mascot={t.method.mascot} /></section>
