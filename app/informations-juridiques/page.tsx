@@ -159,11 +159,11 @@ function Cookies() {
           <li><b>Chat d'échange</b> (adhérents et clients, lorsqu'il est activé) : le service de chat peut utiliser des traceurs nécessaires à son fonctionnement, par exemple pour retrouver votre conversation. Il n'est chargé qu'après validation de votre accès adhérent.</li>
           <li><b>Application installable</b> : un petit programme technique rend le site installable sur votre téléphone ; il ne stocke aucune donnée personnelle.</li>
           <li><b>Mesure d'audience</b> (Vercel Web Analytics) : statistiques de fréquentation anonymisées. Selon l'éditeur, l'outil n'utilise pas de cookie.</li>
-          <li><b>Agenda de rendez-vous</b> (page Devis) : fourni par Cal.com, contenu tiers soumis à ses propres règles.</li>
+          <li><b>Agenda de rendez-vous</b> (page Devis) : fourni par Cal.com, contenu tiers chargé seulement après votre clic sur « Afficher l'agenda » et soumis à ses propres règles.</li>
         </ul>
       </Card>
       <Card h="3. Consentement">
-        <p>HCD n'utilise ni publicité ni outil de suivi publicitaire. Selon son éditeur, la mesure d'audience fonctionne sans cookie. L'agenda de la page Devis est un contenu fourni par Cal.com. Si un outil non strictement nécessaire devait déposer un traceur, votre accord serait demandé avant tout dépôt, avec un refus aussi simple que l'acceptation.</p>
+        <p>HCD n'utilise ni publicité ni outil de suivi publicitaire. Selon son éditeur, la mesure d'audience fonctionne sans cookie. L'agenda de la page Devis est un contenu fourni par Cal.com, chargé seulement après votre clic. Si un outil non strictement nécessaire devait déposer un traceur, votre accord serait demandé avant tout dépôt, avec un refus aussi simple que l'acceptation.</p>
       </Card>
       <Card h="4. Gérer vos choix">
         <p>Vous pouvez à tout moment supprimer les cookies et le stockage local depuis les réglages de votre navigateur ; la session membre et vos préférences seront alors réinitialisées.</p>

@@ -15,7 +15,7 @@ const TXT = {
     h1a: "Réservez un échange ou demandez ", h1b: "un devis",
     lead: "Choisissez un créneau pour en discuter, ou décrivez votre besoin : je vous réponds avec une proposition claire.",
     rk: "PRENDRE RENDEZ-VOUS", rh: "Échange de 30 minutes", rs: "Visio ou téléphone · gratuit",
-    open: "Ouvrir l'agenda dans un nouvel onglet", soon: "L'agenda en ligne arrive bientôt. En attendant, envoyez votre demande de devis : je vous propose un créneau par e-mail.",
+    open: "Ouvrir l'agenda dans un nouvel onglet", show: "Afficher l'agenda", calnote: "L'agenda est fourni par Cal.com. Il ne se charge qu'après votre clic.", soon: "L'agenda en ligne arrive bientôt. En attendant, envoyez votre demande de devis : je vous propose un créneau par e-mail.",
     dk: "DEMANDER UN DEVIS", dh: "Décrivez votre besoin",
     svcL: "Type de prestation", svc: ["Audit sécurité", "Microsoft 365", "Cloud", "Sauvegarde", "Formation", "Autre"],
     sizeL: "Taille de l'entreprise", size: ["1 à 10 personnes", "11 à 50 personnes", "Plus de 50 personnes", "Particulier / association"],
@@ -31,7 +31,7 @@ const TXT = {
     h1a: "Book a call or request ", h1b: "a quote",
     lead: "Pick a time slot to talk it over, or describe your need: I will reply with a clear proposal.",
     rk: "BOOK A MEETING", rh: "30-minute call", rs: "Video or phone · free",
-    open: "Open the calendar in a new tab", soon: "The online calendar is coming soon. Meanwhile, send your quote request and I will suggest a time slot by e-mail.",
+    open: "Open the calendar in a new tab", show: "Show the calendar", calnote: "The calendar is provided by Cal.com. It only loads after you click.", soon: "The online calendar is coming soon. Meanwhile, send your quote request and I will suggest a time slot by e-mail.",
     dk: "REQUEST A QUOTE", dh: "Describe your need",
     svcL: "Type of service", svc: ["Security audit", "Microsoft 365", "Cloud", "Backup", "Training", "Other"],
     sizeL: "Company size", size: ["1 to 10 people", "11 to 50 people", "Over 50 people", "Individual / association"],
@@ -56,6 +56,9 @@ const CSS = `
 .dv-k{font-size:.68rem;letter-spacing:.16em;font-weight:800;color:var(--acc);margin-bottom:8px}
 .dv-c h2{font-size:1.15rem;margin:0 0 2px}.dv-s{color:var(--mut);font-size:.82rem;margin:0 0 12px}
 .dv-fr{width:100%;height:520px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.dv-ph{height:250px;border:1px dashed var(--line);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:20px}
+.dv-ph p{margin:0;font-size:.82rem;color:var(--mut);max-width:300px;line-height:1.5}
+.dv-ph .dv-send{margin-top:0}
 .dv-b{display:inline-block;margin-top:12px;border-radius:999px;border:1px solid var(--acc);color:var(--acc);padding:9px 18px;font-size:.82rem;text-decoration:none}
 .dv-x{margin-top:18px}
 .dv-soon{border:1px dashed var(--line);border-radius:14px;padding:18px;color:var(--mut);font-size:.88rem;line-height:1.6}
@@ -84,6 +87,7 @@ export default function DevisPage() {
   const t = TXT[lang];
   const [status, setStatus] = useState<Status>("idle");
   const [note, setNote] = useState("");
+  const [showCal, setShowCal] = useState(false);
 
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -126,7 +130,14 @@ export default function DevisPage() {
             <p className="dv-s">{t.rs}</p>
             {CAL ? (
               <>
-                <iframe className="dv-fr" title={t.rh} loading="lazy" src={CAL + "?embed=true&theme=dark"} />
+                {showCal ? (
+                  <iframe className="dv-fr" title={t.rh} loading="lazy" src={CAL + "?embed=true&theme=dark"} />
+                ) : (
+                  <div className="dv-ph">
+                    <button type="button" className="dv-send" onClick={() => setShowCal(true)}>{t.show}</button>
+                    <p>{t.calnote}</p>
+                  </div>
+                )}
                 <a className="dv-b" href={CAL} target="_blank" rel="noopener noreferrer">{t.open}</a>
               </>
             ) : (
