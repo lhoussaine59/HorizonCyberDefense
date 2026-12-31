@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { SiteShell, usePrefs } from "../_site/chrome";
+import HcdEchange from "../_site/echange";
 
 type Status = "idle" | "sending" | "ok" | "error";
 
@@ -23,7 +24,7 @@ const TXT = {
     consent: "J'accepte que mes informations soient utilisées pour répondre à ma demande. *",
     send: "Envoyer ma demande", sending: "Envoi en cours…",
     ok: "Merci, votre demande de devis est bien envoyée. Je vous réponds rapidement.", err: "L'envoi a échoué. Réessayez ou écrivez-nous directement par e-mail.", busy: "Trop de demandes en peu de temps. Réessayez dans quelques minutes.",
-    tag: "Devis en ligne",
+    tag: "Devis en ligne", direct: "Vous préférez échanger directement ?",
   },
   EN: {
     p1: "Reply within 24 h", p2: "No commitment",
@@ -39,7 +40,7 @@ const TXT = {
     consent: "I agree that my information may be used to answer my request. *",
     send: "Send my request", sending: "Sending…",
     ok: "Thank you, your quote request has been sent. I will reply shortly.", err: "Sending failed. Try again or write to us directly by e-mail.", busy: "Too many requests in a short time. Please try again in a few minutes.",
-    tag: "Online quote",
+    tag: "Online quote", direct: "Prefer to talk directly?",
   },
 } as const;
 
@@ -56,6 +57,7 @@ const CSS = `
 .dv-c h2{font-size:1.15rem;margin:0 0 2px}.dv-s{color:var(--mut);font-size:.82rem;margin:0 0 12px}
 .dv-fr{width:100%;height:520px;border:1px solid var(--line);border-radius:14px;background:#fff}
 .dv-b{display:inline-block;margin-top:12px;border-radius:999px;border:1px solid var(--acc);color:var(--acc);padding:9px 18px;font-size:.82rem;text-decoration:none}
+.dv-x{margin-top:18px}
 .dv-soon{border:1px dashed var(--line);border-radius:14px;padding:18px;color:var(--mut);font-size:.88rem;line-height:1.6}
 .dv-c *{box-sizing:border-box}
 .dv label.l{display:block;font-size:.76rem;color:var(--mut);margin:14px 0 6px}
@@ -130,6 +132,7 @@ export default function DevisPage() {
             ) : (
               <div className="dv-soon">{t.soon}</div>
             )}
+            <div className="dv-x"><HcdEchange lang={lang} mode="full" intro={t.direct} /></div>
           </section>
           <section className="dv-c" aria-label={t.dh}>
             <div className="dv-k">{t.dk}</div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import HcdEchange from "./echange";
 
 type Lang = "FR" | "EN";
 type Status = "idle" | "sending" | "ok" | "error";
@@ -152,6 +153,7 @@ export default function HcdContact({ lang, phone, email }: { lang: Lang; phone?:
             <div className="hc-ct">
               {phone && <a href={"tel:" + String(phone).replace(/\s/g, "")}>☎ {phone}</a>}
               {email && <a href={"mailto:" + email}>✉ {email}</a>}
+              <HcdEchange lang={lang} mode="short" />
             </div>
           )}
         </div>

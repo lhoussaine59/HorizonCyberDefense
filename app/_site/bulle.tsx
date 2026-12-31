@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { usePathname } from "next/navigation";
+import HcdEchange from "./echange";
 
 type Lang = "FR" | "EN";
 type Msg = { role: "bot" | "user"; text: string };
@@ -205,6 +206,7 @@ export default function HcdBubble({ lang }: { lang: Lang }) {
             <>
               <a className="hb-btn f" href="/devis" onClick={() => setOpen(false)}>{t.quote}</a>
               <a className="hb-btn" href="/assistance">{t.remote}</a>
+              <HcdEchange lang={lang} mode="bubble" />
               <a className="hb-btn" href="/hcd-ai">{t.about}</a>
             </>
           )}
