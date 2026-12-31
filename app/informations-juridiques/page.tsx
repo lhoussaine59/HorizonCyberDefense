@@ -121,8 +121,9 @@ function Privacy() {
         </ul>
       </Card>
       <Card h="5. Destinataires et transferts">
-        <p>Vos données ne sont ni vendues ni louées. Elles sont accessibles aux personnes autorisées de HCD et à nos prestataires techniques, uniquement pour fournir le service : Vercel (hébergement et mesure d'audience), OVHcloud (messagerie et domaine), OpenAI (assistant IA), Cal.com (prise de rendez-vous) et Neon (base de données des accès membres).</p>
-        <p>Vercel, OpenAI et Cal.com peuvent traiter des données hors de l'Union européenne, notamment aux États-Unis. Ces transferts reposent sur les mécanismes du chapitre V du RGPD (clauses contractuelles types ou cadre de protection des données UE-États-Unis).</p>
+        <p>Vos données ne sont ni vendues ni louées. Elles sont accessibles aux personnes autorisées de HCD et à nos prestataires techniques, uniquement pour fournir le service : Vercel (hébergement et mesure d'audience), OVHcloud (messagerie et domaine), Mistral AI (assistant IA), Cal.com (prise de rendez-vous) et Neon (base de données des accès membres).</p>
+        <p>Vercel et Cal.com peuvent traiter des données hors de l'Union européenne, notamment aux États-Unis. Ces transferts reposent sur les mécanismes du chapitre V du RGPD (clauses contractuelles types ou cadre de protection des données UE-États-Unis).</p>
+        <p>Assistant IA : il est fourni par Mistral AI, société française, dont les serveurs sont situés en Europe. Dans l'offre gratuite utilisée par HCD, les messages saisis dans l'assistant peuvent être réutilisés par Mistral AI pour améliorer ses modèles. Merci de ne saisir aucune donnée personnelle ou confidentielle dans l'assistant.</p>
         <p>Chat d'échange (adhérents et clients) : lorsqu'il est activé, il est fourni par le prestataire Crisp. Il n'est chargé qu'après validation de votre accès, et les messages que vous y écrivez sont traités par ce prestataire pour permettre l'échange. N'y saisissez ni mot de passe ni donnée bancaire.</p>
         <p>Liens Microsoft Teams et Slack : ces boutons ouvrent le service correspondant dans un nouvel onglet. Les échanges que vous y engagez sont soumis à la politique de confidentialité de chaque prestataire.</p>
       </Card>
