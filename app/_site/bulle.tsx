@@ -10,7 +10,7 @@ type Msg = { role: "bot" | "user"; text: string };
 const T = {
   FR: {
     name: "HCD", sub: "Assistant IA d'Horizon Cyber Defense", open: "Discuter avec HCD, assistant IA", close: "Fermer",
-    tip: "Une question ? Je suis HCD, l'assistant IA.", talk: "Parler maintenant", stop: "Arrêter l'écoute", stopv: "Arrêter la voix",
+    tip: "Une question ? Je suis HCD, l'assistant IA.", talk: "Parler maintenant", stop: "Arrêter l'écoute", stopv: "Arrêter la voix", mute: "Couper le son", unmute: "Activer le son", sendv: "Envoyer", cancel: "Annuler", hear: "Je vous écoute…",
     hello: "Bonjour, je suis HCD, l'assistant IA d'Horizon Cyber Defense. Une question sur la cybersécurité, le Cloud ou la Data ?",
     quote: "Devis & RDV", remote: "Assistance à distance", about: "Découvrir HCD AI", ph: "Posez une question…", send: "Envoyer", mic: "Dicter ma question",
     think: "HCD réfléchit…", down: "Le service est momentanément indisponible. Utilisez le formulaire de contact ou réessayez plus tard.",
@@ -20,7 +20,7 @@ const T = {
   },
   EN: {
     name: "HCD", sub: "Horizon Cyber Defense AI assistant", open: "Chat with HCD, AI assistant", close: "Close",
-    tip: "A question? I'm HCD, the AI assistant.", talk: "Talk now", stop: "Stop listening", stopv: "Stop voice",
+    tip: "A question? I'm HCD, the AI assistant.", talk: "Talk now", stop: "Stop listening", stopv: "Stop voice", mute: "Mute sound", unmute: "Unmute sound", sendv: "Send", cancel: "Cancel", hear: "Listening…",
     hello: "Hello, I'm HCD, the Horizon Cyber Defense AI assistant. Any question about cybersecurity, Cloud or Data?",
     quote: "Quote & booking", remote: "Remote assistance", about: "Discover HCD AI", ph: "Ask a question…", send: "Send", mic: "Dictate my question",
     think: "HCD is thinking…", down: "The service is temporarily unavailable. Please use the contact form or try again later.",
@@ -60,7 +60,7 @@ const CSS = `
 .hb-in input::placeholder{color:#6f8fb0}
 .hb-ic{width:30px;height:30px;border-radius:999px;border:0;background:#12304f;color:#9bb7d3;cursor:pointer;font-size:14px;flex:none}
 .hb-ic.on{background:#ef4444;color:#fff}.hb-ic:disabled{opacity:.5;cursor:default}
-.hb-sw{display:flex;justify-content:center;margin-top:8px}.hb-stop{display:inline-flex;align-items:center;gap:8px;border:1px solid #f87171;color:#fecaca;background:rgba(248,113,113,.12);border-radius:999px;padding:7px 16px;font-size:.8rem;font-weight:700;cursor:pointer;font-family:inherit}.hb-stop:hover{background:rgba(248,113,113,.22)}.hb-eq{display:inline-flex;align-items:flex-end;gap:2px;height:12px}.hb-eq i{width:3px;background:#f87171;border-radius:2px;display:block}.hb-eq i:nth-child(1){height:6px}.hb-eq i:nth-child(2){height:12px}.hb-eq i:nth-child(3){height:8px}.hb-fn{color:#7d97b3;font-size:.66rem;line-height:1.5;text-align:center;margin:8px 4px 0}.hb-fn a{color:#9bb7d3}
+.hb-sw{display:flex;justify-content:center;margin-top:8px}.hb-stop{display:inline-flex;align-items:center;gap:8px;border:1px solid #f87171;color:#fecaca;background:rgba(248,113,113,.12);border-radius:999px;padding:7px 16px;font-size:.8rem;font-weight:700;cursor:pointer;font-family:inherit}.hb-stop:hover{background:rgba(248,113,113,.22)}.hb-eq{display:inline-flex;align-items:flex-end;gap:2px;height:12px}.hb-eq i{width:3px;background:#f87171;border-radius:2px;display:block}.hb-eq i:nth-child(1){height:6px}.hb-eq i:nth-child(2){height:12px}.hb-eq i:nth-child(3){height:8px}.hb-ic.mute{background:#3b1d1d;color:#fca5a5;box-shadow:0 0 0 1px #f87171 inset}.hb-tk{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:8px}.hb-pl{border:0;border-radius:999px;font-weight:700;font-size:.8rem;padding:8px 16px;white-space:nowrap;color:#fff;cursor:pointer;font-family:inherit}.hb-pl.send{background:linear-gradient(135deg,#34d399,#059669)}.hb-pl.cancel{background:#0c1d39;border:1px solid #f87171;color:#fecaca}.hb-dot{display:inline-block;width:8px;height:8px;border-radius:999px;background:#ef4444;margin-right:7px}.hb-fn{color:#7d97b3;font-size:.66rem;line-height:1.5;text-align:center;margin:8px 4px 0}.hb-fn a{color:#9bb7d3}
 @keyframes hbIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes hbUp{0%{transform:rotate(-95deg)}68%{transform:rotate(7deg)}84%{transform:rotate(-2deg)}100%{transform:rotate(0)}}
 @media (prefers-reduced-motion:reduce){.hb-rb img.hb-arm{animation:none}.hb-cape{filter:none}.hb-card,.hb-tip,.hb-ph,.hb-rb{animation:none;transition:none}}
@@ -81,6 +81,9 @@ export default function HcdBubble({ lang }: { lang: Lang }) {
   const [canVoice, setCanVoice] = useState(false);
   const [speaking, setSpeaking] = useState(false);
   const spkRef = useRef(0);
+  const [muted, setMuted] = useState(false);
+  const mutedRef = useRef(false);
+  const cancelRef = useRef(false);
   const [run, setRun] = useState(0);
   const recRef = useRef<SR | null>(null);
   const spokeRef = useRef(false);
@@ -136,7 +139,7 @@ export default function HcdBubble({ lang }: { lang: Lang }) {
       else if (!r.ok || !j.answer) setMsgs((p) => [...p, { role: "bot", text: t.down }]);
       else {
         setMsgs((p) => [...p, { role: "bot", text: j.answer as string }]);
-        if (spoken) speak(j.answer);
+        if (spoken && !mutedRef.current) speak(j.answer);
       }
     } catch {
       setMsgs((p) => [...p, { role: "bot", text: t.down }]);
@@ -154,10 +157,10 @@ export default function HcdBubble({ lang }: { lang: Lang }) {
     rec.lang = t.locale;
     rec.interimResults = false;
     rec.continuous = false;
-    spokeRef.current = false;
+    spokeRef.current = false; cancelRef.current = false;
     rec.onresult = (e) => {
       const said = e.results[0]?.[0]?.transcript || "";
-      if (said) { spokeRef.current = true; void ask(said, true); }
+      if (said && !cancelRef.current) { spokeRef.current = true; void ask(said, true); }
     };
     rec.onend = () => setListening(false);
     rec.onerror = () => setListening(false);
@@ -166,6 +169,8 @@ export default function HcdBubble({ lang }: { lang: Lang }) {
   };
 
   const submit = (e: FormEvent) => { e.preventDefault(); void ask(q, false); };
+  const toggleMute = () => { const v = !mutedRef.current; mutedRef.current = v; setMuted(v); if (v) { try { window.speechSynthesis?.cancel(); } catch { /* */ } setSpeaking(false); } };
+  const cancelListen = () => { cancelRef.current = true; try { (recRef.current as unknown as { abort?: () => void } | null)?.abort?.(); } catch { /* */ } try { recRef.current?.stop(); } catch { /* */ } setListening(false); };
   const toggle = () => { setOpen(true); setTip(false); setRun((n) => n + 1); try { sessionStorage.setItem("hcd-bulle-tip", "1"); } catch { /* */ } setTimeout(() => inRef.current?.focus(), 80); };
 
   if (path.startsWith("/echanger") || path.startsWith("/admin") || path.startsWith("/hcd-ai")) return null;
@@ -200,11 +205,12 @@ export default function HcdBubble({ lang }: { lang: Lang }) {
               <div className="hb-cape" />
               <img className="hb-arm" src="/hcd/robot-bras.webp" alt="" />
             </div>
-            {canVoice && <button type="button" className={"hb-talk" + (listening ? " on" : "")} onClick={listen}>{listening ? "🛑 " + t.stop : "🎙 " + t.talk}</button>}
+            {canVoice && (listening ? (<div className="hb-tk"><button type="button" className="hb-pl send" onClick={listen}>{"✓ " + t.sendv}</button><button type="button" className="hb-pl cancel" onClick={cancelListen}>{"✕ " + t.cancel}</button></div>) : (<button type="button" className="hb-talk" onClick={listen}>{"🎙 " + t.talk}</button>))}
           </div>
           <div className="hb-log" ref={logRef} role="log" aria-live="polite">
             <div className="hb-m bot">{t.hello}</div>
             {msgs.map((m, i) => <div key={i} className={"hb-m " + m.role}>{m.text}</div>)}
+            {listening && <div className="hb-m bot"><i className="hb-dot" />{t.hear}</div>}
             {busy && <div className="hb-m bot">{t.think}</div>}
           </div>
           {!started && (
@@ -217,6 +223,7 @@ export default function HcdBubble({ lang }: { lang: Lang }) {
           )}
           {speaking && (<div className="hb-sw"><button type="button" className="hb-stop" onClick={stopSpeak}><span className="hb-eq" aria-hidden="true"><i /><i /><i /></span>{t.stopv}</button></div>)}<form className="hb-in" onSubmit={submit}>
             <input ref={inRef} value={q} onChange={(e) => setQ(e.target.value)} placeholder={t.ph} maxLength={500} aria-label={t.ph} disabled={busy} />
+            {canVoice && <button type="button" className={"hb-ic" + (muted ? " mute" : "")} onClick={toggleMute} aria-label={muted ? t.unmute : t.mute} aria-pressed={muted}>{muted ? "🔇" : "🔊"}</button>}
             {canVoice && <button type="button" className={"hb-ic" + (listening ? " on" : "")} onClick={listen} aria-label={t.mic} disabled={busy}>🎤</button>}
             <button type="submit" className="hb-ic" aria-label={t.send} disabled={busy || !q.trim()}>➜</button>
           </form>
