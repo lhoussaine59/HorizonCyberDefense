@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import { SiteShell, ChatIcon, usePrefs, type Lang } from "../_site/chrome";
+import HcdEchange from "../_site/echange";
 
 // Identifiant PUBLIC du site chez le service de chat (Crisp : Parametres > Installation).
 // Valeur par defaut ci-dessous ; modifiable via NEXT_PUBLIC_CRISP_WEBSITE_ID dans Vercel. Ce n'est pas un secret.
@@ -29,6 +30,7 @@ const CSS = `
 .ex-msg{margin-top:12px;font-size:.88rem}.ex-ok{color:#34d399}.ex-err{color:#f87171}
 .ex-badge{display:inline-block;font-size:.72rem;color:#34d399;border:1px solid #34d399;border-radius:999px;padding:2px 10px;margin-bottom:6px}
 .ex-big{width:64px;height:64px;border-radius:50%;border:1px solid rgba(47,212,255,.5);display:flex;align-items:center;justify-content:center;box-shadow:0 0 18px rgba(47,212,255,.3);background:var(--card);margin-bottom:10px}
+.ex-sep{border-top:1px solid var(--line);margin:18px 0 14px}
 .ex-open{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:11px 22px;border-radius:999px;border:1px solid var(--acc);background:transparent;color:var(--acc);font-weight:700;cursor:pointer}
 .ex-wip{margin-top:10px;padding:14px 16px;border:1px dashed rgba(251,146,60,.55);border-radius:12px;background:repeating-linear-gradient(135deg,rgba(251,146,60,.07) 0 10px,transparent 10px 20px);font-size:.9rem;color:var(--mut)}
 .ex-wip b{display:block;color:#fb923c;letter-spacing:.12em;font-size:.76rem;margin-bottom:3px}
@@ -152,7 +154,7 @@ export default function EchangerPage() {
                 )}
               </>
             )}
-            {auth === "no" && (
+            {auth === "no" && (<>
               <form className="ex-form" onSubmit={submit}>
                 <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
                 <h2>{t.reqT}</h2>
@@ -166,6 +168,9 @@ export default function EchangerPage() {
                 {req === "err" && <p className="ex-msg ex-err" role="alert">{t.err}</p>}
                 {req === "rate" && <p className="ex-msg ex-err" role="alert">{t.rate}</p>}
               </form>
+                <div className="ex-sep" />
+                <HcdEchange lang={lang} mode="full" intro={lang === "EN" ? "Prefer to talk directly?" : "Vous préférez échanger directement ?"} />
+              </>
             )}
           </div>
           <div className="st-card ex-card">
