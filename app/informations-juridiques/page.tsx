@@ -20,7 +20,7 @@ const E = {
   mediateur: "", // Mediateur de la consommation, si vente a des consommateurs
 };
 const EMAIL = "contact@horizoncyberdefense.fr";
-const MAJ = "28 décembre 2026";
+const MAJ = "31 décembre 2026";
 // =====================================================
 
 type Tab = "legal" | "privacy" | "cookies";
@@ -93,6 +93,9 @@ function Privacy() {
           <li><b>Assistant HCD AI :</b> les questions que vous saisissez sont transmises à nos serveurs et à un prestataire d'intelligence artificielle pour produire la réponse. Pas de compte requis.</li>
           <li><b>Sécurité :</b> notre hébergeur enregistre des journaux techniques (adresse IP, date, pages demandées).</li>
           <li><b>Préférences :</b> la langue et le thème choisis sont mémorisés dans votre navigateur.</li>
+          <li><b>Mesure d'audience :</b> pages consultées, provenance de la visite, type d'appareil et de navigateur, sous forme de statistiques de fréquentation, avec l'outil Vercel Web Analytics.</li>
+          <li><b>Prise de rendez-vous :</b> l'agenda en ligne est fourni par Cal.com ; les informations que vous y saisissez (nom, adresse e-mail, créneau) sont traitées par ce prestataire pour organiser le rendez-vous.</li>
+          <li><b>Devis en ligne :</b> le formulaire de devis recueille les mêmes types de données que le formulaire de contact, ainsi que le type de prestation, la taille de l'organisation et le délai souhaité.</li>
         </ul>
         <p>Les champs du formulaire marqués comme obligatoires sont nécessaires pour traiter votre demande ; sans eux, nous ne pouvons pas vous répondre.</p>
       </Card>
@@ -102,6 +105,8 @@ function Privacy() {
           <li>Espace membres : exécution de votre demande d'accès.</li>
           <li>Assistant IA : votre démarche volontaire d'utiliser l'assistant, et notre intérêt légitime à le sécuriser.</li>
           <li>Journaux techniques : intérêt légitime de sécurité du service.</li>
+          <li>Mesure d'audience : intérêt légitime à connaître la fréquentation du site et à l'améliorer.</li>
+          <li>Prise de rendez-vous et devis : mesures précontractuelles prises à votre demande.</li>
           <li>Préférences d'affichage et session : éléments strictement nécessaires, sans consentement requis.</li>
         </ul>
       </Card>
@@ -111,12 +116,15 @@ function Privacy() {
           <li>Accès membres : tant que l'accès est actif ; le cookie de session dure 12 mois au plus.</li>
           <li>Questions posées à l'assistant : non conservées par HCD ; leur traitement par le prestataire d'IA suit ses propres règles.</li>
           <li>Journaux techniques : selon la politique de notre hébergeur.</li>
+          <li>Mesure d'audience : historique consultable pendant 30 jours.</li>
+          <li>Rendez-vous : selon les règles de Cal.com ; les demandes de devis suivent la durée des messages de contact.</li>
         </ul>
       </Card>
       <Card h="5. Destinataires et transferts">
-        <p>Vos données ne sont ni vendues ni louées. Elles sont accessibles aux personnes autorisées de HCD et à nos prestataires techniques, uniquement pour fournir le service : Vercel (hébergement), OVHcloud (messagerie et domaine) et OpenAI (assistant IA).</p>
-        <p>Vercel et OpenAI peuvent traiter des données hors de l'Union européenne, notamment aux États-Unis. Ces transferts reposent sur les mécanismes du chapitre V du RGPD (clauses contractuelles types ou cadre de protection des données UE-États-Unis).</p>
+        <p>Vos données ne sont ni vendues ni louées. Elles sont accessibles aux personnes autorisées de HCD et à nos prestataires techniques, uniquement pour fournir le service : Vercel (hébergement et mesure d'audience), OVHcloud (messagerie et domaine), OpenAI (assistant IA), Cal.com (prise de rendez-vous) et Neon (base de données des accès membres).</p>
+        <p>Vercel, OpenAI et Cal.com peuvent traiter des données hors de l'Union européenne, notamment aux États-Unis. Ces transferts reposent sur les mécanismes du chapitre V du RGPD (clauses contractuelles types ou cadre de protection des données UE-États-Unis).</p>
         <p>Chat d'échange (adhérents et clients) : lorsqu'il est activé, il est fourni par le prestataire Crisp. Il n'est chargé qu'après validation de votre accès, et les messages que vous y écrivez sont traités par ce prestataire pour permettre l'échange. N'y saisissez ni mot de passe ni donnée bancaire.</p>
+        <p>Liens Microsoft Teams et Slack : ces boutons ouvrent le service correspondant dans un nouvel onglet. Les échanges que vous y engagez sont soumis à la politique de confidentialité de chaque prestataire.</p>
       </Card>
       <Card h="6. Vos droits">
         <p>Vous disposez des droits d'accès (art. 15), de rectification (art. 16), d'effacement (art. 17), de limitation (art. 18), de portabilité (art. 20) et d'opposition (art. 21). Vous pouvez retirer votre consentement à tout moment lorsqu'il fonde un traitement.</p>
