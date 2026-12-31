@@ -945,7 +945,6 @@ export default function Home() {
       <a href="#contact">{t.nav.contact}</a>
       <a href="/academy">{t.nav.quiz}</a>
       <a href="/assistance">{t.nav.assistance}</a>
-<a href="https://uptime-kuma-production-455f0cd2.up.railway.app/status/hcd" target="_blank" rel="noopener noreferrer"><span aria-hidden="true" style={{ display: "inline-block", width: 8, height: 8, borderRadius: "50%", background: "#34d399", marginRight: 8 }} />{language === "EN" ? "Service status" : "État du service"}</a>
 <a href="/devis">{language === "EN" ? "Quote & booking" : "Devis & RDV"}</a>
     </nav><p className="ft-legal"><a href="/informations-juridiques#legal">{t.nav.legal}</a><span>·</span><a href="/informations-juridiques#privacy">{t.nav.privacy}</a><span>·</span><a href="/informations-juridiques#cookies">{t.nav.cookies}</a><span>•</span>© 2026 Horizon Cyber Defense — {t.nav.rights}</p></footer>
 
