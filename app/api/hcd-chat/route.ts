@@ -13,14 +13,14 @@ export async function POST(request: Request) {
   const model = mistralKey ? (process.env.MISTRAL_MODEL || 'mistral-small-latest') : (process.env.OPENAI_MODEL || 'gpt-4o-mini');
   if (!key) return Response.json({error:'Cle IA non configuree (MISTRAL_API_KEY).'},{status:503});
   // Limite par visiteur : protège votre crédit OpenAI (la bulle est presente sur toutes les pages).
-  if (limited('hcdchat:' + clientIp(request), 15, 10 * 60 * 1000)) return Response.json({error:'rate_limited'},{status:429});
+  if (limited('hcdchat:' + clientIp(request), 8, 10 * 60 * 1000) || limited('hcdday:' + clientIp(request), 30, 24 * 60 * 60 * 1000) || limited('hcdall', 300, 24 * 60 * 60 * 1000)) return Response.json({error:'rate_limited'},{status:429});
   let payload: unknown;
   try { payload = await request.json(); } catch { return Response.json({error:'JSON invalide.'},{status:400}); }
   if (!payload || typeof payload !== 'object') return Response.json({error:'Requête invalide.'},{status:400});
   const body = payload as {message?: unknown;history?: unknown;lang?: unknown};
   const message = typeof body.message === 'string' ? body.message.trim() : '';
   if (!message || message.length > 600) return Response.json({error:'Question requise, maximum 600 caractères.'},{status:400});
-  const history: Message[] = Array.isArray(body.history) ? body.history.slice(-10).filter((m: unknown): m is Message => {
+  const history: Message[] = Array.isArray(body.history) ? body.history.slice(-6).filter((m: unknown): m is Message => {
     if (!m || typeof m !== 'object') return false;
     const x = m as Record<string, unknown>;
     return (x.role === 'user' || x.role === 'assistant') && typeof x.content === 'string' && x.content.length <= 1200;
@@ -32,7 +32,7 @@ export async function POST(request: Request) {
     const upstream = await fetch(apiUrl, {
       method: 'POST',
       headers: {'Authorization': `Bearer ${key}`, 'Content-Type':'application/json'},
-      body: JSON.stringify({model:model, temperature:0.4, max_tokens:450,
+      body: JSON.stringify({model:model, temperature:0.4, max_tokens:350,
         messages:[{role:'system',content:system}, ...history, {role:'user',content:message}]}),
       signal:controller.signal,
       cache:'no-store'
