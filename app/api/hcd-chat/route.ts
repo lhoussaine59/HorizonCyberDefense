@@ -7,8 +7,11 @@ export async function POST(request: Request) {
   const origin = request.headers.get('origin');
   const ownOrigin = new URL(request.url).origin;
   if (origin && origin !== ownOrigin) return Response.json({error:'Origine non autorisée.'},{status:403});
-  const key = process.env.OPENAI_API_KEY;
-  if (!key) return Response.json({error:'Clé OPENAI_API_KEY non configurée.'},{status:503});
+  const mistralKey = process.env.MISTRAL_API_KEY;
+  const key = mistralKey || process.env.OPENAI_API_KEY;
+  const apiUrl = mistralKey ? 'https://api.mistral.ai/v1/chat/completions' : 'https://api.openai.com/v1/chat/completions';
+  const model = mistralKey ? (process.env.MISTRAL_MODEL || 'mistral-small-latest') : (process.env.OPENAI_MODEL || 'gpt-4o-mini');
+  if (!key) return Response.json({error:'Cle IA non configuree (MISTRAL_API_KEY).'},{status:503});
   // Limite par visiteur : protège votre crédit OpenAI (la bulle est presente sur toutes les pages).
   if (limited('hcdchat:' + clientIp(request), 15, 10 * 60 * 1000)) return Response.json({error:'rate_limited'},{status:429});
   let payload: unknown;
@@ -26,10 +29,10 @@ export async function POST(request: Request) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 25000);
   try {
-    const upstream = await fetch('https://api.openai.com/v1/chat/completions', {
+    const upstream = await fetch(apiUrl, {
       method: 'POST',
       headers: {'Authorization': `Bearer ${key}`, 'Content-Type':'application/json'},
-      body: JSON.stringify({model:process.env.OPENAI_MODEL || 'gpt-4o-mini', temperature:0.4, max_tokens:450,
+      body: JSON.stringify({model:model, temperature:0.4, max_tokens:450,
         messages:[{role:'system',content:system}, ...history, {role:'user',content:message}]}),
       signal:controller.signal,
       cache:'no-store'
