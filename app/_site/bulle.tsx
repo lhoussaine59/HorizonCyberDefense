@@ -11,7 +11,7 @@ const T = {
   FR: {
     name: "HCD", sub: "Assistant IA d'Horizon Cyber Defense", open: "Discuter avec HCD, assistant IA", close: "Fermer",
     tip: "Une question ? Je suis HCD, l'assistant IA.", talk: "Parler maintenant", stop: "Arrêter l'écoute", stopv: "Arrêter la voix", mute: "Couper le son", unmute: "Activer le son", sendv: "Envoyer", cancel: "Annuler", hear: "Je vous écoute…",
-    hello: "Bonjour, je suis HCD, l'assistant IA d'Horizon Cyber Defense. Une question sur la cybersécurité, le Cloud ou la Data ?",
+    hello: "Bonjour, HCD AI à votre écoute.",
     quote: "Devis & RDV", remote: "Assistance à distance", about: "Découvrir HCD AI", ph: "Posez une question…", send: "Envoyer", mic: "Dicter ma question",
     think: "HCD réfléchit…", down: "Le service est momentanément indisponible. Utilisez le formulaire de contact ou réessayez plus tard.",
     busy: "Trop de questions en peu de temps. Réessayez dans quelques minutes.",
@@ -21,7 +21,7 @@ const T = {
   EN: {
     name: "HCD", sub: "Horizon Cyber Defense AI assistant", open: "Chat with HCD, AI assistant", close: "Close",
     tip: "A question? I'm HCD, the AI assistant.", talk: "Talk now", stop: "Stop listening", stopv: "Stop voice", mute: "Mute sound", unmute: "Unmute sound", sendv: "Send", cancel: "Cancel", hear: "Listening…",
-    hello: "Hello, I'm HCD, the Horizon Cyber Defense AI assistant. Any question about cybersecurity, Cloud or Data?",
+    hello: "Hello, HCD AI at your service.",
     quote: "Quote & booking", remote: "Remote assistance", about: "Discover HCD AI", ph: "Ask a question…", send: "Send", mic: "Dictate my question",
     think: "HCD is thinking…", down: "The service is temporarily unavailable. Please use the contact form or try again later.",
     busy: "Too many questions in a short time. Please try again in a few minutes.",
