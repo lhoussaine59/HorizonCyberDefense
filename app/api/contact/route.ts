@@ -4,7 +4,7 @@
 //   SMTP_PASS  = mot de passe de cette boite
 //   CONTACT_TO = (facultatif) adresse qui recoit les messages ; par defaut SMTP_USER
 //   SMTP_HOST  = (facultatif) smtp.mail.ovh.net par defaut ; SMTP_PORT = 465 par defaut
-import nodemailer from "nodemailer";
+import nodemailer from "nodemailer"; import { humanIp, verifyPass } from "../../_lib/humain";
 
 const hits = new Map<string, number[]>();
 
@@ -51,7 +51,7 @@ export async function POST(req: Request) {
     return Response.json({ ok: true });
   }
 
-  const name = oneLine(b.name, 100);
+  if (!verifyPass(b.human, humanIp(req))) return Response.json({ error: "human" }, { status: 403 }); const name = oneLine(b.name, 100);
   const email = oneLine(b.email, 200);
   const company = oneLine(b.company, 120);
   const phone = oneLine(b.phone, 40);

@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { SiteShell, usePrefs } from "../_site/chrome";
-import HcdEchange from "../_site/echange";
+import HcdEchange from "../_site/echange"; import HumanCheck, { clearPass } from "../_site/humain";
 
 type Status = "idle" | "sending" | "ok" | "error";
 
@@ -86,7 +86,7 @@ export default function DevisPage() {
   const { lang, theme, setLang, toggleTheme } = usePrefs();
   const t = TXT[lang];
   const [status, setStatus] = useState<Status>("idle");
-  const [note, setNote] = useState("");
+  const [note, setNote] = useState(""); const [human, setHuman] = useState(""); const [hk, setHk] = useState(0);
   const [showCal, setShowCal] = useState(false);
 
   const submit = async (e: FormEvent<HTMLFormElement>) => {
@@ -105,11 +105,11 @@ export default function DevisPage() {
           name: g("name"), email: g("email"), company: "", phone: g("phone"),
           who: g("size"), topic: g("svc"), concern: "", when: g("when"),
           message: `[${t.tag} | ${t.sizeL} : ${g("size")} | ${t.whenL} : ${g("when")}]\n\n${g("message")}`,
-          consent: f.get("consent") === "on", website: g("website"),
+          consent: f.get("consent") === "on", website: g("website"), human,
         }),
       });
       if (r.ok) { setStatus("ok"); setNote(t.ok); form.reset(); }
-      else { setStatus("error"); setNote(r.status === 429 ? t.busy : t.err); }
+      else if (r.status === 403) { clearPass(); setHuman(""); setHk((k) => k + 1); setStatus("error"); setNote(lang === "EN" ? "Please verify again that you are human." : "Merci de refaire la vérification « humain »."); } else { setStatus("error"); setNote(r.status === 429 ? t.busy : t.err); }
     } catch {
       setStatus("error");
       setNote(t.err);
@@ -165,7 +165,7 @@ export default function DevisPage() {
               <textarea id="dv-m" required name="message" maxLength={2500} placeholder={t.msgPh} />
               <div className="dv-hp" aria-hidden="true"><label>Site web<input type="text" name="website" tabIndex={-1} autoComplete="off" /></label></div>
               <label className="dv-ck"><input required type="checkbox" name="consent" /><span>{t.consent}</span></label>
-              <button className="dv-send" type="submit" disabled={status === "sending"}>{status === "sending" ? t.sending : t.send}</button>
+              <HumanCheck key={hk} lang={lang} onPass={setHuman} /><button className="dv-send" type="submit" disabled={status === "sending" || !human}>{status === "sending" ? t.sending : t.send}</button>
               <div className={"dv-n " + (status === "ok" ? "ok" : status === "error" ? "er" : "")} role="status" aria-live="polite">{note}</div>
             </form>
           </section>

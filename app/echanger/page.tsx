@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import { SiteShell, ChatIcon, usePrefs, type Lang } from "../_site/chrome";
-import HcdEchange from "../_site/echange";
+import HcdEchange from "../_site/echange"; import HumanCheck, { clearPass } from "../_site/humain";
 
 // Identifiant PUBLIC du site chez le service de chat (Crisp : Parametres > Installation).
 // Valeur par defaut ci-dessous ; modifiable via NEXT_PUBLIC_CRISP_WEBSITE_ID dans Vercel. Ce n'est pas un secret.
@@ -77,7 +77,7 @@ export default function EchangerPage() {
   const t = T[lang];
   const [auth, setAuth] = useState<"load" | "yes" | "no">("load");
   const [role, setRole] = useState<"adherent" | "client">("adherent");
-  const [req, setReq] = useState<"idle" | "sending" | "ok" | "err" | "rate">("idle");
+  const [req, setReq] = useState<"idle" | "sending" | "ok" | "err" | "rate">("idle"); const [human, setHuman] = useState(""); const [hk, setHk] = useState(0);
 
   useEffect(() => { document.title = t.title; }, [t.title]);
 
@@ -115,9 +115,9 @@ export default function EchangerPage() {
       const res = await fetch("/api/membres/demande", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: fd.get("name"), email: fd.get("email"), website: fd.get("website"), type: fd.get("type") }),
+        body: JSON.stringify({ name: fd.get("name"), email: fd.get("email"), website: fd.get("website"), type: fd.get("type"), human }),
       });
-      if (res.status === 429) { setReq("rate"); return; }
+      if (res.status === 429) { setReq("rate"); return; } if (res.status === 403) { clearPass(); setHuman(""); setHk((k) => k + 1); setReq("err"); return; }
       if (!res.ok) throw new Error("send");
       setReq("ok");
       form.reset();
@@ -163,7 +163,7 @@ export default function EchangerPage() {
                 <label>{t.email}<input type="email" name="email" required maxLength={200} autoComplete="email" /></label>
                 <label>{t.typeL}<select name="type" defaultValue="adherent" className="ex-sel"><option value="adherent">{t.typeA}</option><option value="client">{t.typeC}</option></select></label>
                 <div className="ex-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabIndex={-1} autoComplete="off" /></label></div>
-                <button type="submit" className="ex-btn" disabled={req === "sending"}>{req === "sending" ? t.sending : t.send}</button>
+                <HumanCheck key={hk} lang={lang} onPass={setHuman} /><button type="submit" className="ex-btn" disabled={req === "sending" || !human}>{req === "sending" ? t.sending : t.send}</button>
                 {req === "ok" && <p className="ex-msg ex-ok" role="status">{t.ok}</p>}
                 {req === "err" && <p className="ex-msg ex-err" role="alert">{t.err}</p>}
                 {req === "rate" && <p className="ex-msg ex-err" role="alert">{t.rate}</p>}

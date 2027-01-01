@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import HcdEchange from "./echange";
+import HcdEchange from "./echange"; import HumanCheck, { clearPass } from "./humain";
 
 type Lang = "FR" | "EN";
 type Status = "idle" | "sending" | "ok" | "error";
@@ -105,7 +105,7 @@ export default function HcdContact({ lang, phone, email }: { lang: Lang; phone?:
   const [who, setWho] = useState(0);
   const [prio, setPrio] = useState(0);
   const [status, setStatus] = useState<Status>("idle");
-  const [note, setNote] = useState("");
+  const [note, setNote] = useState(""); const [human, setHuman] = useState(""); const [hk, setHk] = useState(0);
 
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -123,11 +123,11 @@ export default function HcdContact({ lang, phone, email }: { lang: Lang; phone?:
         body: JSON.stringify({
           name: g("name"), email: g("email"), company: g("company"), phone: g("phone"),
           who: t.who[who], topic: g("topic"), concern: "", when: "",
-          message: extra + "\n\n" + g("message"), consent: f.get("consent") === "on", website: g("website"),
+          message: extra + "\n\n" + g("message"), consent: f.get("consent") === "on", website: g("website"), human,
         }),
       });
       if (r.ok) { setStatus("ok"); setNote(t.ok); form.reset(); setWho(0); setPrio(0); }
-      else { setStatus("error"); setNote(r.status === 429 ? t.busy : t.err); }
+      else if (r.status === 403) { clearPass(); setHuman(""); setHk((k) => k + 1); setStatus("error"); setNote(lang === "EN" ? "Please verify again that you are human." : "Merci de refaire la vérification « humain »."); } else { setStatus("error"); setNote(r.status === 429 ? t.busy : t.err); }
     } catch {
       setStatus("error");
       setNote(t.err);
@@ -189,7 +189,7 @@ export default function HcdContact({ lang, phone, email }: { lang: Lang; phone?:
           </div>
           <div className="hc-hp" aria-hidden="true"><label>Site web<input type="text" name="website" tabIndex={-1} autoComplete="off" /></label></div>
           <label className="hc-ck"><input required type="checkbox" name="consent" /><span>{t.consent}</span></label>
-          <button className="hc-btn" type="submit" disabled={status === "sending"}>{status === "sending" ? t.sending : t.send}</button>
+          <HumanCheck key={hk} lang={lang} onPass={setHuman} /><button className="hc-btn" type="submit" disabled={status === "sending" || !human}>{status === "sending" ? t.sending : t.send}</button>
           <p role="status" aria-live="polite" className={"hc-msg" + (status === "ok" ? " ok" : status === "error" ? " err" : "")} style={{ display: note ? "block" : "none" }}>{note}</p>
           <p className="hc-pv">🔒 {t.priv}</p>
         </form>

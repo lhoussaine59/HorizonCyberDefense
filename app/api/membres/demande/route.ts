@@ -1,5 +1,5 @@
 // Etape 1 : un visiteur demande l'acces membre. Vous recevez un e-mail avec un bouton "Accepter".
-import { recordRequest } from "../../../_lib/db";
+import { recordRequest } from "../../../_lib/db"; import { humanIp, verifyPass } from "../../../_lib/humain";
 import { approveToken, cleanEmail, cleanRole, clientIp, configured, esc, limited, oneLine, ownerAddress, sendMail, siteUrl, validEmail } from "../../../_lib/members";
 
 export async function POST(req: Request) {
@@ -19,7 +19,7 @@ export async function POST(req: Request) {
   }
   if (oneLine(b.website, 50)) return Response.json({ ok: true }); // piege anti-robots
 
-  const name = oneLine(b.name, 100);
+  if (!verifyPass(b.human, humanIp(req))) return Response.json({ error: "human" }, { status: 403 }); const name = oneLine(b.name, 100);
   const email = cleanEmail(b.email);
   if (!name || !validEmail(email)) return Response.json({ error: "invalid" }, { status: 400 });
 
