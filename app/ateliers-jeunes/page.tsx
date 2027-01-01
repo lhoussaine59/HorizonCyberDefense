@@ -60,7 +60,7 @@ const T: Record<Lang, { title: string; soon: string; kicker: string; h1a: string
       { icon: "🤖", title: "Intelligence artificielle", text: "Découvrir l'IA, comprendre ses possibilités et apprendre à vérifier les informations." },
       { icon: "🚨", title: "Réagir face aux cybermenaces", text: "Savoir quoi faire en cas de piratage, de message suspect ou de cyberharcèlement." },
       { icon: "🐍", title: "Jeux en Python", text: "Créer son propre jeu en Python : personnages, score et niveaux. On programme, on teste, on joue.", soon: true, href: "/jeu" },
-      { icon: "💻", title: "Les bases du Python", text: "Découvrir la programmation pas à pas : variables, boucles et conditions, avec des défis courts et animés.", soon: true },
+      { icon: "💻", title: "Les bases du Python", text: "Découvrir la programmation pas à pas : variables, boucles et conditions, avec des défis courts et animés.", soon: true, href: "/cours-python" },
       { icon: "🔧", title: "Maintenance informatique", text: "Comprendre comment fonctionne un ordinateur et apprendre à le dépanner : composants, mises à jour, bons réflexes de sécurité.", soon: true },
     ],
     pedaTitle: "Une pédagogie adaptée à chaque âge",
@@ -89,7 +89,7 @@ const T: Record<Lang, { title: string; soon: string; kicker: string; h1a: string
       { icon: "🤖", title: "Artificial intelligence", text: "Discover AI, understand what it can do and learn to check information." },
       { icon: "🚨", title: "Reacting to cyber threats", text: "Know what to do after a hack, a suspicious message or cyberbullying." },
       { icon: "🐍", title: "Python games", text: "Build your own game in Python: characters, score and levels. Code it, test it, play it.", soon: true, href: "/jeu" },
-      { icon: "💻", title: "Python basics", text: "Learn to program step by step: variables, loops and conditions, with short, animated challenges.", soon: true },
+      { icon: "💻", title: "Python basics", text: "Learn to program step by step: variables, loops and conditions, with short, animated challenges.", soon: true, href: "/cours-python" },
       { icon: "🔧", title: "Computer maintenance", text: "Understand how a computer works and learn to troubleshoot it: components, updates and good security habits.", soon: true },
     ],
     pedaTitle: "Teaching adapted to each age",
@@ -135,7 +135,7 @@ export default function AteliersJeunesPage() {
                 <h3>{w.title}</h3>
                 <p style={{ margin: 0, color: "var(--mut)", fontSize: ".9rem" }}>{w.text}</p>
                 {"soon" in w && w.soon ? <span className="aj-soon">{t.soon.toUpperCase()}</span> : null}
-                {w.href ? <a className="aj-play" href={w.href}>{lang === "FR" ? "▶ ESSAYER LE JEU" : "▶ TRY THE GAME"}</a> : null}
+                {w.href ? <a className="aj-play" href={w.href}>{w.href === "/jeu" ? (lang === "FR" ? "▶ ESSAYER LE JEU" : "▶ TRY THE GAME") : (lang === "FR" ? "▶ COMMENCER LE COURS" : "▶ START THE COURSE")}</a> : null}
               </article>
             ))}
           </div>
