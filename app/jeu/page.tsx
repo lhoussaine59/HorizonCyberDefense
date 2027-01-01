@@ -212,6 +212,7 @@ export default function JeuPage() {
           <h1>{t.h1a}<em>{t.h1b}</em></h1>
           <p className="st-lead">{t.lead}</p>
           <p><a className="jg-btn" href="/jeu/space" style={{ display: "inline-block", textDecoration: "none" }}>{lang === "FR" ? "🚀 Autre jeu : Space Defender" : "🚀 Other game: Space Defender"}</a></p>
+          <p><a className="jg-btn" href="/jeu/worm" style={{ display: "inline-block", textDecoration: "none" }}>{lang === "FR" ? "🐛 Autre jeu : Data Worm" : "🐛 Other game: Data Worm"}</a></p>
         </section>
         <div className="jg-two">
           <div className="st-card jg-card">
