@@ -135,7 +135,7 @@ export default function AteliersJeunesPage() {
                 <h3>{w.title}</h3>
                 <p style={{ margin: 0, color: "var(--mut)", fontSize: ".9rem" }}>{w.text}</p>
                 {"soon" in w && w.soon ? <span className="aj-soon">{t.soon.toUpperCase()}</span> : null}
-                {w.href ? <a className="aj-play" href={w.href}>{w.href === "/jeu" ? (lang === "FR" ? "▶ ESSAYER LE JEU" : "▶ TRY THE GAME") : (lang === "FR" ? "▶ COMMENCER LE COURS" : "▶ START THE COURSE")}</a> : null}
+                {w.href || w.icon.includes("\u{1F527}") ? <a className="aj-play" href={w.href ?? "/cours-maintenance"}>{w.href === "/jeu" ? (lang === "FR" ? "▶ ESSAYER LE JEU" : "▶ TRY THE GAME") : (lang === "FR" ? "▶ COMMENCER LE COURS" : "▶ START THE COURSE")}</a> : null}
               </article>
             ))}
           </div>
