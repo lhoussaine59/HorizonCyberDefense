@@ -20,7 +20,7 @@ const E = {
   mediateur: "", // Mediateur de la consommation, si vente a des consommateurs
 };
 const EMAIL = "contact@horizoncyberdefense.fr";
-const MAJ = "31 décembre 2026";
+const MAJ = "1 janvier 2027";
 // =====================================================
 
 type Tab = "legal" | "privacy" | "cookies";
@@ -57,7 +57,7 @@ function Legal() {
       {E.directeur && <Card h="2. Direction de la publication"><p>Directeur ou directrice de la publication : {E.directeur}.</p></Card>}
       <Card h="3. Hébergement et prestataires techniques">
         <p>Hébergement du site : <b>Vercel Inc.</b>{E.hebergeurAdresse ? ", " + E.hebergeurAdresse : " (États-Unis)"}.</p>
-        <p>Nom de domaine et messagerie : <b>OVHcloud</b>.</p>
+        <p>Nom de domaine et messagerie : <b>OVHcloud</b>.</p><p>Vérification anti-robot des formulaires : <b>Cloudflare</b> (Turnstile).</p>
       </Card>
       <Card h="4. Objet du site">
         <p>HCD présente des contenus et activités relatifs à la cybersécurité, au cloud, aux systèmes et réseaux, à la sensibilisation et à la formation. Les services annoncés sur le site ne constituent pas, à eux seuls, un engagement contractuel : les modalités d'une prestation sont définies par les documents contractuels applicables.</p>
@@ -95,7 +95,7 @@ function Privacy() {
           <li><b>Préférences :</b> la langue et le thème choisis sont mémorisés dans votre navigateur.</li>
           <li><b>Mesure d'audience :</b> pages consultées, provenance de la visite, type d'appareil et de navigateur, sous forme de statistiques de fréquentation, avec l'outil Vercel Web Analytics.</li>
           <li><b>Prise de rendez-vous :</b> l'agenda en ligne est fourni par Cal.com ; les informations que vous y saisissez (nom, adresse e-mail, créneau) sont traitées par ce prestataire pour organiser le rendez-vous.</li>
-          <li><b>Devis en ligne :</b> le formulaire de devis recueille les mêmes types de données que le formulaire de contact, ainsi que le type de prestation, la taille de l'organisation et le délai souhaité.</li>
+          <li><b>Devis en ligne :</b> le formulaire de devis recueille les mêmes types de données que le formulaire de contact, ainsi que le type de prestation, la taille de l'organisation et le délai souhaité.</li><li><b>Vérification « je suis un humain » :</b> avant l'envoi d'un formulaire ou l'affichage des liens Teams et Slack, une vérification anti-robot est demandée. Elle combine une opération simple et le service Cloudflare Turnstile, chargé seulement après votre clic sur la case ; Cloudflare reçoit des informations techniques sur votre navigateur et votre adresse IP pour déterminer si vous êtes un humain. Un laissez-passer technique est conservé dans votre navigateur le temps de la session.</li>
         </ul>
         <p>Les champs du formulaire marqués comme obligatoires sont nécessaires pour traiter votre demande ; sans eux, nous ne pouvons pas vous répondre.</p>
       </Card>
@@ -106,7 +106,7 @@ function Privacy() {
           <li>Assistant IA : votre démarche volontaire d'utiliser l'assistant, et notre intérêt légitime à le sécuriser.</li>
           <li>Journaux techniques : intérêt légitime de sécurité du service.</li>
           <li>Mesure d'audience : intérêt légitime à connaître la fréquentation du site et à l'améliorer.</li>
-          <li>Prise de rendez-vous et devis : mesures précontractuelles prises à votre demande.</li>
+          <li>Prise de rendez-vous et devis : mesures précontractuelles prises à votre demande.</li><li>Vérification « je suis un humain » : intérêt légitime à protéger les formulaires et les messages contre le spam et les abus.</li>
           <li>Préférences d'affichage et session : éléments strictement nécessaires, sans consentement requis.</li>
         </ul>
       </Card>
@@ -117,12 +117,12 @@ function Privacy() {
           <li>Questions posées à l'assistant : non conservées par HCD ; leur traitement par le prestataire d'IA suit ses propres règles.</li>
           <li>Journaux techniques : selon la politique de notre hébergeur.</li>
           <li>Mesure d'audience : historique consultable pendant 30 jours.</li>
-          <li>Rendez-vous : selon les règles de Cal.com ; les demandes de devis suivent la durée des messages de contact.</li>
+          <li>Rendez-vous : selon les règles de Cal.com ; les demandes de devis suivent la durée des messages de contact.</li><li>Vérification « je suis un humain » : laissez-passer technique valable 10 minutes au plus, conservé dans votre navigateur le temps de la session ; les données traitées par Cloudflare suivent ses propres règles.</li>
         </ul>
       </Card>
       <Card h="5. Destinataires et transferts">
-        <p>Vos données ne sont ni vendues ni louées. Elles sont accessibles aux personnes autorisées de HCD et à nos prestataires techniques, uniquement pour fournir le service : Vercel (hébergement et mesure d'audience), OVHcloud (messagerie et domaine), Mistral AI (assistant IA), Cal.com (prise de rendez-vous) et Neon (base de données des accès membres).</p>
-        <p>Vercel et Cal.com peuvent traiter des données hors de l'Union européenne, notamment aux États-Unis. Ces transferts reposent sur les mécanismes du chapitre V du RGPD (clauses contractuelles types ou cadre de protection des données UE-États-Unis).</p>
+        <p>Vos données ne sont ni vendues ni louées. Elles sont accessibles aux personnes autorisées de HCD et à nos prestataires techniques, uniquement pour fournir le service : Vercel (hébergement et mesure d'audience), OVHcloud (messagerie et domaine), Mistral AI (assistant IA), Cal.com (prise de rendez-vous), Cloudflare (vérification « je suis un humain ») et Neon (base de données des accès membres).</p>
+        <p>Vercel, Cal.com et Cloudflare peuvent traiter des données hors de l'Union européenne, notamment aux États-Unis. Ces transferts reposent sur les mécanismes du chapitre V du RGPD (clauses contractuelles types ou cadre de protection des données UE-États-Unis).</p>
         <p>Assistant IA : il est fourni par Mistral AI, société française, qui indique traiter les requêtes en Europe. Les messages saisis dans l'assistant sont transmis à Mistral AI uniquement pour générer la réponse ; HCD a désactivé leur utilisation pour entraîner les modèles de Mistral AI. Merci de ne saisir aucune donnée personnelle ou confidentielle dans l'assistant.</p>
         <p>Chat d'échange (adhérents et clients) : lorsqu'il est activé, il est fourni par le prestataire Crisp. Il n'est chargé qu'après validation de votre accès, et les messages que vous y écrivez sont traités par ce prestataire pour permettre l'échange. N'y saisissez ni mot de passe ni donnée bancaire.</p>
         <p>Liens Microsoft Teams et Slack : ces boutons ouvrent le service correspondant dans un nouvel onglet. Les échanges que vous y engagez sont soumis à la politique de confidentialité de chaque prestataire.</p>
@@ -160,7 +160,7 @@ function Cookies() {
           <li><b>Chat d'échange</b> (adhérents et clients, lorsqu'il est activé) : le service de chat peut utiliser des traceurs nécessaires à son fonctionnement, par exemple pour retrouver votre conversation. Il n'est chargé qu'après validation de votre accès adhérent.</li>
           <li><b>Application installable</b> : un petit programme technique rend le site installable sur votre téléphone ; il ne stocke aucune donnée personnelle.</li>
           <li><b>Mesure d'audience</b> (Vercel Web Analytics) : statistiques de fréquentation anonymisées. Selon l'éditeur, l'outil n'utilise pas de cookie.</li>
-          <li><b>Agenda de rendez-vous</b> (page Devis) : fourni par Cal.com, contenu tiers chargé seulement après votre clic sur « Afficher l'agenda » et soumis à ses propres règles.</li>
+          <li><b>Agenda de rendez-vous</b> (page Devis) : fourni par Cal.com, contenu tiers chargé seulement après votre clic sur « Afficher l'agenda » et soumis à ses propres règles.</li><li><b>Vérification « je suis un humain »</b> (formulaires, liens Teams et Slack) : un laissez-passer technique est conservé dans le stockage de session de votre navigateur (clé <b>hcd-human</b>, 10 minutes au plus) ; le service Cloudflare Turnstile n'est chargé qu'après votre clic sur la case et suit ses propres règles. Strictement nécessaire à la sécurité des formulaires.</li>
         </ul>
       </Card>
       <Card h="3. Consentement">
