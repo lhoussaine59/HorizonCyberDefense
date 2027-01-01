@@ -211,6 +211,7 @@ export default function JeuPage() {
           <p className="st-kick jg-k">{t.kicker}</p>
           <h1>{t.h1a}<em>{t.h1b}</em></h1>
           <p className="st-lead">{t.lead}</p>
+          <p><a className="jg-btn" href="/jeu/morpion" style={{ display: "inline-block", textDecoration: "none" }}>{lang === "FR" ? "❌ Autre jeu : Morpion contre l IA" : "❌ Other game: Tic-Tac-Toe vs AI"}</a></p>
           <p><a className="jg-btn" href="/jeu/memory" style={{ display: "inline-block", textDecoration: "none" }}>{lang === "FR" ? "🧠 Autre jeu : Memory Cyber" : "🧠 Other game: Cyber Memory"}</a></p>
           <p><a className="jg-btn" href="/jeu/pendu" style={{ display: "inline-block", textDecoration: "none" }}>{lang === "FR" ? "🛡️ Autre jeu : Le Pendu Cyber" : "🛡️ Other game: Cyber Hangman"}</a></p>
           <p><a className="jg-btn" href="/jeu/space" style={{ display: "inline-block", textDecoration: "none" }}>{lang === "FR" ? "🚀 Autre jeu : Space Defender" : "🚀 Other game: Space Defender"}</a></p>
