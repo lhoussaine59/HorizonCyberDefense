@@ -21,7 +21,7 @@ const CSS = `
 .aj-bub span{font-size:.84rem;line-height:1.45}
 .aj-bub button{position:absolute;top:6px;right:8px;border:0;background:none;color:#7a8aa8;font-size:1.1rem;cursor:pointer;line-height:1}
 .aj-bub button:hover{color:#fff}
-.aj-soon{display:inline-flex;margin-top:12px;font-size:.68rem;font-weight:800;letter-spacing:.06em;border:1px solid #d9a441;color:#d97706;background:rgba(245,158,11,.08);border-radius:999px;padding:3px 11px}@keyframes ajBub{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.aj-soon{display:inline-flex;margin-top:12px;font-size:.68rem;font-weight:800;letter-spacing:.06em;border:1px solid #d9a441;color:#d97706;background:rgba(245,158,11,.08);border-radius:999px;padding:3px 11px}.aj-play{display:inline-flex;margin-top:12px;margin-left:8px;font-size:.68rem;font-weight:800;letter-spacing:.06em;border:1px solid var(--acc);color:var(--acc);background:transparent;border-radius:999px;padding:3px 11px;text-decoration:none}.aj-play:hover{box-shadow:0 0 12px rgba(34,211,238,.35)}@keyframes ajBub{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.aj-bub{animation:none}}
 .aj-age{font-weight:800;color:var(--acc);font-size:1.05rem;margin:0 0 4px}
 @media(max-width:760px){.aj-trio{grid-template-columns:1fr}.aj-trio div{border-right:0;border-bottom:1px solid var(--line)}.aj-trio div:last-child{border-bottom:0}.aj-two{grid-template-columns:1fr}}
@@ -42,7 +42,7 @@ const WIP = {
   EN: { t: "PAGE UNDER CONSTRUCTION", x: "Ages, prices and details will be confirmed very soon. Thank you for your patience!", c: "Close" },
 };
 
-type Item = { soon?: boolean; icon: string; title: string; text: string };
+type Item = { soon?: boolean; href?: string; icon: string; title: string; text: string };
 const T: Record<Lang, { title: string; soon: string; kicker: string; h1a: string; h1b: string; lead: string; lead2: string; discover: string; book: string; trio: [string, string][]; wsTitle: string; ws: Item[]; pedaTitle: string; ages: [string, string][]; peda: string; trainerTitle: string; trainer: string; infoTitle: string; info: [string, string][]; note: string; ctaTitle: string; ctaText: string }> = {
   FR: {
     title: "Ateliers cybersécurité pour les jeunes | Horizon Cyber Defense",
@@ -59,7 +59,7 @@ const T: Record<Lang, { title: string; soon: string; kicker: string; h1a: string
       { icon: "🎮", title: "Jeux vidéo et sécurité", text: "Identifier les arnaques dans les jeux en ligne et adopter les bons comportements." },
       { icon: "🤖", title: "Intelligence artificielle", text: "Découvrir l'IA, comprendre ses possibilités et apprendre à vérifier les informations." },
       { icon: "🚨", title: "Réagir face aux cybermenaces", text: "Savoir quoi faire en cas de piratage, de message suspect ou de cyberharcèlement." },
-      { icon: "🐍", title: "Jeux en Python", text: "Créer son propre jeu en Python : personnages, score et niveaux. On programme, on teste, on joue.", soon: true },
+      { icon: "🐍", title: "Jeux en Python", text: "Créer son propre jeu en Python : personnages, score et niveaux. On programme, on teste, on joue.", soon: true, href: "/jeu" },
       { icon: "💻", title: "Les bases du Python", text: "Découvrir la programmation pas à pas : variables, boucles et conditions, avec des défis courts et animés.", soon: true },
       { icon: "🔧", title: "Maintenance informatique", text: "Comprendre comment fonctionne un ordinateur et apprendre à le dépanner : composants, mises à jour, bons réflexes de sécurité.", soon: true },
     ],
@@ -88,7 +88,7 @@ const T: Record<Lang, { title: string; soon: string; kicker: string; h1a: string
       { icon: "🎮", title: "Video games and security", text: "Spot scams in online games and adopt good behaviour." },
       { icon: "🤖", title: "Artificial intelligence", text: "Discover AI, understand what it can do and learn to check information." },
       { icon: "🚨", title: "Reacting to cyber threats", text: "Know what to do after a hack, a suspicious message or cyberbullying." },
-      { icon: "🐍", title: "Python games", text: "Build your own game in Python: characters, score and levels. Code it, test it, play it.", soon: true },
+      { icon: "🐍", title: "Python games", text: "Build your own game in Python: characters, score and levels. Code it, test it, play it.", soon: true, href: "/jeu" },
       { icon: "💻", title: "Python basics", text: "Learn to program step by step: variables, loops and conditions, with short, animated challenges.", soon: true },
       { icon: "🔧", title: "Computer maintenance", text: "Understand how a computer works and learn to troubleshoot it: components, updates and good security habits.", soon: true },
     ],
@@ -135,6 +135,7 @@ export default function AteliersJeunesPage() {
                 <h3>{w.title}</h3>
                 <p style={{ margin: 0, color: "var(--mut)", fontSize: ".9rem" }}>{w.text}</p>
                 {"soon" in w && w.soon ? <span className="aj-soon">{t.soon.toUpperCase()}</span> : null}
+                {w.href ? <a className="aj-play" href={w.href}>{lang === "FR" ? "▶ ESSAYER LE JEU" : "▶ TRY THE GAME"}</a> : null}
               </article>
             ))}
           </div>
