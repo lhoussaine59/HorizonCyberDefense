@@ -1066,6 +1066,123 @@ const categories: Category[] = [
       },
     ],
   },
+  {
+    title: "Virtualisation & Conteneurs",
+    icon: "\u{1F4E6}",
+    description: "VMware, Hyper-V, Proxmox, Docker et Kubernetes.",
+    questions: [
+      {
+        question: "Qu'est-ce qu'un hyperviseur ?",
+        options: [
+          "Un logiciel antivirus",
+          "Un logiciel qui permet d'exécuter plusieurs machines virtuelles sur une même machine physique",
+          "Un type de câble réseau",
+        ],
+        answer: 1,
+        explanation:
+          "L'hyperviseur partage le matériel (processeur, mémoire, disque) entre plusieurs machines virtuelles isolées les unes des autres.",
+      },
+      {
+        question: "Parmi ces solutions, laquelle est un hyperviseur ?",
+        options: [
+          "Wireshark",
+          "Hyper-V",
+          "Notepad",
+        ],
+        answer: 1,
+        explanation:
+          "Hyper-V (Microsoft) est un hyperviseur, comme VMware ESXi ou Proxmox VE. Wireshark analyse le trafic réseau.",
+      },
+      {
+        question: "Quelle est la différence principale entre une machine virtuelle et un conteneur ?",
+        options: [
+          "Le conteneur est toujours plus lent",
+          "Il n'y a aucune différence",
+          "Le conteneur partage le noyau du système hôte : il est plus léger qu'une VM qui embarque un système complet",
+        ],
+        answer: 2,
+        explanation:
+          "Un conteneur démarre en quelques secondes et consomme peu, car il n'embarque pas de système d'exploitation complet.",
+      },
+      {
+        question: "Qu'est-ce qu'une image Docker ?",
+        options: [
+          "Une capture d'écran",
+          "Un modèle figé contenant l'application et ses dépendances, à partir duquel on lance des conteneurs",
+          "Un disque dur externe",
+        ],
+        answer: 1,
+        explanation:
+          "L'image est le modèle en lecture seule. Chaque conteneur lancé à partir d'elle est une instance en cours d'exécution.",
+      },
+      {
+        question: "Quelle commande Docker liste les conteneurs en cours d'exécution ?",
+        options: [
+          "docker ps",
+          "docker build",
+          "docker pull",
+        ],
+        answer: 0,
+        explanation:
+          "docker ps affiche les conteneurs actifs. docker pull télécharge une image et docker build en construit une.",
+      },
+      {
+        question: "À quoi sert un snapshot (instantané) d'une machine virtuelle ?",
+        options: [
+          "À supprimer la machine virtuelle",
+          "À enregistrer l'état de la VM à un instant donné pour pouvoir y revenir",
+          "À augmenter sa mémoire",
+        ],
+        answer: 1,
+        explanation:
+          "Un snapshot est pratique avant une mise à jour ou un test risqué : en cas de problème, on revient à l'état précédent.",
+      },
+      {
+        question: "Que fait Kubernetes ?",
+        options: [
+          "Il orchestre les conteneurs : déploiement, mise à l'échelle et redémarrage automatique",
+          "Il crée des fichiers ISO",
+          "Il remplace le pare-feu",
+        ],
+        answer: 0,
+        explanation:
+          "Kubernetes gère de nombreux conteneurs sur plusieurs machines : il les répartit, les redémarre s'ils tombent et ajuste leur nombre.",
+      },
+      {
+        question: "Quelle est une bonne pratique de sécurité pour les conteneurs ?",
+        options: [
+          "Les exécuter toujours avec les droits root",
+          "Télécharger des images au hasard sur Internet",
+          "Utiliser des images officielles et à jour, avec le minimum de droits",
+        ],
+        answer: 2,
+        explanation:
+          "Une image douteuse ou obsolète peut contenir des failles ou du code malveillant. Moins un conteneur a de droits, moins il peut causer de dégâts.",
+      },
+      {
+        question: "Pourquoi analyser un fichier suspect dans une machine virtuelle ?",
+        options: [
+          "Pour isoler l'analyse du système principal",
+          "Pour que le fichier s'exécute plus vite",
+          "Pour désactiver l'antivirus",
+        ],
+        answer: 0,
+        explanation:
+          "Une VM sert de bac à sable : si le fichier est malveillant, on peut restaurer un snapshot sans toucher à l'ordinateur principal.",
+      },
+      {
+        question: "Que deviennent par défaut les données écrites dans un conteneur lorsqu'il est supprimé ?",
+        options: [
+          "Elles sont perdues, sauf si un volume persistant est utilisé",
+          "Elles sont automatiquement sauvegardées",
+          "Elles sont envoyées par e-mail",
+        ],
+        answer: 0,
+        explanation:
+          "Le système de fichiers d'un conteneur est éphémère. Pour conserver des données, on utilise un volume ou un stockage externe.",
+      },
+    ],
+  },
 ];
 
 const f1 = (v: number) => v.toFixed(1);
@@ -1329,7 +1446,7 @@ const AR_DOMAINS: { k: string; t: string; c: string; d: string; h?: string; cat?
   { k: "cpu", t: "Matériels & Logiciels", c: "#fdba74", cat: 6, h: "Exercices : 10 questions", d: "Hardware, dépannage, maintenance, systèmes d'exploitation" },
   { k: "code", t: "Développement & Programmation", c: "#93c5fd", cat: 7, h: "Exercices : 10 questions", d: "Python, JavaScript, TypeScript, HTML, CSS, React" },
   { k: "bug", t: "Pentest & Ethical Hacking", c: "#fca5a5", cat: 8, h: "Exercices : 10 questions", d: "OWASP, reconnaissance, tests d'intrusion autorisés" },
-  { k: "box", t: "Virtualisation & Conteneurs", c: "#7dd3fc", soon: true, d: "VMware, Hyper-V, Proxmox, Docker, Kubernetes" },
+  { k: "box", t: "Virtualisation & Conteneurs", c: "#7dd3fc", cat: 9, h: "Exercices : 10 questions", d: "VMware, Hyper-V, Proxmox, Docker, Kubernetes" },
   { k: "id", t: "Microsoft 365 & Identités", c: "#c4b5fd", soon: true, d: "Entra ID, MFA, Intune, Defender, gestion des accès" },
   { k: "ai", t: "IA & Automatisation", c: "#5eead4", soon: true, d: "Intelligence artificielle, PowerShell, Python, automatisation" },
 ];
@@ -1986,6 +2103,23 @@ export default function AcademyPage() {
                 <div className="ac-paid-box">
                   <b>{"Envie d'aller plus loin ?"}</b>
                   <p>{"Le cours complet Pentest & Ethical Hacking sera bientôt disponible en version payante. Le quiz reste gratuit."}</p>
+                </div>
+              </div>
+            )}
+
+            {category.title === "Virtualisation & Conteneurs" && (
+              <div className="ac-paid">
+                <p className="ac-paid-sep">🔒 COURS COMPLET · PAYANT · BIENTÔT</p>
+                <ul>
+                  <li>🔒 Créer et gérer des machines virtuelles (Hyper-V, Proxmox)</li>
+                  <li>🔒 Réseaux virtuels et stockage</li>
+                  <li>🔒 Docker : images, conteneurs et volumes</li>
+                  <li>🔒 Docker Compose : une application multi-services</li>
+                  <li>🔒 Kubernetes : premiers déploiements</li>
+                </ul>
+                <div className="ac-paid-box">
+                  <b>{"Envie d'aller plus loin ?"}</b>
+                  <p>{"Le cours complet Virtualisation & Conteneurs sera bientôt disponible en version payante. Le quiz reste gratuit."}</p>
                 </div>
               </div>
             )}
