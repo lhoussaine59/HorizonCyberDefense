@@ -715,6 +715,123 @@ const categories: Category[] = [
       },
     ],
   },
+  {
+    title: "Matériels & Logiciels",
+    icon: "\u{1F4BB}",
+    description: "Hardware, dépannage, maintenance et systèmes d'exploitation.",
+    questions: [
+      {
+        question: "Quel composant est souvent appelé le « cerveau » de l'ordinateur ?",
+        options: [
+          "La carte son",
+          "Le processeur (CPU)",
+          "Le ventilateur",
+        ],
+        answer: 1,
+        explanation:
+          "Le processeur exécute les instructions des programmes et coordonne le travail des autres composants.",
+      },
+      {
+        question: "À quoi sert la mémoire vive (RAM) ?",
+        options: [
+          "À conserver définitivement les fichiers",
+          "À stocker temporairement les données des programmes en cours d'utilisation",
+          "À afficher les images à l'écran",
+        ],
+        answer: 1,
+        explanation:
+          "La RAM est rapide mais temporaire : son contenu disparaît quand l'ordinateur s'éteint.",
+      },
+      {
+        question: "Quel est l'avantage principal d'un SSD par rapport à un disque dur classique (HDD) ?",
+        options: [
+          "Il est nettement plus rapide et n'a pas de pièce mécanique en mouvement",
+          "Il a toujours plus de capacité",
+          "Il fonctionne sans électricité",
+        ],
+        answer: 0,
+        explanation:
+          "Un SSD stocke les données sur des puces : accès beaucoup plus rapides, silence et meilleure résistance aux chocs.",
+      },
+      {
+        question: "Un PC ne s'allume pas et aucun voyant ne s'allume. Que vérifier en premier ?",
+        options: [
+          "Réinstaller Windows",
+          "L'alimentation : câble, prise et interrupteur",
+          "Changer la carte graphique",
+        ],
+        answer: 1,
+        explanation:
+          "On commence toujours par le plus simple : sans courant, rien ne peut démarrer.",
+      },
+      {
+        question: "Que permet le BIOS / UEFI ?",
+        options: [
+          "Configurer le matériel de base et lancer le démarrage avant le système d'exploitation",
+          "Naviguer sur Internet",
+          "Écrire des documents",
+        ],
+        answer: 0,
+        explanation:
+          "Le BIOS / UEFI est le premier programme qui s'exécute : il initialise le matériel puis lance le système d'exploitation.",
+      },
+      {
+        question: "Qu'est-ce qu'un pilote (driver) ?",
+        options: [
+          "Un câble de connexion",
+          "Un type de virus",
+          "Un logiciel qui permet au système de communiquer avec un matériel",
+        ],
+        answer: 2,
+        explanation:
+          "Sans pilote adapté, une imprimante, une carte graphique ou une carte réseau peut mal fonctionner, voire rester inutilisable.",
+      },
+      {
+        question: "Pourquoi faut-il installer les mises à jour du système et des logiciels ?",
+        options: [
+          "Uniquement pour changer l'apparence",
+          "Pour corriger des failles de sécurité et des bugs",
+          "Pour ralentir l'ordinateur",
+        ],
+        answer: 1,
+        explanation:
+          "Les mises à jour corrigent des erreurs et surtout des failles que des attaquants peuvent exploiter.",
+      },
+      {
+        question: "Un ordinateur surchauffe et son ventilateur est très bruyant. Quelle cause est fréquente ?",
+        options: [
+          "Une accumulation de poussière qui gêne le refroidissement",
+          "Un écran trop lumineux",
+          "Un clavier défectueux",
+        ],
+        answer: 0,
+        explanation:
+          "La poussière bouche les grilles et le radiateur. Un nettoyage, et parfois le remplacement de la pâte thermique, règle souvent le problème.",
+      },
+      {
+        question: "Avant une réparation risquée ou une réinstallation, que faut-il faire ?",
+        options: [
+          "Supprimer tous les fichiers",
+          "Débrancher l'écran",
+          "Sauvegarder les données importantes",
+        ],
+        answer: 2,
+        explanation:
+          "Une sauvegarde évite de perdre définitivement des fichiers si quelque chose se passe mal.",
+      },
+      {
+        question: "Avant d'ouvrir un ordinateur fixe pour toucher aux composants, que faut-il faire ?",
+        options: [
+          "L'éteindre, le débrancher, puis se décharger de l'électricité statique",
+          "Travailler appareil allumé pour voir ce qui se passe",
+          "Porter des gants en laine",
+        ],
+        answer: 0,
+        explanation:
+          "On coupe l'alimentation et on se décharge (bracelet antistatique ou contact avec une partie métallique du boîtier) : l'électricité statique peut endommager les composants.",
+      },
+    ],
+  },
 ];
 
 const f1 = (v: number) => v.toFixed(1);
@@ -975,7 +1092,7 @@ const AR_DOMAINS: { k: string; t: string; c: string; d: string; h?: string; cat?
   { k: "edu", t: "Sensibilisation Cyber", c: "#fcd34d", cat: 3, h: "Idéal pour débuter : 10 questions", d: "Phishing, mots de passe, ingénierie sociale" },
   { k: "soc", t: "SOC / SIEM", c: "#86efac", cat: 4, h: "Exercices : 10 questions", d: "Analyse des logs, détection, réponse aux incidents" },
   { k: "srv", t: "Systèmes & Réseaux", c: "#f9a8d4", cat: 5, h: "Exercices : 10 questions", d: "Windows Server, Linux, TCP/IP, DNS, Active Directory" },
-  { k: "cpu", t: "Matériels & Logiciels", c: "#fdba74", soon: true, d: "Hardware, dépannage, maintenance, systèmes d'exploitation" },
+  { k: "cpu", t: "Matériels & Logiciels", c: "#fdba74", cat: 6, h: "Exercices : 10 questions", d: "Hardware, dépannage, maintenance, systèmes d'exploitation" },
   { k: "code", t: "Développement & Programmation", c: "#93c5fd", soon: true, d: "Python, JavaScript, TypeScript, HTML, CSS, React" },
   { k: "bug", t: "Pentest & Ethical Hacking", c: "#fca5a5", soon: true, d: "OWASP, reconnaissance, tests d'intrusion autorisés" },
   { k: "box", t: "Virtualisation & Conteneurs", c: "#7dd3fc", soon: true, d: "VMware, Hyper-V, Proxmox, Docker, Kubernetes" },
@@ -1584,6 +1701,23 @@ export default function AcademyPage() {
                 <div className="ac-paid-box">
                   <b>{"Envie d'aller plus loin ?"}</b>
                   <p>{"Le cours complet Systèmes & Réseaux sera bientôt disponible en version payante. Le quiz reste gratuit."}</p>
+                </div>
+              </div>
+            )}
+
+            {category.title === "Matériels & Logiciels" && (
+              <div className="ac-paid">
+                <p className="ac-paid-sep">🔒 COURS COMPLET · PAYANT · BIENTÔT</p>
+                <ul>
+                  <li>🔒 Assembler un PC pièce par pièce</li>
+                  <li>🔒 Diagnostiquer une panne : méthode et outils</li>
+                  <li>🔒 Installer et configurer Windows et Linux</li>
+                  <li>🔒 Pilotes, BIOS / UEFI et mises à jour</li>
+                  <li>🔒 Atelier : dépanner un PC en panne simulée</li>
+                </ul>
+                <div className="ac-paid-box">
+                  <b>{"Envie d'aller plus loin ?"}</b>
+                  <p>{"Le cours complet Matériels & Logiciels sera bientôt disponible en version payante. Le quiz reste gratuit."}</p>
                 </div>
               </div>
             )}
