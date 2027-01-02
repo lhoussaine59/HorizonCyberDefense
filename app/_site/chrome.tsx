@@ -14,6 +14,7 @@ export function ChatIcon({ size = 18 }: { size?: number }) {
   );
 }
 
+import { useLayoutEffect as useLayoutEffectHcd } from "react";
 export type Lang = "FR" | "EN";
 export type Theme = "dark" | "light";
 export type NavKey = "services" | "ateliers" | "blog" | "echanger" | "assistance" | "";
@@ -97,6 +98,7 @@ export const SITE_CSS = `
 type Props = { active: NavKey; lang: Lang; theme: Theme; onLang: (l: Lang) => void; onTheme: () => void; children: ReactNode };
 
 export function SiteShell({ active, lang, theme, onLang, onTheme, children }: Props) {
+  useReveal();
   const n = NAV[lang];
   const link = (key: NavKey, href: string, label: string) => (
     <a href={href} aria-current={active === key && key !== "" ? "page" : undefined}>{label}</a>
@@ -163,4 +165,37 @@ export function SiteTopBar({ active = "", prefs }: { active?: NavKey; prefs?: Re
       </div>
     </div>
   );
+}
+
+
+/** Apparition douce, une seule fois par element, sur toutes les pages qui utilisent SiteShell.
+ *  Utilise l'API d'animation du navigateur : aucune classe ni style durable n'est laisse sur les elements. */
+function useReveal() {
+  useLayoutEffectHcd(() => {
+    if (typeof window === "undefined" || typeof IntersectionObserver === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const wrap = document.querySelector(".st-wrap");
+    if (!wrap) return;
+    const sel = ".st-card, :scope > *:not(.st-head):not(.st-foot):not(style):not([data-rv]):not(:has(.st-card)):not(:has([data-rv])), :scope > main > *:not([data-rv]):not(:has(.st-card)):not(:has([data-rv]))";
+    let els: HTMLElement[] = [];
+    try { els = Array.from(wrap.querySelectorAll<HTMLElement>(sel)); } catch { els = Array.from(wrap.querySelectorAll<HTMLElement>(".st-card")); }
+    if (els.length === 0) return;
+    els.forEach((el) => { el.style.opacity = "0"; });
+    const io = new IntersectionObserver((entries) => {
+      let n = 0;
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        const el = e.target as HTMLElement;
+        io.unobserve(el);
+        el.style.removeProperty("opacity");
+        el.animate(
+          [{ opacity: 0, transform: "translateY(16px)" }, { opacity: 1, transform: "none" }],
+          { duration: 550, delay: Math.min(n, 5) * 70, easing: "ease-out", fill: "backwards" },
+        );
+        n += 1;
+      });
+    }, { threshold: 0.08 });
+    els.forEach((el) => io.observe(el));
+    return () => { io.disconnect(); els.forEach((el) => el.style.removeProperty("opacity")); };
+  }, []);
 }
