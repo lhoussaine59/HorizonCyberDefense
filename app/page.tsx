@@ -300,7 +300,7 @@ const FOOT_CSS = `
 .hcd-navbar .hcd-language-switch button{font-size:.82rem!important;font-weight:600!important;padding:0 2px!important;min-height:0!important;height:auto!important;line-height:1.2!important}
 .hcd-navbar .hcd-language-switch span{font-size:.82rem!important}
 .hcd-navbar .hcd-nav-chat,.hcd-navbar .hcd-nav-audit,.hcd-navbar .hcd-theme-button,.hcd-navbar .hcd-language-switch button{border-radius:999px!important;padding:8px 18px!important;border:1px solid rgba(56,189,248,.28)!important;background:rgba(16,35,63,.85)!important;background-image:none!important;color:#e6f4ff!important;font-weight:600!important;font-size:.85rem!important;box-shadow:none!important;transition:border-color .2s,box-shadow .2s!important}
-.hcd-navbar .hcd-nav-chat{display:inline-flex!important;align-items:center!important;gap:7px!important;text-decoration:none!important}
+.hcd-navbar .hcd-nav-chat{display:inline-flex!important;align-items:center!important;gap:7px!important;text-decoration:none!important}.hcd-navbar .hcd-nav-chat.hcd-nav-train{border-color:rgba(251,191,36,.6)!important;color:#ffecbe!important}.hcd-navbar .hcd-nav-chat.hcd-nav-train:hover{border-color:#fbbf24!important;box-shadow:0 0 12px rgba(251,191,36,.3)!important}[data-theme="light"] .hcd-navbar .hcd-nav-chat.hcd-nav-train{background:#fff6dc!important;color:#7a4a00!important;border-color:#d9a441!important}
 .ft-nav a.ft-chat{display:inline-flex;align-items:center;gap:6px}
 .hcd-navbar .hcd-nav-audit{color:#2fd4ff!important;border-color:rgba(47,212,255,.7)!important}
 .hcd-navbar .hcd-language-switch{padding:0!important;border:0!important;background:none!important;box-shadow:none!important;gap:8px!important}
@@ -897,6 +897,7 @@ export default function Home() {
         <button type="button" className="hcd-menu-toggle" aria-label={menuOpen ? t.nav.menuClose : t.nav.menuOpen} aria-expanded={menuOpen} onClick={() => setMenuOpen(m => !m)}>{menuOpen ? "✕" : "☰"}</button>
         <div className="hd-chips" aria-label={t.hero.cardTitle}>{t.hero.tags.map((x, i) => <a key={x} href={["/cybersecurite", "/cloud", "/data", "/formation"][i]}>{x}</a>)}</div>
         <nav aria-label={t.nav.navLabel} className={`hcd-nav-links ${menuOpen ? "hcd-nav-open" : ""}`}>
+          <a href={"mailto:contact@horizoncyberdefense.fr?subject=" + encodeURIComponent(language === "FR" ? "Demande de formation / sensibilisation" : "Training / awareness request")} className="hcd-nav-chat hcd-nav-train"><span aria-hidden="true">&#9993;</span>{language === "FR" ? "Sensibiliser mon \u00e9quipe" : "Train my team"}</a>
           <a href="/echanger" className="hcd-nav-chat"><ChatSvg size={17} />{t.nav.exchange}</a>
           <a href="#contact" className="hcd-nav-audit" onClick={() => setMenuOpen(false)}>{t.nav.audit} ↗</a>
           <button type="button" className="hcd-theme-button" onClick={toggleTheme} aria-label={theme === "dark" ? t.nav.toLightLabel : t.nav.toDarkLabel}>{theme === "dark" ? t.nav.toLight : t.nav.toDark}</button>
