@@ -1183,6 +1183,123 @@ const categories: Category[] = [
       },
     ],
   },
+  {
+    title: "Microsoft 365 & Identités",
+    icon: "\u{1F194}",
+    description: "Entra ID, MFA, Intune, Defender et gestion des accès.",
+    questions: [
+      {
+        question: "Qu'est-ce que Microsoft Entra ID ?",
+        options: [
+          "Un logiciel de traitement de texte",
+          "Le service d'identité et d'accès dans le cloud de Microsoft, anciennement Azure Active Directory",
+          "Un type de licence Windows",
+        ],
+        answer: 1,
+        explanation:
+          "Entra ID gère les comptes, les groupes et les connexions aux applications Microsoft 365 et à de nombreuses autres applications.",
+      },
+      {
+        question: "Qu'est-ce que l'authentification multifacteur (MFA) ?",
+        options: [
+          "Demander plusieurs facteurs de vérification, par exemple un mot de passe et un code sur le téléphone",
+          "Utiliser un mot de passe très long",
+          "Changer de mot de passe chaque jour",
+        ],
+        answer: 0,
+        explanation:
+          "Même si un mot de passe est volé, l'attaquant ne peut pas se connecter sans le second facteur : c'est l'une des mesures les plus efficaces.",
+      },
+      {
+        question: "À quoi sert l'accès conditionnel ?",
+        options: [
+          "À supprimer les comptes inactifs",
+          "À sauvegarder la messagerie",
+          "À appliquer des règles d'accès selon le contexte : utilisateur, appareil, lieu, niveau de risque",
+        ],
+        answer: 2,
+        explanation:
+          "On peut par exemple exiger la MFA hors du bureau, ou bloquer les appareils non conformes.",
+      },
+      {
+        question: "À quoi sert Microsoft Intune ?",
+        options: [
+          "À créer des présentations",
+          "À gérer et sécuriser les appareils et applications de l'organisation",
+          "À héberger des sites web",
+        ],
+        answer: 1,
+        explanation:
+          "Intune permet de déployer des applications, d'appliquer des règles de sécurité et de vérifier la conformité des ordinateurs et téléphones.",
+      },
+      {
+        question: "Quel est le rôle de Microsoft Defender for Endpoint ?",
+        options: [
+          "Détecter les menaces sur les postes et serveurs et aider à y répondre",
+          "Éditer des vidéos",
+          "Gérer la comptabilité",
+        ],
+        answer: 0,
+        explanation:
+          "Defender for Endpoint surveille les appareils, détecte les comportements suspects et permet d'isoler une machine compromise.",
+      },
+      {
+        question: "Pourquoi limiter le nombre d'administrateurs généraux ?",
+        options: [
+          "Parce que les licences coûtent cher",
+          "Parce qu'un compte administrateur compromis donne un contrôle quasi total sur l'environnement",
+          "Parce que cela accélère la messagerie",
+        ],
+        answer: 1,
+        explanation:
+          "Moins il y a de comptes très privilégiés, moins il y a de cibles. On utilise aussi des comptes administrateur distincts du compte quotidien.",
+      },
+      {
+        question: "Un utilisateur reçoit un e-mail l'invitant à « valider son compte Microsoft 365 » sous peine de suspension. Que doit-il faire ?",
+        options: [
+          "Cliquer vite pour éviter la suspension",
+          "Transférer le message à tous ses collègues",
+          "Ne pas cliquer et le signaler à l'équipe informatique",
+        ],
+        answer: 2,
+        explanation:
+          "Urgence et menace sont typiques de l'hameçonnage. Le signalement permet de protéger toute l'organisation.",
+      },
+      {
+        question: "Qu'apporte l'authentification unique (SSO) ?",
+        options: [
+          "Se connecter une seule fois pour accéder à plusieurs applications, avec une gestion centralisée des accès",
+          "Partager un même mot de passe entre tous les collègues",
+          "Supprimer le besoin de MFA",
+        ],
+        answer: 0,
+        explanation:
+          "Le SSO simplifie la vie des utilisateurs et permet de retirer tous les accès d'une personne en un seul endroit.",
+      },
+      {
+        question: "Quand un collaborateur quitte l'organisation, que faut-il faire de son compte ?",
+        options: [
+          "Le laisser actif au cas où",
+          "Le désactiver rapidement et retirer ses accès",
+          "Donner son mot de passe à son remplaçant",
+        ],
+        answer: 1,
+        explanation:
+          "Un compte oublié est une porte ouverte. Le départ d'un collaborateur doit déclencher une procédure de retrait des accès.",
+      },
+      {
+        question: "Pourquoi faut-il désactiver l'authentification héritée (basic authentication) ?",
+        options: [
+          "Elle consomme trop de bande passante",
+          "Elle empêche d'imprimer",
+          "Elle ne prend pas en charge la MFA et facilite les attaques par mots de passe",
+        ],
+        answer: 2,
+        explanation:
+          "Les anciens protocoles acceptent un simple identifiant et mot de passe : ils contournent donc la MFA.",
+      },
+    ],
+  },
 ];
 
 const f1 = (v: number) => v.toFixed(1);
@@ -1447,7 +1564,7 @@ const AR_DOMAINS: { k: string; t: string; c: string; d: string; h?: string; cat?
   { k: "code", t: "Développement & Programmation", c: "#93c5fd", cat: 7, h: "Exercices : 10 questions", d: "Python, JavaScript, TypeScript, HTML, CSS, React" },
   { k: "bug", t: "Pentest & Ethical Hacking", c: "#fca5a5", cat: 8, h: "Exercices : 10 questions", d: "OWASP, reconnaissance, tests d'intrusion autorisés" },
   { k: "box", t: "Virtualisation & Conteneurs", c: "#7dd3fc", cat: 9, h: "Exercices : 10 questions", d: "VMware, Hyper-V, Proxmox, Docker, Kubernetes" },
-  { k: "id", t: "Microsoft 365 & Identités", c: "#c4b5fd", soon: true, d: "Entra ID, MFA, Intune, Defender, gestion des accès" },
+  { k: "id", t: "Microsoft 365 & Identités", c: "#c4b5fd", cat: 10, h: "Exercices : 10 questions", d: "Entra ID, MFA, Intune, Defender, gestion des accès" },
   { k: "ai", t: "IA & Automatisation", c: "#5eead4", soon: true, d: "Intelligence artificielle, PowerShell, Python, automatisation" },
 ];
 const AR_GROUPS: { n: string; c: string; from: number }[] = [
@@ -2120,6 +2237,23 @@ export default function AcademyPage() {
                 <div className="ac-paid-box">
                   <b>{"Envie d'aller plus loin ?"}</b>
                   <p>{"Le cours complet Virtualisation & Conteneurs sera bientôt disponible en version payante. Le quiz reste gratuit."}</p>
+                </div>
+              </div>
+            )}
+
+            {category.title === "Microsoft 365 & Identités" && (
+              <div className="ac-paid">
+                <p className="ac-paid-sep">🔒 COURS COMPLET · PAYANT · BIENTÔT</p>
+                <ul>
+                  <li>🔒 Administrer Microsoft 365 : utilisateurs, licences et groupes</li>
+                  <li>🔒 Entra ID : MFA et accès conditionnel</li>
+                  <li>🔒 Intune : gérer et sécuriser les appareils</li>
+                  <li>🔒 Defender : détection et réponse aux menaces</li>
+                  <li>🔒 Atelier : sécuriser un environnement Microsoft 365 de démonstration</li>
+                </ul>
+                <div className="ac-paid-box">
+                  <b>{"Envie d'aller plus loin ?"}</b>
+                  <p>{"Le cours complet Microsoft 365 & Identités sera bientôt disponible en version payante. Le quiz reste gratuit."}</p>
                 </div>
               </div>
             )}
