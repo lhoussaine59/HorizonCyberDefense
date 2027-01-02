@@ -16,6 +16,7 @@ export function ChatIcon({ size = 18 }: { size?: number }) {
 
 import { useLayoutEffect as useLayoutEffectHcd } from "react";
 import { useLayoutEffect as useLayoutEffectChip } from "react";
+import { useLayoutEffect as useLayoutEffectForum } from "react";
 export type Lang = "FR" | "EN";
 export type Theme = "dark" | "light";
 export type NavKey = "services" | "ateliers" | "blog" | "echanger" | "assistance" | "";
@@ -99,6 +100,7 @@ export const SITE_CSS = `
 type Props = { active: NavKey; lang: Lang; theme: Theme; onLang: (l: Lang) => void; onTheme: () => void; children: ReactNode };
 
 export function SiteShell({ active, lang, theme, onLang, onTheme, children }: Props) {
+  useForumLink();
   useChipLinks();
   useReveal();
   const n = NAV[lang];
@@ -248,5 +250,30 @@ function useChipLinks() {
       if (!calm) el.animate([{ opacity: 0, transform: "translateY(14px) scale(.94)" }, { opacity: 1, transform: "none" }], { duration: 520, delay: 120 + i * 90, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" });
     });
     return () => { undo.forEach((u) => u()); chips.forEach((el) => { el.removeAttribute("data-hcd-chip"); el.removeAttribute("role"); el.removeAttribute("tabindex"); }); };
+  }, []);
+}
+
+function useForumLink() {
+  useLayoutEffectForum(() => {
+    if (typeof window === "undefined" || window.location.pathname.replace(/\/+$/, "") !== "/blog") return;
+    const main = document.querySelector(".st-wrap main") || document.querySelector("main");
+    if (!main || main.querySelector("[data-hcd-forum]")) return;
+    if (!document.getElementById("hcd-forum-css")) {
+      const st = document.createElement("style");
+      st.id = "hcd-forum-css";
+      st.textContent = "[data-hcd-forum] a{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(34,211,238,.55);border-radius:999px;padding:9px 20px;color:#22d3ee;font-weight:700;font-size:.9rem;text-decoration:none;background:rgba(34,211,238,.06);transition:transform .2s ease,box-shadow .2s ease,background .2s ease}[data-hcd-forum] a:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(34,211,238,.22);background:rgba(34,211,238,.14)}[data-hcd-forum] a:active{transform:scale(.96)}@media(prefers-reduced-motion:reduce){[data-hcd-forum] a{transition:none}[data-hcd-forum] a:hover{transform:none}}";
+      document.head.appendChild(st);
+    }
+    const box = document.createElement("div");
+    box.setAttribute("data-hcd-forum", "1");
+    box.style.margin = "6px 0 22px";
+    const a = document.createElement("a");
+    a.href = "/forum";
+    a.textContent = "\u{1F4AC} Forum \u00B7 discussions";
+    box.appendChild(a);
+    const hero = main.querySelector(".st-hero");
+    if (hero) hero.after(box); else main.prepend(box);
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) box.animate([{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "none" }], { duration: 520, delay: 150, easing: "ease-out", fill: "backwards" });
+    return () => { box.remove(); };
   }, []);
 }
