@@ -481,6 +481,123 @@ const categories: Category[] = [
       },
     ],
   },
+  {
+    title: "SOC / SIEM",
+    icon: "\u{1F4E1}",
+    description: "Analyse des logs, détection et réponse aux incidents.",
+    questions: [
+      {
+        question: "Que signifie SOC dans le domaine de la cybersécurité ?",
+        options: [
+          "Security Operations Center : une équipe et un lieu qui surveillent la sécurité en continu",
+          "Système d'Ordinateurs Connectés",
+          "Service d'Offres Commerciales",
+        ],
+        answer: 0,
+        explanation:
+          "Un SOC (centre des opérations de sécurité) surveille les systèmes d'information en continu pour détecter les attaques et y répondre.",
+      },
+      {
+        question: "À quoi sert un SIEM ?",
+        options: [
+          "À réparer les ordinateurs en panne",
+          "À collecter et analyser les journaux de nombreuses sources pour détecter les incidents",
+          "À créer des mots de passe",
+        ],
+        answer: 1,
+        explanation:
+          "Un SIEM centralise les journaux (logs) des serveurs, postes et équipements réseau, les analyse et déclenche des alertes.",
+      },
+      {
+        question: "Qu'est-ce qu'un log (journal d'événements) ?",
+        options: [
+          "Un jeu vidéo en ligne",
+          "Une sauvegarde complète du disque",
+          "Un enregistrement daté d'un événement : connexion, erreur, action d'un utilisateur",
+        ],
+        answer: 2,
+        explanation:
+          "Les logs gardent la trace de ce qui se passe sur un système. Ils servent à comprendre et à prouver ce qui s'est produit.",
+      },
+      {
+        question: "Sous Windows, quel identifiant d'événement correspond à un échec d'ouverture de session ?",
+        options: [
+          "4624",
+          "4625",
+          "4634",
+        ],
+        answer: 1,
+        explanation:
+          "L'événement 4625 signale un échec de connexion. Le 4624 indique une connexion réussie et le 4634 une fermeture de session.",
+      },
+      {
+        question: "Dans un journal, vous voyez des dizaines d'échecs de connexion en quelques secondes depuis la même adresse IP. De quoi peut-il s'agir ?",
+        options: [
+          "D'une mise à jour automatique",
+          "D'une tentative de force brute",
+          "D'une sauvegarde planifiée",
+        ],
+        answer: 1,
+        explanation:
+          "De nombreux essais rapides de mots de passe depuis une même source sont typiques d'une attaque par force brute.",
+      },
+      {
+        question: "Qu'est-ce que la corrélation d'événements dans un SIEM ?",
+        options: [
+          "Effacer les anciens journaux",
+          "Relier plusieurs événements pour repérer un scénario d'attaque",
+          "Chiffrer les disques",
+        ],
+        answer: 1,
+        explanation:
+          "Un événement isolé peut sembler banal. Relier plusieurs événements (par exemple des échecs de connexion suivis d'une réussite) révèle une attaque.",
+      },
+      {
+        question: "Qu'appelle-t-on un faux positif ?",
+        options: [
+          "Une alerte déclenchée par une activité en réalité légitime",
+          "Une attaque qui n'a pas été détectée",
+          "Un mot de passe trop court",
+        ],
+        answer: 0,
+        explanation:
+          "Un faux positif est une alerte à tort. Trop de faux positifs fatiguent les analystes : il faut ajuster les règles de détection.",
+      },
+      {
+        question: "Pourquoi centraliser les journaux sur un serveur distinct ?",
+        options: [
+          "Pour gagner de la place sur les postes uniquement",
+          "Parce qu'un attaquant peut effacer les journaux locaux d'une machine compromise",
+          "Pour ralentir le réseau",
+        ],
+        answer: 1,
+        explanation:
+          "Si les journaux sont envoyés ailleurs en temps réel, l'attaquant ne peut plus effacer ses traces en supprimant les fichiers de la machine.",
+      },
+      {
+        question: "Pourquoi l'heure des machines doit-elle être synchronisée (NTP) ?",
+        options: [
+          "Pour que les événements de plusieurs machines puissent être remis dans le bon ordre",
+          "Pour économiser de l'énergie",
+          "Pour accélérer Internet",
+        ],
+        answer: 0,
+        explanation:
+          "Sans horloges synchronisées, on ne peut pas reconstituer la chronologie d'une attaque à partir de journaux de machines différentes.",
+      },
+      {
+        question: "Un poste est probablement compromis. Quelle est la meilleure première réaction ?",
+        options: [
+          "Le reformater immédiatement",
+          "L'isoler du réseau pour limiter la propagation, puis analyser",
+          "Attendre sans rien faire",
+        ],
+        answer: 1,
+        explanation:
+          "Isoler le poste (confinement) stoppe la propagation tout en conservant les traces utiles. Reformater tout de suite détruirait les preuves.",
+      },
+    ],
+  },
 ];
 
 const f1 = (v: number) => v.toFixed(1);
@@ -739,7 +856,7 @@ const AR_DOMAINS: { k: string; t: string; c: string; d: string; h?: string; cat?
   { k: "cloud", t: "Cloud Computing", c: "#a5b4fc", cat: 1, h: "10 questions gratuites, réponses expliquées", d: "Azure, AWS, cloud hybride, Azure Arc" },
   { k: "db", t: "Data & Big Data", c: "#5ce7f4", cat: 2, h: "10 questions gratuites, vois ton niveau", d: "SQL, NoSQL, bases de données, protection des données" },
   { k: "edu", t: "Sensibilisation Cyber", c: "#fcd34d", cat: 3, h: "Idéal pour débuter : 10 questions", d: "Phishing, mots de passe, ingénierie sociale" },
-  { k: "soc", t: "SOC / SIEM", c: "#86efac", soon: true, d: "Analyse des logs, détection, réponse aux incidents" },
+  { k: "soc", t: "SOC / SIEM", c: "#86efac", cat: 4, h: "Exercices : 10 questions", d: "Analyse des logs, détection, réponse aux incidents" },
   { k: "srv", t: "Systèmes & Réseaux", c: "#f9a8d4", soon: true, d: "Windows Server, Linux, TCP/IP, DNS, Active Directory" },
   { k: "cpu", t: "Matériels & Logiciels", c: "#fdba74", soon: true, d: "Hardware, dépannage, maintenance, systèmes d'exploitation" },
   { k: "code", t: "Développement & Programmation", c: "#93c5fd", soon: true, d: "Python, JavaScript, TypeScript, HTML, CSS, React" },
