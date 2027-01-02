@@ -66,6 +66,9 @@ const CSS = `
 .jg-foot{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 .jg-intro{text-align:center;padding:18px 8px}
 .jg-intro p{color:var(--mut);font-size:.9rem;line-height:1.55;margin:0 0 14px}
+.jg-paid{margin:0 0 30px;border:1px dashed #f59e0b;border-radius:16px;padding:14px 18px;display:flex;gap:14px;align-items:center;background:rgba(245,158,11,.06)}
+.jg-paid p{margin:2px 0 0;color:var(--mut);font-size:.86rem;line-height:1.5}.jg-paid b{color:#fbbf24}.jg-paid .ic{font-size:1.8rem}
+@media(max-width:820px){.jg-paid{flex-direction:column;align-items:flex-start}}
 @keyframes jg-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .jg-card{animation:jg-in .5s ease both}
 @media(max-width:820px){.jg-two{grid-template-columns:1fr}}
@@ -74,7 +77,8 @@ const CSS = `
 
 const TX = {
   FR: {
-    kicker: "ATELIERS JEUNES · 9-15 ANS", h1a: "Mission Cyber : ", h1b: "le message secret",
+    kicker: "ATELIERS JEUNES · 9-15 ANS", moreT: "Envie d'aller plus loin ?", more: "Le cours complet de Python (modules, fichiers, classes, créer tes propres jeux…) sera bientôt disponible en version payante, réservée aux parents. Le jeu reste gratuit.", soon: "BIENTÔT",
+    h1a: "Mission Cyber : ", h1b: "le message secret",
     lead: "Un jeu écrit en Python qui tourne dans ton navigateur. Déchiffre les messages, puis découvre le code derrière le jeu.",
     level: "NIVEAU", pts: "points", start: "▶ Lancer la mission", loading: "Chargement de Python…",
     intro: "Un agent t'envoie des messages codés : chaque lettre a été décalée dans l'alphabet. À toi de retrouver le mot de passe ! Le premier lancement charge Python (environ 10 Mo).",
@@ -87,7 +91,8 @@ const TX = {
     err: "Impossible de charger Python. Vérifie ta connexion internet et réessaie.", row1: "Alphabet", row2: "Code",
   },
   EN: {
-    kicker: "YOUTH WORKSHOPS · AGES 9-15", h1a: "Cyber Mission: ", h1b: "the secret message",
+    kicker: "YOUTH WORKSHOPS · AGES 9-15", moreT: "Want to go further?", more: "The full Python course (modules, files, classes, making your own games…) will soon be available as a paid version, for parents. The game stays free.", soon: "SOON",
+    h1a: "Cyber Mission: ", h1b: "the secret message",
     lead: "A game written in Python that runs in your browser. Decode the messages, then discover the code behind the game.",
     level: "LEVEL", pts: "points", start: "▶ Start the mission", loading: "Loading Python…",
     intro: "An agent sends you coded messages: every letter was shifted in the alphabet. Find the password! The first launch loads Python (about 10 MB).",
@@ -285,6 +290,7 @@ export default function JeuPage() {
             )}
           </div>
         </div>
+        <div className="jg-paid"><span className="ic">🔒</span><div><b>{t.moreT}</b><p>{t.more}</p></div><span className="jg-pill a">{t.soon}</span></div>
       </main>
     </SiteShell>
   );
