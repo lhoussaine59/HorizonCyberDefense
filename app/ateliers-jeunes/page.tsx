@@ -21,7 +21,7 @@ const CSS = `
 .aj-bub span{font-size:.84rem;line-height:1.45}
 .aj-bub button{position:absolute;top:6px;right:8px;border:0;background:none;color:#7a8aa8;font-size:1.1rem;cursor:pointer;line-height:1}
 .aj-bub button:hover{color:#fff}
-.aj-soon{display:inline-flex;margin-top:12px;font-size:.68rem;font-weight:800;letter-spacing:.06em;border:1px solid #d9a441;color:#d97706;background:rgba(245,158,11,.08);border-radius:999px;padding:3px 11px}.aj-play{display:inline-flex;margin-top:12px;margin-left:8px;font-size:.68rem;font-weight:800;letter-spacing:.06em;border:1px solid var(--acc);color:var(--acc);background:transparent;border-radius:999px;padding:3px 11px;text-decoration:none}.aj-play:hover{box-shadow:0 0 12px rgba(34,211,238,.35)}@keyframes ajBub{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.aj-soon{display:inline-flex;margin-top:12px;font-size:.68rem;font-weight:800;letter-spacing:.06em;border:1px solid #d9a441;color:#d97706;background:rgba(245,158,11,.08);border-radius:999px;padding:3px 11px}.aj-play{display:inline-flex;margin-top:12px;margin-left:0;font-size:.68rem;font-weight:800;letter-spacing:.06em;border:1px solid var(--acc);color:var(--acc);background:transparent;border-radius:999px;padding:3px 11px;text-decoration:none}.aj-play:hover{box-shadow:0 0 12px rgba(34,211,238,.35)}@keyframes ajBub{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.aj-bub{animation:none}}
 .aj-age{font-weight:800;color:var(--acc);font-size:1.05rem;margin:0 0 4px}
 @media(max-width:760px){.aj-trio{grid-template-columns:1fr}.aj-trio div{border-right:0;border-bottom:1px solid var(--line)}.aj-trio div:last-child{border-bottom:0}.aj-two{grid-template-columns:1fr}}
@@ -134,7 +134,7 @@ export default function AteliersJeunesPage() {
                 <div className="st-ic" aria-hidden="true">{w.icon}</div>
                 <h3>{w.title}</h3>
                 <p style={{ margin: 0, color: "var(--mut)", fontSize: ".9rem" }}>{w.text}</p>
-                {"soon" in w && w.soon ? <span className="aj-soon">{t.soon.toUpperCase()}</span> : null}
+                {"soon" in w && w.soon && !(w.href || w.icon.includes("\u{1F527}")) ? <span className="aj-soon">{t.soon.toUpperCase()}</span> : null}
                 {w.href || w.icon.includes("\u{1F527}") ? <a className="aj-play" href={w.href ?? "/cours-maintenance"}>{w.href === "/jeu" ? (lang === "FR" ? "▶ ESSAYER LE JEU" : "▶ TRY THE GAME") : (lang === "FR" ? "▶ COMMENCER LE COURS" : "▶ START THE COURSE")}</a> : null}
               </article>
             ))}
