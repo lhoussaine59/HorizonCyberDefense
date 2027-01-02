@@ -937,7 +937,7 @@ export default function Home() {
     <footer className="ft-wrap relative z-10"><style dangerouslySetInnerHTML={{ __html: FOOT_CSS }} /><nav className="ft-nav" aria-label={t.nav.footLabel}>
       <a href="#expertises">{t.nav.exp}</a>
       <a href="/services">{t.nav.services}</a>
-      <a href="/ateliers-jeunes">{t.nav.workshops} <em className="hp-soon">{t.hero.soon}</em></a>
+      <a href="/ateliers-jeunes">{t.nav.workshops}</a>
       <a href="/blog">{t.nav.blog}</a>
       <a href="/echanger" className="ft-chat"><ChatSvg size={14} />{t.nav.exchange}</a>
       <a href="#pourquoi-nous">{t.nav.why}</a>
