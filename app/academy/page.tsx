@@ -949,6 +949,123 @@ const categories: Category[] = [
       },
     ],
   },
+  {
+    title: "Pentest & Ethical Hacking",
+    icon: "\u{1F41E}",
+    description: "OWASP, reconnaissance et tests d'intrusion autorisés.",
+    questions: [
+      {
+        question: "Qu'est-ce qui distingue un test d'intrusion légitime d'une attaque ?",
+        options: [
+          "Les outils utilisés",
+          "L'autorisation écrite préalable du propriétaire du système",
+          "L'heure à laquelle il est réalisé",
+        ],
+        answer: 1,
+        explanation:
+          "Sans autorisation écrite, tester un système est illégal. Le cadre contractuel est ce qui fait un pentest.",
+      },
+      {
+        question: "Que définit le périmètre (scope) d'un test d'intrusion ?",
+        options: [
+          "Le prix de la prestation",
+          "La couleur du rapport",
+          "La liste des systèmes et des actions autorisés pour le test",
+        ],
+        answer: 2,
+        explanation:
+          "Tout ce qui est hors périmètre ne doit pas être testé. Le périmètre protège à la fois le client et le testeur.",
+      },
+      {
+        question: "Quelle est généralement la première étape d'un test d'intrusion ?",
+        options: [
+          "La reconnaissance : collecter des informations sur la cible autorisée",
+          "La rédaction du rapport final",
+          "La suppression des traces",
+        ],
+        answer: 0,
+        explanation:
+          "On commence par comprendre la cible : domaines, services exposés, technologies utilisées.",
+      },
+      {
+        question: "Qu'est-ce que la reconnaissance passive ?",
+        options: [
+          "Envoyer de nombreuses requêtes à la cible",
+          "Collecter des informations publiques sans interagir directement avec la cible",
+          "Tester des mots de passe",
+        ],
+        answer: 1,
+        explanation:
+          "La reconnaissance passive exploite des sources publiques (registres, moteurs de recherche…) et laisse très peu de traces chez la cible.",
+      },
+      {
+        question: "Que référence l'OWASP Top 10 ?",
+        options: [
+          "Les dix meilleurs langages de programmation",
+          "Les dix plus gros hébergeurs",
+          "Les risques de sécurité les plus critiques des applications web",
+        ],
+        answer: 2,
+        explanation:
+          "L'OWASP Top 10 est une référence mondiale des risques web, utilisée pour former les développeurs et guider les tests.",
+      },
+      {
+        question: "À quoi sert un scan de ports sur un système que l'on est autorisé à tester ?",
+        options: [
+          "À identifier les ports ouverts et les services exposés",
+          "À réparer le réseau",
+          "À chiffrer les données",
+        ],
+        answer: 0,
+        explanation:
+          "Connaître les services exposés permet de repérer ceux qui sont inutiles ou mal protégés.",
+      },
+      {
+        question: "Quelle mesure aide à prévenir les failles XSS ?",
+        options: [
+          "Désactiver HTTPS",
+          "Échapper et valider les données affichées dans la page",
+          "Utiliser des mots de passe courts",
+        ],
+        answer: 1,
+        explanation:
+          "Traiter les saisies comme des données, et non comme du code, empêche l'exécution de scripts injectés.",
+      },
+      {
+        question: "Pourquoi les identifiants par défaut d'un équipement sont-ils un risque ?",
+        options: [
+          "Ils sont connus publiquement et testés en premier par les attaquants",
+          "Ils ralentissent le système",
+          "Ils sont trop longs à saisir",
+        ],
+        answer: 0,
+        explanation:
+          "Les listes d'identifiants par défaut circulent partout. Les changer dès l'installation est une mesure de base.",
+      },
+      {
+        question: "Vous découvrez une faille chez un tiers. Quelle est la bonne pratique ?",
+        options: [
+          "La publier immédiatement pour prévenir tout le monde",
+          "La signaler de façon responsable au propriétaire, sans l'exploiter",
+          "L'utiliser pour accéder aux données et prouver qu'elle existe",
+        ],
+        answer: 1,
+        explanation:
+          "La divulgation responsable laisse au propriétaire le temps de corriger avant toute publication, et sans accès abusif aux données.",
+      },
+      {
+        question: "Que doit contenir un bon rapport de test d'intrusion ?",
+        options: [
+          "Uniquement la liste des outils utilisés",
+          "Les mots de passe des utilisateurs en clair",
+          "Les failles trouvées, leur gravité et des recommandations de correction",
+        ],
+        answer: 2,
+        explanation:
+          "Un rapport utile explique ce qui a été trouvé, quel risque cela représente et comment le corriger, par priorité.",
+      },
+    ],
+  },
 ];
 
 const f1 = (v: number) => v.toFixed(1);
@@ -1211,7 +1328,7 @@ const AR_DOMAINS: { k: string; t: string; c: string; d: string; h?: string; cat?
   { k: "srv", t: "Systèmes & Réseaux", c: "#f9a8d4", cat: 5, h: "Exercices : 10 questions", d: "Windows Server, Linux, TCP/IP, DNS, Active Directory" },
   { k: "cpu", t: "Matériels & Logiciels", c: "#fdba74", cat: 6, h: "Exercices : 10 questions", d: "Hardware, dépannage, maintenance, systèmes d'exploitation" },
   { k: "code", t: "Développement & Programmation", c: "#93c5fd", cat: 7, h: "Exercices : 10 questions", d: "Python, JavaScript, TypeScript, HTML, CSS, React" },
-  { k: "bug", t: "Pentest & Ethical Hacking", c: "#fca5a5", soon: true, d: "OWASP, reconnaissance, tests d'intrusion autorisés" },
+  { k: "bug", t: "Pentest & Ethical Hacking", c: "#fca5a5", cat: 8, h: "Exercices : 10 questions", d: "OWASP, reconnaissance, tests d'intrusion autorisés" },
   { k: "box", t: "Virtualisation & Conteneurs", c: "#7dd3fc", soon: true, d: "VMware, Hyper-V, Proxmox, Docker, Kubernetes" },
   { k: "id", t: "Microsoft 365 & Identités", c: "#c4b5fd", soon: true, d: "Entra ID, MFA, Intune, Defender, gestion des accès" },
   { k: "ai", t: "IA & Automatisation", c: "#5eead4", soon: true, d: "Intelligence artificielle, PowerShell, Python, automatisation" },
@@ -1852,6 +1969,23 @@ export default function AcademyPage() {
                 <div className="ac-paid-box">
                   <b>{"Envie d'aller plus loin ?"}</b>
                   <p>{"Le cours complet Développement & Programmation sera bientôt disponible en version payante. Le quiz reste gratuit."}</p>
+                </div>
+              </div>
+            )}
+
+            {category.title === "Pentest & Ethical Hacking" && (
+              <div className="ac-paid">
+                <p className="ac-paid-sep">🔒 COURS COMPLET · PAYANT · BIENTÔT</p>
+                <ul>
+                  <li>🔒 Méthodologie d'un test d'intrusion, de A à Z</li>
+                  <li>🔒 Reconnaissance et cartographie d'un périmètre autorisé</li>
+                  <li>🔒 Les failles web du Top 10 OWASP en laboratoire</li>
+                  <li>🔒 Rédiger un rapport de pentest exploitable</li>
+                  <li>🔒 Atelier : pentest d'un laboratoire volontairement vulnérable</li>
+                </ul>
+                <div className="ac-paid-box">
+                  <b>{"Envie d'aller plus loin ?"}</b>
+                  <p>{"Le cours complet Pentest & Ethical Hacking sera bientôt disponible en version payante. Le quiz reste gratuit."}</p>
                 </div>
               </div>
             )}
