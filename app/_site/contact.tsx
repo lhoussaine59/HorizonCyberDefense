@@ -6,18 +6,32 @@ import HcdEchange from "./echange"; import HumanCheck, { clearPass } from "./hum
 type Lang = "FR" | "EN";
 type Status = "idle" | "sending" | "ok" | "error";
 
+function HddIcon() {
+  return (
+    <svg width="30" height="30" viewBox="0 0 48 48" role="img" aria-label="Disque dur externe" style={{ display: "block" }}>
+      <rect x="6" y="8" width="32" height="32" rx="6" fill="#1e3a5f" stroke="#22d3ee" strokeWidth="2" />
+      <circle cx="22" cy="22" r="9" fill="#0b2545" stroke="#94a3b8" strokeWidth="1.6" />
+      <circle cx="22" cy="22" r="3" fill="#94a3b8" />
+      <path d="M22 22l6-5" stroke="#fbbf24" strokeWidth="2" strokeLinecap="round" />
+      <circle cx="14" cy="34" r="2" fill="#34d399" />
+      <rect x="38" y="20" width="6" height="8" rx="1.5" fill="#94a3b8" />
+      <path d="M44 24h2" stroke="#94a3b8" strokeWidth="2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 const TXT = {
   FR: {
     kick: "EXPERTISE · CONFIANCE · ACCOMPAGNEMENT", h2a: "Votre projet mérite une ", h2b: "expertise à la hauteur de vos enjeux.",
     lead: "Cybersécurité, Cloud, Infrastructure & Data. De l'analyse de vos besoins à la mise en œuvre de solutions adaptées, HCD vous accompagne dans vos projets numériques.",
-    cards: [["🛡️", "Cybersécurité", "Audit, pentest, vulnérabilités, SOC / SIEM et protection Microsoft 365."], ["☁️", "Cloud & Infrastructure", "Azure, virtualisation, Kubernetes, systèmes et réseaux."], ["💾", "Data & Récupération", "Sauvegarde, restauration et diagnostic de récupération de données."], ["🎓", "Formation & Conseil", "Sensibilisation cyber, ateliers pratiques et accompagnement technique."]],
+    cards: [["🛡️", "Cybersécurité", "Audit, pentest, vulnérabilités, SOC / SIEM et protection Microsoft 365."], ["☁️", "Cloud & Infrastructure", "Azure, virtualisation, Kubernetes, systèmes et réseaux."], ["HDD", "Data & Récupération", "Sauvegarde, restauration et diagnostic de récupération de données."], ["🎓", "Formation & Conseil", "Sensibilisation cyber, ateliers pratiques et accompagnement technique."], ["🌐", "Réseau & Câblage", "Réseau local, fibre optique, prises RJ45, Wi-Fi, baies de brassage et mise en service."], ["🖥️", "Matériels & Logiciels", "Vérification et contrôle des postes, serveurs, licences, mises à jour et compatibilité."]],
     stepsH: "UN ACCOMPAGNEMENT EN 3 ÉTAPES", steps: ["Présentez votre besoin", "Analyse de votre demande", "Proposition personnalisée"],
     phoneL: "Téléphone", emailL: "E-mail",
     fk: "HCD / SECURE CONTACT", fh: "Parlons de votre projet.", fs: "Décrivez votre besoin pour préparer un premier échange.",
     name: "Nom et prénom *", namePh: "Votre nom", email: "E-mail *", emailPh: "nom@entreprise.fr", comp: "Entreprise / Organisation", phone: "Téléphone", opt: "Facultatif",
     s1: "01 / VOTRE PROFIL", who: ["Entreprise / PME", "Collectivité", "Association", "Particulier"],
     s2: "02 / VOTRE PRESTATION", dom: "Domaine d'intervention *", domPh: "Sélectionnez une prestation",
-    doms: ["Cybersécurité (audit, pentest, vulnérabilités)", "Protection Microsoft 365", "SOC / SIEM et détection", "Cloud & Infrastructure", "Sauvegarde & récupération de données", "Formation & sensibilisation", "Autre / je ne sais pas encore"],
+    doms: ["Cybersécurité (audit, pentest, vulnérabilités)", "Protection Microsoft 365", "SOC / SIEM et détection", "Cloud & Infrastructure", "Sauvegarde & récupération de données", "Formation & sensibilisation", "Réseau & câblage (fibre, RJ45, Wi-Fi)", "Vérification matériels & logiciels", "Autre / je ne sais pas encore"],
     s3: "03 / VOTRE PRIORITÉ", prio: ["Normal", "Important", "Urgent"],
     msg: "Décrivez votre projet *", msgPh: "Votre contexte, vos objectifs, les difficultés rencontrées…",
     quote: "Souhaitez-vous un devis ?", yes: "Oui", no: "Non", pref: "Contact préféré", prefs: ["E-mail", "Téléphone"],
@@ -30,14 +44,14 @@ const TXT = {
   EN: {
     kick: "EXPERTISE · TRUST · SUPPORT", h2a: "Your project deserves ", h2b: "expertise that matches your challenges.",
     lead: "Cybersecurity, Cloud, Infrastructure & Data. From analysing your needs to delivering the right solutions, HCD supports you in your digital projects.",
-    cards: [["🛡️", "Cybersecurity", "Audit, pentest, vulnerabilities, SOC / SIEM and Microsoft 365 protection."], ["☁️", "Cloud & Infrastructure", "Azure, virtualisation, Kubernetes, systems and networks."], ["💾", "Data & Recovery", "Backup, restoration and data recovery diagnosis."], ["🎓", "Training & Advice", "Cyber awareness, hands-on workshops and technical support."]],
+    cards: [["🛡️", "Cybersecurity", "Audit, pentest, vulnerabilities, SOC / SIEM and Microsoft 365 protection."], ["☁️", "Cloud & Infrastructure", "Azure, virtualisation, Kubernetes, systems and networks."], ["HDD", "Data & Recovery", "Backup, restoration and data recovery diagnosis."], ["🎓", "Training & Advice", "Cyber awareness, hands-on workshops and technical support."], ["🌐", "Network & Cabling", "Local network, fibre optic, RJ45 sockets, Wi-Fi, patch panels and commissioning."], ["🖥️", "Hardware & Software", "Checking and auditing workstations, servers, licences, updates and compatibility."]],
     stepsH: "SUPPORT IN 3 STEPS", steps: ["Tell us what you need", "We analyse your request", "Tailored proposal"],
     phoneL: "Phone", emailL: "Email",
     fk: "HCD / SECURE CONTACT", fh: "Let's talk about your project.", fs: "Describe your need to prepare a first conversation.",
     name: "Full name *", namePh: "Your name", email: "Email *", emailPh: "name@company.com", comp: "Company / Organisation", phone: "Phone", opt: "Optional",
     s1: "01 / YOUR PROFILE", who: ["Business / SME", "Local authority", "Association", "Individual"],
     s2: "02 / YOUR SERVICE", dom: "Area of work *", domPh: "Select a service",
-    doms: ["Cybersecurity (audit, pentest, vulnerabilities)", "Microsoft 365 protection", "SOC / SIEM and detection", "Cloud & Infrastructure", "Backup & data recovery", "Training & awareness", "Other / not sure yet"],
+    doms: ["Cybersecurity (audit, pentest, vulnerabilities)", "Microsoft 365 protection", "SOC / SIEM and detection", "Cloud & Infrastructure", "Backup & data recovery", "Training & awareness", "Network & cabling (fibre, RJ45, Wi-Fi)", "Hardware & software checks", "Other / not sure yet"],
     s3: "03 / YOUR PRIORITY", prio: ["Normal", "Important", "Urgent"],
     msg: "Describe your project *", msgPh: "Your context, your goals, the difficulties you face…",
     quote: "Would you like a quote?", yes: "Yes", no: "No", pref: "Preferred contact", prefs: ["Email", "Phone"],
@@ -146,7 +160,7 @@ export default function HcdContact({ lang, phone, email }: { lang: Lang; phone?:
             <div className="hc-th"><u /><u /><u />{t.term}<em>{t.illus}</em></div>
             <div className="hc-tp">{TERM.map(([a, r], i) => <div key={i} style={{ animationDelay: i * 0.25 + "s" }}>{a}{r && <> <b>{r}</b></>}</div>)}</div>
           </div>
-          <div className="hc-c4">{t.cards.map((c) => <div className="hc-c" key={c[1]}><i aria-hidden="true">{c[0]}</i><b>{c[1]}</b><p>{c[2]}</p></div>)}</div>
+          <div className="hc-c4">{t.cards.map((c) => <div className="hc-c" key={c[1]}><i aria-hidden="true">{c[0] === "HDD" ? <HddIcon /> : c[0]}</i><b>{c[1]}</b><p>{c[2]}</p></div>)}</div>
           <div className="hc-sh">{t.stepsH}</div>
           {t.steps.map((s, i) => <div className="hc-st" key={s}><i>{"0" + (i + 1)}</i>{s}</div>)}
           {(phone || email) && (
