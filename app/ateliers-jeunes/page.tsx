@@ -134,8 +134,8 @@ export default function AteliersJeunesPage() {
                 <div className="st-ic" aria-hidden="true">{w.icon}</div>
                 <h3>{w.title}</h3>
                 <p style={{ margin: 0, color: "var(--mut)", fontSize: ".9rem" }}>{w.text}</p>
-                {"soon" in w && w.soon && !(w.href || w.icon.includes("\u{1F527}")) ? <span className="aj-soon">{t.soon.toUpperCase()}</span> : null}
-                {w.href || w.icon.includes("\u{1F527}") ? <a className="aj-play" href={w.href ?? "/cours-maintenance"}>{w.href === "/jeu" ? (lang === "FR" ? "▶ ESSAYER LE JEU" : "▶ TRY THE GAME") : (lang === "FR" ? "▶ COMMENCER LE COURS" : "▶ START THE COURSE")}</a> : null}
+                {"soon" in w && w.soon && !(w.href || w.icon.includes("\u{1F527}") || w.icon.includes("\u{1F6E1}")) ? <span className="aj-soon">{t.soon.toUpperCase()}</span> : null}
+                {w.href || w.icon.includes("\u{1F527}") || w.icon.includes("\u{1F6E1}") ? <a className="aj-play" href={w.href ?? (w.icon.includes("\u{1F6E1}") ? "/cours-securite-internet" : "/cours-maintenance")}>{w.href === "/jeu" ? (lang === "FR" ? "▶ ESSAYER LE JEU" : "▶ TRY THE GAME") : (lang === "FR" ? "▶ COMMENCER LE COURS" : "▶ START THE COURSE")}</a> : null}
               </article>
             ))}
           </div>
