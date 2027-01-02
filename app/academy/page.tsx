@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Orbitron } from "next/font/google";
 import FiberProgress from "../_site/fiber";
+import { SiteTopBar } from "../_site/chrome";
 
 const orbitron = Orbitron({ subsets: ["latin"], weight: ["800"], display: "swap" });
 
@@ -964,7 +965,7 @@ export default function AcademyPage() {
     <main className="academy">
       <FiberProgress />
       <div className="academy-container">
-        <div className="ac-bar"><a className="ac-brand" href="/"><iframe src="/HCD-LOGO.html" title="Logo HCD" aria-hidden="true" loading="lazy" tabIndex={-1} className="ac-logo" /><strong className="ac-bt">HORIZON <span>CYBER DEFENSE</span></strong></a></div>
+        <SiteTopBar />
         <header className="academy-header">
           <div className="arena-hero" ref={heroRef}>
             <div className="arena-scene">

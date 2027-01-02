@@ -130,3 +130,35 @@ export function SiteShell({ active, lang, theme, onLang, onTheme, children }: Pr
     </div>
   );
 }
+
+/** Menu du haut (logo, liens, langue) pour les pages qui n'utilisent pas SiteShell, comme /academy. Meme contenu que l'en-tete de SiteShell. */
+export function SiteTopBar({ active = "" }: { active?: NavKey }) {
+  const { lang, setLang } = usePrefs();
+  const n = NAV[lang];
+  const link = (key: NavKey, href: string, label: string) => (
+    <a href={href} aria-current={active === key && key !== "" ? "page" : undefined}>{label}</a>
+  );
+  return (
+    <div className="st st-topbar" data-theme="dark">
+      <style dangerouslySetInnerHTML={{ __html: SITE_CSS + ".st.st-topbar{min-height:0;background:transparent;position:relative;z-index:50}.st-topbar .st-wrap{padding-bottom:0}" }} />
+      <div className="st-wrap">
+        <header className="st-head">
+          <a className="st-brand" href="/"><iframe src="/HCD-LOGO.html" title="Logo HCD" aria-hidden="true" loading="lazy" tabIndex={-1} className="st-logo" /><strong className="st-bt">HORIZON <span>CYBER DEFENSE</span></strong></a>
+          <nav className="st-nav" aria-label={n.aria}>
+            {link("", "/", n.home)}
+            {link("services", "/services", n.services)}
+            {link("ateliers", "/ateliers-jeunes", n.ateliers)}
+            {link("blog", "/blog", n.blog)}
+            {link("assistance", "/assistance", n.assistance)}
+            <a href="/echanger" className="st-chat" aria-current={active === "echanger" ? "page" : undefined}><ChatIcon size={17} />{n.echanger}</a>
+            {link("", "/#contact", n.contact)}
+          </nav>
+          <div className="st-tools">
+            <button type="button" aria-pressed={lang === "FR"} onClick={() => setLang("FR")}>FR</button>
+            <button type="button" aria-pressed={lang === "EN"} onClick={() => setLang("EN")}>EN</button>
+          </div>
+        </header>
+      </div>
+    </div>
+  );
+}
