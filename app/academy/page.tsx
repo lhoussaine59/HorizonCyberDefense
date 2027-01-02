@@ -1434,8 +1434,25 @@ export default function AcademyPage() {
 
             <p className="ar-next">
               Prochain défi : <b>{categories[(categoryIndex! + 1) % categories.length].title}</b>.
-              Enchaînez les 4 domaines pour mesurer votre niveau global.
+              Enchaînez les {categories.length} domaines pour mesurer votre niveau global.
             </p>
+
+            {category.title === "SOC / SIEM" && (
+              <div className="ac-paid">
+                <p className="ac-paid-sep">🔒 COURS COMPLET · PAYANT · BIENTÔT</p>
+                <ul>
+                  <li>🔒 Lire et interpréter les journaux Windows et Linux</li>
+                  <li>🔒 Écrire des règles de détection et de corrélation</li>
+                  <li>🔒 Trier les alertes : faux positifs et priorités</li>
+                  <li>🔒 Mener une réponse à incident pas à pas</li>
+                  <li>🔒 Atelier : enquête sur une attaque simulée</li>
+                </ul>
+                <div className="ac-paid-box">
+                  <b>{"Envie d'aller plus loin ?"}</b>
+                  <p>{"Le cours complet SOC / SIEM sera bientôt disponible en version payante. Le quiz reste gratuit."}</p>
+                </div>
+              </div>
+            )}
 
             <div className="result-actions">
               <button
@@ -2425,7 +2442,17 @@ export default function AcademyPage() {
           }
         }
 
-        .academy.ac-light {
+        .ac-paid { margin: 18px 0 6px; text-align: left; }
+        .ac-paid-sep { text-align: center; font-weight: 800; letter-spacing: .08em; font-size: 12px; color: #fbbf24; margin: 0 0 10px; }
+        .ac-paid ul { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 6px; }
+        .ac-paid li { padding: 8px 12px; border: 1px dashed rgba(251, 191, 36, .45); border-radius: 999px; font-size: 14px; opacity: .85; }
+        .ac-paid-box { border: 1px solid rgba(47, 212, 255, .4); border-radius: 14px; padding: 12px 16px; background: rgba(14, 32, 66, .5); }
+        .ac-paid-box p { margin: 4px 0 0; font-size: 14px; }
+        .academy.ac-light .ac-paid-sep { color: #b45309; }
+        .academy.ac-light .ac-paid li { border-color: rgba(180, 83, 9, .45); background: #fffbeb; }
+        .academy.ac-light .ac-paid-box { background: #ffffff; border-color: #b9d1ea; }
+
+                .academy.ac-light {
           background: linear-gradient(135deg, #eaf5ff, #f7fbff);
           color: #10243f;
         }
