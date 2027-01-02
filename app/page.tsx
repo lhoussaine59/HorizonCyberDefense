@@ -897,7 +897,7 @@ export default function Home() {
         <button type="button" className="hcd-menu-toggle" aria-label={menuOpen ? t.nav.menuClose : t.nav.menuOpen} aria-expanded={menuOpen} onClick={() => setMenuOpen(m => !m)}>{menuOpen ? "✕" : "☰"}</button>
         <div className="hd-chips" aria-label={t.hero.cardTitle}>{t.hero.tags.map((x, i) => <a key={x} href={["/cybersecurite", "/cloud", "/data", "/formation"][i]}>{x}</a>)}</div>
         <nav aria-label={t.nav.navLabel} className={`hcd-nav-links ${menuOpen ? "hcd-nav-open" : ""}`}>
-          <a href={"mailto:contact@horizoncyberdefense.fr?subject=" + encodeURIComponent(language === "FR" ? "Demande de formation / sensibilisation" : "Training / awareness request")} className="hcd-nav-chat hcd-nav-train"><span aria-hidden="true">&#9993;</span>{language === "FR" ? "Sensibiliser mon \u00e9quipe" : "Train my team"}</a>
+          <a href="/sensibilisation" className="hcd-nav-chat hcd-nav-train"><span aria-hidden="true">&#9993;</span>{language === "FR" ? "Sensibiliser mon \u00e9quipe" : "Train my team"}</a>
           <a href="/echanger" className="hcd-nav-chat"><ChatSvg size={17} />{t.nav.exchange}</a>
           <a href="#contact" className="hcd-nav-audit" onClick={() => setMenuOpen(false)}>{t.nav.audit} ↗</a>
           <button type="button" className="hcd-theme-button" onClick={toggleTheme} aria-label={theme === "dark" ? t.nav.toLightLabel : t.nav.toDarkLabel}>{theme === "dark" ? t.nav.toLight : t.nav.toDark}</button>
