@@ -132,15 +132,16 @@ export function SiteShell({ active, lang, theme, onLang, onTheme, children }: Pr
 }
 
 /** Menu du haut (logo, liens, langue) pour les pages qui n'utilisent pas SiteShell, comme /academy. Meme contenu que l'en-tete de SiteShell. */
-export function SiteTopBar({ active = "" }: { active?: NavKey }) {
-  const { lang, theme, setLang, toggleTheme } = usePrefs();
+export function SiteTopBar({ active = "", prefs }: { active?: NavKey; prefs?: ReturnType<typeof usePrefs> }) {
+  const own = usePrefs();
+  const { lang, theme, setLang, toggleTheme } = prefs ?? own;
   const n = NAV[lang];
   const link = (key: NavKey, href: string, label: string) => (
     <a href={href} aria-current={active === key && key !== "" ? "page" : undefined}>{label}</a>
   );
   return (
     <div className="st st-topbar" data-theme={theme}>
-      <style dangerouslySetInnerHTML={{ __html: SITE_CSS + ".st.st-topbar{min-height:0;background:transparent;position:relative;z-index:50}.st.st-topbar[data-theme='light']{background:#f3f8fd}.st-topbar .st-wrap{padding-bottom:0}" }} />
+      <style dangerouslySetInnerHTML={{ __html: SITE_CSS + ".st.st-topbar{min-height:0;background:transparent;position:relative;z-index:50}.st.st-topbar[data-theme='light']{background:transparent}.st-topbar .st-wrap{padding-bottom:0}" }} />
       <div className="st-wrap">
         <header className="st-head">
           <a className="st-brand" href="/"><iframe src="/HCD-LOGO.html" title="Logo HCD" aria-hidden="true" loading="lazy" tabIndex={-1} className="st-logo" /><strong className="st-bt">HORIZON <span>CYBER DEFENSE</span></strong></a>
@@ -155,6 +156,7 @@ export function SiteTopBar({ active = "" }: { active?: NavKey }) {
           </nav>
           <div className="st-tools">
             <button type="button" onClick={toggleTheme}>{theme === "dark" ? n.light : n.dark}</button>
+            <button type="button" aria-pressed={lang === "FR"} onClick={() => setLang("FR")}>FR</button>
             <button type="button" aria-pressed={lang === "EN"} onClick={() => setLang("EN")}>EN</button>
           </div>
         </header>

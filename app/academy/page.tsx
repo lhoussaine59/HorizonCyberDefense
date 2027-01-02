@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Orbitron } from "next/font/google";
 import FiberProgress from "../_site/fiber";
-import { SiteTopBar } from "../_site/chrome";
+import { SiteTopBar, usePrefs } from "../_site/chrome";
 
 const orbitron = Orbitron({ subsets: ["latin"], weight: ["800"], display: "swap" });
 
@@ -766,6 +766,7 @@ function ArIco({ k, c }: { k: string; c?: string }) {
 }
 
 export default function AcademyPage() {
+  const prefs = usePrefs();
   const arDone = useRef(false);
   const [arSeen, setArSeen] = useState(false);
   const arRef = (el: HTMLElement | null) => {
@@ -962,10 +963,10 @@ export default function AcademyPage() {
     : 0;
 
   return (
-    <main className="academy">
+    <main className={"academy" + (prefs.theme === "light" ? " ac-light" : "")}>
       <FiberProgress />
       <div className="academy-container">
-        <SiteTopBar />
+        <SiteTopBar prefs={prefs} />
         <header className="academy-header">
           <div className="arena-hero" ref={heroRef}>
             <div className="arena-scene">
@@ -2307,79 +2308,77 @@ export default function AcademyPage() {
           }
         }
 
-        @media (prefers-color-scheme: light) {
-          .academy {
-            background: linear-gradient(135deg, #eaf5ff, #f7fbff);
-            color: #10243f;
-          }
+        .academy.ac-light {
+          background: linear-gradient(135deg, #eaf5ff, #f7fbff);
+          color: #10243f;
+        }
 
-          .academy-card,
-          .quiz-panel,
-          .quiz-result {
-            background: #ffffff;
-            border-color: #b9d1ea;
-          }
+        .academy.ac-light .academy-card,
+        .academy.ac-light .quiz-panel,
+        .academy.ac-light .quiz-result {
+          background: #ffffff;
+          border-color: #b9d1ea;
+        }
 
-          .arena-hero {
-            background: #071326;
-            border-radius: 18px;
-            -webkit-mask-image: none;
-            mask-image: none;
-          }
+        .academy.ac-light .arena-hero {
+          background: #071326;
+          border-radius: 18px;
+          -webkit-mask-image: none;
+          mask-image: none;
+        }
 
-          .academy-header p.arena-tag {
-            color: #1f5f86;
-          }
+        .academy.ac-light .academy-header p.arena-tag {
+          color: #1f5f86;
+        }
 
-          .academy-header p.arena-hud {
-            color: transparent !important;
-          }
+        .academy.ac-light .academy-header p.arena-hud {
+          color: transparent !important;
+        }
 
-          .arena-tag b {
-            color: #006f9c;
-          }
+        .academy.ac-light .arena-tag b {
+          color: #006f9c;
+        }
 
-          .academy-header p:not(.arena-tag),
-          .academy-card p,
-          .quiz-result p {
-            color: #3f5672;
-          }
+        .academy.ac-light .academy-header p:not(.arena-tag),
+        .academy.ac-light .academy-card p,
+        .academy.ac-light .quiz-result p {
+          color: #3f5672;
+        }
 
-          .academy-card-info,
-          .quiz-top,
-          .academy-back {
-            color: #006f9c;
-          }
+        .academy.ac-light .academy-card-info,
+        .academy.ac-light .quiz-top,
+        .academy.ac-light .academy-back {
+          color: #006f9c;
+        }
 
-          .quiz-option {
-            background: #edf5ff;
-            border-color: #b9d1ea;
-            color: #10243f;
-          }
+        .academy.ac-light .quiz-option {
+          background: #edf5ff;
+          border-color: #b9d1ea;
+          color: #10243f;
+        }
 
-          .quiz-option:not(:disabled):hover {
-            background: #dceeff;
-          }
+        .academy.ac-light .quiz-option:not(:disabled):hover {
+          background: #dceeff;
+        }
 
-          .quiz-option.correct {
-            background: #d5f5e6;
-          }
+        .academy.ac-light .quiz-option.correct {
+          background: #d5f5e6;
+        }
 
-          .quiz-option.incorrect {
-            background: #ffe1e5;
-          }
+        .academy.ac-light .quiz-option.incorrect {
+          background: #ffe1e5;
+        }
 
-          .quiz-feedback {
-            background: #edf5ff;
-          }
+        .academy.ac-light .quiz-feedback {
+          background: #edf5ff;
+        }
 
-          .quiz-feedback p {
-            color: #3f5672;
-          }
+        .academy.ac-light .quiz-feedback p {
+          color: #3f5672;
+        }
 
-          .academy-footer {
-            color: #526985;
-          }
+        .academy.ac-light .academy-footer {
+          color: #526985;
         }
       `}</style>
     </main>
