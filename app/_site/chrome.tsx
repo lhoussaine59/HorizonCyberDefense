@@ -15,6 +15,7 @@ export function ChatIcon({ size = 18 }: { size?: number }) {
 }
 
 import { useLayoutEffect as useLayoutEffectHcd } from "react";
+import { useLayoutEffect as useLayoutEffectChip } from "react";
 export type Lang = "FR" | "EN";
 export type Theme = "dark" | "light";
 export type NavKey = "services" | "ateliers" | "blog" | "echanger" | "assistance" | "";
@@ -98,6 +99,7 @@ export const SITE_CSS = `
 type Props = { active: NavKey; lang: Lang; theme: Theme; onLang: (l: Lang) => void; onTheme: () => void; children: ReactNode };
 
 export function SiteShell({ active, lang, theme, onLang, onTheme, children }: Props) {
+  useChipLinks();
   useReveal();
   const n = NAV[lang];
   const link = (key: NavKey, href: string, label: string) => (
@@ -197,5 +199,51 @@ function useReveal() {
     }, { threshold: 0.08 });
     els.forEach((el) => io.observe(el));
     return () => { io.disconnect(); els.forEach((el) => el.style.removeProperty("opacity")); };
+  }, []);
+}
+
+const CHIP_LINKS: Record<string, string> = {
+  "Dépannage": "/echanger", "Troubleshooting": "/echanger",
+  "Cybersécurité": "/cybersecurite", "Cybersecurity": "/cybersecurite",
+  "Cloud": "/services", "Microsoft 365": "/services",
+  "Formation": "/sensibilisation", "Training": "/sensibilisation",
+};
+
+function useChipLinks() {
+  useLayoutEffectChip(() => {
+    if (typeof window === "undefined" || !window.location.pathname.startsWith("/assistance")) return;
+    if (!document.getElementById("hcd-chip-css")) {
+      const st = document.createElement("style");
+      st.id = "hcd-chip-css";
+      st.textContent = "[data-hcd-chip]{cursor:pointer;text-decoration:none;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease,background .2s ease}[data-hcd-chip]:hover{transform:translateY(-3px);border-color:#22d3ee!important;box-shadow:0 8px 18px rgba(34,211,238,.22)}[data-hcd-chip]:active{transform:scale(.96)}[data-hcd-chip]:focus-visible{outline:2px solid #22d3ee;outline-offset:3px}@media(prefers-reduced-motion:reduce){[data-hcd-chip]{transition:none}[data-hcd-chip]:hover,[data-hcd-chip]:active{transform:none}}";
+      document.head.appendChild(st);
+    }
+    const all = Array.from(document.querySelectorAll<HTMLElement>("span, a, li, div, button, p")).filter(
+      (e) => e.children.length === 0 && !e.closest(".st-head, .st-foot") && !!CHIP_LINKS[(e.textContent || "").trim()],
+    );
+    const groups = new Map<Element, HTMLElement[]>();
+    all.forEach((e) => { const p = e.parentElement; if (p) groups.set(p, [...(groups.get(p) || []), e]); });
+    const chips: HTMLElement[] = [];
+    groups.forEach((g) => { if (new Set(g.map((e) => (e.textContent || "").trim())).size >= 4) chips.push(...g); });
+    if (chips.length === 0) return;
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const undo: Array<() => void> = [];
+    chips.forEach((el, i) => {
+      const href = CHIP_LINKS[(el.textContent || "").trim()];
+      el.setAttribute("data-hcd-chip", "1");
+      if (el instanceof HTMLAnchorElement) {
+        el.setAttribute("href", href);
+      } else {
+        const go = () => { window.location.assign(href); };
+        const key = (ev: KeyboardEvent) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); go(); } };
+        el.setAttribute("role", "link");
+        el.setAttribute("tabindex", "0");
+        el.addEventListener("click", go);
+        el.addEventListener("keydown", key);
+        undo.push(() => { el.removeEventListener("click", go); el.removeEventListener("keydown", key); });
+      }
+      if (!calm) el.animate([{ opacity: 0, transform: "translateY(14px) scale(.94)" }, { opacity: 1, transform: "none" }], { duration: 520, delay: 120 + i * 90, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" });
+    });
+    return () => { undo.forEach((u) => u()); chips.forEach((el) => { el.removeAttribute("data-hcd-chip"); el.removeAttribute("role"); el.removeAttribute("tabindex"); }); };
   }, []);
 }
