@@ -964,6 +964,7 @@ export default function AcademyPage() {
     <main className="academy">
       <FiberProgress />
       <div className="academy-container">
+        <div className="ac-bar"><a className="ac-brand" href="/"><iframe src="/HCD-LOGO.html" title="Logo HCD" aria-hidden="true" loading="lazy" tabIndex={-1} className="ac-logo" /><strong className="ac-bt">HORIZON <span>CYBER DEFENSE</span></strong></a></div>
         <header className="academy-header">
           <div className="arena-hero" ref={heroRef}>
             <div className="arena-scene">
@@ -1707,6 +1708,7 @@ export default function AcademyPage() {
           margin: auto;
         }
 
+        .ac-bar{position:relative;z-index:5;display:flex;align-items:center;padding:12px 16px}.ac-brand{display:inline-flex;align-items:center;gap:10px;color:#fff;font-weight:800;letter-spacing:.02em;text-decoration:none;font-size:.95rem}.ac-bt{font-weight:inherit}.ac-brand span{color:#22d3ee}.ac-logo{width:56px;height:56px;border:0;background:transparent;pointer-events:none;flex-shrink:0;display:block}
         .academy-header {
           text-align: center;
           margin-bottom: 55px;
