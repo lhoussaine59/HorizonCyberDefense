@@ -209,6 +209,8 @@ const CHIP_LINKS: Record<string, string> = {
   "Formation": "/sensibilisation", "Training": "/sensibilisation",
 };
 
+const HIDE_CHIPS = ["Microsoft 365"];
+
 function useChipLinks() {
   useLayoutEffectChip(() => {
     if (typeof window === "undefined" || !window.location.pathname.startsWith("/assistance")) return;
@@ -230,6 +232,7 @@ function useChipLinks() {
     const undo: Array<() => void> = [];
     chips.forEach((el, i) => {
       const href = CHIP_LINKS[(el.textContent || "").trim()];
+      if (HIDE_CHIPS.includes((el.textContent || "").trim())) { el.style.display = "none"; return; }
       el.setAttribute("data-hcd-chip", "1");
       if (el instanceof HTMLAnchorElement) {
         el.setAttribute("href", href);
