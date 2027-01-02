@@ -598,6 +598,123 @@ const categories: Category[] = [
       },
     ],
   },
+  {
+    title: "Systèmes & Réseaux",
+    icon: "\u{1F5A5}\u{FE0F}",
+    description: "Windows Server, Linux, TCP/IP, DNS et Active Directory.",
+    questions: [
+      {
+        question: "Quel protocole traduit un nom de domaine en adresse IP ?",
+        options: [
+          "DHCP",
+          "DNS",
+          "SMTP",
+        ],
+        answer: 1,
+        explanation:
+          "Le DNS (Domain Name System) est l'annuaire d'Internet : il convertit un nom comme un site web en adresse IP.",
+      },
+      {
+        question: "À quoi sert le protocole DHCP ?",
+        options: [
+          "À chiffrer les communications",
+          "À attribuer automatiquement une adresse IP aux machines",
+          "À envoyer des e-mails",
+        ],
+        answer: 1,
+        explanation:
+          "Le DHCP distribue automatiquement aux appareils leur adresse IP et leur configuration réseau, ce qui évite de tout saisir à la main.",
+      },
+      {
+        question: "Quel est le port par défaut du protocole HTTPS ?",
+        options: [
+          "443",
+          "80",
+          "22",
+        ],
+        answer: 0,
+        explanation:
+          "HTTPS utilise le port 443. Le port 80 correspond à HTTP non chiffré et le 22 à SSH.",
+      },
+      {
+        question: "Combien de couches comporte le modèle OSI ?",
+        options: [
+          "4",
+          "5",
+          "7",
+        ],
+        answer: 2,
+        explanation:
+          "Le modèle OSI comporte 7 couches, de la couche physique à la couche application.",
+      },
+      {
+        question: "Qu'est-ce qu'Active Directory ?",
+        options: [
+          "Un logiciel de sauvegarde",
+          "Un navigateur web",
+          "Un annuaire Microsoft qui centralise utilisateurs, ordinateurs et droits d'accès",
+        ],
+        answer: 2,
+        explanation:
+          "Active Directory est l'annuaire des réseaux Windows : il gère les comptes, les groupes, les ordinateurs et les autorisations.",
+      },
+      {
+        question: "Quelle commande Linux liste les fichiers d'un dossier ?",
+        options: [
+          "ls",
+          "cd",
+          "rm",
+        ],
+        answer: 0,
+        explanation:
+          "ls affiche le contenu d'un dossier. cd change de dossier et rm supprime des fichiers.",
+      },
+      {
+        question: "Quelle commande Windows affiche la configuration IP d'une machine ?",
+        options: [
+          "ping",
+          "ipconfig",
+          "tracert",
+        ],
+        answer: 1,
+        explanation:
+          "ipconfig montre l'adresse IP, le masque et la passerelle. ping teste la joignabilité et tracert suit le chemin vers une destination.",
+      },
+      {
+        question: "Quelle notation CIDR correspond au masque 255.255.255.0 ?",
+        options: [
+          "/8",
+          "/16",
+          "/24",
+        ],
+        answer: 2,
+        explanation:
+          "255.255.255.0 compte 24 bits à 1, soit /24 : 254 adresses utilisables pour les machines du réseau.",
+      },
+      {
+        question: "Que dit le principe du moindre privilège ?",
+        options: [
+          "Donner à tous les droits d'administrateur pour simplifier",
+          "Donner à chacun uniquement les droits nécessaires à sa tâche",
+          "Partager un seul compte administrateur",
+        ],
+        answer: 1,
+        explanation:
+          "Limiter les droits réduit les dégâts en cas d'erreur ou de compte compromis.",
+      },
+      {
+        question: "Que fait un pare-feu (firewall) ?",
+        options: [
+          "Il filtre le trafic réseau selon des règles",
+          "Il accélère la connexion Internet",
+          "Il sauvegarde les fichiers",
+        ],
+        answer: 0,
+        explanation:
+          "Un pare-feu autorise ou bloque les flux entrants et sortants selon des règles définies.",
+      },
+    ],
+  },
 ];
 
 const f1 = (v: number) => v.toFixed(1);
@@ -857,7 +974,7 @@ const AR_DOMAINS: { k: string; t: string; c: string; d: string; h?: string; cat?
   { k: "db", t: "Data & Big Data", c: "#5ce7f4", cat: 2, h: "10 questions gratuites, vois ton niveau", d: "SQL, NoSQL, bases de données, protection des données" },
   { k: "edu", t: "Sensibilisation Cyber", c: "#fcd34d", cat: 3, h: "Idéal pour débuter : 10 questions", d: "Phishing, mots de passe, ingénierie sociale" },
   { k: "soc", t: "SOC / SIEM", c: "#86efac", cat: 4, h: "Exercices : 10 questions", d: "Analyse des logs, détection, réponse aux incidents" },
-  { k: "srv", t: "Systèmes & Réseaux", c: "#f9a8d4", soon: true, d: "Windows Server, Linux, TCP/IP, DNS, Active Directory" },
+  { k: "srv", t: "Systèmes & Réseaux", c: "#f9a8d4", cat: 5, h: "Exercices : 10 questions", d: "Windows Server, Linux, TCP/IP, DNS, Active Directory" },
   { k: "cpu", t: "Matériels & Logiciels", c: "#fdba74", soon: true, d: "Hardware, dépannage, maintenance, systèmes d'exploitation" },
   { k: "code", t: "Développement & Programmation", c: "#93c5fd", soon: true, d: "Python, JavaScript, TypeScript, HTML, CSS, React" },
   { k: "bug", t: "Pentest & Ethical Hacking", c: "#fca5a5", soon: true, d: "OWASP, reconnaissance, tests d'intrusion autorisés" },
@@ -1450,6 +1567,23 @@ export default function AcademyPage() {
                 <div className="ac-paid-box">
                   <b>{"Envie d'aller plus loin ?"}</b>
                   <p>{"Le cours complet SOC / SIEM sera bientôt disponible en version payante. Le quiz reste gratuit."}</p>
+                </div>
+              </div>
+            )}
+
+            {category.title === "Systèmes & Réseaux" && (
+              <div className="ac-paid">
+                <p className="ac-paid-sep">🔒 COURS COMPLET · PAYANT · BIENTÔT</p>
+                <ul>
+                  <li>🔒 Administrer Windows Server et Active Directory</li>
+                  <li>🔒 Linux en ligne de commande : bases de l'administration</li>
+                  <li>🔒 TCP/IP et routage pas à pas</li>
+                  <li>🔒 DNS, DHCP et services réseau en pratique</li>
+                  <li>🔒 Atelier : monter un petit réseau d'entreprise</li>
+                </ul>
+                <div className="ac-paid-box">
+                  <b>{"Envie d'aller plus loin ?"}</b>
+                  <p>{"Le cours complet Systèmes & Réseaux sera bientôt disponible en version payante. Le quiz reste gratuit."}</p>
                 </div>
               </div>
             )}
