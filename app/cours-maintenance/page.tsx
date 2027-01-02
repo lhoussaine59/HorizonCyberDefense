@@ -303,14 +303,28 @@ const CSS = `
 @keyframes mt-dash{to{stroke-dashoffset:-36}}
 @keyframes mt-spin{to{transform:rotate(360deg)}}
 @keyframes mt-warn{0%,100%{filter:none}50%{filter:drop-shadow(0 0 12px #ef4444)}}
+.mt-ls.lock{opacity:.55;cursor:default}.mt-ls.lock:hover{background:transparent}.mt-ls.lock .n{border-color:#64748b;color:#94a3b8}
+.mt-sep{margin:12px 0 6px;font-size:.68rem;letter-spacing:.1em;color:#fbbf24;font-weight:800}
+.mt-paid{margin-top:16px;border:1px dashed #f59e0b;border-radius:16px;padding:14px 18px;display:flex;gap:14px;align-items:center;background:rgba(245,158,11,.06)}
+.mt-paid p{margin:2px 0 0;color:var(--mut);font-size:.86rem;line-height:1.5}.mt-paid b{color:#fbbf24}.mt-paid .ic{font-size:1.8rem}
+@media(max-width:860px){.mt-paid{flex-direction:column;align-items:flex-start}}
 @keyframes mt-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(max-width:860px){.mt-two{grid-template-columns:1fr}.mt-list{display:flex;flex-wrap:wrap;gap:6px}.mt-ls{width:auto;padding:4px}.mt-ls .tt{display:none}.mt-row{grid-template-columns:1fr}.mt-cap span{font-size:.8rem}}
 @media(prefers-reduced-motion:reduce){.mt-pup,.mt-bob,.mt-fly,.mt-dash,.mt-spin,.mt-warn,.mt-card{animation:none}.mt-fly{opacity:1}}
 `;
 
+const LOCKED: Bi[] = [
+  ["Installer un système d'exploitation", "Installing an operating system"],
+  ["Mises à jour et sauvegardes", "Updates and backups"],
+  ["Nettoyer et entretenir son ordinateur", "Cleaning and maintaining your computer"],
+  ["Diagnostiquer une panne", "Diagnosing a problem"],
+  ["Monter un ordinateur pas à pas", "Building a computer step by step"],
+];
 const TX = {
-  FR: { kicker: "ATELIERS JEUNES · 9-15 ANS", h1a: "Maintenance ", h1b: "informatique", lead: "Découvre l'intérieur d'un ordinateur avec de courtes vidéos dessin animé, puis teste-toi avec un quiz.", seen: "leçons vues", lesson: "LEÇON", of: "sur", play: "Lire la vidéo", pause: "Pause", replay: "↺ Revoir la vidéo", voice: "Voix", keep: "À retenir", quiz: "Mini-quiz", good: "🎉 Bravo, bonne réponse ! Leçon validée.", bad: "Pas tout à fait, réessaie !", next: "Leçon suivante →", end: "🏆 Bravo, tu connais maintenant les composants d'un ordinateur !", other: "← Ateliers jeunes", safety: "Sécurité : ne démonte jamais un ordinateur sans un adulte, et débranche toujours le câble avant." },
-  EN: { kicker: "YOUTH WORKSHOPS · AGES 9-15", h1a: "Computer ", h1b: "maintenance", lead: "Discover the inside of a computer with short cartoon videos, then test yourself with a quiz.", seen: "lessons done", lesson: "LESSON", of: "of", play: "Play the video", pause: "Pause", replay: "↺ Watch again", voice: "Voice", keep: "Remember", quiz: "Mini-quiz", good: "🎉 Well done, correct answer! Lesson complete.", bad: "Not quite, try again!", next: "Next lesson →", end: "🏆 Well done, you now know the parts of a computer!", other: "← Youth workshops", safety: "Safety: never take a computer apart without an adult, and always unplug the cable first." },
+  FR: { kicker: "ATELIERS JEUNES · 9-15 ANS", locked: "🔒 COURS COMPLET · PAYANT · BIENTÔT", moreT: "Envie d'aller plus loin ?", more: "Le cours complet (système, mises à jour, nettoyage, dépannage, montage d'un ordinateur…) sera bientôt disponible en version payante, réservée aux parents. Les 9 leçons du cours express restent gratuites.", soon: "BIENTÔT",
+    h1a: "Maintenance ", h1b: "informatique", lead: "Découvre l'intérieur d'un ordinateur avec de courtes vidéos dessin animé, puis teste-toi avec un quiz.", seen: "leçons vues", lesson: "LEÇON", of: "sur", play: "Lire la vidéo", pause: "Pause", replay: "↺ Revoir la vidéo", voice: "Voix", keep: "À retenir", quiz: "Mini-quiz", good: "🎉 Bravo, bonne réponse ! Leçon validée.", bad: "Pas tout à fait, réessaie !", next: "Leçon suivante →", end: "🏆 Bravo, tu connais maintenant les composants d'un ordinateur !", other: "← Ateliers jeunes", safety: "Sécurité : ne démonte jamais un ordinateur sans un adulte, et débranche toujours le câble avant." },
+  EN: { kicker: "YOUTH WORKSHOPS · AGES 9-15", locked: "🔒 FULL COURSE · PAID · COMING SOON", moreT: "Want to go further?", more: "The full course (system, updates, cleaning, troubleshooting, building a computer…) will soon be available as a paid version, for parents. The 9 express lessons stay free.", soon: "SOON",
+    h1a: "Computer ", h1b: "maintenance", lead: "Discover the inside of a computer with short cartoon videos, then test yourself with a quiz.", seen: "lessons done", lesson: "LESSON", of: "of", play: "Play the video", pause: "Pause", replay: "↺ Watch again", voice: "Voice", keep: "Remember", quiz: "Mini-quiz", good: "🎉 Well done, correct answer! Lesson complete.", bad: "Not quite, try again!", next: "Next lesson →", end: "🏆 Well done, you now know the parts of a computer!", other: "← Youth workshops", safety: "Safety: never take a computer apart without an adult, and always unplug the cable first." },
 } as const;
 
 const KEY = "hcd-maintenance";
@@ -405,6 +419,12 @@ export default function CoursMaintenancePage() {
                 </button>
               ))}
             </div>
+            <div className="mt-sep">{t.locked}</div>
+            <div className="mt-list">
+              {LOCKED.map((l, i) => (
+                <div key={i} className="mt-ls lock" aria-disabled="true"><span className="n">{LES.length + 1 + i}</span><span className="tt">{l[li]}</span></div>
+              ))}
+            </div>
           </div>
           <div className="st-card mt-card">
             <span className="mt-pill">{t.lesson} {cur + 1} {t.of} {LES.length}</span>
@@ -440,6 +460,7 @@ export default function CoursMaintenancePage() {
               {cur < LES.length - 1 && <button type="button" className={"mt-btn" + (won ? " go" : "")} onClick={() => setCur(cur + 1)}>{t.next}</button>}
               <a className="mt-btn" href="/ateliers-jeunes">{t.other}</a>
             </div>
+            <div className="mt-paid"><span className="ic">🔒</span><div><b>{t.moreT}</b><p>{t.more}</p></div><span className="mt-pill a">{t.soon}</span></div>
           </div>
         </div>
       </main>
