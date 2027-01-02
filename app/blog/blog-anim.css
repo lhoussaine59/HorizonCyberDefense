@@ -1,0 +1,28 @@
+@keyframes hcdb-monte { from { opacity: 0; transform: translateY(22px); } }
+@keyframes hcdb-pastille { from { opacity: 0; transform: scale(.8); } }
+@keyframes hcdb-revele { from { clip-path: inset(-10% 100% -20% 0); } to { clip-path: inset(-10% 0 -20% 0); } }
+@keyframes hcdb-balayage { 0% { transform: scaleX(0); opacity: 1; } 70% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+.hcd-blog-anim main p:has(+ h1) { animation: hcdb-monte .5s ease-out backwards; }
+.hcd-blog-anim main h1 { animation: hcdb-monte .6s .08s ease-out backwards; }
+.hcd-blog-anim main h1 em { animation: hcdb-revele .8s .45s ease-out backwards; }
+.hcd-blog-anim main h1 + p { animation: hcdb-monte .6s .2s ease-out backwards; }
+.hcd-blog-anim main [role="group"] > button { animation: hcdb-pastille .35s .4s ease-out backwards; }
+.hcd-blog-anim main [role="group"] > button:nth-child(2) { animation-delay: .47s; }
+.hcd-blog-anim main [role="group"] > button:nth-child(3) { animation-delay: .54s; }
+.hcd-blog-anim main [role="group"] > button:nth-child(4) { animation-delay: .61s; }
+.hcd-blog-anim main article { position: relative; animation: hcdb-monte .55s .5s ease-out backwards; transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+.hcd-blog-anim main article:nth-child(2) { animation-delay: .62s; }
+.hcd-blog-anim main article:nth-child(3) { animation-delay: .74s; }
+.hcd-blog-anim main article:nth-child(n+4) { animation-delay: .86s; }
+.hcd-blog-anim main article::after { content: ""; position: absolute; top: -1px; left: 16px; right: 16px; height: 2px; background: linear-gradient(90deg, transparent, #2fd6ff); transform-origin: left; opacity: 0; pointer-events: none; animation: hcdb-balayage 1s .9s ease-out; }
+.hcd-blog-anim main article:nth-child(2)::after { animation-delay: 1.02s; }
+.hcd-blog-anim main article:nth-child(3)::after { animation-delay: 1.14s; }
+.hcd-blog-anim main article:nth-child(n+4)::after { animation-delay: 1.26s; }
+@media (hover: hover) {
+  .hcd-blog-anim main article:hover { transform: translateY(-4px); border-color: #2fd6ff; box-shadow: 0 14px 34px rgba(20, 150, 210, .22); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hcd-blog-anim main *, .hcd-blog-anim main article::after { animation: none !important; }
+  .hcd-blog-anim main article { transition: none; }
+  .hcd-blog-anim main article:hover { transform: none; }
+}
