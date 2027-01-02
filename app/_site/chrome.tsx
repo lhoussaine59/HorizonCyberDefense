@@ -57,7 +57,7 @@ export const SITE_CSS = `
 .st a{color:inherit}
 .st-wrap{max-width:1120px;margin:0 auto;padding:0 28px}
 .st-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px 0;border-bottom:1px solid var(--line)}
-.st-brand{font-weight:800;letter-spacing:.02em;text-decoration:none;font-size:.95rem}.st-brand span{color:var(--acc)}
+.st-brand{font-weight:800;letter-spacing:.02em;text-decoration:none;font-size:.95rem}.st-brand span{color:var(--acc)}.st-brand{display:inline-flex;align-items:center;gap:10px}.st-bt{font-weight:inherit}.st-logo{width:56px;height:56px;border:0;background:transparent;pointer-events:none;flex-shrink:0;display:block}
 .st-nav{display:flex;align-items:center;gap:6px 20px;flex-wrap:wrap;font-size:.88rem}
 .st-nav a{text-decoration:none;color:var(--mut);padding:4px 2px;border-bottom:2px solid transparent}
 .st-nav a:hover{color:var(--fg)}.st-nav a[aria-current="page"]{color:var(--acc);border-bottom-color:var(--acc)}
@@ -108,7 +108,7 @@ export function SiteShell({ active, lang, theme, onLang, onTheme, children }: Pr
       <HcdBubble lang={lang} />
       <div className="st-wrap">
         <header className="st-head">
-          <a className="st-brand" href="/">HORIZON <span>CYBER DEFENSE</span></a>
+          <a className="st-brand" href="/"><iframe src="/HCD-LOGO.html" title="Logo HCD" aria-hidden="true" loading="lazy" tabIndex={-1} className="st-logo" /><strong className="st-bt">HORIZON <span>CYBER DEFENSE</span></strong></a>
           <nav className="st-nav" aria-label={n.aria}>
             {link("", "/", n.home)}
             {link("services", "/services", n.services)}
