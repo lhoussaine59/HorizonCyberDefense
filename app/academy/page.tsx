@@ -1300,6 +1300,123 @@ const categories: Category[] = [
       },
     ],
   },
+  {
+    title: "IA & Automatisation",
+    icon: "\u{1F916}",
+    description: "Intelligence artificielle, PowerShell, Python et automatisation.",
+    questions: [
+      {
+        question: "Qu'est-ce qu'un modèle de langage (LLM) ?",
+        options: [
+          "Un tableur",
+          "Un pare-feu",
+          "Un modèle entraîné sur de grandes quantités de texte pour comprendre et générer du langage",
+        ],
+        answer: 2,
+        explanation:
+          "Les assistants d'IA générative reposent sur ces modèles : ils prédisent les mots les plus probables d'après le contexte.",
+      },
+      {
+        question: "Qu'appelle-t-on une « hallucination » d'une IA ?",
+        options: [
+          "Une réponse fausse ou inventée, présentée avec assurance",
+          "Une panne matérielle",
+          "Une mise à jour du modèle",
+        ],
+        answer: 0,
+        explanation:
+          "Une IA peut inventer des faits, des sources ou du code qui n'existent pas. Il faut toujours vérifier.",
+      },
+      {
+        question: "Qu'est-ce qu'un prompt ?",
+        options: [
+          "Un virus",
+          "L'instruction ou la question donnée à l'IA",
+          "Un type de processeur",
+        ],
+        answer: 1,
+        explanation:
+          "La qualité d'un prompt (contexte, consigne claire, format attendu) influence directement la qualité de la réponse.",
+      },
+      {
+        question: "Quelle information ne faut-il pas saisir dans un outil d'IA public ?",
+        options: [
+          "Une question générale sur Python",
+          "Un résumé d'un texte public",
+          "Des données confidentielles : mots de passe, données clients, secrets d'entreprise",
+        ],
+        answer: 2,
+        explanation:
+          "Ce qui est saisi peut être conservé ou exploité par le service. Les données sensibles n'y ont pas leur place.",
+      },
+      {
+        question: "À quoi sert PowerShell ?",
+        options: [
+          "À automatiser des tâches d'administration, en ligne de commande et par scripts",
+          "À retoucher des photos",
+          "À créer des vidéos",
+        ],
+        answer: 0,
+        explanation:
+          "PowerShell permet d'administrer Windows et de nombreux services, et d'automatiser les tâches répétitives.",
+      },
+      {
+        question: "Quelle commande PowerShell liste les processus en cours ?",
+        options: [
+          "Get-Help",
+          "Get-Process",
+          "Set-Location",
+        ],
+        answer: 1,
+        explanation:
+          "Get-Process affiche les processus. Get-Help affiche l'aide et Set-Location change de dossier.",
+      },
+      {
+        question: "Pourquoi automatiser une tâche répétitive avec un script ?",
+        options: [
+          "Pour rendre la tâche plus compliquée",
+          "Pour éviter tout test",
+          "Pour gagner du temps et réduire les erreurs manuelles",
+        ],
+        answer: 2,
+        explanation:
+          "Un script exécute toujours les mêmes étapes de la même façon : gain de temps, fiabilité et traçabilité.",
+      },
+      {
+        question: "Un script a été généré par une IA. Que faire avant de l'exécuter en production ?",
+        options: [
+          "L'exécuter directement, l'IA ne se trompe pas",
+          "Le lire, le comprendre et le tester dans un environnement d'essai",
+          "Le publier sans le relire",
+        ],
+        answer: 1,
+        explanation:
+          "Un code généré peut contenir des erreurs ou des actions dangereuses. La relecture et le test restent indispensables.",
+      },
+      {
+        question: "Quelle règle appliquer au compte utilisé par un script automatique ?",
+        options: [
+          "Uniquement les droits nécessaires, avec un secret stocké de façon sécurisée",
+          "Les droits d'administrateur complets pour éviter les erreurs",
+          "Un mot de passe écrit en clair dans le script",
+        ],
+        answer: 0,
+        explanation:
+          "Le principe du moindre privilège limite les dégâts, et un secret écrit en clair dans un script finit souvent par fuiter.",
+      },
+      {
+        question: "Quel outil exécute un script automatiquement à heure fixe ?",
+        options: [
+          "Le Bloc-notes",
+          "Le gestionnaire de fichiers",
+          "Le planificateur de tâches sous Windows ou cron sous Linux",
+        ],
+        answer: 2,
+        explanation:
+          "Ces planificateurs lancent les scripts à l'heure voulue, sans intervention humaine.",
+      },
+    ],
+  },
 ];
 
 const f1 = (v: number) => v.toFixed(1);
@@ -1565,7 +1682,7 @@ const AR_DOMAINS: { k: string; t: string; c: string; d: string; h?: string; cat?
   { k: "bug", t: "Pentest & Ethical Hacking", c: "#fca5a5", cat: 8, h: "Exercices : 10 questions", d: "OWASP, reconnaissance, tests d'intrusion autorisés" },
   { k: "box", t: "Virtualisation & Conteneurs", c: "#7dd3fc", cat: 9, h: "Exercices : 10 questions", d: "VMware, Hyper-V, Proxmox, Docker, Kubernetes" },
   { k: "id", t: "Microsoft 365 & Identités", c: "#c4b5fd", cat: 10, h: "Exercices : 10 questions", d: "Entra ID, MFA, Intune, Defender, gestion des accès" },
-  { k: "ai", t: "IA & Automatisation", c: "#5eead4", soon: true, d: "Intelligence artificielle, PowerShell, Python, automatisation" },
+  { k: "ai", t: "IA & Automatisation", c: "#5eead4", cat: 11, h: "Exercices : 10 questions", d: "Intelligence artificielle, PowerShell, Python, automatisation" },
 ];
 const AR_GROUPS: { n: string; c: string; from: number }[] = [
   { n: "FONDAMENTAUX", c: "#2fd4ff", from: 0 },
@@ -2254,6 +2371,23 @@ export default function AcademyPage() {
                 <div className="ac-paid-box">
                   <b>{"Envie d'aller plus loin ?"}</b>
                   <p>{"Le cours complet Microsoft 365 & Identités sera bientôt disponible en version payante. Le quiz reste gratuit."}</p>
+                </div>
+              </div>
+            )}
+
+            {category.title === "IA & Automatisation" && (
+              <div className="ac-paid">
+                <p className="ac-paid-sep">🔒 COURS COMPLET · PAYANT · BIENTÔT</p>
+                <ul>
+                  <li>🔒 Bien écrire ses prompts : méthode et bonnes pratiques</li>
+                  <li>🔒 PowerShell : automatiser l'administration</li>
+                  <li>🔒 Python : scripts d'automatisation pas à pas</li>
+                  <li>🔒 Utiliser l'IA en sécurité : données, confidentialité et règles</li>
+                  <li>🔒 Atelier : automatiser une tâche de bout en bout</li>
+                </ul>
+                <div className="ac-paid-box">
+                  <b>{"Envie d'aller plus loin ?"}</b>
+                  <p>{"Le cours complet IA & Automatisation sera bientôt disponible en version payante. Le quiz reste gratuit."}</p>
                 </div>
               </div>
             )}
