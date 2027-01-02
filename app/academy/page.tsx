@@ -832,6 +832,123 @@ const categories: Category[] = [
       },
     ],
   },
+  {
+    title: "Développement & Programmation",
+    icon: "\u{2328}\u{FE0F}",
+    description: "Python, JavaScript, TypeScript, HTML, CSS et React.",
+    questions: [
+      {
+        question: "Quel langage décrit la structure et le contenu d'une page web ?",
+        options: [
+          "Python",
+          "CSS",
+          "HTML",
+        ],
+        answer: 2,
+        explanation:
+          "HTML définit les titres, paragraphes, liens et images d'une page : c'est son squelette.",
+      },
+      {
+        question: "À quoi sert le CSS ?",
+        options: [
+          "À mettre en forme la page : couleurs, polices, mise en page",
+          "À stocker des données",
+          "À chiffrer des mots de passe",
+        ],
+        answer: 0,
+        explanation:
+          "Le CSS décrit l'apparence d'une page web, sans en changer le contenu.",
+      },
+      {
+        question: "Quel est le rôle principal de JavaScript sur un site web ?",
+        options: [
+          "Dessiner uniquement des icônes",
+          "Rendre les pages interactives, dans le navigateur",
+          "Remplacer le système d'exploitation",
+        ],
+        answer: 1,
+        explanation:
+          "JavaScript réagit aux actions de l'utilisateur : clics, formulaires, animations, mises à jour sans recharger la page.",
+      },
+      {
+        question: "Qu'est-ce qu'une variable en programmation ?",
+        options: [
+          "Un type de boucle",
+          "Une erreur du programme",
+          "Un espace nommé en mémoire qui stocke une valeur",
+        ],
+        answer: 2,
+        explanation:
+          "Une variable porte un nom et contient une valeur que le programme peut lire ou modifier.",
+      },
+      {
+        question: "À quoi sert une boucle ?",
+        options: [
+          "À répéter des instructions plusieurs fois",
+          "À arrêter définitivement le programme",
+          "À sauvegarder le code",
+        ],
+        answer: 0,
+        explanation:
+          "Une boucle évite de recopier les mêmes instructions : elle les répète tant qu'une condition est vraie ou pour chaque élément d'une liste.",
+      },
+      {
+        question: "À quoi sert Git ?",
+        options: [
+          "À compresser des images",
+          "À suivre l'historique des modifications du code et à collaborer",
+          "À envoyer des e-mails",
+        ],
+        answer: 1,
+        explanation:
+          "Git enregistre chaque version du code, permet de revenir en arrière et de travailler à plusieurs sans s'écraser mutuellement.",
+      },
+      {
+        question: "Qu'est-ce qu'une API ?",
+        options: [
+          "Un langage de style",
+          "Un virus",
+          "Une interface qui permet à des programmes d'échanger des données",
+        ],
+        answer: 2,
+        explanation:
+          "Une API définit comment un programme peut demander des informations ou des actions à un autre.",
+      },
+      {
+        question: "Qu'est-ce qu'un « bug » ?",
+        options: [
+          "Une erreur dans un programme qui provoque un comportement inattendu",
+          "Une mise à jour de sécurité",
+          "Un outil de test",
+        ],
+        answer: 0,
+        explanation:
+          "Un bug est un défaut du code. Les tests et le débogage servent à les trouver et à les corriger.",
+      },
+      {
+        question: "Pourquoi ne jamais écrire un mot de passe ou une clé d'API directement dans le code ?",
+        options: [
+          "Parce que cela ralentit le programme",
+          "Parce que le code est souvent partagé et versionné : le secret pourrait fuiter",
+          "Parce que le texte n'est pas autorisé dans le code",
+        ],
+        answer: 1,
+        explanation:
+          "Un secret publié par erreur sur un dépôt en ligne peut être récupéré très vite. On le place dans des variables d'environnement ou un coffre.",
+      },
+      {
+        question: "Comment se protéger d'une injection SQL ?",
+        options: [
+          "En cachant le formulaire",
+          "En changeant de navigateur",
+          "En utilisant des requêtes paramétrées plutôt qu'en collant les saisies dans la requête",
+        ],
+        answer: 2,
+        explanation:
+          "Avec des requêtes paramétrées, la saisie de l'utilisateur reste une simple donnée et ne peut plus modifier la requête.",
+      },
+    ],
+  },
 ];
 
 const f1 = (v: number) => v.toFixed(1);
@@ -1093,7 +1210,7 @@ const AR_DOMAINS: { k: string; t: string; c: string; d: string; h?: string; cat?
   { k: "soc", t: "SOC / SIEM", c: "#86efac", cat: 4, h: "Exercices : 10 questions", d: "Analyse des logs, détection, réponse aux incidents" },
   { k: "srv", t: "Systèmes & Réseaux", c: "#f9a8d4", cat: 5, h: "Exercices : 10 questions", d: "Windows Server, Linux, TCP/IP, DNS, Active Directory" },
   { k: "cpu", t: "Matériels & Logiciels", c: "#fdba74", cat: 6, h: "Exercices : 10 questions", d: "Hardware, dépannage, maintenance, systèmes d'exploitation" },
-  { k: "code", t: "Développement & Programmation", c: "#93c5fd", soon: true, d: "Python, JavaScript, TypeScript, HTML, CSS, React" },
+  { k: "code", t: "Développement & Programmation", c: "#93c5fd", cat: 7, h: "Exercices : 10 questions", d: "Python, JavaScript, TypeScript, HTML, CSS, React" },
   { k: "bug", t: "Pentest & Ethical Hacking", c: "#fca5a5", soon: true, d: "OWASP, reconnaissance, tests d'intrusion autorisés" },
   { k: "box", t: "Virtualisation & Conteneurs", c: "#7dd3fc", soon: true, d: "VMware, Hyper-V, Proxmox, Docker, Kubernetes" },
   { k: "id", t: "Microsoft 365 & Identités", c: "#c4b5fd", soon: true, d: "Entra ID, MFA, Intune, Defender, gestion des accès" },
@@ -1718,6 +1835,23 @@ export default function AcademyPage() {
                 <div className="ac-paid-box">
                   <b>{"Envie d'aller plus loin ?"}</b>
                   <p>{"Le cours complet Matériels & Logiciels sera bientôt disponible en version payante. Le quiz reste gratuit."}</p>
+                </div>
+              </div>
+            )}
+
+            {category.title === "Développement & Programmation" && (
+              <div className="ac-paid">
+                <p className="ac-paid-sep">🔒 COURS COMPLET · PAYANT · BIENTÔT</p>
+                <ul>
+                  <li>🔒 Python : de zéro aux premiers scripts</li>
+                  <li>🔒 HTML, CSS et JavaScript : créer une page complète</li>
+                  <li>🔒 TypeScript et React : premiers composants</li>
+                  <li>🔒 Git et GitHub : travailler en équipe</li>
+                  <li>🔒 Atelier : créer et publier une petite application</li>
+                </ul>
+                <div className="ac-paid-box">
+                  <b>{"Envie d'aller plus loin ?"}</b>
+                  <p>{"Le cours complet Développement & Programmation sera bientôt disponible en version payante. Le quiz reste gratuit."}</p>
                 </div>
               </div>
             )}
