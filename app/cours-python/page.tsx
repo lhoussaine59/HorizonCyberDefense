@@ -368,14 +368,28 @@ const CSS = `
 .cp-win{border:1px solid #34d399;border-radius:12px;padding:9px 14px;color:#34d399;font-weight:700;margin:10px 0}
 .cp-intro{text-align:center;padding:40px 12px}
 .cp-intro p{color:var(--mut);font-size:.92rem;line-height:1.6;margin:0 0 16px}
+.cp-ls.lock{opacity:.55;cursor:default}.cp-ls.lock:hover{background:transparent}.cp-ls.lock .n{border-color:#64748b;color:#94a3b8}
+.cp-sep{margin:12px 0 6px;font-size:.68rem;letter-spacing:.1em;color:#fbbf24;font-weight:800}
+.cp-paid{margin-top:16px;border:1px dashed #f59e0b;border-radius:16px;padding:14px 18px;display:flex;gap:14px;align-items:center;background:rgba(245,158,11,.06)}
+.cp-paid p{margin:2px 0 0;color:var(--mut);font-size:.86rem;line-height:1.5}.cp-paid b{color:#fbbf24}.cp-paid .ic{font-size:1.8rem}
+@media(max-width:860px){.cp-paid{flex-direction:column;align-items:flex-start}}
 @keyframes cp-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(max-width:860px){.cp-two{grid-template-columns:1fr}.cp-list{display:flex;flex-wrap:wrap;gap:6px}.cp-ls{width:auto;padding:4px}.cp-ls .tt{display:none}}
 @media(prefers-reduced-motion:reduce){.cp-card{animation:none}}
 `;
 
+const LOCKED: Bi[] = [
+  ["Les modules et le hasard", "Modules and randomness"],
+  ["Gérer les erreurs (try / except)", "Handling errors (try / except)"],
+  ["Lire et écrire des fichiers", "Reading and writing files"],
+  ["Les classes et les objets", "Classes and objects"],
+  ["Projet final : ton jeu complet", "Final project: your complete game"],
+];
+
 const TX = {
   FR: {
-    kicker: "ATELIERS JEUNES · 9-15 ANS", h1a: "Les bases du ", h1b: "Python",
+    kicker: "ATELIERS JEUNES · 9-15 ANS", locked: "🔒 COURS COMPLET · PAYANT · BIENTÔT", moreT: "Envie d'aller plus loin ?", more: "Le cours complet (modules, fichiers, classes, projet final : ton jeu complet…) sera bientôt disponible en version payante, réservée aux parents. Les 15 premières leçons restent gratuites.", soon: "BIENTÔT",
+    h1a: "Les bases du ", h1b: "Python",
     lead: "Apprends les premières commandes de Python en 15 leçons, écris ton propre code et vérifie-le avec des tests automatiques.",
     intro: "Chaque leçon : une explication, un exemple, puis un exercice où tu écris ton code. Un clic sur « Vérifier » lance des tests pour savoir si c'est juste. Ta progression est gardée sur cet appareil. Le premier lancement charge Python (environ 10 Mo).",
     start: "▶ Commencer le cours", loading: "Chargement de Python…", err: "Impossible de charger Python. Vérifie ta connexion internet et réessaie.",
@@ -386,7 +400,8 @@ const TX = {
     e: { name: "Un nom n'existe pas : vérifie l'orthographe ou crée la variable avant de l'utiliser.", syntax: "Erreur d'écriture : regarde les deux-points, les guillemets, les parenthèses et les espaces au début des lignes.", type: "Tu mélanges des types différents (par exemple un texte et un nombre).", zero: "On ne peut pas diviser par zéro.", loop: "Ton programme ne s'arrête jamais : vérifie ta boucle.", indent: "Problème d'espaces au début d'une ligne (indentation) : le code d'un if, for, while ou def doit être décalé de 4 espaces." },
   },
   EN: {
-    kicker: "YOUTH WORKSHOPS · AGES 9-15", h1a: "Python ", h1b: "basics",
+    kicker: "YOUTH WORKSHOPS · AGES 9-15", locked: "🔒 FULL COURSE · PAID · COMING SOON", moreT: "Want to go further?", more: "The full course (modules, files, classes, final project: your complete game…) will soon be available as a paid version, for parents. The first 15 lessons stay free.", soon: "SOON",
+    h1a: "Python ", h1b: "basics",
     lead: "Learn the first Python commands in 15 lessons, write your own code and check it with automatic tests.",
     intro: "Each lesson: an explanation, an example, then an exercise where you write your code. Click “Check” to run tests and see if it is right. Your progress is saved on this device. The first launch loads Python (about 10 MB).",
     start: "▶ Start the course", loading: "Loading Python…", err: "Could not load Python. Check your internet connection and try again.",
@@ -542,6 +557,12 @@ export default function CoursPythonPage() {
                   </button>
                 ))}
               </div>
+              <div className="cp-sep">{t.locked}</div>
+              <div className="cp-list">
+                {LOCKED.map((l, i) => (
+                  <div key={i} className="cp-ls lock" aria-disabled="true"><span className="n">{16 + i}</span><span className="tt">{l[li]}</span></div>
+                ))}
+              </div>
             </div>
             <div className="st-card cp-card">
               <span className="cp-pill">{t.lesson} {cur + 1} {t.of} 15</span>
@@ -587,6 +608,7 @@ export default function CoursPythonPage() {
                 </>
               )}
               <div className="cp-row"><a className="cp-pill" href="/ateliers-jeunes">{t.other}</a></div>
+              <div className="cp-paid"><span className="ic">🔒</span><div><b>{t.moreT}</b><p>{t.more}</p></div><span className="cp-pill a">{t.soon}</span></div>
             </div>
           </div>
         )}
